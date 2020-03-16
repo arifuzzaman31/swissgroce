@@ -50,9 +50,9 @@ $(document).ready(function($){
         $("body").toggleClass('sidebar_right_js_open');
     });
 
-    $('.remove_cart').on('click', function () {
-        $(this).closest('tr').remove();
-    });
+    // $('.remove_cart').on('click', function () {
+    //     $(this).closest('tr').remove();
+    // });
 
 
     /* =================================
@@ -78,12 +78,12 @@ $(document).ready(function($){
      ===  Quantity Input             
      =================================== */
 
-    $('.add').click(function () {
-        $(this).prev().val(+$(this).prev().val() + 1);
-    });
-    $('.sub').click(function () {
-        if ($(this).next().val() > 0) $(this).next().val(+$(this).next().val() - 1);
-    });
+    // $('.add').click(function () {
+    //     $(this).prev().val(+$(this).prev().val() + 1);
+    // });
+    // $('.sub').click(function () {
+    //     if ($(this).next().val() > 0) $(this).next().val(+$(this).next().val() - 1);
+    // });
 
 
 

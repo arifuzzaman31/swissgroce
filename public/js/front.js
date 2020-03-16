@@ -1982,6 +1982,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {};
   },
@@ -1994,6 +1995,17 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'cart/remove/' + id).then(function (response) {
         _this.$store.dispatch("getCart");
+      });
+    },
+    updateCart: function updateCart(id, status) {
+      var _this2 = this;
+
+      axios.get(base_url + 'cart/update/' + id + '/' + status).then(function (response) {
+        if (response.data.status === 'success') {
+          _this2.$store.dispatch("getCart");
+        } else {
+          _this2.successMessage(response.data);
+        }
       });
     }
   },
@@ -7650,7 +7662,17 @@ var render = function() {
                       _vm._l(_vm.cartItems, function(value, index) {
                         return _c("tr", { key: index }, [
                           _c("td", [
-                            _c("i", { staticClass: "lni lni-chevron-up sub" }),
+                            _c("i", {
+                              staticClass: "lni lni-chevron-up ",
+                              on: {
+                                click: function($event) {
+                                  return _vm.updateCart(
+                                    value.rowId,
+                                    "increment"
+                                  )
+                                }
+                              }
+                            }),
                             _vm._v(" "),
                             _c("input", {
                               staticClass: "field",
@@ -7658,10 +7680,33 @@ var render = function() {
                               domProps: { value: value.qty }
                             }),
                             _vm._v(" "),
-                            _c("i", { staticClass: "lni lni-chevron-down add" })
+                            _c("i", {
+                              staticClass: "lni lni-chevron-down",
+                              on: {
+                                click: function($event) {
+                                  return _vm.updateCart(
+                                    value.rowId,
+                                    "decrement"
+                                  )
+                                }
+                              }
+                            })
                           ]),
                           _vm._v(" "),
-                          _vm._m(2, true),
+                          _c("td", [
+                            _c("img", {
+                              directives: [
+                                {
+                                  name: "lazy",
+                                  rawName: "v-lazy",
+                                  value: value.options.image,
+                                  expression: "value.options.image"
+                                }
+                              ],
+                              staticClass: "img-fluid",
+                              attrs: { width: "150", alt: "product-image" }
+                            })
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             _c("span", { staticClass: "title" }, [
@@ -7698,7 +7743,7 @@ var render = function() {
                     )
                   ])
                 : _c("div", { staticClass: "cart-empty" }, [
-                    _vm._m(3),
+                    _vm._m(2),
                     _vm._v(" "),
                     _c("span", [
                       _vm._v("Your shopping bag is empty. Start shopping now.")
@@ -7706,7 +7751,7 @@ var render = function() {
                   ])
             ]),
             _vm._v(" "),
-            _vm._m(4),
+            _vm._m(3),
             _vm._v(" "),
             _c(
               "a",
@@ -7757,21 +7802,6 @@ var staticRenderFns = [
       _vm._v("My cart("),
       _c("span", { staticClass: "cart-pro-count" }, [_vm._v("1")]),
       _vm._v(")")
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("td", [
-      _c("img", {
-        staticClass: "img-fluid",
-        attrs: {
-          width: "150",
-          src: "assets/image/product/15-1.png",
-          alt: "product-image"
-        }
-      })
     ])
   },
   function() {

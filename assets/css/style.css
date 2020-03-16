@@ -332,7 +332,7 @@ sidebar Menu
 
 .sidebar_right .slider_right_content .slider_right_product {
     overflow: auto;
-    height: 650px;
+    max-height: 550px;
 }
 
 .sidebar_right .slider_right_content .slider_right_product table tr {

@@ -5,7 +5,7 @@
            <a class="sidebar_right_close"><i class='lni lni-close'></i></a>
        </div>
        <div class="slider_right_content " style="opacity: 1;">
-           <h2>My cart(<span class="cart-pro-count">1</span>)</h2>
+           <h2>My cart(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
 
 
            <ul class="slider_right_product">
@@ -17,12 +17,12 @@
                    <tbody>
                        <tr v-for="(value,index) in cartItems" :key="index">
                            <td>
-                               <i class='lni lni-chevron-up sub'></i>
+                               <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-chevron-up '></i>
                                <input type="text" :id="index" :value="value.qty" class="field" />
-                               <i class='lni lni-chevron-down add'></i>
+                               <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-chevron-down'></i>
                            </td>
                            <td>
-                               <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
+                               <img width="150" v-lazy="value.options.image" alt="product-image" class="img-fluid">
                            </td>
                            <td>
                                <span class="title">{{ value.name }}</span>
@@ -72,7 +72,7 @@
   import Mixin from  '../../../mixin';
 
   export default {
- 
+    mixins : [Mixin],
    data(){
     return {
 
@@ -93,6 +93,22 @@
           .then(response => {
             this.$store.dispatch("getCart");
           })
+    },
+
+    updateCart(id,status)
+    {
+      axios.get(base_url+'cart/update/'+id+'/'+status)
+           .then(response => {
+            
+            if(response.data.status === 'success'){
+             this.$store.dispatch("getCart");
+            }
+            else
+            {
+              this.successMessage(response.data);
+            }
+
+           })
     }
    },
 
