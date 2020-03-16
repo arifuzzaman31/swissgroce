@@ -1,0 +1,58 @@
+	export default {
+	  
+
+	  methods : {
+
+
+	   
+	      successMessage(data){
+	           
+	        // console.log(data)
+					// Swal.fire({
+					// 	position: 'bottom-end',
+					// 	icon: data.status,
+					// 	title: data.message,
+					// 	showConfirmButton: false,
+					// 	timer: 2500
+					// })
+
+					const Toast = Swal.mixin({
+					toast: true,
+					position: 'top-end',
+					showConfirmButton: false,
+					timer: 3000,
+					timerProgressBar: true,
+					onOpen: (toast) => {
+					toast.addEventListener('mouseenter', Swal.stopTimer)
+					toast.addEventListener('mouseleave', Swal.resumeTimer)
+					}
+					})
+
+					Toast.fire({
+					icon: data.status,
+					title: data.message
+					})
+				},
+
+				validationError(){
+					   Swal.fire({
+						icon: 'error',
+						title: 'Oops...',
+						text: 'please fill form correctly',
+						// footer: '<a href>Why do I have this issue?</a>'
+						});
+				}
+
+	  },
+
+		mounted(){
+
+		// $('.select2_demo_2').select2();
+
+		// $('.multiselect__input').addClass('form-control');
+
+		},
+
+
+
+	}

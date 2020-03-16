@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Model;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Product extends Model
+{
+    protected $table = 'products';
+
+    public function category(){
+
+    	return $this->belongsTo('App\Model\Category')->withDefault([
+          'id'                   =>  0,
+          'category_name'        =>  'unknown',
+          'category_native_name' =>  'unknown',
+          'icon'                 =>  'unknown',
+    	]);
+    }   
+
+     public function sub_category(){
+
+    	return $this->belongsTo('App\Model\SubCategory')->withDefault([
+          'id'                       =>  0,
+          'sub_category_name'        =>  'unknown',
+          'sub_category_native_name' =>  'unknown',
+          'icon'                     =>  'unknown',
+    	]);
+    }
+
+    public function brand(){
+      
+       return $this->belongsTo('App\Model\Brand')->withDefault([
+          'id'                =>  0,
+          'brand_name'        =>  'no brand',
+          'brand_native_name' =>  'no brand',
+          'brand_logo'        =>  'unknown',
+       ]);
+
+    }
+
+    public function productKeyword(){
+
+    	return $this->hasMany('App\Model\ProductKeyword');
+    }    
+
+    public function multiple_image(){
+
+    	return $this->hasMany('App\Model\ProductImage','product_id','id');
+    }
+
+    public function order_details(){
+
+      return $this->hasMany('App\Model\Order\OrderDetails');
+      
+    }
+}

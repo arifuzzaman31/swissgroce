@@ -1,0 +1,145 @@
+<?php
+
+namespace App\Http\Controllers\Cart;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Cart;
+
+class CartController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    public function CartItem()
+    {
+       
+       $cart_items = Cart::content();
+       $cart_total = Cart::subtotal();
+       $cart_count = Cart::count();
+
+       return response()->json([
+        'cart_items' => $cart_items, 
+        'cart_total' => $cart_total, 
+        'cart_count' => $cart_count 
+       ]);
+
+
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+
+       try{
+
+        $id           = $request->id;
+        $product_name = $request->product_name;
+        $qty          = $request->qty;
+        $price        = $request->price;
+        $current_qty  = $request->current_qty;
+        $image        = $request->product_image;
+        $qty_unit     = $request->qty_unit;
+
+        if ($qty_unit != '') 
+        {
+           $product_name = $product_name.'('.$qty_unit.')'; 
+        }
+
+        // checking stock 
+        if($qty > $current_qty)
+        {
+            return response()->json(['status'=>'error','message' => 'Product out of Stock']);
+
+        }
+         $cart =  Cart::content()->where('id',$id)->first();
+         // checking if cart have the product alredy 
+         if($cart)
+         {  
+
+            if($cart->qty+$qty > $current_qty)
+            {
+            return response()->json(['status'=>'error','message' => 'Product out of Stock']);
+            }
+
+         }
+
+         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image],'discount' => 0]);
+         
+         return response()->json(['status' => 'success','message' => 'Product Added To Cart']);
+     }
+     catch(\Exception $e)
+     {
+      
+      return $e;
+
+     }
+    } 
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

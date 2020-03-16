@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Model\Order;
+
+use Illuminate\Database\Eloquent\Model;
+
+class OrderDetails extends Model
+{
+    protected $table = 'order_details';
+
+    public function order()
+    {
+    	return $this->belongsTo('App\Model\Order\OrderDetails');
+    }
+    
+    // relation with product 
+    public function product()
+    {
+    	return $this->belongsTo('App\Model\Product');
+    }
+
+    public function brand()
+    {
+        return $this->belongsTo('App\Model\Brand')->withDefault([
+            'id' => 0,
+            'brand_name' => 'unknown'
+        ]);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo('App\Model\Category')->withDefault([
+            'id' => 0,
+            'category_name' => 'unknown'
+        ]);
+    }
+
+    public function sub_category()
+    {
+        return $this->belongsTo('App\Model\SubCategory')->withDefault([
+            'id' => 0,
+            'sub_category_name' => 'unknown'
+        ]);
+    }
+}

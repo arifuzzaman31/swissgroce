@@ -1,0 +1,196 @@
+<?php
+
+namespace App\Http\Controllers\Chart;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Model\Product;
+use App\Model\Order\Order;
+use App\Model\Order\OrderDetails;
+use App\User;
+use DB;
+use Session;
+
+class ReportController extends Controller
+{
+    public function checkcart()
+    {
+        // $array()
+        // return \Session::forget('shop');
+        // exit();
+        // $cart = Session::has('shop');
+        // if(!$cart){
+        //     $cart =  'id' => 
+        //             'name' => time().'-name',
+        //             'price' => rand(300,900),
+        //             'qty' => rand(1,20)
+                
+        //     ];
+        // }
+
+        // if($cart){
+        //     $newcart =[
+        //             'id' =>
+        //             'name' => time().'-name',
+        //             'price' => rand(300,900),
+        //             'qty' => rand(1,20)
+                
+        //     ];
+        //     array_push($cart,$newcart);
+        // }
+        // Session::put('shop',$cart);
+         // Session::forget('shop');
+        // $data = Session::get('shop');
+        // if(count($data) > 0){
+        //     array_push($data,[rand(1,20)=>[rand(1000,3000), 'Sample Item 2',rand(1,20), 7]]);
+
+        //     Session::put('shop',$data);
+        // }
+        return Session::get('shop');
+    }
+
+    public function getCatStock()
+    {
+    	return Product::with('category:id,category_name')
+    			->select('category_id',DB::raw('sum(current_quantity) as quantity'))
+    			->groupBy('category_id')
+    			->get();
+    }
+
+    public function getOrderData()
+    {
+    	$today = date("Y-m-d"); 
+		$last_month = date("Y-m-d", strtotime("$today -1 month"));
+    	return Order::select(DB::raw("DATE_FORMAT(order_date, '%D %M %y') as date"), DB::raw("count(*) as total"))->whereBetween('order_date',[$last_month, $today])->groupBy('order_date')->get();
+    }
+
+    public function getCustomerData()
+    {
+        $today = date("Y-m-d H:i:s");
+        $last_month = date("Y-m-d H:i:s", strtotime("$today -1 month"));
+        return User::select(DB::raw("DATE_FORMAT(created_at, '%D %M %Y') as date"), DB::raw("count(*) as total"))->whereBetween('created_at',[$last_month, $today])->groupBy(DB::raw("DATE_FORMAT(created_at, '%D %M %Y')"))->get();
+    }
+
+    public function stockReport()
+    {
+        return view('admin.report.stockreport');
+    }
+
+    public function salesReport()
+    {
+        return view('admin.report.salesreport');
+    }
+
+    public function productListPdf(Request $request)
+    {
+        $search_keyword = $request->keyword;
+        $product = Product::with([
+        'category:id,category_name,category_native_name',
+        'sub_category:id,sub_category_name,sub_category_native_name',
+        'brand:id,brand_name,brand_native_name',
+        'multiple_image:id,product_id,image_name'
+         ])
+         ->orderBy('updated_at','desc');
+
+         if ($request->category != 'undefined') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != 'undefined') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }         
+
+         if ($request->brand != 'undefined') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+
+         if ($search_keyword != '') 
+         {
+            // this three field  or combination doing a and comibination with all other combination in upper  
+            $product->where(function ($query) use ($search_keyword) {
+            $query->where('product_name','LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_native_name', 'LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
+            });
+         }
+       $product = $product->get();
+       // return view('admin.report.pdf.stockreportpdf',['product' => $product]);
+       $pdf = PDF::loadView('admin.report.pdf.stockreportpdf',['product' => $product]);
+
+        $pdf->setPaper('A4', 'landscape');
+        return $pdf->download("stock-report-Pdf.pdf");
+
+    }
+
+    public function productListPrint(Request $request)
+    {
+        $search_keyword = $request->keyword;
+        $product = Order::with('order_details')->select('order_details:category_id,sub_category_id,brand_id,product_id')
+         ->orderBy('updated_at','desc');
+
+         if ($request->category != 'undefined') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != 'undefined') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }         
+
+         if ($request->brand != 'undefined') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+
+         if ($search_keyword != '') 
+         {
+            // this three field  or combination doing a and comibination with all other combination in upper  
+            $product->where(function ($query) use ($search_keyword) {
+            $query->where('product_name','LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_native_name', 'LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
+            });
+         }
+       $product = $product->get();
+       return view('admin.report.print.stockreportprint',['product' => $product]);
+
+    }
+
+    public function productSaleList(Request $request)
+    {
+        $search_keyword = $request->keyword;
+        $product = OrderDetails::with(['product:id,product_name',
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
+        ->selectRaw('product_id,sum(quantity) as sold_qty')->groupBy('product_id')
+         ->orderBy('updated_at','desc');
+
+         if ($request->category != 'undefined') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != 'undefined') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }         
+
+         if ($request->brand != 'undefined') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+
+         if ($search_keyword != '') 
+         {
+            // this three field  or combination doing a and comibination with all other combination in upper  
+            $product->where(function ($query) use ($search_keyword) {
+            $query->where('product_name','LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_native_name', 'LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
+            });
+         }
+        return $product = $product->paginate(12);
+       
+       // return ProductResource::collection($product);
+    }
+}

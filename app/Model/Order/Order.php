@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Model\Order;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Order extends Model
+{
+    protected $table = 'orders';
+    protected $primaryKey = 'id';
+
+    // relation with user or customer 
+
+    public function user(){
+
+    	return $this->belongsTo('App\User')->withDefault([
+         'id'   => 0,
+         'name' => 'Unknown customer' 
+        ]);
+    }
+
+    // relation with order details 
+
+    public function order_details()
+    {
+      return $this->hasMany('App\Model\Order\OrderDetails');
+      // return $this->hasMany('App\Model\Order\OrderDetails','user_id','user_id');
+    }
+}

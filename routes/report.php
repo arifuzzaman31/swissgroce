@@ -1,0 +1,22 @@
+<?php
+
+Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],function(){
+
+Route::get('category-stock/chart', 'Chart\ReportController@getCatStock');
+Route::get('last-month/order/chart', 'Chart\ReportController@getOrderData');
+Route::get('last-month/customer/chart', 'Chart\ReportController@getCustomerData');
+
+Route::get('stock-report',['as' => 'stock.report','uses' => 'Chart\ReportController@stockReport']);
+Route::get('sales-report',['as' => 'sales.report','uses' => 'Chart\ReportController@salesReport']);
+Route::get('invoice-report',['as' => 'invoice.report','uses' => 'Chart\ReportController@func']);
+
+Route::get('product-report-pdf','Chart\ReportController@productListPdf');
+Route::get('product-report-print','Chart\ReportController@productListPrint');
+
+Route::get('product-sale-report','Chart\ReportController@productSaleList');
+
+Route::get('checking','Chart\ReportController@checkcart');
+
+
+
+});

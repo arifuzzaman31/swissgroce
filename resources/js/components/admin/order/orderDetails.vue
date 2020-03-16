@@ -1,0 +1,196 @@
+<template>
+	<div id="order_details" class="modal fade" >
+		<div class="modal-dialog modal-custom">
+			<div class="modal-content">
+				<div class="modal-header ">
+					<h3 class="m-t-none m-b">Order #{{ order.id }}</h3>
+					<button class="btn btn-default text-right" data-dismiss="modal">X</button>
+				</div>
+				<div class="modal-body">
+                <div class="row">
+                    <div class="col-md-3 offset-6">
+                        <div class="form-group">
+                            <select class="form-control" v-model="order.payment_status" @change="changePaymentStatus(order.id)">
+                                <option value="1">Paid</option>
+                                <option value="0">Unpaid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <select class="form-control" v-model="order.status">
+                                <option value="0">Pending</option>
+                                <option value="1">On Process</option>
+                                <option value="2">On Delivery</option>
+                                <option value="3">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="wrapper wrapper-content animated fadeInRight" id="printMe">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <h5>From:</h5>
+                            <address>
+                                <strong>{{ address.shop_name }}</strong><br>
+                                {{ address.address }}<br>
+                                <!-- Chicago, VT 32456<br> -->
+                                <abbr title="Phone">P:</abbr> {{ address.phone }}
+                            </address>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="float-right">
+                                <h4>Order No.</h4>
+                                <h4 class="text-navy">{{ order.id }}</h4>
+                                <span>To: </span>
+                                <address>
+                                	<strong>{{ order.customer_name }}</strong><br>
+                                    <span>{{ order.address }}</span><br>
+
+                                    <abbr title="Phone">Phone: </abbr> {{ order.phone }}
+                                </address>
+                                <p>
+                                    <span><strong>Order Date: </strong>{{ order.order_date }}</span><br/>
+<!--                                         <span><strong>Due Date:</strong> March 24, 2014</span> -->
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mt-5">
+                        <table class="table invoice-table">
+                            <thead>
+                            <tr>
+                                <th>Item List</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total Price</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="value in order.order_details" :key="value.id">
+                                <td>{{ value.product.product_name }}</td>
+                                <td>{{ value.quantity }} pcs</td>
+                                <td>{{ currency.symbol }}{{ value.selling_price }}</td>
+                                <td>{{ currency.symbol }}{{ value.quantity*value.selling_price }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div><!-- /table-responsive -->
+                    <div class="row mt-5 justify-content-end">
+                        <div class="col-md-6">
+                            <table class="table invoice-total">
+                                <tbody>
+                                <tr>
+                                    <td><strong>Sub Total :</strong></td>
+                                    <td class="text-right">${{ order.total_amount }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Shipping :</strong></td>
+                                    <td class="text-right">{{ currency.symbol }}{{ order.shipping_amount }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TOTAL :</strong></td>
+                                    <td class="text-right">{{ currency.symbol }}{{ order.total_amount+order.shipping_amount }}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                    <div class="text-right">
+                        <a :href="url+'admin/order/pdf/'+order.id" class="btn btn-primary"><i class="fa fa-file-pdf-o"></i> PDF</a>
+                        <a :href="url+'admin/order/print/'+order.id" target="_blank" class="btn btn-primary"><i class="fa fa-print"></i> Print</a>
+                        <button class="btn btn-primary"><i class="fa fa-dollar"></i> Make A Payment</button>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>
+
+<script>
+	
+	import {EventBus} from  '../../../vue-assets';
+
+	import Mixin from  '../../../mixin';
+
+	export default {
+
+		mixins : [Mixin],
+        props : ['currency'],
+		data(){
+
+			return {
+				order : {},
+                address : {},
+				isLoading : false,
+                output: null,
+                url : base_url,
+			}
+
+		},
+
+		mounted()
+		{
+            this.shopAddress();
+			var _this = this;
+			EventBus.$on('order-details',function(id){
+                _this.orderDetails(id);
+				$('#order_details').modal('show');
+			})
+
+		},
+		methods : {
+
+			orderDetails(id){
+            this.isLoading = true;
+
+            axios.get(base_url+'admin/order/'+id)
+                 .then(response => {
+                 	this.order = response.data;
+                    console.log(response.data);
+                 	this.isLoading = false;                 	
+                 })
+
+			},
+
+            shopAddress(){
+                axios.get(base_url+'admin/shop/address')
+                .then(response => {
+                    this.address = response.data
+                })
+            },
+
+            changePaymentStatus(id){
+                axios.get(base_url+'admin/order/payment-status/'+id)
+                // .then(response => )
+            },
+        }
+
+    }
+
+</script>
+
+<style scoped="">
+.modal-custom {
+
+	max-width: 90% !important;
+
+}
+
+@media screen and (max-width: 573px)
+{
+
+
+	.modal-custom {
+
+		max-width: 100% !important;
+		background-color: #000 !important;
+	}
+
+
+
+}
+</style>

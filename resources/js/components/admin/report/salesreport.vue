@@ -1,0 +1,339 @@
+<template>
+<div class="row">
+    <div class="col-lg-12" >
+        <div class="ibox animated fadeInRightBig">
+            <div class="ibox-title">
+                <h5>Product List</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-wrench"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="#" class="dropdown-item">clear Filter </a>
+                        </li>
+                        <li><a href="#" class="dropdown-item">Config option 2</a>
+                        </li>
+                    </ul>
+                    <a class="close-link">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <div class="row">
+                    <div class="col-sm-3 m-b-xs">
+                            <multiselect
+                            v-model="category"
+                            deselect-label
+                            track-by="id"
+                            label="category_name"
+                            :searchable="true" 
+                            open-direction="bottom"
+                            placeholder="Filter By Category"
+                            :options="categories"
+                            @input="getSubCategory()"
+                            :disabled="false"
+                            ></multiselect>
+                        </div>
+                        <div class="col-sm-3 m-b-xs">
+                            <multiselect
+                            v-model="sub_category"
+                            deselect-label
+                            track-by="id"
+                            label="sub_category_name"
+                            :loading="isCategoryLoading"
+                            :searchable="true" 
+                            open-direction="bottom"
+                            placeholder="Filter By Sub Category"
+                            :options="sub_categories"
+                            @input="getBrand()"
+                            :disabled="false"
+                            ></multiselect>
+                        </div>
+                        <div class="col-sm-3 m-b-xs">
+                            <multiselect
+                            v-model="brand"
+                            deselect-label
+                            track-by="id"
+                            label="brand_name"
+                            :loading="isSubCategoryLoading"
+                            :searchable="true" 
+                            open-direction="bottom"
+                            placeholder="Filter By Brand"
+                            :options="brands"
+                            :disabled="false"
+                            @input="getProduct()"
+                            ></multiselect>
+                        </div>
+                    <div class="col-sm-3 m-b-xs">
+                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" :picker-options="pickerOptions"></v2-datepicker-range>
+                    </div>
+                    <div class="col-sm-3 m-b-xs">
+                        <div class="input-group">
+                            <input placeholder="Search By Keyword" type="text" class="form-control" 
+                            v-model="keyword"
+                            @keyup="getProduct()">
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-1">
+                        <button class="btn btn-primary" @click="clearFilter()">Clear Filter</button>
+                    </div>
+                </div>
+    <div class="ibox-content">
+        <div class="row" style="margin-top: 15px;" v-if="!isLoading">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Product </th>
+                        <th>Brand </th>
+                        <th>Category</th>
+                        <th>Sub Category</th>
+                        <th>Sale Qty</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="value in products.data" :key="value.id">
+                        <td>{{ value.product.product_name }}</td>
+                        <td>{{ value.brand.brand_name }}</td>
+                        <td>{{ value.category.category_name }}</td>
+                        <td>{{ value.sub_category.sub_category_name }}</td>
+                        <td>{{ value.sold_qty }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>   
+        </div>
+
+        <div class="col-md-12 text-center" v-else>
+            <img :src="url+'images/loading.gif'">
+        </div>
+    </div>
+
+    </div>
+</div>
+
+<div class="ibox animated fadeInRightBig">
+        <div class="row">
+            <div class="col-md-10">
+                <pagination v-if="products.meta" :pageData="products.meta"></pagination>
+            </div>
+            <div class="col-md-2">
+                <!-- <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm">PDF</a>
+
+                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a> -->
+            </div>
+        </div>
+     
+    </div>
+
+</div>
+
+</div>
+</template>
+
+<script>
+
+    import { EventBus } from  '../../../vue-assets';
+
+    import Mixin from  '../../../mixin';
+    import Pagination from  '../pagination/Pagination';
+    import Multiselect from 'vue-multiselect'
+    
+    export default {
+
+        mixins : [Mixin],
+
+        components : {
+
+           'pagination' : Pagination,
+           Multiselect,
+       },
+
+       data(){
+
+           return {
+                range : {
+                    end : null,
+                    start : null
+                },
+                pickerOptions: {
+                    range : {
+                    end : null,
+                    start : null
+                },
+                    shortcuts: [{
+                        text: 'Last Week',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: 'Last Month',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: 'Last 3 Month',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }]
+                },
+                
+                products : [],
+                category : '',
+                sub_category : '',
+                brand : '',
+
+                categories : [],
+                sub_categories : [],
+                brands : [],
+
+                isLoading : false,
+                isCategoryLoading : false,
+                isSubCategoryLoading : false,
+
+                keyword : '',
+                isLoading : false,
+
+                keyword : '',
+
+                url : base_url
+        }
+
+    },
+
+    mounted(){
+
+        var _this = this;
+
+        _this.getProduct();
+        _this.getCategories();
+        _this.getSubCategory();
+        _this.getBrand();
+
+    },
+
+    methods : {
+
+        getProduct(page = 1){
+
+         this.isLoading = true;
+         // console.log(this.range)
+         axios.get(base_url+'admin/product-sale-report?page='+page+
+            '&keyword='+this.keyword+
+            '&category='+this.category.id + 
+            '&sub_category='+this.sub_category.id+ 
+            '&brand='+this.brand.id+
+            '&range='+this.range
+            )
+         .then(response => {
+            console.log(response.data)
+             this.products = response.data;
+             this.isLoading = false;
+
+         });
+
+     },
+
+     pageClicked(pageNo){
+        var vm = this;
+        vm.getProduct(pageNo);
+    },
+    getCategories()
+        {
+           axios.get(base_url+'admin/all-categories/'+'yes')
+           .then(response => {
+
+              this.categories = response.data;
+
+          });
+
+       },
+
+        getSubCategory()
+        {
+            this.sub_category   = ''; 
+            this.brand          = '';    
+            this.sub_categories = [];
+            this.brands = [];
+            if(this.category === ''){
+
+                this.sub_categories = [];
+
+            }
+            else{
+                this.isCategoryLoading = true;
+                axios.get(base_url+'admin/get-subcategory/'+this.category.id)
+                .then(response => {
+                    this.sub_categories = response.data;
+                    this.isCategoryLoading = false;
+                    this.getProduct();
+                });
+
+            }
+
+        },
+        getBrand()
+        {
+            this.brand  = '';
+            this.brands = [];   
+            if(this.sub_category === ''){
+
+                this.brands = [];
+
+            }
+            else
+            {
+                this.isSubCategoryLoading = true;
+                axios.get(base_url+'admin/get-brand/'+this.sub_category.id)
+                .then(response => {
+                    this.brands = response.data;
+                    this.isSubCategoryLoading = false;
+                    this.getProduct();
+                });
+
+            }
+
+        },
+
+        clearFilter(){
+
+           this.category       = '';
+           this.sub_category   = '';
+           this.brand          = '';
+           this.keyword        = '';
+           this.sub_categories = [];
+           this.brands         = [];
+
+           this.getProduct();
+
+       },
+
+}
+
+}
+
+</script>
+
+<style scoped="">
+    .cut-text {
+       
+       text-decoration: line-through 2px red;
+
+    }
+</style>
