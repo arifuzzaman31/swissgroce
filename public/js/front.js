@@ -1979,36 +1979,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2018,10 +1988,27 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.$store.dispatch("getCart");
   },
-  methods: {},
+  methods: {
+    removeItem: function removeItem(id) {
+      var _this = this;
+
+      axios.get(base_url + 'cart/remove/' + id).then(function (response) {
+        _this.$store.dispatch("getCart");
+      });
+    }
+  },
   computed: {
     cartCount: function cartCount() {
       return this.$store.getters.cart_count;
+    },
+    cartTotal: function cartTotal() {
+      return this.$store.getters.cart_total;
+    },
+    isLoading: function isLoading() {
+      return this.$store.getters.cart_loading;
+    },
+    cartItems: function cartItems() {
+      return this.$store.getters.cart_items;
     }
   }
 });
@@ -7637,7 +7624,102 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", [
-    _vm._m(0),
+    _c(
+      "div",
+      {
+        staticClass: "sidebar_right ",
+        attrs: { "data-hide": "", id: "hidden_right" }
+      },
+      [
+        _vm._m(0),
+        _vm._v(" "),
+        _c(
+          "div",
+          {
+            staticClass: "slider_right_content ",
+            staticStyle: { opacity: "1" }
+          },
+          [
+            _vm._m(1),
+            _vm._v(" "),
+            _c("ul", { staticClass: "slider_right_product" }, [
+              _vm.cartCount > 0
+                ? _c("table", { staticClass: "table-responsive" }, [
+                    _c(
+                      "tbody",
+                      _vm._l(_vm.cartItems, function(value, index) {
+                        return _c("tr", { key: index }, [
+                          _c("td", [
+                            _c("i", { staticClass: "lni lni-chevron-up sub" }),
+                            _vm._v(" "),
+                            _c("input", {
+                              staticClass: "field",
+                              attrs: { type: "text", id: index },
+                              domProps: { value: value.qty }
+                            }),
+                            _vm._v(" "),
+                            _c("i", { staticClass: "lni lni-chevron-down add" })
+                          ]),
+                          _vm._v(" "),
+                          _vm._m(2, true),
+                          _vm._v(" "),
+                          _c("td", [
+                            _c("span", { staticClass: "title" }, [
+                              _vm._v(_vm._s(value.name))
+                            ]),
+                            _vm._v(" "),
+                            _c("span", { staticClass: "price" }, [
+                              _vm._v("$" + _vm._s(value.price))
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("td", [
+                            _vm._v("$" + _vm._s(value.qty * value.price))
+                          ]),
+                          _vm._v(" "),
+                          _c("td", [
+                            _c(
+                              "a",
+                              {
+                                attrs: { href: "" },
+                                on: {
+                                  click: function($event) {
+                                    $event.preventDefault()
+                                    return _vm.removeItem(value.rowId)
+                                  }
+                                }
+                              },
+                              [_c("i", { staticClass: "lni lni-close " })]
+                            )
+                          ])
+                        ])
+                      }),
+                      0
+                    )
+                  ])
+                : _c("div", { staticClass: "cart-empty" }, [
+                    _vm._m(3),
+                    _vm._v(" "),
+                    _c("span", [
+                      _vm._v("Your shopping bag is empty. Start shopping now.")
+                    ])
+                  ])
+            ]),
+            _vm._v(" "),
+            _vm._m(4),
+            _vm._v(" "),
+            _c(
+              "a",
+              {
+                staticClass: "slider_right_order",
+                attrs: { href: "https://wall-f.com/checkout/" }
+              },
+              [_vm._v("Checkout")]
+            )
+          ]
+        )
+      ]
+    ),
     _vm._v(" "),
     _c("div", { staticClass: "cart-right" }, [
       _c("a", { staticClass: "sidebar_right_cart" }, [
@@ -7661,189 +7743,61 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c(
-      "div",
-      {
-        staticClass: "sidebar_right ",
-        attrs: { "data-hide": "", id: "hidden_right" }
-      },
-      [
-        _c("div", { staticClass: "sidebar_right_inner" }, [
-          _c("a", { staticClass: "sidebar_right_close" }, [
-            _c("i", { staticClass: "lni lni-close" })
-          ])
-        ]),
-        _vm._v(" "),
-        _c(
-          "div",
-          {
-            staticClass: "slider_right_content ",
-            staticStyle: { opacity: "1" }
-          },
-          [
-            _c("h2", [
-              _vm._v("My cart("),
-              _c("span", { staticClass: "cart-pro-count" }, [_vm._v("1")]),
-              _vm._v(")")
-            ]),
-            _vm._v(" "),
-            _c("ul", { staticClass: "slider_right_product" }, [
-              _c("div", { staticClass: "cart-empty" }, [
-                _c("div", { staticClass: "icon" }, [
-                  _c("i", { staticClass: "lni lni-shopping-basket" })
-                ]),
-                _vm._v(" "),
-                _c("span", [
-                  _vm._v("Your shopping bag is empty. Start shopping now.")
-                ])
-              ]),
-              _vm._v(" "),
-              _c("table", { staticClass: "table-responsive" }, [
-                _c("tbody", [
-                  _c("tr", [
-                    _c("td", [
-                      _c("i", { staticClass: "lni lni-chevron-up sub" }),
-                      _vm._v(" "),
-                      _c("input", {
-                        staticClass: "field",
-                        attrs: { type: "text", id: "1", value: "0" }
-                      }),
-                      _vm._v(" "),
-                      _c("i", { staticClass: "lni lni-chevron-down add" })
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("img", {
-                        staticClass: "img-fluid",
-                        attrs: {
-                          width: "150",
-                          src: "assets/image/product/15-1.png",
-                          alt: "product-image"
-                        }
-                      })
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("span", { staticClass: "title" }, [
-                        _vm._v("Fruits and Vegetables")
-                      ]),
-                      _vm._v(" "),
-                      _c("span", { staticClass: "price" }, [_vm._v("$10")])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v("$100")]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("i", { staticClass: "lni lni-close remove_cart" })
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("tr", [
-                    _c("td", [
-                      _c("i", { staticClass: "lni lni-chevron-up sub" }),
-                      _vm._v(" "),
-                      _c("input", {
-                        staticClass: "field",
-                        attrs: { type: "text", id: "1", value: "0" }
-                      }),
-                      _vm._v(" "),
-                      _c("i", { staticClass: "lni lni-chevron-down add" })
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("img", {
-                        staticClass: "img-fluid",
-                        attrs: {
-                          width: "150",
-                          src: "assets/image/product/15-1.png",
-                          alt: "product-image"
-                        }
-                      })
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("span", { staticClass: "title" }, [
-                        _vm._v("Fruits and Vegetables")
-                      ]),
-                      _vm._v(" "),
-                      _c("span", { staticClass: "price" }, [_vm._v("$10")])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v("$10")]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("i", { staticClass: "lni lni-close remove_cart" })
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("tr", [
-                    _c("td", [
-                      _c("i", { staticClass: "lni lni-chevron-up sub" }),
-                      _vm._v(" "),
-                      _c("input", {
-                        staticClass: "field",
-                        attrs: { type: "text", id: "1", value: "0" }
-                      }),
-                      _vm._v(" "),
-                      _c("i", { staticClass: "lni lni-chevron-down add" })
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("img", {
-                        staticClass: "img-fluid",
-                        attrs: {
-                          width: "150",
-                          src: "assets/image/product/15-1.png",
-                          alt: "product-image"
-                        }
-                      })
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("span", { staticClass: "title" }, [
-                        _vm._v("Fruits and Vegetables")
-                      ]),
-                      _vm._v(" "),
-                      _c("span", { staticClass: "price" }, [_vm._v("$10")])
-                    ]),
-                    _vm._v(" "),
-                    _c("td", [_vm._v("$10")]),
-                    _vm._v(" "),
-                    _c("td", [
-                      _c("i", { staticClass: "lni lni-close remove_cart" })
-                    ])
-                  ])
-                ])
-              ])
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "slider-right__money p10" }, [
-              _c("span", [_vm._v("Subtotal: ")]),
-              _vm._v(" "),
-              _c("strong", { staticClass: "float-right" }, [
-                _c("span", { staticClass: "woocommerce-Price-amount amount" }, [
-                  _c(
-                    "span",
-                    { staticClass: "woocommerce-Price-currencySymbol" },
-                    [_vm._v("$")]
-                  ),
-                  _vm._v("18.00")
-                ])
-              ])
-            ]),
-            _vm._v(" "),
-            _c(
-              "a",
-              {
-                staticClass: "slider_right_order",
-                attrs: { href: "https://wall-f.com/checkout/" }
-              },
-              [_vm._v("Checkout")]
-            )
-          ]
-        )
-      ]
-    )
+    return _c("div", { staticClass: "sidebar_right_inner" }, [
+      _c("a", { staticClass: "sidebar_right_close" }, [
+        _c("i", { staticClass: "lni lni-close" })
+      ])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("h2", [
+      _vm._v("My cart("),
+      _c("span", { staticClass: "cart-pro-count" }, [_vm._v("1")]),
+      _vm._v(")")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", [
+      _c("img", {
+        staticClass: "img-fluid",
+        attrs: {
+          width: "150",
+          src: "assets/image/product/15-1.png",
+          alt: "product-image"
+        }
+      })
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "icon" }, [
+      _c("i", { staticClass: "lni lni-shopping-basket" })
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "slider-right__money p10" }, [
+      _c("span", [_vm._v("Subtotal: ")]),
+      _vm._v(" "),
+      _c("strong", { staticClass: "float-right" }, [
+        _c("span", { staticClass: "woocommerce-Price-amount amount" }, [
+          _c("span", { staticClass: "woocommerce-Price-currencySymbol" }, [
+            _vm._v("$")
+          ]),
+          _vm._v("18.00")
+        ])
+      ])
+    ])
   }
 ]
 render._withStripped = true
@@ -21790,7 +21744,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })
