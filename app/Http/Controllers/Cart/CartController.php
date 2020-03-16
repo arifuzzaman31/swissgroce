@@ -86,7 +86,9 @@ class CartController extends Controller
 
          }
 
-         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image],'discount' => 0]);
+         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image,'stock' => $current_qty],'discount' => 0]);
+
+         // Cart::destroy();
          
          return response()->json(['status' => 'success','message' => 'Product Added To Cart']);
      }
@@ -127,9 +129,36 @@ class CartController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($id,$status)
     {
-        //
+        $cart = Cart::get($id);
+
+        if ($status == 'decrement')
+        {
+            $qty = $cart->qty - 1;
+
+            Cart::update($id,$qty);
+
+            return response()->json(['status' => 'success','message' => 'Item Decreased']);
+        }
+        else
+        {
+         
+         if($cart->qty + 1 > $cart->options->stock) 
+         {
+        return response()->json(['status' => 'error','message' =>'out of stock']);
+         }
+         else
+         {
+           
+           Cart::update($id,$cart->qty+1);
+         return response()->json(['status' => 'success','message' => 'Item Increased']);         
+
+         }
+
+
+        }
+        
     }
 
     /**
