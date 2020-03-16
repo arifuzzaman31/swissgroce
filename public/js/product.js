@@ -38557,7 +38557,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! I:\xampp\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })

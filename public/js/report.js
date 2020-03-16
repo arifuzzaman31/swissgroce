@@ -2165,15 +2165,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
-      range: {
-        end: null,
-        start: null
-      },
+      rangeDate: '',
       pickerOptions: {
-        range: {
-          end: null,
-          start: null
-        },
         shortcuts: [{
           text: 'Last Week',
           onClick: function onClick(picker) {
@@ -2231,7 +2224,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true; // console.log(this.range)
 
-      axios.get(base_url + 'admin/product-sale-report?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id + '&range=' + this.range).then(function (response) {
+      axios.get(base_url + 'admin/product-sale-report?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id + '&range=' + this.rangeDate).then(function (response) {
         console.log(response.data);
         _this2.products = response.data;
         _this2.isLoading = false;
@@ -2287,6 +2280,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     clearFilter: function clearFilter() {
+      this.rangeDate = '';
       this.category = '';
       this.sub_category = '';
       this.brand = '';
@@ -12519,6 +12513,18 @@ var render = function() {
                     lang: "en",
                     format: "yyyy-MM-DD",
                     "picker-options": _vm.pickerOptions
+                  },
+                  on: {
+                    change: function($event) {
+                      return _vm.getProduct()
+                    }
+                  },
+                  model: {
+                    value: _vm.rangeDate,
+                    callback: function($$v) {
+                      _vm.rangeDate = $$v
+                    },
+                    expression: "rangeDate"
                   }
                 })
               ],
@@ -12589,10 +12595,6 @@ var render = function() {
                               ]),
                               _vm._v(" "),
                               _c("td", [
-                                _vm._v(_vm._s(value.brand.brand_name))
-                              ]),
-                              _vm._v(" "),
-                              _c("td", [
                                 _vm._v(_vm._s(value.category.category_name))
                               ]),
                               _vm._v(" "),
@@ -12600,6 +12602,10 @@ var render = function() {
                                 _vm._v(
                                   _vm._s(value.sub_category.sub_category_name)
                                 )
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _vm._v(_vm._s(value.brand.brand_name))
                               ]),
                               _vm._v(" "),
                               _c("td", [_vm._v(_vm._s(value.sold_qty))])
@@ -12687,11 +12693,11 @@ var staticRenderFns = [
       _c("tr", [
         _c("th", [_vm._v("Product ")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Brand ")]),
-        _vm._v(" "),
         _c("th", [_vm._v("Category")]),
         _vm._v(" "),
         _c("th", [_vm._v("Sub Category")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Brand ")]),
         _vm._v(" "),
         _c("th", [_vm._v("Sale Qty")])
       ])
@@ -25563,7 +25569,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
+module.exports = __webpack_require__(/*! I:\xampp\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
 
 
 /***/ })

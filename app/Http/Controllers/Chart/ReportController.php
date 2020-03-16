@@ -163,7 +163,7 @@ class ReportController extends Controller
         $search_keyword = $request->keyword;
         $product = OrderDetails::with(['product:id,product_name',
             'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
-        ->selectRaw('product_id,sum(quantity) as sold_qty')->groupBy('product_id')
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
          ->orderBy('updated_at','desc');
 
          if ($request->category != 'undefined') 
@@ -180,6 +180,18 @@ class ReportController extends Controller
              $product->where('brand_id','=',$request->brand);
          }
 
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $start = date( "Y-m-d 00:00:00", strtotime($date[0]));
+            $end = date( "Y-m-d 23:59:59", strtotime($date[1]));
+            // $product->whereBetween('created_at', [$start, $end]);
+
+            $product->where(function ($query) use ($start,$end) {
+                $query->whereBetween('created_at', [$start, $end]);
+            });
+         }
+
          if ($search_keyword != '') 
          {
             // this three field  or combination doing a and comibination with all other combination in upper  
@@ -193,4 +205,5 @@ class ReportController extends Controller
        
        // return ProductResource::collection($product);
     }
+
 }

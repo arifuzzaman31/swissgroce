@@ -69,7 +69,7 @@
                             ></multiselect>
                         </div>
                     <div class="col-sm-3 m-b-xs">
-                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" :picker-options="pickerOptions"></v2-datepicker-range>
+                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" :picker-options="pickerOptions" v-model="rangeDate" @change="getProduct()"></v2-datepicker-range>
                     </div>
                     <div class="col-sm-3 m-b-xs">
                         <div class="input-group">
@@ -91,18 +91,18 @@
                     <thead>
                     <tr>
                         <th>Product </th>
-                        <th>Brand </th>
                         <th>Category</th>
                         <th>Sub Category</th>
+                        <th>Brand </th>
                         <th>Sale Qty</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr v-for="value in products.data" :key="value.id">
                         <td>{{ value.product.product_name }}</td>
-                        <td>{{ value.brand.brand_name }}</td>
                         <td>{{ value.category.category_name }}</td>
                         <td>{{ value.sub_category.sub_category_name }}</td>
+                        <td>{{ value.brand.brand_name }}</td>
                         <td>{{ value.sold_qty }}</td>
                     </tr>
                     </tbody>
@@ -158,15 +158,8 @@
        data(){
 
            return {
-                range : {
-                    end : null,
-                    start : null
-                },
+              rangeDate: '',
                 pickerOptions: {
-                    range : {
-                    end : null,
-                    start : null
-                },
                     shortcuts: [{
                         text: 'Last Week',
                         onClick (picker) {
@@ -239,7 +232,7 @@
             '&category='+this.category.id + 
             '&sub_category='+this.sub_category.id+ 
             '&brand='+this.brand.id+
-            '&range='+this.range
+            '&range='+this.rangeDate
             )
          .then(response => {
             console.log(response.data)
@@ -313,6 +306,7 @@
 
         clearFilter(){
 
+           this.rangeDate      = '';
            this.category       = '';
            this.sub_category   = '';
            this.brand          = '';
