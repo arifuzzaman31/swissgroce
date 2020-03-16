@@ -7652,7 +7652,13 @@ var render = function() {
             staticStyle: { opacity: "1" }
           },
           [
-            _vm._m(1),
+            _c("h2", [
+              _vm._v("My cart("),
+              _c("span", { staticClass: "cart-pro-count" }, [
+                _vm._v(_vm._s(_vm.cartCount))
+              ]),
+              _vm._v(")")
+            ]),
             _vm._v(" "),
             _c("ul", { staticClass: "slider_right_product" }, [
               _vm.cartCount > 0
@@ -7664,6 +7670,7 @@ var render = function() {
                           _c("td", [
                             _c("i", {
                               staticClass: "lni lni-chevron-up ",
+                              attrs: { title: "Add one more" },
                               on: {
                                 click: function($event) {
                                   return _vm.updateCart(
@@ -7682,6 +7689,7 @@ var render = function() {
                             _vm._v(" "),
                             _c("i", {
                               staticClass: "lni lni-chevron-down",
+                              attrs: { title: "Remove one" },
                               on: {
                                 click: function($event) {
                                   return _vm.updateCart(
@@ -7743,7 +7751,7 @@ var render = function() {
                     )
                   ])
                 : _c("div", { staticClass: "cart-empty" }, [
-                    _vm._m(2),
+                    _vm._m(1),
                     _vm._v(" "),
                     _c("span", [
                       _vm._v("Your shopping bag is empty. Start shopping now.")
@@ -7751,7 +7759,7 @@ var render = function() {
                   ])
             ]),
             _vm._v(" "),
-            _vm._m(3),
+            _vm._m(2),
             _vm._v(" "),
             _c(
               "a",
@@ -7792,16 +7800,6 @@ var staticRenderFns = [
       _c("a", { staticClass: "sidebar_right_close" }, [
         _c("i", { staticClass: "lni lni-close" })
       ])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("h2", [
-      _vm._v("My cart("),
-      _c("span", { staticClass: "cart-pro-count" }, [_vm._v("1")]),
-      _vm._v(")")
     ])
   },
   function() {

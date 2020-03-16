@@ -9,46 +9,11 @@ use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\User;
 use DB;
+use PDF;
 use Session;
 
 class ReportController extends Controller
 {
-    public function checkcart()
-    {
-        // $array()
-        // return \Session::forget('shop');
-        // exit();
-        // $cart = Session::has('shop');
-        // if(!$cart){
-        //     $cart =  'id' => 
-        //             'name' => time().'-name',
-        //             'price' => rand(300,900),
-        //             'qty' => rand(1,20)
-                
-        //     ];
-        // }
-
-        // if($cart){
-        //     $newcart =[
-        //             'id' =>
-        //             'name' => time().'-name',
-        //             'price' => rand(300,900),
-        //             'qty' => rand(1,20)
-                
-        //     ];
-        //     array_push($cart,$newcart);
-        // }
-        // Session::put('shop',$cart);
-         // Session::forget('shop');
-        // $data = Session::get('shop');
-        // if(count($data) > 0){
-        //     array_push($data,[rand(1,20)=>[rand(1000,3000), 'Sample Item 2',rand(1,20), 7]]);
-
-        //     Session::put('shop',$data);
-        // }
-        return Session::get('shop');
-    }
-
     public function getCatStock()
     {
     	return Product::with('category:id,category_name')
@@ -79,6 +44,11 @@ class ReportController extends Controller
     public function salesReport()
     {
         return view('admin.report.salesreport');
+    }
+
+    public function invoiceReport()
+    {
+        return view('admin.report.invoicereport');
     }
 
     public function productListPdf(Request $request)
@@ -160,7 +130,6 @@ class ReportController extends Controller
 
     public function productSaleList(Request $request)
     {
-        $search_keyword = $request->keyword;
         $product = OrderDetails::with(['product:id,product_name',
             'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
         ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
@@ -184,37 +153,91 @@ class ReportController extends Controller
          {
             $date = $request->range;
             $data = explode(",", $date);
-            // $start = date("Y-m-d hh:mm:ss", strtotime($data[0]));
-            // return $end = date("Y-m-d hh:mm:ss", strtotime($data[1]));
-            // $product->whereBetween('created_at', [$start, $end]);
-            return $start = $this->convert($data[0]);
-            $end = $this->convert($data[1]);
-            $product->where(function ($query) use ($start,$end) {
-                $query->whereBetween('created_at', [$start, $end]);
-            });
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            // $product->where(function ($query) use ($start,$end) {
+                $product->whereBetween('created_at', [$start, $end]);
+            // });
          }
 
-         if ($search_keyword != '') 
-         {
-            // this three field  or combination doing a and comibination with all other combination in upper  
-            $product->where(function ($query) use ($search_keyword) {
-            $query->where('product_name','LIKE','%'.$search_keyword.'%')
-                  ->orWhere('product_native_name', 'LIKE','%'.$search_keyword.'%')
-                  ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
-            });
-         }
-        return $product = $product->paginate(12);
+        return $product = $product->paginate(10);
        
        // return ProductResource::collection($product);
     }
 
-    public static function convert($data)
+    public function salesListPdf(Request $request)
     {
-        $month = substr($data,4,3);
-        $date = substr($data,7,3);
-        $year = substr($data,10,5);
-        $finaldt = date("Y-m-d", mktime(0, 0, 0,$year, $month, $date ));
-        return $finaldt;
+        $product = OrderDetails::with(['product:id,product_name',
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
+         ->orderBy('updated_at','desc');
+
+         if ($request->category != 'undefined') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != 'undefined') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }         
+
+         if ($request->brand != 'undefined') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            // $product->where(function ($query) use ($start,$end) {
+                $product->whereBetween('created_at', [$start, $end]);
+            // });
+         }
+       $product = $product->get();
+       // return view('admin.report.pdf.stockreportpdf',['product' => $product]);
+       $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
+
+        $pdf->setPaper('A4', 'landscape');
+        return $pdf->download("stock-report-Pdf.pdf");
+    }
+
+    public function salesListPrint(Request $request)
+    {
+        $product = OrderDetails::with(['product:id,product_name',
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
+         ->orderBy('updated_at','desc');
+
+         if ($request->category != 'undefined') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != 'undefined') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }         
+
+         if ($request->brand != 'undefined') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            // $product->where(function ($query) use ($start,$end) {
+            $product->whereBetween('created_at', [$start, $end]);
+            // });
+         }
+       $product = $product->get();
+       // return view('admin.report.pdf.stockreportpdf',['product' => $product]);
+       return view('admin.report.print.salesreportprint',['product' => $product]);
     }
 
 }
