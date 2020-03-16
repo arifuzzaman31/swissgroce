@@ -183,10 +183,12 @@ class ReportController extends Controller
          if ($request->range != '') 
          {
             $date = $request->range;
-            $start = date( "Y-m-d 00:00:00", strtotime($date[0]));
-            $end = date( "Y-m-d 23:59:59", strtotime($date[1]));
+            $data = explode(",", $date);
+            // $start = date("Y-m-d hh:mm:ss", strtotime($data[0]));
+            // return $end = date("Y-m-d hh:mm:ss", strtotime($data[1]));
             // $product->whereBetween('created_at', [$start, $end]);
-
+            return $start = $this->convert($data[0]);
+            $end = $this->convert($data[1]);
             $product->where(function ($query) use ($start,$end) {
                 $query->whereBetween('created_at', [$start, $end]);
             });
@@ -204,6 +206,15 @@ class ReportController extends Controller
         return $product = $product->paginate(12);
        
        // return ProductResource::collection($product);
+    }
+
+    public static function convert($data)
+    {
+        $month = substr($data,4,3);
+        $date = substr($data,7,3);
+        $year = substr($data,10,5);
+        $finaldt = date("Y-m-d", mktime(0, 0, 0,$year, $month, $date ));
+        return $finaldt;
     }
 
 }

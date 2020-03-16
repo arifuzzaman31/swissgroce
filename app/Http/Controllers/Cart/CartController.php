@@ -140,6 +140,15 @@ class CartController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try{
+           
+           Cart::remove($id);
+
+           return response()->json(['status'=>'success','message'=>'item removed']);
+        }
+        catch(\Exception $e)
+        {
+          return $e;
+        }
     }
 }

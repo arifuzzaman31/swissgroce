@@ -69,7 +69,7 @@
                             ></multiselect>
                         </div>
                     <div class="col-sm-3 m-b-xs">
-                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" :picker-options="pickerOptions" v-model="rangeDate" @change="getProduct()"></v2-datepicker-range>
+                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                     </div>
                     <div class="col-sm-3 m-b-xs">
                         <div class="input-group">
@@ -150,7 +150,6 @@
         mixins : [Mixin],
 
         components : {
-
            'pagination' : Pagination,
            Multiselect,
        },
@@ -209,6 +208,12 @@
         }
 
     },
+
+    // computed : {
+    //     function(){
+
+    //     },
+    // }
 
     mounted(){
 

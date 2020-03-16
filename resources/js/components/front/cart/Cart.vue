@@ -9,68 +9,38 @@
 
 
            <ul class="slider_right_product">
-               <div class="cart-empty">
+
+               <!--cart empty icon-->
+
+               <!--cart product-->
+               <table class="table-responsive" v-if="cartCount > 0">
+                   <tbody>
+                       <tr v-for="(value,index) in cartItems" :key="index">
+                           <td>
+                               <i class='lni lni-chevron-up sub'></i>
+                               <input type="text" :id="index" :value="value.qty" class="field" />
+                               <i class='lni lni-chevron-down add'></i>
+                           </td>
+                           <td>
+                               <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
+                           </td>
+                           <td>
+                               <span class="title">{{ value.name }}</span>
+                               <span class="price">${{ value.price }}</span>
+                           </td>
+                           <td>${{ value.qty * value.price }}</td>
+                           <td><a @click.prevent="removeItem(value.rowId)" href=""><i class='lni lni-close '></i></a></td>
+                       </tr>
+
+                   </tbody>
+               </table>
+
+                <div class="cart-empty" v-else>
                    <div class="icon">
                        <i class='lni lni-shopping-basket'></i>
                    </div>
                    <span>Your shopping bag is empty. Start shopping now.</span>
                </div>
-               <!--cart empty icon-->
-
-               <!--cart product-->
-               <table class="table-responsive">
-                   <tbody>
-                       <tr>
-                           <td>
-                               <i class='lni lni-chevron-up sub'></i>
-                               <input type="text" id="1" value="0" class="field" />
-                               <i class='lni lni-chevron-down add'></i>
-                           </td>
-                           <td>
-                               <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
-                           </td>
-                           <td>
-                               <span class="title">Fruits and Vegetables</span>
-                               <span class="price">$10</span>
-                           </td>
-                           <td>$100</td>
-                           <td><i class='lni lni-close remove_cart'></i></td>
-                       </tr>
-                       <!-- product item-->
-                       <tr>
-                           <td>
-                               <i class='lni lni-chevron-up sub'></i>
-                               <input type="text" id="1" value="0" class="field" />
-                               <i class='lni lni-chevron-down add'></i>
-                           </td>
-                           <td>
-                               <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
-                           </td>
-                           <td> <span class="title">Fruits and Vegetables</span>
-                               <span class="price">$10</span></td>
-                           <td>$10</td>
-                           <td><i class='lni lni-close remove_cart'></i></td>
-                       </tr>
-                       <!-- product item-->
-                       <tr>
-                           <td>
-                               <i class='lni lni-chevron-up sub'></i>
-                               <input type="text" id="1" value="0" class="field" />
-                               <i class='lni lni-chevron-down add'></i>
-                           </td>
-                           <td>
-                               <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
-                           </td>
-                           <td> <span class="title">Fruits and Vegetables</span>
-                               <span class="price">$10</span>
-                           </td>
-                           <td>$10</td>
-                           <td><i class='lni lni-close remove_cart'></i></td>
-                       </tr>
-                       <!-- product item-->
-
-                   </tbody>
-               </table>
            </ul>
            <div class="slider-right__money p10">
                <span>Subtotal: </span>
@@ -117,7 +87,13 @@
    },
 
    methods : {
-
+    removeItem(id)
+    {
+      axios.get(base_url+'cart/remove/'+id)
+          .then(response => {
+            this.$store.dispatch("getCart");
+          })
+    }
    },
 
    computed : 
@@ -126,7 +102,22 @@
     cartCount(){
 
       return this.$store.getters.cart_count;
-    }
+    },    
+
+    cartTotal(){
+
+      return this.$store.getters.cart_total;
+    },
+    isLoading(){
+
+      return this.$store.getters.cart_loading;
+    },    
+
+    cartItems(){
+
+      return this.$store.getters.cart_items;
+
+    },
 
    }
 

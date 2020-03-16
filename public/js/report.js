@@ -2206,6 +2206,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       keyword: ''
     }, _defineProperty(_ref, "isLoading", false), _defineProperty(_ref, "keyword", ''), _defineProperty(_ref, "url", base_url), _ref;
   },
+  // computed : {
+  //     function(){
+  //     },
+  // }
   mounted: function mounted() {
     var _this = this;
 

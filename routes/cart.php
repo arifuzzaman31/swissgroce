@@ -4,3 +4,4 @@
 
 Route::post('add-to-cart','Cart\CartController@store');
 Route::get('cart-items','Cart\CartController@CartItem');
+Route::get('cart/remove/{id}','Cart\CartController@destroy');
