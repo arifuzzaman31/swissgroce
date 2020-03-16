@@ -46,7 +46,7 @@
                <span>Subtotal: </span>
                <strong class="float-right">
                    <span class="woocommerce-Price-amount amount">
-                       <span class="woocommerce-Price-currencySymbol">$</span>18.00</span>
+                       <span class="woocommerce-Price-currencySymbol">$</span>{{ cartTotal }}</span>
                </strong>
            </div>
            <a class="slider_right_order" href="https://wall-f.com/checkout/">Checkout</a>
