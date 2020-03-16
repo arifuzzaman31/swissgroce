@@ -8023,7 +8023,7 @@ var render = function() {
                       _vm._v(_vm._s(value.product_name))
                     ]),
                     _vm._v(" "),
-                    value.discount_status === 1
+                    value.discount_status == 1
                       ? _c("span", { staticClass: "regular-price" }, [
                           _vm._v(
                             _vm._s(_vm.currency.symbol) +
@@ -8039,7 +8039,7 @@ var render = function() {
                           )
                         ]),
                     _vm._v(" "),
-                    value.discount_status === 1 && value.discount_amount > 0
+                    value.discount_status == 1 && value.discount_amount > 0
                       ? _c("span", { staticClass: "discount-price" }, [
                           _vm._v(
                             _vm._s(_vm.currency.symbol) +
@@ -8062,7 +8062,7 @@ var render = function() {
                               value.quantity_unit,
                               1,
                               value.current_quantity,
-                              value.discount_status === 1 &&
+                              value.discount_status == 1 &&
                                 value.discount_amount > 0
                                 ? value.selling_price - value.discount_amount
                                 : value.selling_price,
