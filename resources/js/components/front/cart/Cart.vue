@@ -26,9 +26,9 @@
                            </td>
                            <td>
                                <span class="title">{{ value.name }}</span>
-                               <span class="price">${{ value.price }}</span>
+                               <span class="price">{{ currency.symbol }}{{ value.price }}</span>
                            </td>
-                           <td>${{ value.qty * value.price }}</td>
+                           <td>{{ currency.symbol }}{{ value.qty * value.price }}</td>
                            <td><a @click.prevent="removeItem(value.rowId)" href=""><i class='lni lni-close '></i></a></td>
                        </tr>
 
@@ -46,7 +46,7 @@
                <span>Subtotal: </span>
                <strong class="float-right">
                    <span class="woocommerce-Price-amount amount">
-                       <span class="woocommerce-Price-currencySymbol">$</span>{{ cartTotal }}</span>
+                       <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal }}</span>
                </strong>
            </div>
            <a class="slider_right_order" href="https://wall-f.com/checkout/">Checkout</a>
@@ -55,7 +55,7 @@
    </div>
 
 
-   <div class="cart-right">
+   <div class="cart-right ">
        <a class="sidebar_right_cart" style="">
            <i class='lni lni-shopping-basket'></i>
            <div class="cart-count">
@@ -73,6 +73,7 @@
 
   export default {
     mixins : [Mixin],
+    props : ['currency'],
    data(){
     return {
 
@@ -139,3 +140,25 @@
 
   }
 </script>
+
+<style scoped="">
+  .cart_animate{
+    animation-name: animate_cart;
+    animation-delay: 3s;
+  }
+
+  @keyframes animate_cart{
+
+    0% { 
+      
+      background-color:  #999;
+
+    }
+
+    100% {
+      
+      background-color: #000;
+
+    }
+  }
+</style>
