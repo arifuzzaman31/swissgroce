@@ -49,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
         // sharing  data in all view
 
         $current_currency = Currency::where('currency_status',1)->first();
-        $shop_info = ShopSetting::find(1)->first();
+        $shop_info = ShopSetting::orderBy('id','desc')->first();
 
         return View::share(['current_currency' => $current_currency, 'shop_info' => $shop_info]); 
 
