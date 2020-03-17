@@ -14,7 +14,7 @@
     <style >
 .swal2-container.swal2-center {
 
-    z-index: 3000;
+    z-index: 1060;
 }
     </style>
 

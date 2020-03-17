@@ -2279,7 +2279,19 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     changePaymentStatus: function changePaymentStatus(id) {
-      axios.get(base_url + 'admin/order/payment-status/' + id); // .then(response => )
+      var _this4 = this;
+
+      axios.get(base_url + 'admin/order/payment-status/' + id).then(function (response) {
+        _this4.successMessage(response.data);
+      });
+    },
+    changeProcessStatus: function changeProcessStatus(id, event) {
+      var _this5 = this;
+
+      var datavalue = event.target.value;
+      axios.get(base_url + 'admin/order/' + datavalue + '/process-status/' + id).then(function (response) {
+        _this5.successMessage(response.data);
+      });
     }
   }
 });
@@ -8838,23 +8850,28 @@ var render = function() {
                       ],
                       staticClass: "form-control",
                       on: {
-                        change: function($event) {
-                          var $$selectedVal = Array.prototype.filter
-                            .call($event.target.options, function(o) {
-                              return o.selected
-                            })
-                            .map(function(o) {
-                              var val = "_value" in o ? o._value : o.value
-                              return val
-                            })
-                          _vm.$set(
-                            _vm.order,
-                            "status",
-                            $event.target.multiple
-                              ? $$selectedVal
-                              : $$selectedVal[0]
-                          )
-                        }
+                        change: [
+                          function($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function(o) {
+                                return o.selected
+                              })
+                              .map(function(o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
+                            _vm.$set(
+                              _vm.order,
+                              "status",
+                              $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
+                            )
+                          },
+                          function($event) {
+                            return _vm.changeProcessStatus(_vm.order.id, $event)
+                          }
+                        ]
                       }
                     },
                     [
@@ -8881,10 +8898,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              {
-                staticClass: "wrapper wrapper-content animated fadeInRight",
-                attrs: { id: "printMe" }
-              },
+              { staticClass: "wrapper wrapper-content animated fadeInRight" },
               [
                 _c("div", { staticClass: "row" }, [
                   _c("div", { staticClass: "col-sm-6" }, [
@@ -21723,7 +21737,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
 
 
 /***/ })
