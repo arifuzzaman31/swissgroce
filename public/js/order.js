@@ -2029,6 +2029,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 
@@ -8599,9 +8601,13 @@ var render = function() {
                           _c("td", [_vm._v(_vm._s(value.total_amount))]),
                           _vm._v(" "),
                           _c("td", [
-                            value.status === 1
-                              ? _c("span", [_vm._v("Paid")])
-                              : _c("span", [_vm._v("Pending")])
+                            value.status == 0
+                              ? _c("span", [_vm._v("Pending")])
+                              : value.status == 1
+                              ? _c("span", [_vm._v("Processing")])
+                              : value.status == 2
+                              ? _c("span", [_vm._v("On delivery")])
+                              : _c("span", [_vm._v("Delivered")])
                           ]),
                           _vm._v(" "),
                           _c("td", [

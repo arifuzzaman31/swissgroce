@@ -10,7 +10,7 @@
                     <form @submit.prevent="updateFbPageId()">
                         <div class="switch">
                             <div class="onoffswitch">
-                                <input type="checkbox" :checked="fbForm.status === 1" class="onoffswitch-checkbox" id="example1" @change="changeStatus()">
+                                <input type="checkbox" :checked="fbForm.status == 1 ? true : false" class="onoffswitch-checkbox" id="example1" @change="changeStatus()">
                                 <label class="onoffswitch-label" for="example1">
                                     <span class="onoffswitch-inner"></span>
                                     <span class="onoffswitch-switch"></span>

@@ -79,8 +79,10 @@
                             <td>{{ value.total_item }}</td>
                             <td>{{ value.total_amount }}</td>
                             <td>
-                                <span v-if="value.status===1">Paid</span>
-                                <span v-else>Pending</span>
+                                <span v-if="value.status==0">Pending</span>
+                                <span v-else-if="value.status == 1">Processing</span>
+                                <span v-else-if="value.status == 2">On delivery</span>
+                                <span v-else>Delivered</span>
                             </td>
                             <td>
                                 <a @click.prevent="getDetails(value.id)" class="btn btn-primary" href="#"><i class="fa fa-eye" title="View Details"></i></a> 

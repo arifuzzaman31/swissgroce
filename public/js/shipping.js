@@ -5707,14 +5707,16 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Shipping Cost")]),
+            _c("label", [_vm._v("Wanna Take Shipping Cost Or Free?")]),
             _vm._v(" "),
             _c("div", { staticClass: "switch" }, [
               _c("div", { staticClass: "onoffswitch" }, [
                 _c("input", {
                   staticClass: "onoffswitch-checkbox",
                   attrs: { type: "checkbox", id: "example1" },
-                  domProps: { checked: _vm.form.shipping_status === 1 },
+                  domProps: {
+                    checked: _vm.form.shipping_status == 1 ? true : false
+                  },
                   on: {
                     change: function($event) {
                       return _vm.shippingStatus()
@@ -5728,7 +5730,11 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Discount Status")]),
+            _c("label", [
+              _vm._v(
+                "Wanna Apply Discount on Shipping Cost by Shipping Amount ?"
+              )
+            ]),
             _vm._v(" "),
             _c("div", { staticClass: "switch" }, [
               _c("div", { staticClass: "onoffswitch" }, [

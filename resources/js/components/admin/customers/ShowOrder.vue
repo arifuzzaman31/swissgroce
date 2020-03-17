@@ -33,7 +33,7 @@
 			                                <td>{{ value.payment_status }}</td>
 			                                <td>{{ value.payment_method }}</td>
 			                                <td>
-			                                   	<span v-if="value.status === 0" style="background-color: yellow;">Pending</span>
+			                                   	<span v-if="value.status == 0" style="background-color: yellow;">Pending</span>
                                         		<span v-else style="background-color: #cee4ce;">Paid</span>
 			                          		</td>
 			                            </tr>
