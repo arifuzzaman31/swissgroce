@@ -40,7 +40,7 @@
                                         <td>{{ value.app_id }}</td>
                                         <td>{{ value.app_secret }}</td>
                                         <td>
-                                          <span v-if="value.status === 0" class="text-danger">Inactive</span>
+                                          <span v-if="value.status == 0" class="text-danger">Inactive</span>
 
                                           <span v-else class="text-success">Active</span>
                                         </td>

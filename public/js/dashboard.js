@@ -41863,144 +41863,221 @@ var render = function() {
   return _c("div", { staticClass: "wrapper wrapper-content" }, [
     !_vm.isLoading
       ? _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/brand" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-superpowers fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.brand))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Brand\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/brand",
+                  "data-toggle": "tooltip",
+                  "data-placement": "right",
+                  title: "Show Brand"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-superpowers fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.brand))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Brand\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/category" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-gift fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.category))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Category\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/category",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Category"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-gift fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.category))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Category\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/sub-category" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-sitemap fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.subcategory))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Sub-Category\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/sub-category",
+                  "data-toggle": "tooltip",
+                  "data-placement": "bottom",
+                  title: "Manage Sub Category"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-sitemap fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.subcategory))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Sub-Category\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/product" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-shopping-basket fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.product))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Product\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/product",
+                  "data-toggle": "tooltip",
+                  "data-placement": "left",
+                  title: "Manage Product"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-shopping-basket fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.product))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Product\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/customer" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-group fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.customer))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Customers\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/customer",
+                  "data-toggle": "tooltip",
+                  "data-placement": "bottom",
+                  title: "Manage Customers"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-group fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.customer))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Customers\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/order" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-first-order fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.order))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Order\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-first-order fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.order))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Order\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("a", { attrs: { href: _vm.url + "admin/offer" } }, [
-              _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                _c("div", { staticClass: "m-b-md" }, [
-                  _c("i", { staticClass: "fa fa-free-code-camp fa-4x" }),
-                  _vm._v(" "),
-                  _c("h1", { staticClass: "m-xs" }, [
-                    _vm._v(_vm._s(_vm.counter.campaign))
-                  ]),
-                  _vm._v(" "),
-                  _c("h3", { staticClass: "font-bold no-margins" }, [
-                    _vm._v(
-                      "\r\n                            Campaign\r\n                        "
-                    )
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/offer",
+                  "data-toggle": "tooltip",
+                  "data-placement": "right",
+                  title: "Manage Campaign"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-free-code-camp fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.campaign))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Campaign\r\n                        "
+                      )
+                    ])
                   ])
                 ])
-              ])
-            ])
+              ]
+            )
           ])
         ])
       : _c("div", { staticClass: "row" }, [

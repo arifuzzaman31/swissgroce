@@ -2099,6 +2099,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2142,32 +2156,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }]
       },
       products: [],
-      category: '',
-      sub_category: '',
-      brand: '',
-      categories: [],
-      sub_categories: [],
-      brands: [],
       isLoading: false,
       isCategoryLoading: false,
-      isSubCategoryLoading: false,
-      keyword: ''
-    }, _defineProperty(_ref, "isLoading", false), _defineProperty(_ref, "keyword", ''), _defineProperty(_ref, "url", base_url), _ref;
+      isSubCategoryLoading: false
+    }, _defineProperty(_ref, "isLoading", false), _defineProperty(_ref, "url", base_url), _ref;
   },
-  // computed : {
-  //     function(){
-  //     },
-  // }
   mounted: function mounted() {
     var _this = this;
 
     _this.getProduct();
-
-    _this.getCategories();
-
-    _this.getSubCategory();
-
-    _this.getBrand();
   },
   methods: {
     getProduct: function getProduct() {
@@ -2176,7 +2173,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true; // console.log(this.range)
 
-      axios.get(base_url + 'admin/product-sale-report?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id + '&range=' + this.rangeDate).then(function (response) {
+      axios.get(base_url + 'admin/product-invoice-report?range=' + this.rangeDate).then(function (response) {
         console.log(response.data);
         _this2.products = response.data;
         _this2.isLoading = false;
@@ -2186,59 +2183,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var vm = this;
       vm.getProduct(pageNo);
     },
-    getCategories: function getCategories() {
-      var _this3 = this;
-
-      axios.get(base_url + 'admin/all-categories/' + 'yes').then(function (response) {
-        _this3.categories = response.data;
-      });
-    },
-    getSubCategory: function getSubCategory() {
-      var _this4 = this;
-
-      this.sub_category = '';
-      this.brand = '';
-      this.sub_categories = [];
-      this.brands = [];
-
-      if (this.category === '') {
-        this.sub_categories = [];
-      } else {
-        this.isCategoryLoading = true;
-        axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this4.sub_categories = response.data;
-          _this4.isCategoryLoading = false;
-
-          _this4.getProduct();
-        });
-      }
-    },
-    getBrand: function getBrand() {
-      var _this5 = this;
-
-      this.brand = '';
-      this.brands = [];
-
-      if (this.sub_category === '') {
-        this.brands = [];
-      } else {
-        this.isSubCategoryLoading = true;
-        axios.get(base_url + 'admin/get-brand/' + this.sub_category.id).then(function (response) {
-          _this5.brands = response.data;
-          _this5.isSubCategoryLoading = false;
-
-          _this5.getProduct();
-        });
-      }
-    },
     clearFilter: function clearFilter() {
       this.rangeDate = '';
-      this.category = '';
-      this.sub_category = '';
-      this.brand = '';
-      this.keyword = '';
-      this.sub_categories = [];
-      this.brands = [];
       this.getProduct();
     }
   }
@@ -2448,10 +2394,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       keyword: ''
     }, _defineProperty(_ref, "isLoading", false), _defineProperty(_ref, "keyword", ''), _defineProperty(_ref, "url", base_url), _ref;
   },
-  // computed : {
-  //     function(){
-  //     },
-  // }
   mounted: function mounted() {
     var _this = this;
 
@@ -12758,25 +12700,41 @@ var render = function() {
                           "tbody",
                           _vm._l(_vm.products.data, function(value) {
                             return _c("tr", { key: value.id }, [
+                              _c("td", [_vm._v(_vm._s(value.id))]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v(_vm._s(value.order_date))]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v(_vm._s(value.customer_name))]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v(_vm._s(value.phone))]),
+                              _vm._v(" "),
                               _c("td", [
-                                _vm._v(_vm._s(value.product.product_name))
+                                value.payment_status == 1
+                                  ? _c("span", [_vm._v("Paid")])
+                                  : _c("span", [_vm._v("Unpaid")])
                               ]),
                               _vm._v(" "),
                               _c("td", [
-                                _vm._v(_vm._s(value.category.category_name))
+                                value.status == 0
+                                  ? _c("span", [_vm._v("Pending")])
+                                  : _vm._e(),
+                                _vm._v(" "),
+                                value.status == 1
+                                  ? _c("span", [_vm._v("On Process")])
+                                  : _vm._e(),
+                                _vm._v(" "),
+                                value.status == 2
+                                  ? _c("span", [_vm._v("On Delivery")])
+                                  : _vm._e(),
+                                _vm._v(" "),
+                                value.status == 3
+                                  ? _c("span", [_vm._v("Delivered")])
+                                  : _vm._e()
                               ]),
                               _vm._v(" "),
-                              _c("td", [
-                                _vm._v(
-                                  _vm._s(value.sub_category.sub_category_name)
-                                )
-                              ]),
+                              _c("td", [_vm._v(_vm._s(value.total_item))]),
                               _vm._v(" "),
-                              _c("td", [
-                                _vm._v(_vm._s(value.brand.brand_name))
-                              ]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v(_vm._s(value.sold_qty))])
+                              _c("td", [_vm._v(_vm._s(value.total_amount))])
                             ])
                           }),
                           0
@@ -12813,12 +12771,8 @@ var render = function() {
                 attrs: {
                   href:
                     _vm.url +
-                    "admin/product-sales-report-pdf?category=" +
-                    this.category.id +
-                    "&sub_category=" +
-                    this.sub_category.id +
-                    "&brand=" +
-                    this.brand.id
+                    "admin/product-invoice-report-pdf?range=" +
+                    this.rangeDate
                 }
               },
               [_vm._v("PDF")]
@@ -12831,12 +12785,8 @@ var render = function() {
                 attrs: {
                   href:
                     _vm.url +
-                    "admin/product-sales-report-print?category=" +
-                    this.category.id +
-                    "&sub_category=" +
-                    this.sub_category.id +
-                    "&brand=" +
-                    this.brand.id,
+                    "admin/product-invoice-report-print?range=" +
+                    this.rangeDate,
                   target: "_blank"
                 }
               },
@@ -12896,15 +12846,21 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("Product ")]),
+        _c("th", [_vm._v("OrderID ")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Category")]),
+        _c("th", [_vm._v("Order Date ")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Sub Category")]),
+        _c("th", [_vm._v("Customer")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Brand ")]),
+        _c("th", [_vm._v("Phone")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Sale Qty")])
+        _c("th", [_vm._v("Payment ")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Delivery ")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Item Qty ")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Amount")])
       ])
     ])
   }
@@ -13037,7 +12993,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-2 m-b-xs" },
               [
                 _c("v2-datepicker-range", {
                   attrs: {
@@ -13152,7 +13108,9 @@ var render = function() {
                     "&sub_category=" +
                     this.sub_category.id +
                     "&brand=" +
-                    this.brand.id
+                    this.brand.id +
+                    "&range=" +
+                    this.rangeDate
                 }
               },
               [_vm._v("PDF")]
@@ -13170,7 +13128,9 @@ var render = function() {
                     "&sub_category=" +
                     this.sub_category.id +
                     "&brand=" +
-                    this.brand.id,
+                    this.brand.id +
+                    "&range=" +
+                    this.rangeDate,
                   target: "_blank"
                 }
               },

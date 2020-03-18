@@ -14,7 +14,7 @@
     <style >
 .swal2-container.swal2-center {
 
-    z-index: 3000;
+    z-index: 1060;
 }
     </style>
 
@@ -66,6 +66,11 @@
          $('.active_url').parents('.parent').addClass('active');
          $('.active_url').parents('.nav-second-level').siblings('a').prop('aria-expanded',true);
          $('.active_url').parents('.nav-second-level').css('display','block');
+
+         $('.tooltip-demo').tooltip({
+            selector: "[data-toggle=tooltip]",
+            container: "body"
+        });
    }
     </script>
 

@@ -18,7 +18,7 @@
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
-                            <select class="form-control" v-model="order.status">
+                            <select class="form-control" v-model="order.status" @change="changeProcessStatus(order.id,$event)">
                                 <option value="0">Pending</option>
                                 <option value="1">On Process</option>
                                 <option value="2">On Delivery</option>
@@ -27,7 +27,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="wrapper wrapper-content animated fadeInRight" id="printMe">
+                <div class="wrapper wrapper-content animated fadeInRight">
                     <div class="row">
                         <div class="col-sm-6">
                             <h5>From:</h5>
@@ -165,7 +165,17 @@
 
             changePaymentStatus(id){
                 axios.get(base_url+'admin/order/payment-status/'+id)
-                // .then(response => )
+                .then(response => {
+                    this.successMessage(response.data);
+                })
+            },
+
+            changeProcessStatus(id,event){
+                var datavalue = event.target.value
+                axios.get(base_url+'admin/order/'+datavalue+'/process-status/'+id)
+                .then(response => {
+                    this.successMessage(response.data);
+                })
             },
         }
 
@@ -189,8 +199,6 @@
 		max-width: 100% !important;
 		background-color: #000 !important;
 	}
-
-
 
 }
 </style>

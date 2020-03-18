@@ -5997,7 +5997,7 @@ var render = function() {
                           _c("td", [_vm._v(_vm._s(value.app_secret))]),
                           _vm._v(" "),
                           _c("td", [
-                            value.status === 0
+                            value.status == 0
                               ? _c("span", { staticClass: "text-danger" }, [
                                   _vm._v("Inactive")
                                 ])

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\User;
+use App\AllStatic;
 use PDF;
 // use App\Model\Setting\ShopSetting;
 
@@ -105,11 +106,23 @@ class OrderController extends Controller
     public function changePaymentStatus($id)
     {
         $data = Order::find($id);
-        $result = $data->payment_status === 1 ? 0 : 1;
-      
-        $data->payment_status = $result;
+        if ($data->payment_status == 1) {
+            $data->payment_status = AllStatic::$inactive;
+            $message = 'Payment is Unpaid';
+        }else{
+            $data->payment_status = AllStatic::$active;
+            $message = 'Payment is Paid';
+        }
         $data->update();
-        return $data;
+        return response()->json(['status' => 'success','message' => $message]);
+    }
+
+    public function changeProcessStatus($value,$id)
+    {
+        $data = Order::find($id);
+        $data->status = $value;
+        $data->update();
+        return response()->json(['status' => 'success','message' => 'Delivary status is changed!']);
     }
     /**
      * Show the form for editing the specified resource.

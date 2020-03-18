@@ -68,7 +68,7 @@
                             @input="getProduct()"
                             ></multiselect>
                         </div>
-                    <div class="col-sm-3 m-b-xs">
+                    <div class="col-sm-2 m-b-xs">
                       <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                     </div>
 
@@ -116,9 +116,9 @@
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
             <div class="col-md-2">
-                <a :href="url+'admin/product-sales-report-pdf?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm">PDF</a>
+                <a :href="url+'admin/product-sales-report-pdf?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
 
-                <a :href="url+'admin/product-sales-report-print?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+                <a :href="url+'admin/product-sales-report-print?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
             </div>
         </div>
      
@@ -200,12 +200,6 @@
         }
 
     },
-
-    // computed : {
-    //     function(){
-
-    //     },
-    // }
 
     mounted(){
 

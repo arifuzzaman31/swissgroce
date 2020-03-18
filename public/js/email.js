@@ -19856,7 +19856,7 @@ var render = function() {
                 _c("input", {
                   staticClass: "onoffswitch-checkbox",
                   attrs: { type: "checkbox", id: "example2" },
-                  domProps: { checked: _vm.form.status === 1 },
+                  domProps: { checked: _vm.form.status == 1 ? true : false },
                   on: {
                     change: function($event) {
                       return _vm.mailStatus()

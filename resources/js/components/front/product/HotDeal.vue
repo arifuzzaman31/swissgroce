@@ -15,17 +15,17 @@
                            </a>
                             <div class="content">
                                 <a href="#" class="name">{{ value.product_name }}</a>
-                                <span class="regular-price" v-if="value.discount_status === 1">{{ currency.symbol }}{{ value.selling_price - value.discount_amount }}</span>                                
+                                <span class="regular-price" v-if="value.discount_status == 1">{{ currency.symbol }}{{ value.selling_price - value.discount_amount }}</span>                                
                                 <span class="regular-price" v-else>{{ currency.symbol }}{{ value.selling_price }}</span>
 
-                                <span class="discount-price" v-if="value.discount_status === 1 && value.discount_amount > 0">{{ currency.symbol }}{{ value.selling_price }}</span>
+                                <span class="discount-price" v-if="value.discount_status == 1 && value.discount_amount > 0">{{ currency.symbol }}{{ value.selling_price }}</span>
 
                                 <a @click.prevent="addToCart(value.id,
                                 value.product_name,
                                 value.quantity_unit,
                                 1,
                                 value.current_quantity,
-                                value.discount_status === 1 && value.discount_amount > 0 ? value.selling_price - value.discount_amount : value.selling_price,
+                                value.discount_status == 1 && value.discount_amount > 0 ? value.selling_price - value.discount_amount : value.selling_price,
                                 value.feature_image)" href="#" class="button button-sm add_to_cart_button "> Add to card <i class="lni-shopping-basket"></i></a>
                             </div>
                         </div>

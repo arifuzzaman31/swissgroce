@@ -38,20 +38,34 @@
                 <table class="table table-striped">
                     <thead>
                     <tr>
-                        <th>Product </th>
-                        <th>Category</th>
-                        <th>Sub Category</th>
-                        <th>Brand </th>
-                        <th>Sale Qty</th>
+                        <th>OrderID </th>
+                        <th>Order Date </th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Payment </th>
+                        <th>Delivery </th>
+                        <th>Item Qty </th>
+                        <th>Amount</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr v-for="value in products.data" :key="value.id">
-                        <td>{{ value.product.product_name }}</td>
-                        <td>{{ value.category.category_name }}</td>
-                        <td>{{ value.sub_category.sub_category_name }}</td>
-                        <td>{{ value.brand.brand_name }}</td>
-                        <td>{{ value.sold_qty }}</td>
+                        <td>{{ value.id }}</td>
+                        <td>{{ value.order_date }}</td>
+                        <td>{{ value.customer_name }}</td>
+                        <td>{{ value.phone }}</td>
+                        <td>
+                            <span v-if="value.payment_status == 1">Paid</span>
+                            <span v-else>Unpaid</span>
+                        </td>
+                        <td>
+                            <span v-if="value.status == 0">Pending</span>
+                            <span v-if="value.status == 1">On Process</span>
+                            <span v-if="value.status == 2">On Delivery</span>
+                            <span v-if="value.status == 3">Delivered</span>
+                        </td>
+                        <td>{{ value.total_item }}</td>
+                        <td>{{ value.total_amount }}</td>
                     </tr>
                     </tbody>
                 </table>
@@ -72,9 +86,9 @@
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
             <div class="col-md-2">
-                <a :href="url+'admin/product-sales-report-pdf?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm">PDF</a>
+                <a :href="url+'admin/product-invoice-report-pdf?range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
 
-                <a :href="url+'admin/product-sales-report-print?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+                <a :href="url+'admin/product-invoice-report-print?range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
             </div>
         </div>
      
@@ -88,7 +102,6 @@
 <script>
 
     import { EventBus } from  '../../../vue-assets';
-
     import Mixin from  '../../../mixin';
     import Pagination from  '../pagination/Pagination';
     import Multiselect from 'vue-multiselect'
@@ -96,14 +109,12 @@
     export default {
 
         mixins : [Mixin],
-
         components : {
            'pagination' : Pagination,
            Multiselect,
        },
 
        data(){
-
            return {
               rangeDate: '',
                 pickerOptions: {
@@ -134,153 +145,48 @@
                     }]
                 },
                 
-                products : [],
-                category : '',
-                sub_category : '',
-                brand : '',
-
-                categories : [],
-                sub_categories : [],
-                brands : [],
-
+                products : [],            
                 isLoading : false,
                 isCategoryLoading : false,
                 isSubCategoryLoading : false,
-
-                keyword : '',
                 isLoading : false,
-
-                keyword : '',
-
                 url : base_url
         }
-
     },
-
-    // computed : {
-    //     function(){
-
-    //     },
-    // }
-
+ 
     mounted(){
-
         var _this = this;
-
         _this.getProduct();
-        _this.getCategories();
-        _this.getSubCategory();
-        _this.getBrand();
-
     },
-
     methods : {
-
         getProduct(page = 1){
-
          this.isLoading = true;
          // console.log(this.range)
-         axios.get(base_url+'admin/product-sale-report?page='+page+
-            '&keyword='+this.keyword+
-            '&category='+this.category.id + 
-            '&sub_category='+this.sub_category.id+ 
-            '&brand='+this.brand.id+
-            '&range='+this.rangeDate
+         axios.get(base_url+'admin/product-invoice-report?range='+this.rangeDate
             )
          .then(response => {
             console.log(response.data)
              this.products = response.data;
              this.isLoading = false;
-
          });
-
      },
 
      pageClicked(pageNo){
         var vm = this;
         vm.getProduct(pageNo);
     },
-    getCategories()
-        {
-           axios.get(base_url+'admin/all-categories/'+'yes')
-           .then(response => {
-
-              this.categories = response.data;
-
-          });
-
-       },
-
-        getSubCategory()
-        {
-            this.sub_category   = ''; 
-            this.brand          = '';    
-            this.sub_categories = [];
-            this.brands = [];
-            if(this.category === ''){
-
-                this.sub_categories = [];
-
-            }
-            else{
-                this.isCategoryLoading = true;
-                axios.get(base_url+'admin/get-subcategory/'+this.category.id)
-                .then(response => {
-                    this.sub_categories = response.data;
-                    this.isCategoryLoading = false;
-                    this.getProduct();
-                });
-
-            }
-
-        },
-        getBrand()
-        {
-            this.brand  = '';
-            this.brands = [];   
-            if(this.sub_category === ''){
-
-                this.brands = [];
-
-            }
-            else
-            {
-                this.isSubCategoryLoading = true;
-                axios.get(base_url+'admin/get-brand/'+this.sub_category.id)
-                .then(response => {
-                    this.brands = response.data;
-                    this.isSubCategoryLoading = false;
-                    this.getProduct();
-                });
-
-            }
-
-        },
-
+   
         clearFilter(){
-
-           this.rangeDate      = '';
-           this.category       = '';
-           this.sub_category   = '';
-           this.brand          = '';
-           this.keyword        = '';
-           this.sub_categories = [];
-           this.brands         = [];
-
+           this.rangeDate = '';
            this.getProduct();
-
        },
-
 }
-
 }
-
 </script>
 
 <style scoped="">
     .cut-text {
        
        text-decoration: line-through 2px red;
-
     }
 </style>

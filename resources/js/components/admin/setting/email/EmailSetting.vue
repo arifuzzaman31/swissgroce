@@ -49,7 +49,7 @@
                 <label>Mailing</label> 
                 <div class="switch">
                     <div class="onoffswitch">
-                        <input type="checkbox" :checked="form.status === 1" class="onoffswitch-checkbox" id="example2" @change="mailStatus()">
+                        <input type="checkbox" :checked="form.status == 1 ? true : false" class="onoffswitch-checkbox" id="example2" @change="mailStatus()">
                         <label class="onoffswitch-label" for="example2">
                             <span class="onoffswitch-inner"></span>
                             <span class="onoffswitch-switch"></span>

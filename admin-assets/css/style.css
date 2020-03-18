@@ -1309,7 +1309,7 @@ body.fixed-sidebar .navbar-static-side,
 body.canvas-menu .navbar-static-side {
   position: fixed;
   width: 220px;
-  z-index: 2001;
+  z-index: 100;
   height: 100%;
 }
 body.fixed-sidebar.mini-navbar .navbar-static-side {
@@ -1373,7 +1373,7 @@ body.canvas-menu.mini-navbar .navbar-default .nav li .profile-element a span {
   left: 0;
 }
 body.canvas-menu nav.navbar-static-side {
-  z-index: 2001;
+  z-index: 100;
   background: #2f4050;
   height: 100%;
   position: fixed;
@@ -5218,7 +5218,7 @@ a.close-canvas-menu:hover {
   z-index: 2 !important;
 }
 .modal {
-  z-index: 2050 !important;
+  z-index: 1000 !important;
 }
 .spiner-example {
   height: 200px;
@@ -8606,7 +8606,7 @@ body.rtls.top-navigation .footer.fixed {
   }
   .body-small.rtls .navbar-static-side {
     display: none;
-    z-index: 2001;
+    z-index: 100;
     position: absolute;
     width: 70px;
   }
@@ -8615,7 +8615,7 @@ body.rtls.top-navigation .footer.fixed {
   }
   .rtls.fixed-sidebar.body-small .navbar-static-side {
     display: none;
-    z-index: 2001;
+    z-index: 100;
     position: fixed;
     width: 220px;
   }
@@ -9420,7 +9420,7 @@ body.md-skin {
   background-color: #ffffff;
 }
 .md-skin.canvas-menu nav.navbar-static-side {
-  z-index: 2001;
+  z-index: 100;
   background: #ffffff;
   height: 100%;
   position: fixed;
@@ -9433,7 +9433,7 @@ body.md-skin {
     min-height: 100vh;
   }
   .navbar-static-side {
-    z-index: 2001;
+    z-index: 100;
     position: absolute;
     width: 220px;
   }
@@ -9451,7 +9451,7 @@ body.md-skin {
   }
   .body-small .navbar-static-side {
     display: none;
-    z-index: 2001;
+    z-index: 100;
     position: absolute;
     width: 70px;
   }
@@ -9480,7 +9480,7 @@ body.md-skin {
   }
   .fixed-sidebar.body-small .navbar-static-side {
     display: none;
-    z-index: 2001;
+    z-index: 100;
     position: fixed;
     width: 220px;
   }

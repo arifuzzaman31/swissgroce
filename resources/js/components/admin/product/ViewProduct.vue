@@ -96,16 +96,16 @@
                                         <span class="product-price">
                                             Price :  
 
-                                            <span v-if="value.discount_status === 1 && value.discount_amount > 0" class="cut-text">
+                                            <span v-if="value.discount_status == 1 && value.discount_amount > 0" class="cut-text">
                                                {{ currency.symbol }}  {{ value.selling_price }} 
                                             </span>
 
                                             &nbsp; &nbsp;
 
-                                            <span style="font-weight: bold" v-if="value.discount_status === 1">
+                                            <span style="font-weight: bold" v-if="value.discount_status == 1">
                                             {{ currency.symbol }} 
                                             {{ value.selling_price - value.discount_amount }}
-                                        </span>                                           
+                                           </span>                                           
 
                                             <span style="font-weight: bold" v-else>
                                               {{ currency.symbol }} {{ value.selling_price }}
@@ -124,7 +124,7 @@
                                          <span>Hot Deal 
                                           <div class="switch">
                                             <div class="onoffswitch">
-                                                <input @change="hotDeal(value.id)" type="checkbox" :checked="value.hot_deal" class="onoffswitch-checkbox" :id="value.id">
+                                                <input @change="hotDeal(value.id)" type="checkbox" :checked="value.hot_deal == 1 ? true : false " class="onoffswitch-checkbox" :id="value.id">
                                                 <label class="onoffswitch-label" :for="value.id">
                                                     <span class="onoffswitch-inner"></span>
                                                     <span class="onoffswitch-switch"></span>
@@ -134,7 +134,11 @@
                                     </span>
                                 </div>
                                 <div class="m-t text-righ">                   
-                                    <a @click.prevent="Deactive(value.id,value.status)" href="" class="btn btn-sm btn-outline btn-primary" title="Make Active Or Deactive"><i class="fa fa-check"></i> {{ value.status === 1 ? 'Deactivate' : 'Activate' }}</a>                                                    
+                                    <a @click.prevent="Deactive(value.id,value.status)" href="" class="btn btn-sm btn-outline btn-primary" title="Make Active Or Deactive">
+
+                                        <span v-if="value.status == 1"><i class="fa fa-check"></i> Deactivate</span>
+                                        <span v-else><i class="fa fa-check"></i> Activate</span>
+                                    </a>                                                    
                                     <a @click.prevent="edit(value.id)" href="" class="btn btn-sm btn-outline btn-warning"><i class="fa fa-edit"></i> Edit</a>                              
                                     <a @click.prevent="deleteProduct(value.id)" href="#" class="btn btn-sm btn-outline btn-danger"><i class="fa fa-trash"></i> Delete</a>
                                 </div>
@@ -319,7 +323,7 @@
             this.brand          = '';    
             this.sub_categories = [];
             this.brands = [];
-            if(this.category === ''){
+            if(this.category == ''){
 
                 this.sub_categories = [];
 
@@ -340,7 +344,7 @@
         {
             this.brand  = '';
             this.brands = [];   
-            if(this.sub_category === ''){
+            if(this.sub_category == ''){
 
                 this.brands = [];
 
@@ -379,7 +383,7 @@
 
          Swal.fire({
             title: 'Are you sure ?',
-            text: status === 1 ? "The Product Will Be Deactiveted" : "The Product Will Be Activeted",
+            text: status == 1 ? "The Product Will Be Deactiveted" : "The Product Will Be Activeted",
             type: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',

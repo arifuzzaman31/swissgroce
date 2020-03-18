@@ -14,10 +14,11 @@ Route::get('product-report-pdf','Chart\ReportController@productListPdf');
 Route::get('product-report-print','Chart\ReportController@productListPrint');
 
 Route::get('product-sale-report','Chart\ReportController@productSaleList');
-
 Route::get('product-sales-report-pdf','Chart\ReportController@salesListPdf');
 Route::get('product-sales-report-print','Chart\ReportController@salesListPrint');
 
-
+Route::get('product-invoice-report','Chart\ReportController@productInvoiceList');
+Route::get('product-invoice-report-pdf','Chart\ReportController@invoiceListPdf');
+Route::get('product-invoice-report-print','Chart\ReportController@invoiceListPrint');
 
 });

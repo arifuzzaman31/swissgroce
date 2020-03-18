@@ -16,17 +16,17 @@ class ReportController extends Controller
 {
     public function getCatStock()
     {
-    	return Product::with('category:id,category_name')
-    			->select('category_id',DB::raw('sum(current_quantity) as quantity'))
-    			->groupBy('category_id')
-    			->get();
+        return Product::with('category:id,category_name')
+                ->select('category_id',DB::raw('sum(current_quantity) as quantity'))
+                ->groupBy('category_id')
+                ->get();
     }
 
     public function getOrderData()
     {
-    	$today = date("Y-m-d"); 
-		$last_month = date("Y-m-d", strtotime("$today -1 month"));
-    	return Order::select(DB::raw("DATE_FORMAT(order_date, '%D %M %y') as date"), DB::raw("count(*) as total"))->whereBetween('order_date',[$last_month, $today])->groupBy('order_date')->get();
+        $today = date("Y-m-d"); 
+        $last_month = date("Y-m-d", strtotime("$today -1 month"));
+        return Order::select(DB::raw("DATE_FORMAT(order_date, '%D %M %y') as date"), DB::raw("count(*) as total"))->whereBetween('order_date',[$last_month, $today])->groupBy('order_date')->get();
     }
 
     public function getCustomerData()
@@ -161,8 +161,66 @@ class ReportController extends Controller
          }
 
         return $product = $product->paginate(10);
-       
-       // return ProductResource::collection($product);
+    }
+
+    public function productInvoiceList(Request $request)
+    {
+        $product = new Order;
+
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date("Y-m-d",strtotime(date_convert($data[0])));
+            $end = date("Y-m-d",strtotime(date_convert($data[1])));
+            // $product->where(function ($query) use ($start,$end) {
+                $product->whereBetween('order_date', [$start, $end]);
+            // });
+
+         }
+
+        return $product = $product->paginate(10);
+
+    }
+
+
+    public function invoiceListPdf(Request $request)
+    {
+        $product = new Order;
+
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date("Y-m-d",strtotime(date_convert($data[0])));
+            $end = date("Y-m-d",strtotime(date_convert($data[1])));
+            // $product->where(function ($query) use ($start,$end) {
+                $product->whereBetween('order_date', [$start, $end]);
+            // });
+         }
+        $product = $product->get();
+        $pdf = PDF::loadView('admin.report.pdf.invoicereportpdf',['product' => $product]);
+
+        $pdf->setPaper('A4', 'landscape');
+        return $pdf->download("stock-report-Pdf.pdf");
+    }
+
+    public function invoiceListPrint(Request $request)
+    {
+        $product = new Order;
+
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date("Y-m-d",strtotime(date_convert($data[0])));
+            $end = date("Y-m-d",strtotime(date_convert($data[1])));
+
+            $product->whereBetween('order_date', [$start, $end]);
+
+         }
+        $product = $product->get();
+        return view('admin.report.print.invoicereportprint',['product' => $product]);
     }
 
     public function salesListPdf(Request $request)
@@ -197,7 +255,6 @@ class ReportController extends Controller
             // });
          }
        $product = $product->get();
-       // return view('admin.report.pdf.stockreportpdf',['product' => $product]);
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');
@@ -236,8 +293,6 @@ class ReportController extends Controller
             // });
          }
        $product = $product->get();
-       // return view('admin.report.pdf.stockreportpdf',['product' => $product]);
        return view('admin.report.print.salesreportprint',['product' => $product]);
     }
-
 }

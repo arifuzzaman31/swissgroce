@@ -16,10 +16,10 @@
                 <input v-model="form.discount_amount" type="text" placeholder="Discount Amount" class="form-control">
             </div>
             <div class="form-group">
-                <label>Shipping Cost</label> 
+                <label>Wanna Take Shipping Cost Or Free?</label> 
                 <div class="switch">
                     <div class="onoffswitch">
-                        <input type="checkbox" :checked="form.shipping_status === 1" class="onoffswitch-checkbox" id="example1" @change="shippingStatus()">
+                        <input type="checkbox" :checked="form.shipping_status == 1 ? true : false" class="onoffswitch-checkbox" id="example1" @change="shippingStatus()">
                         <label class="onoffswitch-label" for="example1">
                             <span class="onoffswitch-inner"></span>
                             <span class="onoffswitch-switch"></span>
@@ -28,7 +28,7 @@
                 </div>
             </div>
             <div class="form-group">
-                <label>Discount Status</label> 
+                <label>Wanna Apply Discount on Shipping Cost by Shipping Amount ?</label> 
                 <div class="switch">
                     <div class="onoffswitch">
                         <input type="checkbox" :checked="form.discount_status === 1" class="onoffswitch-checkbox" id="example2" @change="discountStatus()">

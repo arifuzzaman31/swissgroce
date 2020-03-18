@@ -3103,6 +3103,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -3202,7 +3206,7 @@ __webpack_require__.r(__webpack_exports__);
       this.sub_categories = [];
       this.brands = [];
 
-      if (this.category === '') {
+      if (this.category == '') {
         this.sub_categories = [];
       } else {
         this.isCategoryLoading = true;
@@ -3220,7 +3224,7 @@ __webpack_require__.r(__webpack_exports__);
       this.brand = '';
       this.brands = [];
 
-      if (this.sub_category === '') {
+      if (this.sub_category == '') {
         this.brands = [];
       } else {
         this.isSubCategoryLoading = true;
@@ -3247,7 +3251,7 @@ __webpack_require__.r(__webpack_exports__);
       // 'product/image/{id}/delete'
       Swal.fire({
         title: 'Are you sure ?',
-        text: status === 1 ? "The Product Will Be Deactiveted" : "The Product Will Be Activeted",
+        text: status == 1 ? "The Product Will Be Deactiveted" : "The Product Will Be Activeted",
         type: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
@@ -24731,7 +24735,7 @@ var render = function() {
                             _vm._v(
                               "\n                                            Price :  \n\n                                            "
                             ),
-                            value.discount_status === 1 &&
+                            value.discount_status == 1 &&
                             value.discount_amount > 0
                               ? _c("span", { staticClass: "cut-text" }, [
                                   _vm._v(
@@ -24746,7 +24750,7 @@ var render = function() {
                             _vm._v(
                               "\n\n                                               \n\n                                            "
                             ),
-                            value.discount_status === 1
+                            value.discount_status == 1
                               ? _c(
                                   "span",
                                   { staticStyle: { "font-weight": "bold" } },
@@ -24759,7 +24763,7 @@ var render = function() {
                                           value.selling_price -
                                             value.discount_amount
                                         ) +
-                                        "\n                                        "
+                                        "\n                                           "
                                     )
                                   ]
                                 )
@@ -24822,7 +24826,10 @@ var render = function() {
                                   _c("input", {
                                     staticClass: "onoffswitch-checkbox",
                                     attrs: { type: "checkbox", id: value.id },
-                                    domProps: { checked: value.hot_deal },
+                                    domProps: {
+                                      checked:
+                                        value.hot_deal == 1 ? true : false
+                                    },
                                     on: {
                                       change: function($event) {
                                         return _vm.hotDeal(value.id)
@@ -24869,15 +24876,15 @@ var render = function() {
                                 }
                               },
                               [
-                                _c("i", { staticClass: "fa fa-check" }),
-                                _vm._v(
-                                  " " +
-                                    _vm._s(
-                                      value.status === 1
-                                        ? "Deactivate"
-                                        : "Activate"
-                                    )
-                                )
+                                value.status == 1
+                                  ? _c("span", [
+                                      _c("i", { staticClass: "fa fa-check" }),
+                                      _vm._v(" Deactivate")
+                                    ])
+                                  : _c("span", [
+                                      _c("i", { staticClass: "fa fa-check" }),
+                                      _vm._v(" Activate")
+                                    ])
                               ]
                             ),
                             _vm._v(" "),
