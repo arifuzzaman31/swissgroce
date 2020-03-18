@@ -61,7 +61,7 @@
                                 <td>{{ value.code }}</td>
                                 <td>{{ value.symbol }}</td>
                                 <td>
-                                    <a v-if="value.currency_status === 0" @click.prevent="makeCurrent(value.id)" class="btn btn-success" href="#">Set as Your Currency</a>
+                                    <a v-if="value.currency_status == 0" @click.prevent="makeCurrent(value.id)" class="btn btn-success" href="#">Set as Your Currency</a>
 
                                     <a v-else  class="btn btn-primary" href="#">It's Current Currency</a>
                                 </td>

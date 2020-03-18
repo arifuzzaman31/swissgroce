@@ -20,6 +20,8 @@ Route::get('category-list','Front\WebController@categoryList');
 Route::get('home-offers','Front\WebController@homeOffers');
 Route::get('hot-deal','Front\WebController@hotDeal');
 
+Route::get('search-product','Front\WebController@searchProduct');
+
 // admin panel 
 
 // Route::group(['prefix'=>'admin','middleware'=>'auth:admin'],function(){

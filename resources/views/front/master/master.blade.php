@@ -25,14 +25,7 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-sm-6">
-                    <div class="search">
-                        <form>
-                            <div class="input-box">
-                                <input name="key" class="single-input " placeholder="Search for product" value="" type="text">
-                                <button type="submit" class="src-btn"><i class="lni-search"></i></button>
-                            </div>
-                        </form>
-                    </div>
+                  <search-box></search-box>
                 </div>
                 <div class="col-lg-2 col-sm-2 text-center">
                     <div class="language">
@@ -56,7 +49,9 @@
 
     <!-- Page Content  -->
     <div id="content">
-        
+  <!-- search result apear  -->
+    <search-product :currency="{{ $current_currency }}"></search-product>
+   <!-- search result apear  -->
         @yield('content')
 
         <!--start email subscribe-->

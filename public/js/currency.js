@@ -9134,7 +9134,7 @@ var render = function() {
                           _c("td", [_vm._v(_vm._s(value.symbol))]),
                           _vm._v(" "),
                           _c("td", [
-                            value.currency_status === 0
+                            value.currency_status == 0
                               ? _c(
                                   "a",
                                   {

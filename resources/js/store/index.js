@@ -4,10 +4,13 @@ export default {
      cart_items : [],
      total_cart_item : 0,
      total_cart_amount : 0,
-     isLoading : false,
+     isLoading   : false,
+     search_loading : false,
+     products : [],
 
     },
     getters:{
+
         cart_items(state){
             return state.cart_items
         },
@@ -21,12 +24,21 @@ export default {
         cart_loading(state){
             return state.isLoading
         },
+        searchLoading(state){
+
+            return state.search_loading
+        },        
+
+        searchProducts(state){
+
+            return state.products
+        }
 
     },
     actions:{
         getCart(context){
             context.commit('loading_status',true)
-            axios.get(base_url+'/cart-items')
+            axios.get(base_url+'cart-items')
                 .then((response)=>{
                     context.commit('cartItems',response.data.cart_items)
                     context.commit('totalCartItem',response.data.cart_count)
@@ -34,6 +46,24 @@ export default {
                     context.commit('loading_status',false);
                 })
         },
+
+        searchProduct(context,{page,keyword}){
+         if (keyword != ''){
+         context.commit('setSearchLoading',true)
+         axios.get(base_url+'search-product?page='+page+'&keyword='+keyword)
+              .then(response => {
+                context.commit('setProduct',response.data)
+                context.commit('setSearchLoading',false)
+            })
+         }
+         else
+         {
+          let pr = []
+          context.commit('setProduct',pr)
+         }
+
+
+        }
     },
     mutations:{
         cartItems(state,data){
@@ -48,6 +78,18 @@ export default {
         loading_status(state,payload){
             return state.isLoading = payload
         },
+
+        setSearchLoading(state,payload)
+        {
+          
+          return state.search_loading = payload;
+
+        },
+
+        setProduct(state,payload)
+        {
+         return state.products = payload;
+        }
 
     }
 }

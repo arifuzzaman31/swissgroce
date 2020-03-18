@@ -14,6 +14,8 @@ Vue.component('home-category', require('./components/front/category/HomeCategory
 Vue.component('home-offers', require('./components/front/offer/HomeOffer.vue').default);
 Vue.component('hot-deal', require('./components/front/product/HotDeal.vue').default);
 Vue.component('cart', require('./components/front/cart/Cart.vue').default);
+Vue.component('search-box', require('./components/front/search/SearchBox.vue').default);
+Vue.component('search-product', require('./components/front/product/SearchProduct.vue').default);
 
 
 

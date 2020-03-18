@@ -63,6 +63,49 @@ class WebController extends Controller
         return ProductResource::collection($product);                  
     }
 
+    public function searchProduct(Request $request)
+    {
+
+                // return $request['category'];
+
+        $search_keyword = $request->keyword;
+        $product = Product::with([
+        'category:id,category_name,category_native_name',
+        'sub_category:id,sub_category_name,sub_category_native_name',
+        'brand:id,brand_name,brand_native_name',
+        'multiple_image:id,product_id,image_name'
+         ])
+         ->orderBy('updated_at','desc');
+
+         if ($request->category != '') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != '') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }         
+
+         if ($request->brand != '') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+
+         if ($search_keyword != '') 
+         {
+            // this three field  or combination doing a and comibination with all other combination in upper  
+            $product->where(function ($query) use ($search_keyword) {
+            $query->where('product_name','LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_native_name', 'LIKE','%'.$search_keyword.'%')
+                  ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
+            });
+         }
+         $product = $product->paginate(12);
+       
+       return ProductResource::collection($product);
+
+    }
+
     /**
      * Show the form for creating a new resource.
      *
