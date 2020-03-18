@@ -3,7 +3,7 @@
     <div class="col-lg-12" >
         <div class="ibox animated fadeInRightBig">
             <div class="ibox-title">
-                <h5>Product List</h5>
+                <h5>Sales List</h5>
                 <div class="ibox-tools">
                     <a class="collapse-link">
                         <i class="fa fa-chevron-up"></i>
@@ -24,7 +24,7 @@
             </div>
             <div class="ibox-content">
                 <div class="row">
-                    <div class="col-sm-3 m-b-xs">
+                    <div class="col-sm-2 m-b-xs">
                             <multiselect
                             v-model="category"
                             deselect-label
@@ -53,7 +53,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-2 m-b-xs">
                             <multiselect
                             v-model="brand"
                             deselect-label
@@ -68,16 +68,8 @@
                             @input="getProduct()"
                             ></multiselect>
                         </div>
-                    <div class="col-sm-3 m-b-xs">
-                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" :picker-options="pickerOptions"></v2-datepicker-range>
-                    </div>
-                    <div class="col-sm-3 m-b-xs">
-                        <div class="input-group">
-                            <input placeholder="Search By Keyword" type="text" class="form-control" 
-                            v-model="keyword"
-                            @keyup="getProduct()">
-                        </div>
-
+                    <div class="col-sm-2 m-b-xs">
+                      <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                     </div>
 
                     <div class="col-sm-1">
@@ -91,18 +83,18 @@
                     <thead>
                     <tr>
                         <th>Product </th>
-                        <th>Brand </th>
                         <th>Category</th>
                         <th>Sub Category</th>
+                        <th>Brand </th>
                         <th>Sale Qty</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr v-for="value in products.data" :key="value.id">
                         <td>{{ value.product.product_name }}</td>
-                        <td>{{ value.brand.brand_name }}</td>
                         <td>{{ value.category.category_name }}</td>
                         <td>{{ value.sub_category.sub_category_name }}</td>
+                        <td>{{ value.brand.brand_name }}</td>
                         <td>{{ value.sold_qty }}</td>
                     </tr>
                     </tbody>
@@ -124,9 +116,9 @@
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
             <div class="col-md-2">
-                <!-- <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm">PDF</a>
+                <a :href="url+'admin/product-sales-report-pdf?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
 
-                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a> -->
+                <a :href="url+'admin/product-sales-report-print?category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
             </div>
         </div>
      
@@ -150,7 +142,6 @@
         mixins : [Mixin],
 
         components : {
-
            'pagination' : Pagination,
            Multiselect,
        },
@@ -158,15 +149,8 @@
        data(){
 
            return {
-                range : {
-                    end : null,
-                    start : null
-                },
+              rangeDate: '',
                 pickerOptions: {
-                    range : {
-                    end : null,
-                    start : null
-                },
                     shortcuts: [{
                         text: 'Last Week',
                         onClick (picker) {
@@ -239,7 +223,7 @@
             '&category='+this.category.id + 
             '&sub_category='+this.sub_category.id+ 
             '&brand='+this.brand.id+
-            '&range='+this.range
+            '&range='+this.rangeDate
             )
          .then(response => {
             console.log(response.data)
@@ -313,6 +297,7 @@
 
         clearFilter(){
 
+           this.rangeDate      = '';
            this.category       = '';
            this.sub_category   = '';
            this.brand          = '';

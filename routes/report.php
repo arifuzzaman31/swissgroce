@@ -8,15 +8,17 @@ Route::get('last-month/customer/chart', 'Chart\ReportController@getCustomerData'
 
 Route::get('stock-report',['as' => 'stock.report','uses' => 'Chart\ReportController@stockReport']);
 Route::get('sales-report',['as' => 'sales.report','uses' => 'Chart\ReportController@salesReport']);
-Route::get('invoice-report',['as' => 'invoice.report','uses' => 'Chart\ReportController@func']);
+Route::get('invoice-report',['as' => 'invoice.report','uses' => 'Chart\ReportController@invoiceReport']);
 
 Route::get('product-report-pdf','Chart\ReportController@productListPdf');
 Route::get('product-report-print','Chart\ReportController@productListPrint');
 
 Route::get('product-sale-report','Chart\ReportController@productSaleList');
+Route::get('product-sales-report-pdf','Chart\ReportController@salesListPdf');
+Route::get('product-sales-report-print','Chart\ReportController@salesListPrint');
 
-Route::get('checking','Chart\ReportController@checkcart');
-
-
+Route::get('product-invoice-report','Chart\ReportController@productInvoiceList');
+Route::get('product-invoice-report-pdf','Chart\ReportController@invoiceListPdf');
+Route::get('product-invoice-report-print','Chart\ReportController@invoiceListPrint');
 
 });

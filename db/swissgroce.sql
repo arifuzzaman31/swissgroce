@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 12, 2020 at 06:23 AM
+-- Generation Time: Mar 18, 2020 at 11:57 AM
 -- Server version: 10.4.8-MariaDB
 -- PHP Version: 7.3.11
 
@@ -407,7 +407,11 @@ INSERT INTO `menus` (`id`, `parent_id`, `name`, `icon`, `menu_url`, `president`,
 (19, 6, 'Page Seting', NULL, 'pages.index', 5, 0, NULL, NULL),
 (20, 6, 'Seo Setting', NULL, 'seo.index', 6, 0, NULL, NULL),
 (21, 6, 'Messenger & Google Analytics', NULL, 'message.analytics', 7, 0, NULL, NULL),
-(22, 6, 'Mail Setting', NULL, 'email-setting.index', 8, 0, NULL, NULL);
+(22, 6, 'Mail Setting', NULL, 'email-setting.index', 8, 0, NULL, NULL),
+(25, 0, 'Report', 'fa-fire', NULL, 9, 0, NULL, NULL),
+(26, 25, 'Stock Report', NULL, 'stock.report', 1, 0, NULL, NULL),
+(29, 25, 'Sales Report', NULL, 'sales.report', 2, 0, NULL, NULL),
+(30, 25, 'Invoice Report', NULL, 'invoice.report', 3, 0, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -515,7 +519,8 @@ CREATE TABLE `orders` (
 --
 
 INSERT INTO `orders` (`id`, `customer_name`, `user_id`, `phone`, `email`, `address`, `shipping_amount`, `total_item`, `total_amount`, `total_buying_amount`, `cupon`, `cash_back`, `discount`, `payment_id`, `payer_id`, `payment_status`, `payment_method`, `order_date`, `delivery_date`, `delivered_by`, `confirmed_by`, `status`, `created_at`, `updated_at`) VALUES
-(1001, 'Shakhawat Hossain', 1, '01834394211', 'shakhawatfci@gmail.com', 'feni bangladesh', 20, 3, 300, 280, NULL, NULL, 0, NULL, NULL, 1, 1, '2020-02-28', '', 0, 0, 0, NULL, NULL);
+(1001, 'Shakhawat Hossain', 1, '01834394211', 'shakhawatfci@gmail.com', 'feni bangladesh', 20, 3, 300, 280, NULL, NULL, 0, NULL, NULL, 1, 1, '2020-02-28', '', 0, 0, 0, NULL, NULL),
+(1002, 'Nasum Ahmed', 1, '01846675546', 'ran@gmail.com', 'Feni', 30, 6, 450, 350, NULL, NULL, 0, NULL, NULL, 0, 1, '2020-03-1', '', 0, 0, 0, '2020-03-15 11:36:06', '2020-03-15 11:36:07');
 
 -- --------------------------------------------------------
 
@@ -546,7 +551,8 @@ CREATE TABLE `order_details` (
 --
 
 INSERT INTO `order_details` (`id`, `order_id`, `category_id`, `sub_category_id`, `brand_id`, `product_id`, `user_id`, `quantity`, `selling_price`, `buying_price`, `total_buying_price`, `total_selling_price`, `status`, `created_at`, `updated_at`) VALUES
-(1, 1001, 6, 10, 0, 3, 1, 3, 100, 93.33, 280, 300, 0, NULL, NULL);
+(1, 1001, 6, 10, 0, 3, 1, 3, 100, 93.33, 280, 300, 0, '2020-01-15 11:38:50', '2020-01-15 11:38:51'),
+(2, 1002, 5, 4, 5, 7, 1, 6, 400, 300, 340, 450, 0, '2020-03-15 11:33:08', '2020-03-15 11:33:09');
 
 -- --------------------------------------------------------
 
@@ -648,28 +654,32 @@ INSERT INTO `permissions` (`id`, `role_id`, `menu_id`, `created_at`, `updated_at
 (117, 4, 11, '2020-02-25 05:55:50', '2020-02-25 05:55:50'),
 (118, 4, 10, '2020-02-25 05:55:50', '2020-02-25 05:55:50'),
 (119, 4, 2, '2020-02-25 05:55:50', '2020-02-25 05:55:50'),
-(120, 1, 8, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(121, 1, 9, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(122, 1, 1, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(123, 1, 7, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(124, 1, 21, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(125, 1, 20, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(126, 1, 19, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(127, 1, 18, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(128, 1, 17, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(129, 1, 16, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(130, 1, 15, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(131, 1, 22, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(132, 1, 6, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(133, 1, 5, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(134, 1, 4, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(135, 1, 14, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(136, 1, 3, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(137, 1, 13, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(138, 1, 12, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(139, 1, 11, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(140, 1, 10, '2020-02-26 06:00:26', '2020-02-26 06:00:26'),
-(141, 1, 2, '2020-02-26 06:00:26', '2020-02-26 06:00:26');
+(166, 1, 9, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(167, 1, 8, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(168, 1, 1, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(169, 1, 26, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(170, 1, 29, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(171, 1, 30, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(172, 1, 25, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(173, 1, 7, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(174, 1, 15, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(175, 1, 22, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(176, 1, 21, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(177, 1, 20, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(178, 1, 19, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(179, 1, 18, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(180, 1, 17, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(181, 1, 16, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(182, 1, 6, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(183, 1, 5, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(184, 1, 4, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(185, 1, 14, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(186, 1, 3, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(187, 1, 10, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(188, 1, 11, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(189, 1, 12, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(190, 1, 13, '2020-03-12 02:51:34', '2020-03-12 02:51:34'),
+(191, 1, 2, '2020-03-12 02:51:34', '2020-03-12 02:51:34');
 
 -- --------------------------------------------------------
 
@@ -716,7 +726,7 @@ CREATE TABLE `products` (
 
 INSERT INTO `products` (`id`, `category_id`, `sub_category_id`, `brand_id`, `product_name`, `product_native_name`, `product_image`, `product_thumb`, `product_description`, `product_keyword`, `stock_quantity`, `current_quantity`, `quantity_unit`, `buying_price`, `selling_price`, `total_view`, `total_sold`, `price`, `discount_type`, `discount_status`, `discount`, `discount_amount`, `campaign_id`, `created_by`, `updated_by`, `home_view`, `hot_deal`, `status`, `created_at`, `updated_at`) VALUES
 (3, 6, 10, NULL, 'Kochur Chora', 'Kochur Chora', '5e27e57c1bddd.jpeg', NULL, '<p>kochur chora is very healthy vegitable </p><p><br></p><p>lorem ispum dolor suit imor </p>', 'kochu, kochur chora, chora, kochur mathi', 21, 21, 'undefined', 12, 24, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-01-22 00:02:36', '2020-02-02 00:09:27'),
-(4, 4, 7, 5, 'Dog Delicasi', 'Kuttar Mojadar Khana', '5e27e9db55cbd.jpeg', NULL, '<p>kuttar mojar mojar khana dana</p>', 'kuttar khana, dog food, kuttar mojadar, mojai moja', 20, 20, 'undefined', 300, 340, 0, 0, 0, 2, 1, 15, 51, 1, 1, 1, 1, 0, 1, '2020-01-22 00:21:16', '2020-02-03 23:45:38'),
+(4, 4, 7, 5, 'Dog Delicasi', 'Kuttar Mojadar Khana', '5e27e9db55cbd.jpeg', NULL, '<p>kuttar mojar mojar khana dana</p>', 'kuttar khana, dog food, kuttar mojadar, mojai moja', 20, 20, 'undefined', 300, 340, 0, 0, 0, 2, 1, 15, 51, 1, 1, 1, 1, 1, 1, '2020-01-22 00:21:16', '2020-03-16 07:02:46'),
 (5, 6, 10, NULL, 'Lady Finger', 'vendi', '5e27eb7db3e98.jpeg', NULL, '<p>Lady finger is very healthy food said by legend marzuk vai</p>', 'vendi, dedosh, ladi, finger', 12, 12, '1/2 kg', 12, 15, 0, 0, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 1, 1, '2020-01-22 00:28:13', '2020-03-10 03:26:25'),
 (6, 5, 11, 9, 'Fresh Drinking Water 2 litter', 'Fresh khawar pani', '5e27ed8551fa2.jpeg', NULL, '<p>Fresh Drinking water </p>', 'pani, water, jol, lorem', 30, 30, 'undefined', 25, 30, 0, 0, 0, 1, 1, 5, 5, 7, 1, 1, 1, 1, 1, '2020-01-22 00:36:53', '2020-03-10 03:26:05'),
 (7, 5, 4, 5, 'Beauty Achar 250 g bottle', 'Aamer achar', '5e27eee6741c6.webp', NULL, '<p>khub tass</p>', 'achar, amer achar, beauty', 10, 10, 'undefined', 60, 80, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-01-22 00:42:46', '2020-02-27 04:21:07'),
@@ -724,8 +734,8 @@ INSERT INTO `products` (`id`, `category_id`, `sub_category_id`, `brand_id`, `pro
 (9, 3, 8, 5, 'Hilsha Fish . 1kg size', 'Ilish Mas 1kg ojon', '5e2d898d6a19d.jpeg', NULL, '<p>Ilish is very Delicious fish famous in bangladesh .</p><p><br></p><p>we provide the fresh ilish from the river fodma </p>', 'mas, ilish, podmar ilish, hilsha of podma', 11, 11, 'undefined', 500, 600, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-01-26 06:43:57', '2020-02-10 23:37:03'),
 (10, 3, 7, 5, 'Sea Koi fish', 'Sagorer koi', '5e2d8ed2a087f.jpeg', NULL, '<p>this is most exciting lorem ispum odolro</p>', 'mas, sagorer mas, কই, মাছ', 20, 20, '1/2 kg', 100, 200, 0, 0, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-01-26 07:06:28', '2020-02-02 00:09:27'),
 (11, 5, 12, 5, 'Teer Soyabin oil 1kg pack', 'তীর সয়াবিন ১কেজি প্যাকেট', '5e2d90a4247ab.jpeg', NULL, NULL, 'tel, oil, pum oil, palm oil, soyabin', 20, 20, '1kg pack', 120, 125, 0, 0, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-01-26 07:14:12', '2020-02-02 00:09:27'),
-(12, 5, 13, 5, 'Snicker', 'Snicker', '5e2d91cacd2cd.jpeg', NULL, '<p>lorem ispum dolor tag</p>', 'chocklet, kitkat, candy, mimi', 200, 200, 'undefined', 30, 35, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-01-26 07:19:07', '2020-02-13 05:10:28'),
-(13, 5, 13, 5, 'Center Fresh Stick 20gm', 'Center Fruit', '5e2d92ea6d65f.jpeg', NULL, '<p>lorem ispum dolor suit imor simply dummy text</p>', 'fruit, center, swingum, cingam', 23, 23, 'undefined', 23, 25, 0, 0, 0, 2, 1, 30, 7.5, 1, 1, 1, 1, 0, 1, '2020-01-26 07:23:54', '2020-02-27 03:44:50'),
+(12, 5, 13, 5, 'Snicker', 'Snicker', '5e2d91cacd2cd.jpeg', NULL, '<p>lorem ispum dolor tag</p>', 'chocklet, kitkat, candy, mimi', 200, 200, 'undefined', 30, 35, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-01-26 07:19:07', '2020-03-16 07:02:53'),
+(13, 5, 13, 5, 'Center Fresh Stick 20gm', 'Center Fruit', '5e2d92ea6d65f.jpeg', NULL, '<p>lorem ispum dolor suit imor simply dummy text</p>', 'fruit, center, swingum, cingam', 23, 23, 'undefined', 23, 25, 0, 0, 0, 2, 1, 30, 7.5, 1, 1, 1, 1, 1, 1, '2020-01-26 07:23:54', '2020-03-16 07:02:57'),
 (14, 5, 4, 5, 'Bela Biscuit', 'Bela Buiscuit', '5e38ff451e96d.jpeg', NULL, '<p>lorem ispum dolor</p>', 'bela, khaja biscuite, dolor', 12, 12, 'undefined', 200, 220, 0, 0, 0, 2, 1, 2, 4.4, 7, 1, 1, 1, 0, 1, '2020-02-03 23:21:09', '2020-03-10 03:26:05'),
 (15, 5, 14, NULL, 'Egg Layer', 'Lal Dim', '5e67429647edd.png', NULL, '<p>lorem ispum dolor suit</p>', 'dim, anda, egg', 12, 12, '6pc / packet', 45, 48, 0, 0, 0, 1, 1, 0, 0, 6, 1, NULL, 1, 0, 1, '2020-03-10 01:32:38', '2020-03-10 03:26:25');
 
@@ -1336,7 +1346,7 @@ ALTER TABLE `google_analytics`
 -- AUTO_INCREMENT for table `menus`
 --
 ALTER TABLE `menus`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `messengers`
@@ -1354,7 +1364,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `order_details`
 --
 ALTER TABLE `order_details`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `pages`
@@ -1372,7 +1382,7 @@ ALTER TABLE `payment_settings`
 -- AUTO_INCREMENT for table `permissions`
 --
 ALTER TABLE `permissions`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=142;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=192;
 
 --
 -- AUTO_INCREMENT for table `products`

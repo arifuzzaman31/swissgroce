@@ -106,3 +106,10 @@ function makeNested($source) {
 
       return $new_menu;
 }
+
+function date_convert($data)
+{
+   $strDate = substr($data,4,11);
+    $finaldt = date('Y-m-d H:i:s', strtotime($strDate));
+    return $finaldt;
+}
