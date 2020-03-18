@@ -23,7 +23,6 @@
                         <h3 class="font-bold no-margins">
                             Category
                         </h3>
-                        
                     </div>
                 </div>
             </a>
@@ -36,8 +35,7 @@
                         <h1 class="m-xs">{{ counter.subcategory }}</h1>
                         <h3 class="font-bold no-margins">
                             Sub-Category
-                        </h3>
-                        
+                        </h3> 
                     </div>
                 </div>
             </a>
