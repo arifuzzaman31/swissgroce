@@ -73,6 +73,8 @@ class CartController extends Controller
         {
             return response()->json(['status'=>'error','message' => 'Product out of Stock']);
 
+            return 'error';
+
         }
          $cart =  Cart::content()->where('id',$id)->first();
          // checking if cart have the product alredy 
@@ -91,6 +93,7 @@ class CartController extends Controller
          // Cart::destroy();
          
          return response()->json(['status' => 'success','message' => 'Product Added To Cart']);
+   
      }
      catch(\Exception $e)
      {

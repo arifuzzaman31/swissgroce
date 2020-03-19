@@ -22,19 +22,7 @@ Route::get('hot-deal','Front\WebController@hotDeal');
 
 Route::get('search-product','Front\WebController@searchProduct');
 
-// admin panel 
-
-// Route::group(['prefix'=>'admin','middleware'=>'auth:admin'],function(){
-  
- 
-
-
-
-
-
-// });
-
-
+Route::get('product/category/{id}/{slug}','Front\WebController@categoryProduct')->name('category.product');
 
 
 Auth::routes();

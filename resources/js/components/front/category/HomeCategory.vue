@@ -13,7 +13,7 @@
                
                     <!-- end service 1-->
                     <div class="col-lg-4 col-sm-6" v-for="(value,index) in categories" :key="index">
-                    	<a href="#">
+                    	<a :href="url+'product/category/'+value.id+'/'+value.category_slug">
                         <div class="box">
                             <div class="content">
                                 

@@ -11,6 +11,7 @@ const store = new Vuex.Store(
 
 // end vuex 
 Vue.component('home-category', require('./components/front/category/HomeCategory.vue').default);
+Vue.component('category-subcategory', require('./components/front/category/CategorySubCategory.vue').default);
 Vue.component('home-offers', require('./components/front/offer/HomeOffer.vue').default);
 Vue.component('hot-deal', require('./components/front/product/HotDeal.vue').default);
 Vue.component('cart', require('./components/front/cart/Cart.vue').default);

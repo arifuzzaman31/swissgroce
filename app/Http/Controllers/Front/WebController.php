@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\AllStatic;
 use App\Model\Category;
+use App\Model\SubCategory;
 use App\Model\Product;
 use App\Model\Campaign;
 use App\Http\Resources\Product\CategoryResource;
+use App\Http\Resources\Product\SubCategoryResource;
 use App\Http\Resources\Product\ProductResource;
 use App\Http\Resources\Offer\CampaignResource;
 // use Cart;
@@ -69,13 +71,7 @@ class WebController extends Controller
                 // return $request['category'];
 
         $search_keyword = $request->keyword;
-        $product = Product::with([
-        'category:id,category_name,category_native_name',
-        'sub_category:id,sub_category_name,sub_category_native_name',
-        'brand:id,brand_name,brand_native_name',
-        'multiple_image:id,product_id,image_name'
-         ])
-         ->orderBy('updated_at','desc');
+        $product = Product::orderBy('updated_at','desc');
 
          if ($request->category != '') 
          {
@@ -106,69 +102,11 @@ class WebController extends Controller
 
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function categoryProduct($id,$slug)
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
+       
+        $category = new CategoryResource(Category::with('sub_category')->find($id));
         
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
+        return view('front.cateogry.category',['category' => $category]);
     }
 }
