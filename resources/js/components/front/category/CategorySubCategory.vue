@@ -58,7 +58,7 @@
 
       mounted()
       {
-      	console.log(this.category.sub_category);
+      	// console.log(this.category.sub_category);
       }
 
 

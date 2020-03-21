@@ -197,15 +197,10 @@
 	export default {
 
 		mixins : [Mixin],
-
-
 		components : {
-
 			VueEditor,
 			Multiselect
-
 		},
-
 		data(){
 
 			return {

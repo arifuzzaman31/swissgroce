@@ -21,7 +21,7 @@
                 </div>
                 <div class="col col-lg-2 col-sm-2 ">
                     <div class="logo">
-                        <a href="index.php"><img src="assets/image/logo.png" alt="logo" class="img-fluid"></a>
+                        <a href="{{ url('/') }}"><img src="{{ url('images/logo/'.$shop_info->logo_header) }}" alt="logo" class="img-fluid"></a>
                     </div>
                 </div>
                 <div class="col-lg-6 col-sm-6">

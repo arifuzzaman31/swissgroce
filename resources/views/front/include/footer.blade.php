@@ -5,7 +5,7 @@
                 <div class="mb20 clearfix">
                     <div class="col-lg-3 col-sm-6">
                         <div class="logo">
-                            <a href="index.php"><img src="assets/image/ecolor-logo.png" alt="logo" class="img-fluid"></a>
+                            <a href="index.php"><img src="{{ asset('images/logo/'.$shop_info->logo_footer) }}" alt="logo" class="img-fluid"></a>
                         </div>
                     </div>
                     <div class="col-lg-3 col-sm-6">

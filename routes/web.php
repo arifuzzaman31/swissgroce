@@ -24,6 +24,8 @@ Route::get('search-product','Front\WebController@searchProduct');
 
 Route::get('product/category/{id}/{slug}','Front\WebController@categoryProduct')->name('category.product');
 
+Route::get('category-product-list/{id}','Front\WebController@CategoryProductList');
+
 
 Auth::routes();
 

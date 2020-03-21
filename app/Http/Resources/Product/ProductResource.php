@@ -30,6 +30,7 @@ class ProductResource extends JsonResource
             'brand_id'            => $this->sub_category_id,
             'stock_quantity'      => $this->stock_quantity,
             'current_quantity'    => $this->stock_quantity,
+            'quantity_unit'       => $this->quantity_unit,
             'feature_image'       => url('images/product/feature/').'/'.$this->product_image,
             'buying_price'        => $this->buying_price,
             'selling_price'       => $this->selling_price,

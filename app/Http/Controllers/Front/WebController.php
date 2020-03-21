@@ -71,7 +71,7 @@ class WebController extends Controller
                 // return $request['category'];
 
         $search_keyword = $request->keyword;
-        $product = Product::orderBy('updated_at','desc');
+        $product = Product::where('status','=',AllStatic::$active)->orderBy('updated_at','desc');
 
          if ($request->category != '') 
          {
@@ -105,8 +105,22 @@ class WebController extends Controller
     public function categoryProduct($id,$slug)
     {
        
-        $category = new CategoryResource(Category::with('sub_category')->find($id));
+        $category = new CategoryResource(Category::with(['sub_category' => function($query){
+             $query->where('status','=',AllStatic::$active);
+            } ])
+            ->find($id));
         
         return view('front.cateogry.category',['category' => $category]);
+    }
+
+    public function CategoryProductList(Request $request,$id)
+    {
+
+        $product = Product::where('status','=',AllStatic::$active)
+                          ->where('category_id','=',$id)
+                          ->paginate(8);
+
+        return ProductResource::collection($product);
+
     }
 }
