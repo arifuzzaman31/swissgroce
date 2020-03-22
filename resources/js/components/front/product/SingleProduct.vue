@@ -1,9 +1,9 @@
 <template>
                     <div class="offer">
-                           <a href=""> <img v-lazy="product.feature_image" alt="product-image" class="img-fluid">
+                           <a :href="url+'product/'+product.id+'/'+product.product_slug"> <img v-lazy="product.feature_image" alt="product-image" class="img-fluid">
                            </a>
                             <div class="content">
-                                <a href="#" class="name">{{ product.product_name }}</a>
+                                <a :href="url+'product/'+product.id+'/'+product.product_slug" class="name">{{ product.product_name }}</a>
                                 <span class="regular-price" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount }}</span>                                
                                 <span class="regular-price" v-else>{{ currency.symbol }}{{ product.selling_price }}</span>
 

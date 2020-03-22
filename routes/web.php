@@ -26,6 +26,10 @@ Route::get('product/category/{id}/{slug}','Front\WebController@categoryProduct')
 
 Route::get('category-product-list/{id}','Front\WebController@CategoryProductList');
 
+// product details 
+
+Route::get('product/{id}/{slug}','Front\WebController@productDetails');
+
 
 Auth::routes();
 

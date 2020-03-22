@@ -15,17 +15,11 @@
                     </div>
 
   <infinite-loading spinner="bubbles" @infinite="infiniteHandler">
-      <div class="text-red text-center" slot="no-more">No more product</div>
-      <div class="text-red text-center" slot="no-results">No more products</div>
+      <div class="text-red text-center" slot="no-more"></div>
+
   </infinite-loading>
 
             </div>
-<!-- 
-            <div class="row" v-else>
-                <div class="col-md-12 text-center">
-                    <img :src="url+'images/loading.gif'">
-                </div>            	
-            </div> -->
         </div>
 </template>
 

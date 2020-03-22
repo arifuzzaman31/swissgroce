@@ -2173,12 +2173,6 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 //
 //
 //
-//
-//
-//
-//
-//
-//
 
 
 
@@ -9181,25 +9175,11 @@ var render = function() {
             on: { infinite: _vm.infiniteHandler }
           },
           [
-            _c(
-              "div",
-              {
-                staticClass: "text-red text-center",
-                attrs: { slot: "no-more" },
-                slot: "no-more"
-              },
-              [_vm._v("No more product")]
-            ),
-            _vm._v(" "),
-            _c(
-              "div",
-              {
-                staticClass: "text-red text-center",
-                attrs: { slot: "no-results" },
-                slot: "no-results"
-              },
-              [_vm._v("No more products")]
-            )
+            _c("div", {
+              staticClass: "text-red text-center",
+              attrs: { slot: "no-more" },
+              slot: "no-more"
+            })
           ]
         )
       ],
@@ -9595,25 +9575,50 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "offer" }, [
-    _c("a", { attrs: { href: "" } }, [
-      _c("img", {
-        directives: [
-          {
-            name: "lazy",
-            rawName: "v-lazy",
-            value: _vm.product.feature_image,
-            expression: "product.feature_image"
-          }
-        ],
-        staticClass: "img-fluid",
-        attrs: { alt: "product-image" }
-      })
-    ]),
+    _c(
+      "a",
+      {
+        attrs: {
+          href:
+            _vm.url +
+            "product/" +
+            _vm.product.id +
+            "/" +
+            _vm.product.product_slug
+        }
+      },
+      [
+        _c("img", {
+          directives: [
+            {
+              name: "lazy",
+              rawName: "v-lazy",
+              value: _vm.product.feature_image,
+              expression: "product.feature_image"
+            }
+          ],
+          staticClass: "img-fluid",
+          attrs: { alt: "product-image" }
+        })
+      ]
+    ),
     _vm._v(" "),
     _c("div", { staticClass: "content" }, [
-      _c("a", { staticClass: "name", attrs: { href: "#" } }, [
-        _vm._v(_vm._s(_vm.product.product_name))
-      ]),
+      _c(
+        "a",
+        {
+          staticClass: "name",
+          attrs: {
+            href:
+              _vm.url +
+              "product/" +
+              _vm.product.id +
+              "/" +
+              _vm.product.product_slug
+          }
+        },
+        [_vm._v(_vm._s(_vm.product.product_name))]
+      ),
       _vm._v(" "),
       _vm.product.discount_status == 1
         ? _c("span", { staticClass: "regular-price" }, [

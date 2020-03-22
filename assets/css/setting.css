@@ -1783,52 +1783,6 @@ table tr td {
     border: none !important;
 }
 
-/*tab*/
-.nav-pills {
-    padding-left: 0;
-    margin-bottom: 0;
-    list-style: none;
-    /*    border-bottom: 1px solid #ddd;*/
-}
-
-.nav-pills li {
-    margin-right: 3px;
-}
-
-.nav-pills li a {
-    border-radius: 4px;
-    text-transform: uppercase;
-    font-weight: 500;
-    letter-spacing: 1px;
-    font-size: 15px;
-}
-
-.nav-pills .nav-link.active,
-.nav-pills .show > .nav-link {
-    color: #a31c3d;
-    background-color: inherit;
-}
-
-.nav-pills li:hover {
-    -webkit-transition: 0.3s ease-out;
-    transition: 0.3s ease-out;
-}
-
-.nav-pills li a:hover {
-    background-color: inherit !important;
-}
-
-.nav-pills li.active a,
-.nav-pills li.active a:hover,
-.nav-pills li.active a:focus,
-.nav-pills li.active a:active {
-    color: #000 !important;
-    border-bottom: 1px solid #ff8b34;
-    border-bottom-width: 1px;
-    border-radius: initial;
-    border-width: 2px;
-    background: inherit;
-}
 
 .bghiddden {
     overflow: hidden;
@@ -2238,7 +2192,7 @@ input[type="checkbox"]:checked + label::after {
     font-family: IcoFont !important;
     color: #fff;
     cursor: pointer;
-    background-color: #E91E63;
+    background-color: #252525;
     text-align: center;
     border-radius: 4px;
 

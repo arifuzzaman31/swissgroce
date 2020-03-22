@@ -26,12 +26,6 @@ class WebController extends Controller
      */
     public function index()
     {
-        // \Session::forget('shopping_cart');
-         // Cart::add(rand(1,1000),'demo_product',rand(1,15),2,'1kg',rand(20,30),uniqid().'.jpeg');
-
-         // $cart =   Cart::content();
-             
-         //     dd($cart);
          return view('front.index');
     }
 
@@ -121,6 +115,16 @@ class WebController extends Controller
                           ->paginate(8);
 
         return ProductResource::collection($product);
+
+    }
+
+    public function productDetails($id,$slug)
+    {
+      
+       $product = Product::with(['category:id,category_name','sub_category:id,sub_category_name'])->find($id);
+
+       return view('front.product.single_product',['product' => new ProductResource($product)]);
+
 
     }
 }
