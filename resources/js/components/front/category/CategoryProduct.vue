@@ -17,6 +17,8 @@
   <infinite-loading spinner="bubbles" @infinite="infiniteHandler">
       <div class="text-red text-center" slot="no-more"></div>
 
+      <div class="text-red text-center" slot="no-result"></div>
+
   </infinite-loading>
 
             </div>

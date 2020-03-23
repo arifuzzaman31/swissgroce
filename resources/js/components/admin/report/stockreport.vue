@@ -53,7 +53,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-2 m-b-xs">
                             <multiselect
                             v-model="brand"
                             deselect-label

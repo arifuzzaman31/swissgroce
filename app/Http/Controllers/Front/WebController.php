@@ -26,7 +26,7 @@ class WebController extends Controller
      */
     public function index()
     {
-        return view('front.index');
+         return view('front.index');
     }
 
     public function categoryList()
@@ -93,6 +93,8 @@ class WebController extends Controller
        return ProductResource::collection($product);
 
     }
+   
+   // front category sub category maintaning 
 
     public function subscribe(Request $request)
     {
@@ -109,19 +111,17 @@ class WebController extends Controller
     }
 
     public function categoryProduct($id,$slug)
-
     {
-       
         $category = new CategoryResource(Category::with(['sub_category' => function($query){
              $query->where('status','=',AllStatic::$active);
             } ])
             ->find($id));
         
         return view('front.cateogry.category',['category' => $category]);
+
     }
-
-
-    public function CategoryProductList(Request $request,$id)
+    
+    public function CategoryProductList($id)
     {
 
         $product = Product::where('status','=',AllStatic::$active)
@@ -132,13 +132,33 @@ class WebController extends Controller
 
     }
 
+    public function subCategory($id,$slug)
+    {
+
+        $sub_category = SubCategory::with('category:id,category_name')
+                                   ->find($id);
+
+        return view('front.sub-category.sub_category',
+         ['sub_category' => new SubCategoryResource($sub_category)]
+        );                          
+
+    }
+
+    public function subCategoryProductList($id)
+    {
+
+        $product = Product::where('status','=',AllStatic::$active)
+                          ->where('sub_category_id','=',$id)
+                          ->paginate(8);
+
+        return ProductResource::collection($product);
+
+    }
+
     public function productDetails($id,$slug)
     {
-      
        $product = Product::with(['category:id,category_name','sub_category:id,sub_category_name'])->find($id);
 
        return view('front.product.single_product',['product' => new ProductResource($product)]);
-
-
     }
 }

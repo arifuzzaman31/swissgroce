@@ -1,5 +1,4 @@
 <template>
-
 <div class="offer">
        <a :href="url+'product/'+product.id+'/'+product.product_slug"> <img v-lazy="product.feature_image" alt="product-image" class="img-fluid">
        </a>

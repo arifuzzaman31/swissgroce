@@ -61,6 +61,8 @@ $(document).ready(function($){
     $('#sidebarCollapse').on('click', function () {
         $('nav').toggleClass('active');
     });
+
+    
     $('.sidebar li').on('click', function (e) {
         e.preventDefault();
         $(this).toggleClass('selected');
@@ -124,6 +126,45 @@ $(document).ready(function($){
     });
 
     $('#back-top').tooltip('hide');
+
+
+        jQuery(document).ready(function () {
+        $('.popup-image').magnificPopup({
+            type: 'image',
+            delegate: 'a',
+            gallery: {
+                enabled: true,
+
+                gallery: {
+                    enabled: true,
+                    navigateByImgClick: true,
+                    preload: [0, 1] // Will preload 0 - before current, and 1 after the current image
+                }
+            }
+        });
+
+    });
+
+    var galleryTop = new Swiper('.gallery-top', {
+        spaceBetween: 10,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        loop: true,
+        loopedSlides: 4
+    });
+    var galleryThumbs = new Swiper('.gallery-thumbs', {
+        spaceBetween: 10,
+        centeredSlides: true,
+        slidesPerView: 'auto',
+        touchRatio: 0.2,
+        slideToClickedSlide: true,
+        loop: true,
+        loopedSlides: 4
+    });
+    galleryTop.controller.control = galleryThumbs;
+    galleryThumbs.controller.control = galleryTop;
 
 
 });

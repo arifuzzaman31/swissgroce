@@ -156,6 +156,7 @@
 @endsection
 
 @push('script')
+
 <!--swiper js-->
 <script src="{{ asset('assets/js/swiper.js') }}"></script>
 <!--magnific js-->

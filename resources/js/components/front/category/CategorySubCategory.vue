@@ -13,7 +13,8 @@
                
                     <!-- end service 1-->
                     <div class="col-lg-4 col-sm-6" v-for="(value,index) in category.sub_category" :key="index">
-                    	<a :href="url+'product/sub_category/'+value.id+'/'+value.sub_category_slug">
+
+                    	<a :href="url+'product/sub-category/'+value.id+'/'+value.sub_category_slug">
                         <div class="box">
                             <div class="content">
                                 

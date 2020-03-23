@@ -18,9 +18,13 @@ Vue.component('hot-deal', require('./components/front/product/HotDeal.vue').defa
 Vue.component('cart', require('./components/front/cart/Cart.vue').default);
 Vue.component('search-box', require('./components/front/search/SearchBox.vue').default);
 Vue.component('search-product', require('./components/front/product/SearchProduct.vue').default);
+
 Vue.component('user-subscribe', require('./components/front/subscribe/Subscribe.vue').default);
 Vue.component('all-offers', require('./components/front/offer/AllOffer.vue').default);
 Vue.component('offers-product', require('./components/front/offer/OfferProduct.vue').default);
+
+Vue.component('sub-category-product', require('./components/front/product/SubCategoryProduct.vue').default);
+
 
 
 import VueLazyload from 'vue-lazyload';
