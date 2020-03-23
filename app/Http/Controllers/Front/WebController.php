@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\AllStatic;
 use App\Model\Category;
+use App\Model\SubCategory;
 use App\Model\Product;
 use App\Model\Campaign;
 use App\Http\Resources\Product\CategoryResource;
+use App\Http\Resources\Product\SubCategoryResource;
 use App\Http\Resources\Product\ProductResource;
 use App\Http\Resources\Offer\CampaignResource;
-// use Cart;
+use App\Model\Subscribe;
 use App\Cart\Cart;
 
 
@@ -24,13 +26,7 @@ class WebController extends Controller
      */
     public function index()
     {
-        // \Session::forget('shopping_cart');
-         // Cart::add(rand(1,1000),'demo_product',rand(1,15),2,'1kg',rand(20,30),uniqid().'.jpeg');
-
-         // $cart =   Cart::content();
-             
-         //     dd($cart);
-         return view('front.index');
+        return view('front.index');
     }
 
     public function categoryList()
@@ -66,16 +62,8 @@ class WebController extends Controller
     public function searchProduct(Request $request)
     {
 
-                // return $request['category'];
-
         $search_keyword = $request->keyword;
-        $product = Product::with([
-        'category:id,category_name,category_native_name',
-        'sub_category:id,sub_category_name,sub_category_native_name',
-        'brand:id,brand_name,brand_native_name',
-        'multiple_image:id,product_id,image_name'
-         ])
-         ->orderBy('updated_at','desc');
+        $product = Product::where('status','=',AllStatic::$active)->orderBy('updated_at','desc');
 
          if ($request->category != '') 
          {
@@ -106,69 +94,51 @@ class WebController extends Controller
 
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function subscribe(Request $request)
     {
-        //
+        $request->validate([
+            'email' => 'required|email|unique:subscribers'
+        ]);
+        try {  
+            Subscribe::create($request->all());
+            return response()->json(['status' => 'success', 'message' => 'You Subscribed Successfully, Thank You!']);
+        } catch (Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMassage()]);
+        }
+
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
+    public function categoryProduct($id,$slug)
+
     {
+       
+        $category = new CategoryResource(Category::with(['sub_category' => function($query){
+             $query->where('status','=',AllStatic::$active);
+            } ])
+            ->find($id));
         
+        return view('front.cateogry.category',['category' => $category]);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+
+    public function CategoryProductList(Request $request,$id)
     {
-        //
+
+        $product = Product::where('status','=',AllStatic::$active)
+                          ->where('category_id','=',$id)
+                          ->paginate(8);
+
+        return ProductResource::collection($product);
+
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
+    public function productDetails($id,$slug)
     {
-        //
-    }
+      
+       $product = Product::with(['category:id,category_name','sub_category:id,sub_category_name'])->find($id);
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+       return view('front.product.single_product',['product' => new ProductResource($product)]);
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
+
     }
 }

@@ -19,14 +19,19 @@
             <form @submit.prevent="send()">
             <div class="mail-box">
             <div class="mail-body">
-                    <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
-                        <div class="col-sm-10">
-                        	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
-                        </div>
+                <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
+                    <div class="col-sm-10">
+                    	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
                     </div>
-                    <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
-                        <div class="col-sm-10"><input type="text" class="form-control" v-model="users.subject"></div>
+                </div>
+                <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
+                    <div class="col-sm-10">
+                    	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
                     </div>
+                </div>
+                <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
+                    <div class="col-sm-10"><input type="text" class="form-control" v-model="users.subject"></div>
+                </div>
                 
             </div>
             <div class="col-sm-12">

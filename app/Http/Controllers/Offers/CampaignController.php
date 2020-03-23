@@ -394,4 +394,10 @@ class CampaignController extends Controller
     {
         return view('front.offers');
     }
+
+    public function getOfferProduct($id)
+    {
+        $product = Product::where('campaign_id',$id)->get();
+        return ProductResource::collection($product);
+    }
 }

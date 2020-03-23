@@ -10,7 +10,7 @@
 </template>
 
 <script>
-    import {EventBus} from  '../../../vue-assets';
+  import {EventBus} from  '../../../vue-assets';
 	import Mixin from  '../../../mixin';
   export default
   {

@@ -64,37 +64,6 @@
            });
          },
 
-        addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image)
-        {
-          
-          axios.post(base_url+'add-to-cart',{
-            'id'            : id,
-            'product_name'  : product_name,
-            'qty_unit'      : qty_unit,
-            'qty'           : qty,
-            'current_qty'   : current_qty,
-            'price'         : price,
-            'product_image' : product_image
-          })
-          .then(response => {
-           
-           if (response.data.status === 'success'){
-            this.successMessage(response.data);
-            // dispatch a store commit 
-            this.$store.dispatch("getCart");
-           }
-           else
-           {
-
-            this.successMessage(response.data);
-
-           }
-
-          })
-
-
-        }
-
         }
 	}	
 </script>

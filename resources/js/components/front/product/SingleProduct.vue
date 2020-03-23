@@ -1,23 +1,24 @@
 <template>
-                    <div class="offer">
-                           <a href=""> <img v-lazy="product.feature_image" alt="product-image" class="img-fluid">
-                           </a>
-                            <div class="content">
-                                <a href="#" class="name">{{ product.product_name }}</a>
-                                <span class="regular-price" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount }}</span>                                
-                                <span class="regular-price" v-else>{{ currency.symbol }}{{ product.selling_price }}</span>
 
-                                <span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price }}</span>
+<div class="offer">
+       <a :href="url+'product/'+product.id+'/'+product.product_slug"> <img v-lazy="product.feature_image" alt="product-image" class="img-fluid">
+       </a>
+        <div class="content">
+            <a :href="url+'product/'+product.id+'/'+product.product_slug" class="name">{{ product.product_name }}</a>
+            <span class="regular-price" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount }}</span>                                
+            <span class="regular-price" v-else>{{ currency.symbol }}{{ product.selling_price }}</span>
 
-                                <a @click.prevent="addToCart(product.id,
-                                product.product_name,
-                                product.quantity_unit,
-                                1,
-                                product.current_quantity,
-                                product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
-                                product.feature_image)" href="#" class="button button-sm add_to_cart_button "> Add to card <i class="lni-shopping-basket"></i></a>
-                            </div>
-                        </div>  
+          <span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price }}</span>
+
+          <a @click.prevent="addToCart(product.id,
+          product.product_name,
+          product.quantity_unit,
+          1,
+          product.current_quantity,
+          product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
+          product.feature_image)" href="#" class="button button-sm add_to_cart_button "> Add to card <i class="lni-shopping-basket"></i></a>
+      </div>
+  </div>  
 </template>
 
 <script>

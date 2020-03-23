@@ -1,11 +1,5 @@
 <?php
 
-
-// main page 
-// Route::get('/', function () {
-//     return view('front.index');
-// });
-
 Route::get('/','Front\WebController@index');
 Route::get('category-list','Front\WebController@categoryList');
 Route::get('home-offers','Front\WebController@homeOffers');
@@ -15,19 +9,17 @@ Route::get('offer/{id}/{name}','Offers\CampaignController@getOffer');
 
 Route::get('search-product','Front\WebController@searchProduct');
 
-// admin panel 
+Route::post('user/subscribe','Front\WebController@subscribe');
 
-// Route::group(['prefix'=>'admin','middleware'=>'auth:admin'],function(){
-  
- 
+Route::get('offered-product/{id}','Offers\CampaignController@getOfferProduct');
 
+Route::get('product/category/{id}/{slug}','Front\WebController@categoryProduct')->name('category.product');
 
+Route::get('category-product-list/{id}','Front\WebController@CategoryProductList');
 
+// product details 
 
-
-// });
-
-
+Route::get('product/{id}/{slug}','Front\WebController@productDetails');
 
 
 Auth::routes();

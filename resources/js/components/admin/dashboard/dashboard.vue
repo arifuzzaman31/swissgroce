@@ -2,6 +2,7 @@
 <div class="wrapper wrapper-content">
     <div class="row" v-if="!isLoading">
         <div class="col-lg-3 tooltip-demo">
+
             <a :href="url+'admin/brand'" data-toggle="tooltip" data-placement="right" title="Show Brand">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
@@ -15,7 +16,9 @@
             </a>
         </div>
         <div class="col-lg-3 tooltip-demo">
+
             <a :href="url+'admin/category'" data-toggle="tooltip" data-placement="top" title="Manage Category">
+
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-gift fa-4x"></i>
@@ -28,7 +31,9 @@
             </a>
         </div>
         <div class="col-lg-3 tooltip-demo">
+
             <a :href="url+'admin/sub-category'" data-toggle="tooltip" data-placement="bottom" title="Manage Sub Category">
+
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-sitemap fa-4x"></i>
@@ -90,7 +95,6 @@
                         <h3 class="font-bold no-margins">
                             Campaign
                         </h3>
-                        
                     </div>
                 </div>
             </a>
@@ -123,8 +127,9 @@ export default {
 	},
 	mounted(){
 		this.ListCounter();
-	},
 
+	},
+    
 	methods : {
 		ListCounter : function() {
 			this.isLoading = true;
@@ -137,4 +142,6 @@ export default {
 		},
 	},
 }
+
+
 </script>

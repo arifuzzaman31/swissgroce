@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Product;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Product\SubCategoryResource;
 
 class CategoryResource extends JsonResource
 {
@@ -18,12 +19,15 @@ class CategoryResource extends JsonResource
 
         return [
             
-         'id' => $this->id,
-         'category_name' => $this->category_name,
-         'category_native_name' => $this->category_native_name,
-         'status' => $this->status,
-         'image' => url('images/category/icon/').'/'.$this->icon,
-         'status_text' => $this->status == 1 ? 'Active' : 'Inactive',
+         'id'                    => $this->id,
+         'category_name'         => $this->category_name,
+         'category_slug'         => str_replace(' ', '-', $this->category_name),
+
+         'category_native_name'  => $this->category_native_name,
+         'status'                => $this->status,
+         'image'                 => url('images/category/icon/').'/'.$this->icon,
+        'sub_category'           =>  SubCategoryResource::collection($this->whenLoaded('sub_category')),
+         'status_text'           => $this->status == 1 ? 'Active' : 'Inactive',
 
         ];
     }

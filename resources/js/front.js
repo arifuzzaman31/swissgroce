@@ -11,11 +11,14 @@ const store = new Vuex.Store(
 
 // end vuex 
 Vue.component('home-category', require('./components/front/category/HomeCategory.vue').default);
+Vue.component('category-subcategory', require('./components/front/category/CategorySubCategory.vue').default);
+Vue.component('category-product', require('./components/front/category/CategoryProduct.vue').default);
 Vue.component('home-offers', require('./components/front/offer/HomeOffer.vue').default);
 Vue.component('hot-deal', require('./components/front/product/HotDeal.vue').default);
 Vue.component('cart', require('./components/front/cart/Cart.vue').default);
 Vue.component('search-box', require('./components/front/search/SearchBox.vue').default);
 Vue.component('search-product', require('./components/front/product/SearchProduct.vue').default);
+Vue.component('user-subscribe', require('./components/front/subscribe/Subscribe.vue').default);
 Vue.component('all-offers', require('./components/front/offer/AllOffer.vue').default);
 Vue.component('offers-product', require('./components/front/offer/OfferProduct.vue').default);
 

@@ -21,6 +21,9 @@
     <img :src="url+'images/loading.gif'">
   </div>            	
 </div>
+
+<!-- <pagination v-if="searchProducts.meta" :pageData="searchProducts.meta"></pagination> -->
+
 </div>
 </template>
 
@@ -28,12 +31,14 @@
 	import {EventBus} from  '../../../vue-assets';
 	import Mixin from  '../../../mixin';
   import SingleProduct from './SingleProduct';
+  import Pagination from  '../../admin/pagination/Pagination';
 
   export default {
     props : ['currency'],
     mixins : [Mixin],
     components : {
      'single-product' : SingleProduct,
+     'pagination'     : Pagination,
     },
     data(){
 
