@@ -61,6 +61,8 @@ $(document).ready(function($){
     $('#sidebarCollapse').on('click', function () {
         $('nav').toggleClass('active');
     });
+
+    
     $('.sidebar li').on('click', function (e) {
         e.preventDefault();
         $(this).toggleClass('selected');

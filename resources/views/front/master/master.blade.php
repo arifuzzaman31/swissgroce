@@ -7,7 +7,7 @@
   @stack('style')
 </head>
 
-<body id="app_body">
+<body id="app_body" onload="loaded()">
   <div id="front-wrapper">
     <header class="header" style="background: #E3106E;">
         <div class="container-fluid">
@@ -98,12 +98,22 @@
 <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
 <!--popper js-->
 <script src="{{ asset('assets/js/popper.js') }}"></script>
-
+<!--swiper js-->
+<script src="{{ asset('assets/js/swiper.js') }}"></script>
+<!--magnific js-->
+<script src="{{ asset('assets/js/magnific.js') }}"></script>
 <!--main js-->
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
 
 @stack('script')
+
+
+<script type="text/javascript">
+       function loaded(){
+      $('.sub_category_active').parents('ul').removeAttr("style").hide();
+   }
+    </script>
 
 
 </body>

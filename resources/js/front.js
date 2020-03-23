@@ -18,6 +18,7 @@ Vue.component('hot-deal', require('./components/front/product/HotDeal.vue').defa
 Vue.component('cart', require('./components/front/cart/Cart.vue').default);
 Vue.component('search-box', require('./components/front/search/SearchBox.vue').default);
 Vue.component('search-product', require('./components/front/product/SearchProduct.vue').default);
+Vue.component('sub-category-product', require('./components/front/product/SubCategoryProduct.vue').default);
 
 
 
