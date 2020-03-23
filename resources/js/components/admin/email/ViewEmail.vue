@@ -1,49 +1,56 @@
 <template>
-	<div class="animated fadeInRight">
-        <div class="mail-box-header">
-            <h2>
-                Compse mail
-            </h2>
-        </div>
-        <div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
-			<div class="form-group">
+<div class="animated fadeInRight">
+    <div class="mail-box-header">
+        <h2>
+            Compse mail
+        </h2>
+    </div>
+    <div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
+		<div class="form-group">
 
-				<div>
-					<ul>
-						<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
-					</ul>
-				</div>
-
+			<div>
+				<ul>
+					<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+				</ul>
 			</div>
+
 		</div>
-            <form @submit.prevent="send()">
-            <div class="mail-box">
-            <div class="mail-body">
-                <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
-                    <div class="col-sm-10">
-                    	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
-                    </div>
-                </div>
-                <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
-                    <div class="col-sm-10">
-                    	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
-                    </div>
-                </div>
-                <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
-                    <div class="col-sm-10"><input type="text" class="form-control" v-model="users.subject"></div>
-                </div>
-                
+	</div>
+    <form @submit.prevent="send()">
+    <div class="mail-box">
+    <div class="mail-body">
+        <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
+        	
+            <div class="col-sm-8">
+            	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
             </div>
-            <div class="col-sm-12">
-            	<vue-editor v-model="users.text_body"></vue-editor>
-            </div>
-                <div class="mail-body text-right tooltip-demo">
-                	<button class="btn btn-sm btn-primary" title="Send">{{ button_name }}</button>
-                </div>
-                <div class="clearfix"></div>
-            </div>
-             </form>
+            <div class="col-sm-2 m-auto">
+    		<label> <input type="checkbox" class="i-checks m-auto"> All User </label>
+    	</div>
         </div>
+        <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
+            <div class="col-sm-8">
+            	<multiselect v-model="users.subscribe_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="subscriber_email" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
+            </div>
+            <div class="col-sm-2 m-auto">
+    		<label> <input type="checkbox" class="i-checks m-auto"> All Subscriber </label>
+    	</div>
+        </div>
+        <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
+            <div class="col-sm-10"><input type="text" class="form-control" v-model="users.subject"></div>
+        </div>
+        
+    </div>
+    <div class="col-sm-12">
+    	<vue-editor v-model="users.text_body"></vue-editor>
+    </div>
+        <div class="mail-body text-right tooltip-demo">
+        	<button class="btn btn-sm btn-primary" title="Send">{{ button_name }}</button>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+     </form>
+</div>
 </template>
 <script>
 import { EventBus } from  '../../../vue-assets';
@@ -57,12 +64,14 @@ export default {
 		return {
 			users : {
 				selected_email : [],
+				subscribe_email : [],
 				subject : '',
 				text_body : ''
 			},
 			// url : base_url,
 			isLoading : false,
 			emails : [],
+			subscriber_email : [],
 			button_name: 'Send',
 			validation_error : null,
 		}
@@ -79,8 +88,9 @@ export default {
 			this.isLoading = true;
 			axios.get(base_url+'admin/setting/get-email')
         		.then(response => {
-        			// console.log(emails);
-        			this.emails = response.data;
+        			this.emails = response.data.user;
+        			this.subscriber_email = response.data.subscriber;
+        			console.log(response.data);
         			this.isLoading = false;
         	});
 		},

@@ -1955,6 +1955,18 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -1965,12 +1977,14 @@ __webpack_require__.r(__webpack_exports__);
     return {
       users: {
         selected_email: [],
+        subscribe_email: [],
         subject: '',
         text_body: ''
       },
       // url : base_url,
       isLoading: false,
       emails: [],
+      subscriber_email: [],
       button_name: 'Send',
       validation_error: null
     };
@@ -1988,8 +2002,9 @@ __webpack_require__.r(__webpack_exports__);
 
       this.isLoading = true;
       axios.get(base_url + 'admin/setting/get-email').then(function (response) {
-        // console.log(emails);
-        _this.emails = response.data;
+        _this.emails = response.data.user;
+        _this.subscriber_email = response.data.subscriber;
+        console.log(response.data);
         _this.isLoading = false;
       });
     },
@@ -19465,7 +19480,7 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "div",
-                { staticClass: "col-sm-10" },
+                { staticClass: "col-sm-8" },
                 [
                   _c("multiselect", {
                     attrs: {
@@ -19488,7 +19503,44 @@ var render = function() {
                   })
                 ],
                 1
-              )
+              ),
+              _vm._v(" "),
+              _vm._m(1)
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "form-group row" }, [
+              _c("label", { staticClass: "col-sm-2 col-form-label" }, [
+                _vm._v("To:")
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-sm-8" },
+                [
+                  _c("multiselect", {
+                    attrs: {
+                      "tag-placeholder": "Add this as new email",
+                      placeholder: "Chose or write email",
+                      label: "email",
+                      "track-by": "id",
+                      options: _vm.subscriber_email,
+                      multiple: true,
+                      taggable: true
+                    },
+                    on: { tag: _vm.addTag },
+                    model: {
+                      value: _vm.users.subscribe_email,
+                      callback: function($$v) {
+                        _vm.$set(_vm.users, "subscribe_email", $$v)
+                      },
+                      expression: "users.subscribe_email"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _vm._m(2)
             ]),
             _vm._v(" "),
             _c("div", { staticClass: "form-group row" }, [
@@ -19562,7 +19614,35 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "mail-box-header" }, [
-      _c("h2", [_vm._v("\n                Compse mail\n            ")])
+      _c("h2", [_vm._v("\r\n            Compse mail\r\n        ")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-sm-2 m-auto" }, [
+      _c("label", [
+        _c("input", {
+          staticClass: "i-checks m-auto",
+          attrs: { type: "checkbox" }
+        }),
+        _vm._v(" All User ")
+      ])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-sm-2 m-auto" }, [
+      _c("label", [
+        _c("input", {
+          staticClass: "i-checks m-auto",
+          attrs: { type: "checkbox" }
+        }),
+        _vm._v(" All Subscriber ")
+      ])
     ])
   }
 ]
@@ -33337,7 +33417,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! I:\xampp\htdocs\swissgroce\resources\js\email.js */"./resources/js/email.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\email.js */"./resources/js/email.js");
 
 
 /***/ })

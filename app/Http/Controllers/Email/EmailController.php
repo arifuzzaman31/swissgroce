@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Email;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Model\Setting\Email;
+use App\Model\Subscribe;
 use App\Admin;
 use \Mail;
 
@@ -17,12 +18,15 @@ class EmailController extends Controller
 
     public function getEmails()
     {
-        $data = Admin::select('id','email')->get();
+        $data = [];
+        $data['user'] = Admin::select('id','email')->get();
+        $data['subscriber'] = Subscribe::select('id','email')->get();
         return $data;
     }
 
     public function send(Request $request)
     {
+      // dd(array_merge($request->selected_email,$request->subscribe_email));
       
       $details = [
 	        'subject' => $request->subject,
@@ -36,7 +40,8 @@ class EmailController extends Controller
 
       $email = Email::first();
       if ($email->status === 1) {
-        foreach ($request->selected_email as $value) {
+        $all_mail = array_merge($request->selected_email,$request->subscribe_email);
+        foreach ($all_mail as $value) {
           \Mail::to($value['email'])->send(new \App\Mail\email($details));
         }
         $message = ['status' => 'success', 'message' => 'Mail Send Successfully'];
