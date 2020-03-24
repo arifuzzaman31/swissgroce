@@ -47,7 +47,7 @@
         },
 
 mounted: function() {
-      this.fetchUsers()
+      this.fetchProduct()
           .then(response => {
             if (response.data.data.length > 0) {
               this.subCategoryProducts = response.data.data;
@@ -59,14 +59,14 @@ mounted: function() {
           .catch(e => console.log(e))
     },
     methods: {
-      fetchUsers: function() {
+      fetchProduct: function() {
       
         return axios.get(base_url+'sub-category-product-list/'+this.sub_category.id+'?page='+this.page);
       },
       
       infiniteHandler: function($state) {
           setTimeout(function () {
-            this.fetchUsers()
+            this.fetchProduct()
                 .then(response => {
                     if (response.data.data.length > 0) {
                       this.lastPage = response.data.meta.last_page;
