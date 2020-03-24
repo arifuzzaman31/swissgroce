@@ -33,7 +33,7 @@ Route::get('sub-category-product-list/{id}','Front\WebController@subCategoryProd
 
 // product details 
 
-Route::get('product/{id}/{slug}','Front\WebController@productDetails');
+Route::get('product/{id}/{slug}','Front\WebController@productDetails')->name('product.details');
 
 
 Auth::routes();

@@ -1,5 +1,30 @@
 @extends('front.master.master')
+@section('title')
+{{ $product->product_name }}
+@endsection
 
+@section('meta')
+    <!-- Twitter Card  -->
+    <meta name="twitter:card" content="product">
+    <meta name="twitter:site" content="@my_twitter">
+    <meta name="twitter:creator" content="@my_twitter">
+
+    <!-- Open Graph  -->
+    <meta property="og:title" content="{{ $product->product_name }}" />
+    <meta property="og:type" content="Product" />
+    <meta property="og:url" content="{{ route('product.details',['id' => $product->id,'slug' => str_replace(' ', '-', $product->product_name)]) }}" />
+    <meta property="og:image" content="{{ url('images/product/feature/'.$product->product_image) }}" />
+    <meta property="og:description" content="@if($product->description) {{ $product->description }} @else {{ $seo_info->description }}  @endif" />
+    @php 
+    $price = $product->selling_price;
+    if($product->discount_status == 1 && $product->discount_amount > 0)
+     {
+       $price = $price - $product->discount_amount;
+     }
+    @endphp
+    <meta property="og:price:amount" content="{{ $price }}" />
+    <meta property="og:price:currency" content="{{ $current_currency->code }}"/>
+@endsection
 @push('style')
         <!--swiper css-->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/swiper.css') }}">

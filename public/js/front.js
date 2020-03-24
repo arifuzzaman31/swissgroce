@@ -10296,13 +10296,13 @@ var render = function() {
             on: { infinite: _vm.infiniteHandler }
           },
           [
-            _c("div", {
+            _c("span", {
               staticClass: "text-red text-center",
               attrs: { slot: "no-more" },
               slot: "no-more"
             }),
             _vm._v(" "),
-            _c("div", {
+            _c("span", {
               staticClass: "text-red text-center",
               attrs: { slot: "no-result" },
               slot: "no-result"
