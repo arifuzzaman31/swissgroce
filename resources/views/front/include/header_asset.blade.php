@@ -1,13 +1,15 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="description" content="">
-    <meta name="keywords" content=" ">
-    <meta name="author" content="">
+    <meta name="description" content="{{ $seo_info->description }}">
+    <meta name="keywords" content="{{ $seo_info->keyword }}">
+    <meta name="author" content="{{ $seo_info->author }}">
+    <meta name="sitemap_link" content="{{ $seo_info->sitemap_link }}">
+    <meta property="og:site_name" content="{{ $shop_info->shop_name }}" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <link rel="shortcut icon" href="assets/image/" />
-    <title>@yield('title','Limmex Groce')</title>
+    @yield('meta')
+    <link rel="shortcut icon" href="{{ asset('images/logo/'. $shop_info->favicon) }}" />
+    <title>@yield('title',$shop_info->shop_name)</title>
 
     <!--bootstrap css-->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/bootstrap.min.css') }}">
@@ -21,7 +23,3 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/responsive.css') }}">
     <!--google font css-->
     <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
-    <!--[if lt IE 9]>
-        <script src="//oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-        <script src="//oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-        <![endif]-->
