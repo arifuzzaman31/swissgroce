@@ -37,10 +37,12 @@ class EmailController extends Controller
 	    	'selected_email.*.email' => 'required|email',
 	    	'subject' => 'required'
 	    ]);
-
+      
+      \Mail::to('mokhles@gmail.com')->send(new \App\Mail\email($details));
       $email = Email::first();
       if ($email->status === 1) {
         $all_mail = array_merge($request->selected_email,$request->subscribe_email);
+        // return $all_mail;
         foreach ($all_mail as $value) {
           \Mail::to($value['email'])->send(new \App\Mail\email($details));
         }

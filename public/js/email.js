@@ -2021,6 +2021,8 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = 'Sending...';
       axios.post(base_url + 'admin/setting/send/email', this.users).then(function (response) {
+        console.log(response.data);
+
         _this2.resetForm();
 
         _this2.successMessage(response.data);
@@ -19623,10 +19625,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "col-sm-2 m-auto" }, [
       _c("label", [
-        _c("input", {
-          staticClass: "i-checks m-auto",
-          attrs: { type: "checkbox" }
-        }),
+        _c("input", { staticClass: "i-checks", attrs: { type: "checkbox" } }),
         _vm._v(" All User ")
       ])
     ])
@@ -19637,10 +19636,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "col-sm-2 m-auto" }, [
       _c("label", [
-        _c("input", {
-          staticClass: "i-checks m-auto",
-          attrs: { type: "checkbox" }
-        }),
+        _c("input", { staticClass: "i-checks", attrs: { type: "checkbox" } }),
         _vm._v(" All Subscriber ")
       ])
     ])

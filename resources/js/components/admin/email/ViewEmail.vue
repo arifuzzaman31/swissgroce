@@ -25,7 +25,7 @@
             	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
             </div>
             <div class="col-sm-2 m-auto">
-    		<label> <input type="checkbox" class="i-checks m-auto"> All User </label>
+    		<label> <input type="checkbox" class="i-checks"> All User </label>
     	</div>
         </div>
         <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
@@ -33,7 +33,7 @@
             	<multiselect v-model="users.subscribe_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="subscriber_email" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
             </div>
             <div class="col-sm-2 m-auto">
-    		<label> <input type="checkbox" class="i-checks m-auto"> All Subscriber </label>
+    		<label> <input type="checkbox" class="i-checks"> All Subscriber </label>
     	</div>
         </div>
         <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
@@ -108,6 +108,7 @@ export default {
 			this.button_name = 'Sending...'
 			axios.post(base_url+'admin/setting/send/email',this.users)
 			.then(response => {
+				console.log(response.data)
 				this.resetForm();
 				this.successMessage(response.data);
             	this.button_name = "Send";
