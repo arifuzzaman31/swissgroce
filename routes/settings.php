@@ -69,6 +69,8 @@ Route::group(['prefix'=>'admin/setting','middleware'=>['auth:admin','permission'
    //Email Route
    Route::get('email', ['as' => 'email.index', 'uses' => 'Email\EmailController@index']);
    Route::get('get-email','Email\EmailController@getEmails');
+   Route::get('get-user-email','Email\EmailController@getUserEmail');
+   Route::get('get-subscriber-email','Email\EmailController@getSubscriberEmail');
    Route::post('send/email','Email\EmailController@send');
    
    // page route 

@@ -20,20 +20,19 @@
     <div class="mail-box">
     <div class="mail-body">
         <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
-        	
             <div class="col-sm-8">
             	<multiselect v-model="users.selected_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="emails" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
             </div>
             <div class="col-sm-2 m-auto">
-    		<label> <input type="checkbox" class="i-checks"> All User </label>
-    	</div>
+    			<label> <input type="checkbox" v-model="users.all_user" class="icheckbox_square-green" @change="loadUser()"> All User </label>
+    		</div>
         </div>
         <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
             <div class="col-sm-8">
-            	<multiselect v-model="users.subscribe_email" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="subscriber_email" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
+            	<multiselect v-model="users.selected_subscriber" tag-placeholder="Add this as new email" placeholder="Chose or write email" label="email" track-by="id" :options="subscriber_email" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
             </div>
             <div class="col-sm-2 m-auto">
-    		<label> <input type="checkbox" class="i-checks"> All Subscriber </label>
+    		<label> <input type="checkbox" v-model="users.all_subscriber" class="icheckbox_square-green" @change="loadSubscriber()"> All Subscriber </label>
     	</div>
         </div>
         <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
@@ -64,7 +63,9 @@ export default {
 		return {
 			users : {
 				selected_email : [],
-				subscribe_email : [],
+				selected_subscriber : [],
+				all_user : false,
+				all_subscriber : false,
 				subject : '',
 				text_body : ''
 			},
@@ -88,11 +89,40 @@ export default {
 			this.isLoading = true;
 			axios.get(base_url+'admin/setting/get-email')
         		.then(response => {
-        			this.emails = response.data.user;
-        			this.subscriber_email = response.data.subscriber;
+        			if(this.users.all_user != true){
+        				this.emails = response.data.user;
+        			}
+        			if(this.users.all_subscriber != true){
+        				this.subscriber_email = response.data.subscriber;
+        			}
         			console.log(response.data);
         			this.isLoading = false;
         	});
+		},
+
+		loadSubscriber(){
+			axios.get(base_url+'admin/setting/get-subscriber-email')
+        		.then(response => {
+        		if(this.users.all_subscriber != false){
+        			this.users.selected_subscriber = response.data;
+        		}
+        		else{
+		        	this.users.selected_subscriber = '';
+		        }
+        	});
+		},
+
+		loadUser(){
+			axios.get(base_url+'admin/setting/get-user-email')
+        		.then(response => {
+        		if(this.users.all_user != false){
+        			this.users.selected_email = response.data;
+        		}
+        		else{
+		        	this.users.selected_email = '';
+		        }
+        	});
+	        
 		},
 
 		addTag (newTag) {

@@ -24,10 +24,22 @@ class EmailController extends Controller
         return $data;
     }
 
+    public function getUserEmail()
+    {
+        $data = Admin::select('id','email')->where('status',1)->get();
+        return $data;
+    }
+
+    public function getSubscriberEmail()
+    {
+        $data = Subscribe::select('id','email')->where('status',1)->get();
+        return $data;
+    }
+
     public function send(Request $request)
     {
-      // dd(array_merge($request->selected_email,$request->subscribe_email));
-      
+      // $mails = array_merge($request->selected_email,$request->selected_subscriber);
+      // return response()->json($mails);
       $details = [
 	        'subject' => $request->subject,
 	        'text_body' => $request->text_body
@@ -37,11 +49,11 @@ class EmailController extends Controller
 	    	'selected_email.*.email' => 'required|email',
 	    	'subject' => 'required'
 	    ]);
-      
-      \Mail::to('mokhles@gmail.com')->send(new \App\Mail\email($details));
+
+      // \Mail::to('mokhles@gmail.com')->send(new \App\Mail\email($details));
       $email = Email::first();
       if ($email->status === 1) {
-        $all_mail = array_merge($request->selected_email,$request->subscribe_email);
+        $all_mail = array_merge($request->selected_email,$request->selected_subscriber);
         // return $all_mail;
         foreach ($all_mail as $value) {
           \Mail::to($value['email'])->send(new \App\Mail\email($details));
