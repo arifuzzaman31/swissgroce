@@ -101,7 +101,12 @@ class CartController extends Controller
       return $e;
 
      }
-    } 
+    }
+
+    public function checkOutPage()
+    {
+     return view('front.chekcout.checkout');
+    }
 
     /**
      * Display the specified resource.

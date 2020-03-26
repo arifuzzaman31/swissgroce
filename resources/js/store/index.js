@@ -5,8 +5,6 @@ export default {
      total_cart_item : 0,
      total_cart_amount : 0,
      isLoading   : false,
-     search_loading : false,
-     products : [],
 
     },
     getters:{
@@ -24,15 +22,6 @@ export default {
         cart_loading(state){
             return state.isLoading
         },
-        searchLoading(state){
-
-            return state.search_loading
-        },        
-
-        searchProducts(state){
-
-            return state.products
-        }
 
     },
     actions:{
@@ -46,24 +35,6 @@ export default {
                     context.commit('loading_status',false);
                 })
         },
-
-        searchProduct(context,{page,keyword}){
-         if (keyword != ''){
-         context.commit('setSearchLoading',true)
-         axios.get(base_url+'search-product?page='+page+'&keyword='+keyword)
-              .then(response => {
-                context.commit('setProduct',response.data)
-                context.commit('setSearchLoading',false)
-            })
-         }
-         else
-         {
-          let pr = []
-          context.commit('setProduct',pr)
-         }
-
-
-        }
     },
     mutations:{
         cartItems(state,data){
@@ -78,18 +49,6 @@ export default {
         loading_status(state,payload){
             return state.isLoading = payload
         },
-
-        setSearchLoading(state,payload)
-        {
-          
-          return state.search_loading = payload;
-
-        },
-
-        setProduct(state,payload)
-        {
-         return state.products = payload;
-        }
 
     }
 }

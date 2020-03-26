@@ -2287,18 +2287,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -9748,11 +9736,15 @@ var render = function() {
               slot: "no-more"
             }),
             _vm._v(" "),
-            _c("span", {
-              staticClass: "text-red text-center",
-              attrs: { slot: "no-result" },
-              slot: "no-result"
-            })
+            _c(
+              "span",
+              {
+                staticClass: "text-red text-center",
+                attrs: { slot: "no-result" },
+                slot: "no-result"
+              },
+              [_vm._v("no more")]
+            )
           ]
         )
       ],
@@ -24125,9 +24117,7 @@ __webpack_require__.r(__webpack_exports__);
     cart_items: [],
     total_cart_item: 0,
     total_cart_amount: 0,
-    isLoading: false,
-    search_loading: false,
-    products: []
+    isLoading: false
   },
   getters: {
     cart_items: function cart_items(state) {
@@ -24141,12 +24131,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     cart_loading: function cart_loading(state) {
       return state.isLoading;
-    },
-    searchLoading: function searchLoading(state) {
-      return state.search_loading;
-    },
-    searchProducts: function searchProducts(state) {
-      return state.products;
     }
   },
   actions: {
@@ -24158,21 +24142,6 @@ __webpack_require__.r(__webpack_exports__);
         context.commit('totalCartAmount', response.data.cart_total);
         context.commit('loading_status', false);
       });
-    },
-    searchProduct: function searchProduct(context, _ref) {
-      var page = _ref.page,
-          keyword = _ref.keyword;
-
-      if (keyword != '') {
-        context.commit('setSearchLoading', true);
-        axios.get(base_url + 'search-product?page=' + page + '&keyword=' + keyword).then(function (response) {
-          context.commit('setProduct', response.data);
-          context.commit('setSearchLoading', false);
-        });
-      } else {
-        var pr = [];
-        context.commit('setProduct', pr);
-      }
     }
   },
   mutations: {
@@ -24187,12 +24156,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     loading_status: function loading_status(state, payload) {
       return state.isLoading = payload;
-    },
-    setSearchLoading: function setSearchLoading(state, payload) {
-      return state.search_loading = payload;
-    },
-    setProduct: function setProduct(state, payload) {
-      return state.products = payload;
     }
   }
 });
