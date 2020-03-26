@@ -7,11 +7,24 @@
        <div class="slider_right_content " style="opacity: 1;">
            <h2>My cart(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
 
+           <div v-if="shipping.shipping_status == 1">
+             <span class="shipping-discount" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
+
+             <span class="shipping-discount bg-success" v-else-if="shipping.discount_status == 1 && cartTotal > shipping.order_amount">You have saved {{ currency.symbol }}{{ shipping.discount_amount  }} fee</span>
+
+             <span class="shipping-discount" v-else>Shipping Cost {{ currency.symbol }}{{ shipping.shipping_amount  }}</span>
+           </div>          
+
+            <div v-else>
+             <span class="shipping-discount bg-success">Free Shipping</span>
+           </div>
+           
+
 
            <ul class="slider_right_product">
 
                <!--cart empty icon-->
-
+                
                <!--cart product-->
                <table class="table-responsive" v-if="cartCount > 0">
                    <tbody>
@@ -42,14 +55,14 @@
                    <span>Your shopping bag is empty. Start shopping now.</span>
                </div>
            </ul>
-           <div class="slider-right__money p10">
+           <div class="slider-right__money p10" v-if="cartCount > 0">
                <span>Subtotal: </span>
                <strong class="float-right">
                    <span class="woocommerce-Price-amount amount">
                        <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal }}</span>
                </strong>
            </div>
-           <a class="slider_right_order" href="https://wall-f.com/checkout/">Checkout</a>
+           <a v-if="cartCount > 0" class="slider_right_order" :href="url+'checkout'">Checkout</a>
        </div>
 
    </div>
@@ -77,6 +90,8 @@
    data(){
     return {
      // search_keyword : {}
+     url : base_url,
+     shipping : {},
     }
    },
 
@@ -84,6 +99,7 @@
    {
 
     this.$store.dispatch("getCart");
+    this.getShipping();
 
    },
 
@@ -110,6 +126,13 @@
             }
 
            })
+    },
+    getShipping()
+    {
+     axios.get(base_url+'get-shipping')
+           .then(response => {
+            this.shipping = response.data;
+           });
     }
    },
 
@@ -160,5 +183,13 @@
       background-color: #000;
 
     }
+  }
+  .shipping-discount {
+    height: 30px;
+    line-height: 30px;
+    background: #E3106E;
+    display: block;
+    color: #fff;
+    padding-left: 5px;
   }
 </style>
