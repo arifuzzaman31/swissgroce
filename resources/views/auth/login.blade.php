@@ -1,10 +1,28 @@
-@extends('layouts.app')
+@extends('front.master.master')
 
+@section('title')
+ {{ $seo_info->title }}
+@endsection
+
+@section('meta')
+    <!-- Twitter Card  -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@my_twitter">
+    <meta name="twitter:creator" content="@my_twitter">
+
+    <!-- Open Graph  -->
+    <meta property="og:title" content="{{ $seo_info->title }}" />
+    <meta property="og:type" content="Ecommerce Site" />
+    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
+    <meta property="og:description" content="{{ $seo_info->description }}" />
+
+@endsection
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card">
+            <div class="card" style="margin-top: 4em;">
                 <div class="card-header">{{ __('Login') }}</div>
 
                 <div class="card-body">
@@ -66,8 +84,25 @@
                         </div>
                     </form>
                 </div>
+                <div class="form-group row">
+                    <div class="col-md-8 offset-md-2">
+                        <a href="login/facebook" class="btn btn-primary btn-block">
+                           Sign in with Facebook
+                        </a>
+                        <a href="login/google" class="btn btn-danger btn-block">
+                           Sign in with Google
+                        </a>
+                        <a href="login/twitter" class="btn btn-info btn-block">
+                           Sign in with Twitter
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 @endsection
+
+@push('script')
+<script src="{{ asset('public/js/front.js') }}"></script>
+@endpush

@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Socialite;
+use App\User;
+use Auth;
 
 class LoginController extends Controller
 {
@@ -37,4 +40,31 @@ class LoginController extends Controller
     {
         $this->middleware('guest')->except('logout');
     }
+
+    public function redirectToProvider($provider)
+    {
+        return Socialite::driver($provider)->redirect();
+    }
+
+    public function handleProviderCallback($provider)
+    {
+        $userSocial = Socialite::driver($provider)->stateless()->user();
+        $user = User::where('email',$userSocial->getEmail())->orWhere('phone',$userSocial->getId())->first();
+        if($user){
+            Auth::login($user);
+            // return redirect('/');
+            return 'You are LoggedIn New!';
+        } else {
+            $user = User::create([
+                'name'          => $userSocial->getName(),
+                'email'         => $userSocial->getEmail(),
+                'phone'         => $userSocial->getId()
+            ]);
+            Auth::login($user);
+         // return redirect()->route('admin/login');
+         return 'You are LoggedIn Old!';
+        }
+        // return $userSocial->getId();
+    }
+
 }

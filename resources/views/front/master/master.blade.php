@@ -7,7 +7,7 @@
   @stack('style')
 </head>
 
-<body id="app_body" onload="loaded()">
+<body id="app_body">
   <div id="front-wrapper">
     <header class="header" style="background: #E3106E;">
         <div class="container-fluid">
@@ -80,9 +80,9 @@
 <!--popper js-->
 <script src="{{ asset('assets/js/popper.js') }}"></script>
 <!--swiper js-->
-<!-- <script src="{{ asset('assets/js/swiper.js') }}"></script> -->
+<script src="{{ asset('assets/js/swiper.js') }}"></script>
 <!--magnific js-->
-<!-- <script src="{{ asset('assets/js/magnific.js') }}"></script> -->
+<script src="{{ asset('assets/js/magnific.js') }}"></script>
 <!--main js-->
 <script src="{{ asset('assets/js/main.js') }}"></script>
 

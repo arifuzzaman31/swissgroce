@@ -90,7 +90,7 @@ class WebController extends Controller
                   ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
             });
          }
-         $product = $product->paginate(12);
+         $product = $product->paginate(8);
        
        return ProductResource::collection($product);
 

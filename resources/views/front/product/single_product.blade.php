@@ -183,9 +183,9 @@
 @push('script')
 
 <!--swiper js-->
-<script src="{{ asset('assets/js/swiper.js') }}"></script>
+<!-- <script src="{{ asset('assets/js/swiper.js') }}"></script> -->
 <!--magnific js-->
-<script src="{{ asset('assets/js/magnific.js') }}"></script>
+<!-- <script src="{{ asset('assets/js/magnific.js') }}"></script> -->
 
 <script src="{{ asset('public/js/front.js') }}"></script>
 @endpush

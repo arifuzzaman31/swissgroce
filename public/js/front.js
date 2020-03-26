@@ -2737,6 +2737,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _SingleProduct__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SingleProduct */ "./resources/js/components/front/product/SingleProduct.vue");
 /* harmony import */ var _admin_pagination_Pagination__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../admin/pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
+/* harmony import */ var vue_infinite_loading__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vue-infinite-loading */ "./node_modules/vue-infinite-loading/dist/vue-infinite-loading.js");
+/* harmony import */ var vue_infinite_loading__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(vue_infinite_loading__WEBPACK_IMPORTED_MODULE_4__);
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance"); }
+
+function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.prototype.toString.call(iter) === "[object Arguments]") return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = new Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } }
+
 //
 //
 //
@@ -2766,6 +2776,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+
 
 
 
@@ -2779,24 +2793,81 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      url: base_url
+      url: base_url,
+      searchProducts: [],
+      page: 1,
+      keyword: '',
+      infiniteId: +new Date()
     };
   },
   mounted: function mounted() {
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('scrol-to-result', function () {
+    var _this = this;
+
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('scrol-to-result', function (keyword) {
+      _this.keyword = keyword;
+
+      _this.chnageType();
+
       var elmnt = document.getElementById("searchItem");
       elmnt.scrollIntoView();
     });
   },
-  computed: {
-    searchProducts: function searchProducts() {
-      return this.$store.getters.searchProducts;
+  methods: {
+    fetchProduct: function fetchProduct() {
+      return axios.get(base_url + 'search-product?page=' + this.page + '&keyword=' + this.keyword);
     },
-    isLoading: function isLoading() {
-      return this.$store.getters.searchLoading;
+    infiniteHandler: function infiniteHandler($state) {
+      setTimeout(function () {
+        var _this2 = this;
+
+        this.fetchProduct().then(function (response) {
+          if (response.data.data.length > 0) {
+            var _this2$searchProducts;
+
+            _this2.lastPage = response.data.meta.last_page;
+
+            (_this2$searchProducts = _this2.searchProducts).push.apply(_this2$searchProducts, _toConsumableArray(response.data.data));
+
+            if (_this2.page === _this2.lastPage) {
+              _this2.page = 1;
+              $state.complete();
+            } else {
+              _this2.page += 1;
+            }
+
+            $state.loaded();
+          } else {
+            _this2.page = 1;
+            $state.complete();
+          }
+        })["catch"](function (e) {
+          return console.log(e);
+        });
+      }.bind(this), 1000);
+    },
+    initialData: function initialData() {
+      var _this3 = this;
+
+      if (this.keyword != '' && this.keyword != ' ') {
+        this.fetchProduct().then(function (response) {
+          if (response.data.data.length > 0) {
+            _this3.searchProducts = response.data.data;
+            _this3.page += 1;
+          }
+        })["catch"](function (e) {
+          return console.log(e);
+        });
+      } else {
+        this.searchProducts = [];
+      }
+    },
+    chnageType: function chnageType() {
+      this.page = 1;
+      this.searchProducts = [];
+      this.infiniteId += 1;
+      this.initialData();
     }
-  },
-  methods: {}
+  }
 });
 
 /***/ }),
@@ -2940,7 +3011,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
   mounted: function mounted() {
     var _this = this;
 
-    this.fetchUsers().then(function (response) {
+    this.fetchProduct().then(function (response) {
       if (response.data.data.length > 0) {
         _this.subCategoryProducts = response.data.data;
         _this.page += 1;
@@ -2952,14 +3023,14 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
     });
   },
   methods: {
-    fetchUsers: function fetchUsers() {
+    fetchProduct: function fetchProduct() {
       return axios.get(base_url + 'sub-category-product-list/' + this.sub_category.id + '?page=' + this.page);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
         var _this2 = this;
 
-        this.fetchUsers().then(function (response) {
+        this.fetchProduct().then(function (response) {
           if (response.data.data.length > 0) {
             var _this2$subCategoryPro;
 
@@ -3021,11 +3092,8 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     searchProduct: function searchProduct() {
-      this.$store.dispatch("searchProduct", {
-        page: 1,
-        keyword: this.keyword
-      });
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('scrol-to-result');
+      // this.$store.dispatch("searchProduct",{page:1,keyword:this.keyword});
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('scrol-to-result', this.keyword);
     }
   }
 });
@@ -10216,7 +10284,7 @@ var render = function() {
   return _c("div", { staticClass: "container", attrs: { id: "searchItem" } }, [
     _c("div", { staticClass: "row" }, [
       _c("div", { staticClass: "col-md-12 offers" }, [
-        _vm.searchProducts.data
+        _vm.searchProducts.length > 0
           ? _c("div", { staticClass: "title text-center" }, [
               _c("h4", [_vm._v("Search Result")])
             ])
@@ -10224,29 +10292,50 @@ var render = function() {
       ])
     ]),
     _vm._v(" "),
-    !_vm.isLoading
-      ? _c(
-          "div",
-          { staticClass: "row offers" },
-          _vm._l(_vm.searchProducts.data, function(value) {
-            return _c(
-              "div",
-              { key: value.id, staticClass: "col-lg-3 col-sm-6" },
-              [
-                _c("single-product", {
-                  attrs: { currency: _vm.currency, product: value }
-                })
-              ],
-              1
+    _c(
+      "div",
+      { staticClass: "row offers" },
+      [
+        _vm._l(_vm.searchProducts, function(value) {
+          return _c(
+            "div",
+            { key: value.id, staticClass: "col-lg-3 col-sm-6" },
+            [
+              _c("single-product", {
+                attrs: { currency: _vm.currency, product: value }
+              })
+            ],
+            1
+          )
+        }),
+        _vm._v(" "),
+        _c(
+          "infinite-loading",
+          {
+            attrs: { spinner: "bubbles", identifier: _vm.infiniteId },
+            on: { infinite: _vm.infiniteHandler }
+          },
+          [
+            _c("span", {
+              staticClass: "text-red text-center",
+              attrs: { slot: "no-more" },
+              slot: "no-more"
+            }),
+            _vm._v(" "),
+            _c(
+              "span",
+              {
+                staticClass: "text-red text-center",
+                attrs: { slot: "no-result" },
+                slot: "no-result"
+              },
+              [_vm._v("no more")]
             )
-          }),
-          0
+          ]
         )
-      : _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-md-12 text-center" }, [
-            _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
-          ])
-        ])
+      ],
+      2
+    )
   ])
 }
 var staticRenderFns = []
@@ -25007,9 +25096,7 @@ __webpack_require__.r(__webpack_exports__);
     cart_items: [],
     total_cart_item: 0,
     total_cart_amount: 0,
-    isLoading: false,
-    search_loading: false,
-    products: []
+    isLoading: false
   },
   getters: {
     cart_items: function cart_items(state) {
@@ -25023,12 +25110,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     cart_loading: function cart_loading(state) {
       return state.isLoading;
-    },
-    searchLoading: function searchLoading(state) {
-      return state.search_loading;
-    },
-    searchProducts: function searchProducts(state) {
-      return state.products;
     }
   },
   actions: {
@@ -25040,21 +25121,6 @@ __webpack_require__.r(__webpack_exports__);
         context.commit('totalCartAmount', response.data.cart_total);
         context.commit('loading_status', false);
       });
-    },
-    searchProduct: function searchProduct(context, _ref) {
-      var page = _ref.page,
-          keyword = _ref.keyword;
-
-      if (keyword != '') {
-        context.commit('setSearchLoading', true);
-        axios.get(base_url + 'search-product?page=' + page + '&keyword=' + keyword).then(function (response) {
-          context.commit('setProduct', response.data);
-          context.commit('setSearchLoading', false);
-        });
-      } else {
-        var pr = [];
-        context.commit('setProduct', pr);
-      }
     }
   },
   mutations: {
@@ -25069,12 +25135,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     loading_status: function loading_status(state, payload) {
       return state.isLoading = payload;
-    },
-    setSearchLoading: function setSearchLoading(state, payload) {
-      return state.search_loading = payload;
-    },
-    setProduct: function setProduct(state, payload) {
-      return state.products = payload;
     }
   }
 });

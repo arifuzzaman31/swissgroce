@@ -25,9 +25,9 @@
    	searchProduct()
    	{
      
-     this.$store.dispatch("searchProduct",{page:1,keyword:this.keyword});
+     // this.$store.dispatch("searchProduct",{page:1,keyword:this.keyword});
      
-     EventBus.$emit('scrol-to-result');
+     EventBus.$emit('scrol-to-result',this.keyword);
 
 
    	}

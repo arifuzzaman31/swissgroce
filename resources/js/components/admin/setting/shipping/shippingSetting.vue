@@ -4,7 +4,7 @@
         <form @submit.prevent="save()" role="form">
             <div class="form-group">
                 <label>Shipping Amount*</label> 
-                <input v-model="form.shipping_amount" type="text" placeholder="og : Shipping Amount" class="form-control">
+                <input v-model="form.shipping_amount" type="text" placeholder="Shipping Amount" class="form-control">
             </div>                                  
 
             <div class="form-group">

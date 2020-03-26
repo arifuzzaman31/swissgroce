@@ -16,7 +16,7 @@
     <meta property="og:url" content="{{ url('/') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
     <meta property="og:description" content="{{ $seo_info->description }}" />
-    <!-- <meta property="og:price:amount" content="$15.00" /> -->
+
 @endsection
 @section('content')
 
