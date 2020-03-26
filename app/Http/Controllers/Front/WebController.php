@@ -15,18 +15,20 @@ use App\Http\Resources\Product\ProductResource;
 use App\Http\Resources\Offer\CampaignResource;
 use App\Model\Subscribe;
 use App\Cart\Cart;
-
+use App\Model\Setting\PageSetting;
 
 class WebController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
          return view('front.index');
+    }
+
+    public function ShowPage($slug)
+    {
+        $data = PageSetting::where('title',str_replace('-',' ', $slug))->first();
+        return view('front.include.page',['data' => $data]);
     }
 
     public function categoryList()

@@ -1,6 +1,7 @@
 <?php
 
 Route::get('/','Front\WebController@index');
+Route::get('page/{slug}','Front\WebController@ShowPage');
 Route::get('category-list','Front\WebController@categoryList');
 Route::get('home-offers','Front\WebController@homeOffers');
 Route::get('hot-deal','Front\WebController@hotDeal');

@@ -22,8 +22,8 @@ Vue.component('search-product', require('./components/front/product/SearchProduc
 Vue.component('user-subscribe', require('./components/front/subscribe/Subscribe.vue').default);
 Vue.component('all-offers', require('./components/front/offer/AllOffer.vue').default);
 Vue.component('offers-product', require('./components/front/offer/OfferProduct.vue').default);
-
 Vue.component('sub-category-product', require('./components/front/product/SubCategoryProduct.vue').default);
+Vue.component('page-info', require('./components/front/page/Page.vue').default);
 
 
 

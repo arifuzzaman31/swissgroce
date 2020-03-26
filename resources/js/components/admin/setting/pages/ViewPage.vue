@@ -85,7 +85,7 @@
 
        methods: {
             getPage(page = 1){
-                axios.get(base_url+'admin/get-pages?page='+page)
+                axios.get(base_url+'admin/setting/get-pages?page='+page)
                 .then(response => {
                     // console.log(response.data)
                     this.pagesData = response.data;
