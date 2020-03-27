@@ -18,41 +18,39 @@ function generate_order_no(){
 }
 
 function sideMenu($role_id){
-
- 
-           $parent =  DB::table('menus')
-            ->select(DB::raw('menus.id, menus.name, menus.menu_url, menus.parent_id, menus.icon'))
-            ->join('permissions', 'permissions.menu_id', '=', 'menus.id')
-            ->where('permissions.role_id',$role_id)
-            ->orderBy('menus.president','ASC')
-            ->where('menus.parent_id',0)
-            ->get();
-            
-            $sidmenu = [];
-            foreach ($parent as  $value) {  
-            $menus = [];   
-            $menus['id'] = $value->id;
-            $menus['name'] = $value->name;
-            $menus['url'] = $value->menu_url;
-            $menus['icon'] = $value->icon;
-            $menus['parent_id'] = $value->parent_id;
+     $parent =  DB::table('menus')
+      ->select(DB::raw('menus.id, menus.name, menus.menu_url, menus.parent_id, menus.icon'))
+      ->join('permissions', 'permissions.menu_id', '=', 'menus.id')
+      ->where('permissions.role_id',$role_id)
+      ->orderBy('menus.president','ASC')
+      ->where('menus.parent_id',0)
+      ->get();
+      
+      $sidmenu = [];
+      foreach ($parent as  $value) {  
+      $menus = [];   
+      $menus['id'] = $value->id;
+      $menus['name'] = $value->name;
+      $menus['url'] = $value->menu_url;
+      $menus['icon'] = $value->icon;
+      $menus['parent_id'] = $value->parent_id;
 
 
-            if($value->menu_url != null){
-              
-             $menus['sub_menu'] = []; 
-            }
-            else{
-              
-            $menus['sub_menu'] = subMenu($role_id,$value->id);
+      if($value->menu_url != null){
+        
+       $menus['sub_menu'] = []; 
+      }
+      else{
+        
+      $menus['sub_menu'] = subMenu($role_id,$value->id);
 
-            }
+      }
 
-            array_push($sidmenu, $menus);
-            
-            }
+      array_push($sidmenu, $menus);
+      
+      }
 
-         return $sidmenu;   
+   return $sidmenu;   
 
 }
 

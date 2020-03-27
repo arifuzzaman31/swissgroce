@@ -1,6 +1,6 @@
 <?php
-
 return [
+// $fbCred = App\Model\Setting\SocialCreadential::find(1)->first(),
 
     /*
     |--------------------------------------------------------------------------
@@ -28,24 +28,6 @@ return [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
-    ],
-
-    'facebook' => [ 
-        'client_id' => '256802924708629',
-        'client_secret' => '93eeb9bc876ec94526243a212fd2f2e',
-        'redirect' => 'http://localhost/swissgroce/login/facebook/callback'
-    ], 
-
-    'google' => [ 
-        'client_id' => '',
-        'client_secret' => '',
-        'redirect' => 'http://localhost/swissgroce/login/google/callback'
-    ],
-
-    'twitter' => [ 
-        'client_id' => '',
-        'client_secret' => '',
-        'redirect' => 'http://localhost/swissgroce/login/twitter/callback'
     ],
 
 ];
