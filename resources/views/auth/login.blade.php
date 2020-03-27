@@ -22,7 +22,7 @@
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card">
+            <div class="card" style="margin-top: 4em;">
                 <div class="card-header">{{ __('Login') }}</div>
 
                 <div class="card-body">
@@ -83,6 +83,19 @@
                             </div>
                         </div>
                     </form>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-8 offset-md-2">
+                        <a href="login/facebook" class="btn btn-primary btn-block">
+                           Sign in with Facebook
+                        </a>
+                        <a href="login/google" class="btn btn-danger btn-block">
+                           Sign in with Google
+                        </a>
+                        <a href="login/twitter" class="btn btn-info btn-block">
+                           Sign in with Twitter
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

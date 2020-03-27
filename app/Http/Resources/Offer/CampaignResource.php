@@ -19,6 +19,7 @@ class CampaignResource extends JsonResource
         [
           'id'             => $this->id,
           'campaign_title' => $this->title,
+          'slug'           => str_replace('%','-percent',str_replace(' ', '-', $this->title)),
           'banner'         => url('images/campaign/banner/').'/'.$this->image,
           'meta_image'     => $this->meta_image ? url('images/campaign/meta/').'/'.$this->meta_image : '',
           'status'         => $this->status,

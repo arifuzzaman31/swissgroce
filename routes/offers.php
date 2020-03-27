@@ -11,5 +11,4 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::get('offer/product-list/search','Offers\CampaignController@productList');
   Route::get('offer/status/{id}','Offers\CampaignController@offerStatus');
 
-
  });

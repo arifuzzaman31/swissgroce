@@ -202,7 +202,7 @@ class ReportController extends Controller
         $pdf = PDF::loadView('admin.report.pdf.invoicereportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');
-        return $pdf->download("stock-report-Pdf.pdf");
+        return $pdf->download("invoice-report-Pdf.pdf");
     }
 
     public function invoiceListPrint(Request $request)
@@ -258,7 +258,7 @@ class ReportController extends Controller
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');
-        return $pdf->download("stock-report-Pdf.pdf");
+        return $pdf->download("sales-report-Pdf.pdf");
     }
 
     public function salesListPrint(Request $request)

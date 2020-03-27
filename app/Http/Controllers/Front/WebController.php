@@ -13,20 +13,22 @@ use App\Http\Resources\Product\CategoryResource;
 use App\Http\Resources\Product\SubCategoryResource;
 use App\Http\Resources\Product\ProductResource;
 use App\Http\Resources\Offer\CampaignResource;
-// use Cart;
+use App\Model\Subscribe;
 use App\Cart\Cart;
-
+use App\Model\Setting\PageSetting;
 
 class WebController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function index()
     {
          return view('front.index');
+    }
+
+    public function ShowPage($slug)
+    {
+        $data = PageSetting::where('title',str_replace('-',' ', $slug))->first();
+        return view('front.include.page',['data' => $data]);
     }
 
     public function categoryList()
@@ -62,8 +64,6 @@ class WebController extends Controller
     public function searchProduct(Request $request)
     {
 
-                // return $request['category'];
-
         $search_keyword = $request->keyword;
         $product = Product::where('status','=',AllStatic::$active)->orderBy('updated_at','desc');
 
@@ -98,17 +98,31 @@ class WebController extends Controller
    
    // front category sub category maintaning 
 
+    public function subscribe(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|unique:subscribers'
+        ]);
+        try {  
+            Subscribe::create($request->all());
+            return response()->json(['status' => 'success', 'message' => 'You Subscribed Successfully, Thank You!']);
+        } catch (Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMassage()]);
+        }
+
+    }
+
     public function categoryProduct($id,$slug)
     {
-       
         $category = new CategoryResource(Category::with(['sub_category' => function($query){
              $query->where('status','=',AllStatic::$active);
             } ])
             ->find($id));
         
         return view('front.cateogry.category',['category' => $category]);
-    }
 
+    }
+    
     public function CategoryProductList($id)
     {
 
@@ -145,7 +159,6 @@ class WebController extends Controller
 
     public function productDetails($id,$slug)
     {
-      
        $product = Product::with(['category:id,category_name','sub_category:id,sub_category_name'])->find($id);
 
        return view('front.product.single_product',['product' => new ProductResource($product)]);

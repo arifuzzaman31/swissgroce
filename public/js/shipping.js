@@ -5641,7 +5641,7 @@ var render = function() {
                 }
               ],
               staticClass: "form-control",
-              attrs: { type: "text", placeholder: "og : Shipping Amount" },
+              attrs: { type: "text", placeholder: "Shipping Amount" },
               domProps: { value: _vm.form.shipping_amount },
               on: {
                 input: function($event) {

@@ -382,4 +382,22 @@ class CampaignController extends Controller
 
         }
     }
+
+    public function getOffer($id,$offer_name)
+    {
+        $campaign = Campaign::find($id);
+        // return $campaign;
+        return view('front.OfferProduct',['campaign' => $campaign]);
+    }
+
+    public function allOffer()
+    {
+        return view('front.offers');
+    }
+
+    public function getOfferProduct($id)
+    {
+        $product = Product::where('campaign_id',$id)->get();
+        return ProductResource::collection($product);
+    }
 }

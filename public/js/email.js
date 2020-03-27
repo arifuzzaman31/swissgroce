@@ -1955,6 +1955,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -1965,12 +1976,16 @@ __webpack_require__.r(__webpack_exports__);
     return {
       users: {
         selected_email: [],
+        selected_subscriber: [],
+        all_user: false,
+        all_subscriber: false,
         subject: '',
         text_body: ''
       },
       // url : base_url,
       isLoading: false,
       emails: [],
+      subscriber_email: [],
       button_name: 'Send',
       validation_error: null
     };
@@ -1988,9 +2003,38 @@ __webpack_require__.r(__webpack_exports__);
 
       this.isLoading = true;
       axios.get(base_url + 'admin/setting/get-email').then(function (response) {
-        // console.log(emails);
-        _this.emails = response.data;
+        if (_this.users.all_user != true) {
+          _this.emails = response.data.user;
+        }
+
+        if (_this.users.all_subscriber != true) {
+          _this.subscriber_email = response.data.subscriber;
+        }
+
+        console.log(response.data);
         _this.isLoading = false;
+      });
+    },
+    loadSubscriber: function loadSubscriber() {
+      var _this2 = this;
+
+      axios.get(base_url + 'admin/setting/get-subscriber-email').then(function (response) {
+        if (_this2.users.all_subscriber != false) {
+          _this2.users.selected_subscriber = response.data;
+        } else {
+          _this2.users.selected_subscriber = '';
+        }
+      });
+    },
+    loadUser: function loadUser() {
+      var _this3 = this;
+
+      axios.get(base_url + 'admin/setting/get-user-email').then(function (response) {
+        if (_this3.users.all_user != false) {
+          _this3.users.selected_email = response.data;
+        } else {
+          _this3.users.selected_email = '';
+        }
       });
     },
     addTag: function addTag(newTag) {
@@ -2002,26 +2046,28 @@ __webpack_require__.r(__webpack_exports__);
       this.user.selected_email.push(tag);
     },
     send: function send() {
-      var _this2 = this;
+      var _this4 = this;
 
       this.button_name = 'Sending...';
       axios.post(base_url + 'admin/setting/send/email', this.users).then(function (response) {
-        _this2.resetForm();
+        console.log(response.data);
 
-        _this2.successMessage(response.data);
+        _this4.resetForm();
 
-        _this2.button_name = "Send";
+        _this4.successMessage(response.data);
+
+        _this4.button_name = "Send";
       })["catch"](function (error) {
         if (error.response.status == 422) {
-          _this2.validation_error = error.response.data.errors;
+          _this4.validation_error = error.response.data.errors;
 
-          _this2.validationError();
+          _this4.validationError();
 
-          _this2.button_name = "Send";
+          _this4.button_name = "Send";
         } else {
-          _this2.successMessage(error);
+          _this4.successMessage(error);
 
-          _this2.button_name = "Send";
+          _this4.button_name = "Send";
         }
       });
     },
@@ -19465,7 +19511,7 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "div",
-                { staticClass: "col-sm-10" },
+                { staticClass: "col-sm-8" },
                 [
                   _c("multiselect", {
                     attrs: {
@@ -19488,7 +19534,152 @@ var render = function() {
                   })
                 ],
                 1
-              )
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "col-sm-2 m-auto" }, [
+                _c("label", [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.users.all_user,
+                        expression: "users.all_user"
+                      }
+                    ],
+                    staticClass: "icheckbox_square-green",
+                    attrs: { type: "checkbox" },
+                    domProps: {
+                      checked: Array.isArray(_vm.users.all_user)
+                        ? _vm._i(_vm.users.all_user, null) > -1
+                        : _vm.users.all_user
+                    },
+                    on: {
+                      change: [
+                        function($event) {
+                          var $$a = _vm.users.all_user,
+                            $$el = $event.target,
+                            $$c = $$el.checked ? true : false
+                          if (Array.isArray($$a)) {
+                            var $$v = null,
+                              $$i = _vm._i($$a, $$v)
+                            if ($$el.checked) {
+                              $$i < 0 &&
+                                _vm.$set(
+                                  _vm.users,
+                                  "all_user",
+                                  $$a.concat([$$v])
+                                )
+                            } else {
+                              $$i > -1 &&
+                                _vm.$set(
+                                  _vm.users,
+                                  "all_user",
+                                  $$a.slice(0, $$i).concat($$a.slice($$i + 1))
+                                )
+                            }
+                          } else {
+                            _vm.$set(_vm.users, "all_user", $$c)
+                          }
+                        },
+                        function($event) {
+                          return _vm.loadUser()
+                        }
+                      ]
+                    }
+                  }),
+                  _vm._v(" All User ")
+                ])
+              ])
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "form-group row" }, [
+              _c("label", { staticClass: "col-sm-2 col-form-label" }, [
+                _vm._v("To:")
+              ]),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-sm-8" },
+                [
+                  _c("multiselect", {
+                    attrs: {
+                      "tag-placeholder": "Add this as new email",
+                      placeholder: "Chose or write email",
+                      label: "email",
+                      "track-by": "id",
+                      options: _vm.subscriber_email,
+                      multiple: true,
+                      taggable: true
+                    },
+                    on: { tag: _vm.addTag },
+                    model: {
+                      value: _vm.users.selected_subscriber,
+                      callback: function($$v) {
+                        _vm.$set(_vm.users, "selected_subscriber", $$v)
+                      },
+                      expression: "users.selected_subscriber"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "col-sm-2 m-auto" }, [
+                _c("label", [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.users.all_subscriber,
+                        expression: "users.all_subscriber"
+                      }
+                    ],
+                    staticClass: "icheckbox_square-green",
+                    attrs: { type: "checkbox" },
+                    domProps: {
+                      checked: Array.isArray(_vm.users.all_subscriber)
+                        ? _vm._i(_vm.users.all_subscriber, null) > -1
+                        : _vm.users.all_subscriber
+                    },
+                    on: {
+                      change: [
+                        function($event) {
+                          var $$a = _vm.users.all_subscriber,
+                            $$el = $event.target,
+                            $$c = $$el.checked ? true : false
+                          if (Array.isArray($$a)) {
+                            var $$v = null,
+                              $$i = _vm._i($$a, $$v)
+                            if ($$el.checked) {
+                              $$i < 0 &&
+                                _vm.$set(
+                                  _vm.users,
+                                  "all_subscriber",
+                                  $$a.concat([$$v])
+                                )
+                            } else {
+                              $$i > -1 &&
+                                _vm.$set(
+                                  _vm.users,
+                                  "all_subscriber",
+                                  $$a.slice(0, $$i).concat($$a.slice($$i + 1))
+                                )
+                            }
+                          } else {
+                            _vm.$set(_vm.users, "all_subscriber", $$c)
+                          }
+                        },
+                        function($event) {
+                          return _vm.loadSubscriber()
+                        }
+                      ]
+                    }
+                  }),
+                  _vm._v(" All Subscriber ")
+                ])
+              ])
             ]),
             _vm._v(" "),
             _c("div", { staticClass: "form-group row" }, [
@@ -19562,7 +19753,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "mail-box-header" }, [
-      _c("h2", [_vm._v("\n                Compse mail\n            ")])
+      _c("h2", [_vm._v("\r\n            Compse mail\r\n        ")])
     ])
   }
 ]

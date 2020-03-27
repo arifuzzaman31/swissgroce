@@ -113,3 +113,7 @@ function date_convert($data)
     $finaldt = date('Y-m-d H:i:s', strtotime($strDate));
     return $finaldt;
 }
+
+function allPages(){
+  return App\Model\Setting\PageSetting::where('publish',1)->get();
+}

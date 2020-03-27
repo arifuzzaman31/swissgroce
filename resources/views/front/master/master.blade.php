@@ -7,7 +7,7 @@
   @stack('style')
 </head>
 
-<body id="app_body" onload="loaded()">
+<body id="app_body">
   <div id="front-wrapper">
     <header class="header" style="background: #E3106E;">
         <div class="container-fluid">
@@ -24,59 +24,40 @@
                         <a href="{{ url('/') }}"><img src="{{ url('images/logo/'.$shop_info->logo_header) }}" alt="logo" class="img-fluid"></a>
                     </div>
                 </div>
-                <div class="col-lg-6 col-sm-6">
-                  <search-box></search-box>
-                </div>
-                <div class="col-lg-2 col-sm-2 text-center">
-                    <div class="language">
-                        <a class="#">EN</a> <span>|</span> <a class="#">BN</a>
-                    </div>
+            <div class="col-lg-6 col-sm-6">
+              <search-box></search-box>
+            </div>
+            <div class="col-lg-2 col-sm-2 text-center">
+                <div class="language">
+                    <a class="#">EN</a> <span>|</span> <a class="#">BN</a>
                 </div>
             </div>
         </div>
+    </div>
 
+@include('front.include.cart')
 
-    @include('front.include.cart')
+</header>
+<!--    end header-->
+<div class="wrapper">
+<!-- start Sidebar  -->
+ 
+ @include('front.include.left_sidebar')
 
-    </header>
-    <!--    end header-->
-  <div class="wrapper">
-    <!-- start Sidebar  -->
-     
-     @include('front.include.left_sidebar')
+<!-- end Sidebar  -->
 
-    <!-- end Sidebar  -->
+<!-- Page Content  -->
+<div id="content">
+<!-- search result apear  -->
+<search-product :currency="{{ $current_currency }}"></search-product>
+<!-- search result apear  -->
+    @yield('content')
 
-    <!-- Page Content  -->
-    <div id="content">
-  <!-- search result apear  -->
-    <search-product :currency="{{ $current_currency }}"></search-product>
-   <!-- search result apear  -->
-        @yield('content')
-
-        <!--start email subscribe-->
-        <section class="subscribe clearfix mt50 text-center">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-6 col-sm-12">
-                        <div class="content">
-                            <h2>Get Or Offer</h2>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-sm-12">
-                        <div class="search">
-                            <form>
-                                <div class="subs-box">
-                                    <input name="subscribe" class=" form-control" placeholder="Your Email Here" value="" type="text">
-                                    <button type="submit" class="button src-btn">Subscribe </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--end email subscribe-->
+<!--start email subscribe-->
+<section class="subscribe clearfix mt50 text-center">
+    <user-subscribe></user-subscribe>
+</section>
+<!--end email subscribe-->
 
         @include('front.include.footer')
 </div>
@@ -110,10 +91,16 @@
 
 
 <script type="text/javascript">
-       function loaded(){
-      $('.sub_category_active').parents('ul').removeAttr("style").hide();
-   }
-    </script>
+    function loaded(){
+      // $('.sub_category_active').parents('ul').removeAttr("style").hide();
+      // $('.sub_category_active').parents('ul').prev().removeAttr("style");
+
+      $(document).on("click",".sub_category_active",function(){
+        $(this).addClass('active').siblings().removeClass('active');
+        $(this).parents().siblings().clildren().removeClass('active');
+    })
+    } 
+</script>
 
 
 </body>

@@ -25,7 +25,6 @@
     <h3>No Sub Category</h3>
   </div>            	
 </div>
-
 </div>
 </template>
 

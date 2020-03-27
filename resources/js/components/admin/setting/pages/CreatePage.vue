@@ -60,7 +60,7 @@
 		methods: {
 			save(){
 				this.button_name = "Saving...";
-				axios.post(base_url+'admin/page-store',this.page)
+				axios.post(base_url+'admin/setting/page-store',this.page)
 					.then(response => {
 						$('#modal-form').modal('hide');
 						this.resetForm();

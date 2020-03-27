@@ -3,7 +3,7 @@
 	<div class="banner mt50 mb50 row">
 			<div  class="col-lg-6" v-for="(value,index) in offers" :key="value.id" v-if="index < 2">
 				<div class="bn">
-					<a href="">
+					<a :href="url+'offer/'+value.id+'/'+value.slug">
 					<img v-lazy="value.banner" alt="banner" class="img-fluid">
 				    </a>
 				</div>
@@ -12,7 +12,7 @@
 
 	<div class="row category" v-if="offers.length >= 3">
 		<div class="col-md-12 read-more text-center">
-			<a href="#" class="button"> View All Offer <i class="lni-arrow-right"></i></a>
+			<a :href="url+'offers'" class="button"> View All Offer <i class="lni-arrow-right"></i></a>
 		</div>
 	</div>
 		</div>
@@ -29,6 +29,7 @@
             
             offers : [],
             isLoading : false,
+            url : base_url
 
            }
 

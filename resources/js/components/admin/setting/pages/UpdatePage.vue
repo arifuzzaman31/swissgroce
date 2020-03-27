@@ -71,7 +71,7 @@
 		methods: {
 			update(){
 				this.button_name = "Saving...";
-				axios.post(base_url+'admin/page/update/'+this.page.id,this.page)
+				axios.post(base_url+'admin/setting/page/update/'+this.page.id,this.page)
 					.then(response => {
 						$('#modal-updatepage').modal('hide');
 						this.resetForm();

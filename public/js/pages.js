@@ -2070,7 +2070,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.button_name = "Saving...";
-      axios.post(base_url + 'admin/page-store', this.page).then(function (response) {
+      axios.post(base_url + 'admin/setting/page-store', this.page).then(function (response) {
         $('#modal-form').modal('hide');
 
         _this.resetForm();
@@ -2257,7 +2257,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
 
       this.button_name = "Saving...";
-      axios.post(base_url + 'admin/page/update/' + this.page.id, this.page).then(function (response) {
+      axios.post(base_url + 'admin/setting/page/update/' + this.page.id, this.page).then(function (response) {
         $('#modal-updatepage').modal('hide');
 
         _this2.resetForm();
@@ -2391,7 +2391,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
-      axios.get(base_url + 'admin/get-pages?page=' + page).then(function (response) {
+      axios.get(base_url + 'admin/setting/get-pages?page=' + page).then(function (response) {
         // console.log(response.data)
         _this2.pagesData = response.data;
       })["catch"](function (error) {
