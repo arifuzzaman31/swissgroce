@@ -2939,7 +2939,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.cart_animate[data-v-57fb646e]{\n  -webkit-animation-name: animate_cart-data-v-57fb646e;\n          animation-name: animate_cart-data-v-57fb646e;\n  -webkit-animation-delay: 3s;\n          animation-delay: 3s;\n}\n@-webkit-keyframes animate_cart-data-v-57fb646e{\n0% { \n    \n    background-color:  #999;\n}\n100% {\n    \n    background-color: #000;\n}\n}\n@keyframes animate_cart-data-v-57fb646e{\n0% { \n    \n    background-color:  #999;\n}\n100% {\n    \n    background-color: #000;\n}\n}\n.shipping-discount[data-v-57fb646e] {\n  height: 30px;\n  line-height: 30px;\n  background: #E3106E;\n  display: block;\n  color: #fff;\n  padding-left: 5px;\n}\n", ""]);
+exports.push([module.i, "\n.cart_animate[data-v-57fb646e]{\n  -webkit-animation-name: animate_cart-data-v-57fb646e;\n          animation-name: animate_cart-data-v-57fb646e;\n  -webkit-animation-delay: 3s;\n          animation-delay: 3s;\n}\n@-webkit-keyframes animate_cart-data-v-57fb646e{\n0% { \n    \n    background-color:  #999;\n}\n100% {\n    \n    background-color: #000;\n}\n}\n@keyframes animate_cart-data-v-57fb646e{\n0% { \n    \n    background-color:  #999;\n}\n100% {\n    \n    background-color: #000;\n}\n}\n.shipping-discount[data-v-57fb646e] {\n  height: 30px;\n  line-height: 30px;\n  background: #E3106E;\n  display: block;\n  color: #fff;\n  padding-left: 5px;\n  font-weight: 700;\n  font-size: 14px;\n}\n", ""]);
 
 // exports
 
