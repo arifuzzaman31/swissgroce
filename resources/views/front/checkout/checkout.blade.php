@@ -1,7 +1,7 @@
 @extends('front.master.master')
 
 @section('title')
- {{ $shop_info->shop_name }}
+ {{ $shop_info->shop_name }} | Checkout
 @endsection
 
 @section('meta')
@@ -11,30 +11,68 @@
     <meta name="twitter:creator" content="@my_twitter">
 
     <!-- Open Graph  -->
-    <meta property="og:title" content="{{ $seo_info->title }}" />
+    <meta property="og:title" content=" {{ $shop_info->shop_name }} | Checkout" />
     <meta property="og:type" content="Ecommerce Site" />
-    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:url" content="{{ route('checkout.get') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
     <meta property="og:description" content="{{ $seo_info->description }}" />
 
 @endsection
+@push('style')
+<style >
+  .cart-icon{
+ background-color: rgba(227, 16, 110, 0.1);
+border-radius: 50px;
+width: 100px;
+height: 100px;
+color: #fff;
+margin: 0 auto;
+text-align: center;   
+}
+.cart-icon i {
+    color: #e3106e;
+    font-size: 50px;
+    line-height: 100px;
+}
+
+.shopping-now
+{
+    color: #e3106e;
+}
+}  
+</style>
+
+@endpush
 @section('content')
 
-   <!-- home category from js  -->
-    <home-category></home-category>
-   <!-- home category from js  -->
-
-        <!--  end category-->
-
-        <!--start banner-->
-        <div class="container">
-         <home-offers></home-offers>
+    <div class="container">
+      <div class="row category mt50">
+        <div class="col-md-12">
+            <div class="title text-center">
+                <h4>Checkout</h4>
+            </div>                  
         </div>
-        <!--end banner-->
+      </div>
+       <div class="row">
+        <div class="col-md-12 text-center">
+            <div class="table-responsive">
+                <table class="table">
+                    
+                </table>
+            </div>
+        </div>
+        <div class="col-md-12 text-center">
+         <div class="cart-empty">
+           <div class="cart-icon">
+               <i class='lni lni-shopping-basket'></i>
+           </div>
+           <span class="mt10">Your shopping bag is empty.</span>
+            <a href="" class="shopping-now">Start shopping now.</a>
+       </div>
+        </div>
+       </div>
+    </div>
 
-        <!--  start hot deal -->
-         <hot-deal :currency="{{ $current_currency }}"></hot-deal>
-        <!--  end   hot deal -->
 @endsection
 
 @push('script')

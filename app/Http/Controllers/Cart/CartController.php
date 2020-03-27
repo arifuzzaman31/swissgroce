@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Cart;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Cart;
+use App\Model\Setting\ShippingCost;
 
 class CartController extends Controller
 {
@@ -16,6 +17,12 @@ class CartController extends Controller
     public function index()
     {
         //
+    }
+
+    public function shippingAmount(){
+
+        $shipping = ShippingCost::find(1);
+        return $shipping;
     }
 
     /**
@@ -105,7 +112,7 @@ class CartController extends Controller
 
     public function checkOutPage()
     {
-     return view('front.chekcout.checkout');
+     return view('front.checkout.checkout');
     }
 
     /**

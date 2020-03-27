@@ -24,12 +24,6 @@
                         </div>
                         </a>
                     </div>
-
-                    <!-- end service 1-->
-<!--                     <div class="read-more text-center">
-                        <a href="#" class="button"> View All Cagegory <i class="lni-arrow-right"></i></a>
-                    </div> -->
-
             </div>
 
             <div class="row" v-else>
