@@ -30,9 +30,9 @@
                    <tbody>
                        <tr v-for="(value,index) in cartItems" :key="index">
                            <td>
-                               <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-chevron-up '></i>
+                               <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-plus'></i>
                                <input type="text" :id="index" :value="value.qty" class="field" />
-                               <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-chevron-down'></i>
+                               <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-minus'></i>
                            </td>
                            <td>
                                <img width="150" v-lazy="value.options.image" alt="product-image" class="img-fluid">

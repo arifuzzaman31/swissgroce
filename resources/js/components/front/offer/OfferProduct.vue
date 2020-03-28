@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <div class="row category mt50">
+    <div class="row category">
       <div class="col-md-12">
           <div class="title text-center">
               <h4>Offers</h4>
@@ -17,13 +17,13 @@
 			</div>
 	</div>
   <div class="container">
-          <div class="row">
+<!--           <div class="row">
             <div class="col-md-12 offers">
               <div class="title text-center">
                 <h4>Offer Items</h4>
               </div>
             </div>
-          </div>
+          </div> -->
             <div class="row offers" v-if="!isLoading">
 
         <div class="col-lg-3 col-sm-6" v-for="value in offerProduct" :key="value.id">
