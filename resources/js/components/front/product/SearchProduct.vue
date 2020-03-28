@@ -18,14 +18,6 @@
       <span class="text-red text-center" slot="no-result">no more</span>
   </infinite-loading>
 </div>
-<!-- 
-<div class="row" v-else>
-  <div class="col-md-12 text-center">
-    <img :src="url+'images/loading.gif'">
-  </div>            	
-</div> -->
-
-<!-- <pagination v-if="searchProducts.meta" :pageData="searchProducts.meta"></pagination> -->
 
 </div>
 </template>
@@ -34,8 +26,6 @@
 	import {EventBus} from  '../../../vue-assets';
 	import Mixin from  '../../../mixin';
   import SingleProduct from './SingleProduct';
-  import Pagination from  '../../admin/pagination/Pagination';
-
   import InfiniteLoading from 'vue-infinite-loading';
 
   export default {
@@ -43,7 +33,6 @@
     mixins : [Mixin],
     components : {
      'single-product' : SingleProduct,
-     'pagination'     : Pagination,
     },
     data(){
 

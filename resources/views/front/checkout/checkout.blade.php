@@ -57,8 +57,30 @@ text-align: center;
                <div class="row">
                 <div class="col-md-12 text-center">
                     <div class="table-responsive">
-                        <table class="table">
-                            
+                        <table class="table table-stripe table-condensed table-bordered">
+                           <thead>
+                               <tr>
+                                   <th>Product</th>
+                                   <th>Image</th>
+                                   <th>Qty</th>
+                                   <th>Unit Price</th>
+                                   <th>Total</th>
+                               </tr>
+                           </thead>
+
+                           <tbody>
+                               <tr>
+                                   <td>Lorem</td>
+                                   <td>ispum</td>
+                                   <td>                              
+                                    <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-chevron-up '></i>
+                               <input type="text" :id="index" :value="1" class="field" />
+                               <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-chevron-down'></i>
+                                  </td>
+                                   <td>Suit</td>
+                                   <td>Imor</td>
+                               </tr>
+                           </tbody>
                         </table>
                     </div>
                 </div>

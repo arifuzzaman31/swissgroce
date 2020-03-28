@@ -32,80 +32,57 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/magnific.css') }}">
 @endpush
 @section('content')
-               <section class="product-details mt100">
-            <div class="container">
-                <div class="breadcrumbs mb30">
-                    <a href="#">home <i class='lni lni-chevron-right'></i></a>
-                    <a href="#">Category <i class='lni lni-chevron-right'></i></a>
-                    <a href="#">Details</a>
+
+        <div class="container mb30 mt30">
+            <div class="row">
+                <div class="col-lg-12 col-sm-12 ">
+                    <div class="breadcrumb clearfix">
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="float-l">
+                                <a href="#"><span>Details</span></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="float-r">
+                                <div class="breadcrumbs">
+                                    <a href="#">Home <i class="lni lni-chevron-right"></i></a>
+                                    <a href="#">Category <i class="lni lni-chevron-right"></i></a>
+                                    <a href="#">Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </div>
+        <!--        end breadcrumbs-->
+
+        <section class="product-details mt30">
+            <div class="container">
                 <div class="row">
                     <div class="col-lg-6  col-sm-12">
-                        <div class="products-slider">
+                        <div class="products-slider" style="overflow:hidden;">
                             <div class="big-img">
-                                <div class="swiper-container gallery-top">
-                                    <div class="swiper-wrapper ">
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <a href="{{ asset('assets/image/product/13-1.png') }}"></a><img src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product"></a>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product"></div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- Add Arrows -->
-                                    <div class="swiper-button-next"></div>
-                                    <div class="swiper-button-prev"></div>
-                                </div>
-                                <div class="swiper-container gallery-thumbs">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img width="200" src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img width="200" src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img width="200" src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img width="200" src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="swiper-slide-container">
-                                                <img width="200" src="{{ asset('assets/image/product/13-1.png') }}" class="img-fluid" alt="product">
-                                            </div>
-                                        </div>
+                                <div class="zoom-left">
+                                    <img class="img-fluid" style="" id="product_zoom" src="assets/image/product/13-1.png" data-zoom-image="assets/image/product/13-1.png" />
+
+                                    <div id="product_small" class="mt10">
+                                        <a href="#" class="elevatezoom-gallery" data-image="assets/image/product/13-1.png" data-zoom-image="assets/image/product/13-1.png">
+                                            <img src="assets/image/product/13-1.png" width="100" class="img-fluid" />
+                                        </a>
+
+                                        <a href="#" class="elevatezoom-gallery" data-image="assets/image/product/15-1.png" data-zoom-image="assets/image/product/15-1.png">
+                                            <img src="assets/image/product/15-1.png" width="100" class="img-fluid" />
+                                        </a>
+                                        <a href="#" class="elevatezoom-gallery" data-image="assets/image/product/42.png" data-zoom-image="assets/image/product/42.png">
+                                            <img src="assets/image/product/42.png" width="100" class="img-fluid" />
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <!-- left product end-->
 
                     <div class="col-lg-6  col-sm-12">
                         <div class="pro-det-right">
@@ -137,11 +114,11 @@
                             </div>
                             <div class="quantity-select">
                                 <span class="minus">QUANTITY:</span>
-                                <div class="num">
+                                <dvi class="num">
                                     <i class="lni lni-chevron-up sub"></i>
                                     <input type="text" id="1" value="0" class="field">
                                     <i class="lni lni-chevron-down add"></i>
-                                </div>
+                                </dvi>
                             </div>
 
 
@@ -164,6 +141,44 @@
                                 <a class="entry" href="#"><i class='lni lni-linkedin-original'></i></a>
                                 <a class="entry" href="#"><i class='lni lni-pinterest'></i></a>
                             </div>
+                        </div>
+                    </div>
+                    <!-- product details end-->
+                </div>
+            </div>
+        </section>
+
+        <section class="details-tab mt50 ">
+            <div class="container">
+                <div class="row">
+                    <div class="navbar navbar-light bg-faded navbar-custom">
+                        <div class="nav nav-pills nav-custom" id="myTab">
+                            <a class="nav-item nav-link active" href="#des-1" data-toggle="tab">Description</a>
+                            <a class="nav-item nav-link" href="#des-2" data-toggle="tab">Description</a>
+                            <a class="nav-item nav-link" href="#des-3" data-toggle="tab">Description</a>
+                        </div>
+                    </div> <!-- Tab panes -->
+                    <div class="tab-content custom-content">
+                        <div class="tab-pane active" id="des-1">
+
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+
+                        </div>
+                        <div class="tab-pane" id="des-2">
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+
+                        </div>
+                        <div class="tab-pane" id="des-3">
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                            <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
                         </div>
                     </div>
                 </div>

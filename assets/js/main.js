@@ -30,6 +30,18 @@ $(document).ready(function($){
         }
     }
 
+    /*----------------------------
+      heaer fix
+      ------------------------------ */
+
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > 0) {
+            $('.header').addClass("sticky");
+        } else {
+            $('.header').removeClass("sticky");
+        }
+    });
+
 
     $(".slide-right_cart").click(function (event) {
         event.preventDefault();
@@ -39,10 +51,10 @@ $(document).ready(function($){
         event.preventDefault();
         $("body").toggleClass('sidebar_right_js_open');
     });
-    // $(".add_to_cart_button").click(function (event) {
-    //     event.preventDefault();
-    //     $("body").addClass('sidebar_right_js_open');
-    // });
+    $(".add_to_cart_button").click(function (event) {
+        event.preventDefault();
+        $("body").addClass('sidebar_right_js_open');
+    });
 
 
     $(".sidebar_right_cart").click(function (event) {
@@ -50,9 +62,9 @@ $(document).ready(function($){
         $("body").toggleClass('sidebar_right_js_open');
     });
 
-    // $('.remove_cart').on('click', function () {
-    //     $(this).closest('tr').remove();
-    // });
+    $('.remove_cart').on('click', function () {
+        $(this).closest('tr').remove();
+    });
 
 
     /* =================================
@@ -61,8 +73,6 @@ $(document).ready(function($){
     $('#sidebarCollapse').on('click', function () {
         $('nav').toggleClass('active');
     });
-
-    
     $('.sidebar li').on('click', function (e) {
         e.preventDefault();
         $(this).toggleClass('selected');
@@ -88,24 +98,23 @@ $(document).ready(function($){
     // });
 
 
-
-    $('.minus-btn').click(function (e) {
-        e.preventDefault();
-        var input = $(this).parent().find('input');
-        var currentVal = parseInt(input.val());
-        if (currentVal > 1) {
-            input.val(currentVal - 1).change();
-        }
-    });
-    $('.plus-btn').click(function (e) {
-        e.preventDefault();
-        var input = $(this).parent().find('input');
-        var currentVal = parseInt(input.val());
-        input.val(currentVal + 1).change();
-    });
-    $('.quantity input').focusin(function () {
-        $(this).data('oldValue', $(this).val());
-    });
+    // $('.minus-btn').click(function (e) {
+    //     e.preventDefault();
+    //     var input = $(this).parent().find('input');
+    //     var currentVal = parseInt(input.val());
+    //     if (currentVal > 1) {
+    //         input.val(currentVal - 1).change();
+    //     }
+    // });
+    // $('.plus-btn').click(function (e) {
+    //     e.preventDefault();
+    //     var input = $(this).parent().find('input');
+    //     var currentVal = parseInt(input.val());
+    //     input.val(currentVal + 1).change();
+    // });
+    // $('.quantity input').focusin(function () {
+    //     $(this).data('oldValue', $(this).val());
+    // });
 
 
     $(window).scroll(function () {
@@ -127,44 +136,15 @@ $(document).ready(function($){
 
     $('#back-top').tooltip('hide');
 
-
-        jQuery(document).ready(function () {
-        $('.popup-image').magnificPopup({
-            type: 'image',
-            delegate: 'a',
-            gallery: {
-                enabled: true,
-
-                gallery: {
-                    enabled: true,
-                    navigateByImgClick: true,
-                    preload: [0, 1] // Will preload 0 - before current, and 1 after the current image
-                }
-            }
-        });
+    // Product zoom
+    $("#product_zoom").elevateZoom({
+        gallery: 'product_small',
+        zoomType: "inner",
+        cursor: "crosshair",
+        easing: true,
+        lensSize: 200,
+        galleryActiveClass: "active"
 
     });
-
-    var galleryTop = new Swiper('.gallery-top', {
-        spaceBetween: 10,
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
-        loop: true,
-        loopedSlides: 4
-    });
-    var galleryThumbs = new Swiper('.gallery-thumbs', {
-        spaceBetween: 10,
-        centeredSlides: true,
-        slidesPerView: 'auto',
-        touchRatio: 0.2,
-        slideToClickedSlide: true,
-        loop: true,
-        loopedSlides: 4
-    });
-    galleryTop.controller.control = galleryThumbs;
-    galleryThumbs.controller.control = galleryTop;
-
 
 });

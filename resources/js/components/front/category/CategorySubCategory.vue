@@ -1,6 +1,6 @@
 <template>
 	<div class="container">
-   <div class="row category mt50">
+   <div class="row category">
     <div class="col-md-12">
       <div class="title text-center">
         <h4>{{ category.category_name }}</h4>

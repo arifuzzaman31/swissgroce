@@ -74,13 +74,16 @@
         var base_url = "{{ url('/') }}"+'/';
     </script>
 <!--jquery js-->
-<script src="{{ asset('assets/js/jquery-3.2.1.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery-3.4.1.js') }}"></script>
 <!--boostrap js-->
 <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
 <!--popper js-->
 <script src="{{ asset('assets/js/popper.js') }}"></script>
 <!--swiper js-->
-<script src="{{ asset('assets/js/swiper.js') }}"></script>
+<!-- <script src="{{ asset('assets/js/swiper.js') }}"></script> -->
+
+<!--swiper js-->
+<script src="{{ asset('assets/js/jquery.elevatezoom.js') }}"></script>
 <!--magnific js-->
 <script src="{{ asset('assets/js/magnific.js') }}"></script>
 <!--main js-->

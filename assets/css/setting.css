@@ -118,6 +118,10 @@ p {
     padding: 0
 }
 
+.grid-r0 {
+    padding-right: 0;
+}
+
 .grid-l {
     padding-left: 0
 }
@@ -136,6 +140,18 @@ p {
 
 .cur {
     cursor: pointer;
+}
+
+.text-r {
+    text-align: right;
+}
+
+.text-l {
+    text-align: left;
+}
+
+.text-c {
+    text-align: center;
 }
 
 /*  --------------------------------------------------------
@@ -226,7 +242,7 @@ COLOR SETTING
 }
 
 .color-green {
-    color: #b2cc71 !important;
+    color: #4cd964 !important;
 }
 
 .color-yellow {
@@ -1775,6 +1791,11 @@ table tr td {
     border-right: 1px solid #fff;
 }
 
+.table td,
+.table th {
+    border-top: none;
+}
+
 .table.table-colored th:last-child {
     border-right: 0;
 }
@@ -1791,7 +1812,14 @@ table tr td {
 /*heading*/
 .border100 {
     border: 1px solid #ddd;
+}
 
+.heading {
+    height: 20px;
+    display: block;
+    margin-bottom: 20px;
+    font-size: 15px;
+    opacity: 1 !important;
 }
 
 .heading2 {
@@ -1835,16 +1863,6 @@ table tr td {
 
 .width-100 {
     width: 100%;
-}
-
-/*breadcrumb*/
-.breadcrumb {
-    background: transparent;
-}
-
-.breadcrumb li li::before {
-    content: "\f105" !important;
-    font-family: FontAwesome;
 }
 
 .col-lg-3,
@@ -2050,9 +2068,8 @@ table tr td {
 /*From*/
 form .form-group label {
     color: #464646;
-    font-weight: 500;
-    font-size: 18px;
-    margin-bottom: 5px;
+    font-size: 16px;
+    margin-bottom: 5px
 }
 
 .form-control {
@@ -2067,7 +2084,7 @@ form .form-group label {
     font-size: 14px;
     font-weight: 300;
     height: 42px;
-    border: 2px solid #d1d5db;
+    border: 1px solid #d1d5db;
 }
 
 .in-he-42 {
@@ -2086,7 +2103,7 @@ form .form-group label {
 .select-box::before {
     display: block;
     position: absolute;
-    top: 28px;
+    top: 0px;
     right: -4px;
     content: "\EA45";
     font-family: lineicons !important;
@@ -2151,7 +2168,7 @@ input[type="radio"] + label:after {
 }
 
 input[type="radio"]:checked + label:after {
-    background-color: #00549A;
+    background-color: #323a45;
     border-radius: 50%;
     height: 12px;
     width: 12px;
@@ -2159,7 +2176,7 @@ input[type="radio"]:checked + label:after {
 
 input[type="radio"] + label:before {
     border-radius: 50%;
-    border: 2px solid #999;
+    border: 1px solid #999;
     height: 22px;
     top: 7px;
     width: 22px;
@@ -2176,7 +2193,7 @@ input[type="radio"] + label:after {
 }
 
 input[type="checkbox"] + label::before {
-    border: 2px solid #999;
+    border: 1px solid #999;
     height: 22px;
     top: 6px;
     width: 22px;
