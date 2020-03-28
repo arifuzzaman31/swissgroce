@@ -21,7 +21,7 @@ class CategoryResource extends JsonResource
             
          'id'                    => $this->id,
          'category_name'         => $this->category_name,
-         'category_slug'         => str_replace(' ', '-', $this->category_name),
+         'category_slug'         => strtolower(str_replace(' ', '-', $this->category_name)),
 
          'category_native_name'  => $this->category_native_name,
          'status'                => $this->status,
