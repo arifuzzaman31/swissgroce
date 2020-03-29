@@ -63,11 +63,11 @@
 </div>
 </div>
 <!-- Back To Top Button -->
-<div id="back-top">
+<!-- <div id="back-top">
     <a href="#pageWrapper" class="scroll" data-scroll>
         <i class="fa lni-chevron-up"></i>
     </a>
-</div>
+</div> -->
 </div>
 <!-- End Back To Top Button -->
     <script>
