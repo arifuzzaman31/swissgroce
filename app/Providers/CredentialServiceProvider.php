@@ -25,9 +25,9 @@ class CredentialServiceProvider extends ServiceProvider
     public function boot()
     {
         $data = new SocialCreadential;
-        $fb = $data->where('provider','=','facebook')->first();
-        $google = $data->where('provider','=','google')->first();
-        $twitter = $data->where('provider','=','twitter')->first();
+        $fb = $data->where(['provider' =>'facebook','status' =>1])->first();
+        $google = $data->where(['provider' =>'google','status' =>1])->first();
+        $twitter = $data->where(['provider' =>'twitter','status' =>1])->first();
         
         $this->app['config']['services'] = [
             'facebook' => [ 

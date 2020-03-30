@@ -27,7 +27,7 @@
                             <div class="col-lg-12 col-sm-12">
                                 <div class="form bg-white bg-shadow">
                                     <div class="heading text-center clearfix">
-                                        <h4 class="pt10 color-dark">Login</h4>
+                                        <h4 class="pt10 color-dark">{{ __('Login') }}</h4>
                                         <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                                     </div>
 
@@ -35,8 +35,8 @@
                                         <form method="POST" action="{{ route('login') }}">
                                             @csrf
                                             <div class="form-group">
-                                                <label for="email">Email: <span class="text-danger">*</span></label>
-                                                <input value="" class="form-control @error('email') is-invalid @enderror" name="email" placeholder="Email" type="text" id="email">
+                                                <label for="email">{{ __('E-Mail Address') }}: <span class="text-danger">*</span></label>
+                                                <input value="" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
                                                 <p class="ptsan-regular text-danger">
                                                     @error('email')
 
@@ -46,8 +46,8 @@
                                                 </p>
                                             </div>
                                             <div class="form-group ">
-                                                <label for="password1">Password: <span class="text-danger">*</span></label>
-                                                <input value="" class="form-control" name="Password" placeholder="Password" type="text" id="password1">
+                                                <label for="password1">{{ __('Password') }}: <span class="text-danger">*</span></label>
+                                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
                                                 <p class="ptsan-regular text-danger">
                                                     @error('password')
                                                     
@@ -57,10 +57,10 @@
                                                 </p>
                                             </div>
                                             <div class="form-group">
-                                                <input class="starterPrice " type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="signup-agree">Remember Me</label>
+                                                <input class="starterPrice " type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="remember">{{ __('Remember Me') }}</label>
                                             </div>
 
-                                            <button  class="button button-md bg-dark2 color-white mb20" style="width: 100%">Login</button>
+                                            <button type="submit" class="button button-md bg-dark2 color-white mb20" style="width: 100%">{{ __('Login') }}</button>
                                         </form>
                                         <div class="account-info text-center clearfix width-res">
                                             <h5 class="color-dark">

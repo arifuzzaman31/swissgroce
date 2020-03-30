@@ -25,7 +25,7 @@
                         <h4>Individual user</h4>
                         <ul>
                             <li><a href="#"> Create account</a>
-                            <li><a href="#"> Login</a></li>
+                            <li><a href="{{ url('login') }}"> Login</a></li>
                             <li><a href="#"> FAQ</a></li>
                             <li><a href="#"> Help</a></li>
                             <li><a href="#">Terms & Conditions</a></li>

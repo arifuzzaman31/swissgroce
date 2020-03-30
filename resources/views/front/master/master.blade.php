@@ -95,13 +95,16 @@
 
 <script type="text/javascript">
      function loaded(){
-      // $('.sub_category_active').parents('ul').removeAttr("style").hide();
-      // $('.sub_category_active').parents('ul').prev().removeAttr("style");
-      // $(document).on("click",".sub_category_active",function(){
-      //   $(this).addClass('active').siblings().removeClass('active');
-      //   $(this).parents().siblings().clildren().removeClass('active');
-      // })
-    } 
+      // var cl = document.getElementsByClassName('initially_selected');
+        // $('.sidebar li').removeClass('initially_selected');
+        
+       }
+
+       // $(document).ready(function(){
+          // $('.initially_selected').siblings('li').removeClass('selected');
+          // $('.initially_selected').find('>ul').slideToggle();
+        // $('.sidebar li.initially_selected').siblings('li').children('ul').slideUp();
+       // })
 </script>
 
 
