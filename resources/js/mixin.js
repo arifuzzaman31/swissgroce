@@ -53,6 +53,16 @@
 
 		},
 
+		filters: {
+			formatPrice: function (value) {
+
+				return Number(value).toFixed(2);
+			},
+			strippedContent: function(string) {
+           return string.replace(/<\/?[^>]+>/ig, " "); 
+          }
+		}
+
 
 
 	}
