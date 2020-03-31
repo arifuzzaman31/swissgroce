@@ -9,8 +9,6 @@
 
                 </div>
                <div class="row category" v-if="!isLoading">
-               	
-               
                     <!-- end service 1-->
                     <div class="col-lg-4 col-sm-6" v-for="(value,index) in categories" :key="index">
                     	<a :href="url+'product/category/'+value.id+'/'+value.category_slug">
@@ -40,7 +38,7 @@
 	import Mixin from  '../../../mixin';
 
 	export default {
-      
+      mixins: [Mixin],
       data()
       {
       	return {
@@ -71,7 +69,7 @@
 
             })
 
-       }
+       },
 
       }
 

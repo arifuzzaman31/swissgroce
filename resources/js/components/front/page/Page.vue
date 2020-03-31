@@ -1,13 +1,11 @@
 <template>
 <div class="row">
-	<img :src="url+'images/terms2.webp'" class="img-fluid">
 	<div class="wrapper wrapper-content  animated fadeInRight article" v-if="!isLoading">
         <div class="row justify-content-md-center">
             <div class="col-lg-10">
                 <div class="ibox">
                     <div class="ibox-content">
-                        <div class="text-center" style="margin: 10px 0 40px 0px;">
-                            <span class="text-muted"><i class="fa fa-clock-o"></i>{{ pagedata.created_at.slice(0,10) }}</span>
+                        <div class="text-center" style="margin: 30px 0 40px 0px;">
                             <h1>
                                 {{ pagedata.title }}
                             </h1>

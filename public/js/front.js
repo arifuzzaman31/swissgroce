@@ -2276,11 +2276,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
       categories: [],
@@ -2530,8 +2529,6 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
-//
-//
 //
 //
 //
@@ -10138,11 +10135,6 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "row" }, [
-    _c("img", {
-      staticClass: "img-fluid",
-      attrs: { src: _vm.url + "images/terms2.webp" }
-    }),
-    _vm._v(" "),
     !_vm.isLoading
       ? _c(
           "div",
@@ -10158,14 +10150,9 @@ var render = function() {
                       "div",
                       {
                         staticClass: "text-center",
-                        staticStyle: { margin: "10px 0 40px 0px" }
+                        staticStyle: { margin: "30px 0 40px 0px" }
                       },
                       [
-                        _c("span", { staticClass: "text-muted" }, [
-                          _c("i", { staticClass: "fa fa-clock-o" }),
-                          _vm._v(_vm._s(_vm.pagedata.created_at.slice(0, 10)))
-                        ]),
-                        _vm._v(" "),
                         _c("h1", [
                           _vm._v(
                             "\r\n                                " +
@@ -25645,7 +25632,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })

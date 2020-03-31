@@ -46,55 +46,55 @@ text-align: center;
 @section('content')
 
     <div class="container">
-              <div class="row category mt50">
-                <div class="col-md-12">
-                    <div class="title text-center">
-                        <h4>Checkout</h4>
-                    </div>                  
-                </div>
+      <div class="row category mt50">
+        <div class="col-md-12">
+            <div class="title text-center">
+                <h4>Checkout</h4>
+            </div>                  
+        </div>
 
-                </div>
-               <div class="row">
-                <div class="col-md-12 text-center">
-                    <div class="table-responsive">
-                        <table class="table table-stripe table-condensed table-bordered">
-                           <thead>
-                               <tr>
-                                   <th>Product</th>
-                                   <th>Image</th>
-                                   <th>Qty</th>
-                                   <th>Unit Price</th>
-                                   <th>Total</th>
-                               </tr>
-                           </thead>
+        </div>
+       <div class="row">
+        <div class="col-md-12 text-center">
+            <div class="table-responsive">
+                <table class="table table-stripe table-condensed table-bordered">
+                   <thead>
+                       <tr>
+                           <th>Product</th>
+                           <th>Image</th>
+                           <th>Qty</th>
+                           <th>Unit Price</th>
+                           <th>Total</th>
+                       </tr>
+                   </thead>
 
-                           <tbody>
-                               <tr>
-                                   <td>Lorem</td>
-                                   <td>ispum</td>
-                                   <td>                              
-                                    <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-chevron-up '></i>
-                               <input type="text" :id="index" :value="1" class="field" />
-                               <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-chevron-down'></i>
-                                  </td>
-                                   <td>Suit</td>
-                                   <td>Imor</td>
-                               </tr>
-                           </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col-md-12 text-center">
-                 <div class="cart-empty">
-                   <div class="cart-icon">
-                       <i class='lni lni-shopping-basket'></i>
-                   </div>
-                   <span class="mt10">Your shopping bag is empty.</span>
-                    <a href="" class="shopping-now">Start shopping now.</a>
-               </div>
-                </div>
-               </div>
+                   <tbody>
+                       <tr>
+                           <td>Lorem</td>
+                           <td>ispum</td>
+                           <td>                              
+                            <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-chevron-up '></i>
+                       <input type="text" :id="index" :value="1" class="field" />
+                       <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-chevron-down'></i>
+                          </td>
+                           <td>Suit</td>
+                           <td>Imor</td>
+                       </tr>
+                   </tbody>
+                </table>
             </div>
+        </div>
+        <div class="col-md-12 text-center">
+         <div class="cart-empty">
+           <div class="cart-icon">
+               <i class='lni lni-shopping-basket'></i>
+           </div>
+           <span class="mt10">Your shopping bag is empty.</span>
+            <a href="" class="shopping-now">Start shopping now.</a>
+       </div>
+        </div>
+       </div>
+    </div>
 
 @endsection
 

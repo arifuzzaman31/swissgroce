@@ -23,7 +23,7 @@ class ProductResource extends JsonResource
 
             'id'                  => $this->id,
             'product_name'        => $this->product_name,
-            'product_slug'        => str_replace(' ', '-', $this->product_name),
+            'product_slug'        => strtolower(str_replace(' ', '-', $this->product_name)),
             'product_native_name' => $this->product_native_name,
             'category_id'         => $this->category_id,
             'sub_category_id'     => $this->sub_category_id,

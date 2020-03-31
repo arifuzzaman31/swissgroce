@@ -1,7 +1,7 @@
 @extends('front.master.master')
 
 @section('title')
- {{ $data->title }} - Swissgroce
+  {{ $data->title }} | {{ $shop_info->shop_name }}
 @endsection
 
 @section('meta')

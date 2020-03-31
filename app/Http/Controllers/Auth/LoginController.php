@@ -52,8 +52,8 @@ class LoginController extends Controller
         $user = User::where('email',$userSocial->getEmail())->orWhere('phone',$userSocial->getId())->first();
         if($user){
             Auth::login($user);
-            // return redirect('/');
-            return 'You are LoggedIn New!';
+            return redirect('/');
+            // redirect()->action('Front\WebController@index');
         } else {
             $user = User::create([
                 'name'          => $userSocial->getName(),
@@ -61,8 +61,8 @@ class LoginController extends Controller
                 'phone'         => $userSocial->getId()
             ]);
             Auth::login($user);
-         // return redirect()->route('admin/login');
-         return 'You are LoggedIn Old!';
+         return redirect('/');
+         // return redirect()->action('Front\WebController@index');
         }
         // return $userSocial->getId();
     }

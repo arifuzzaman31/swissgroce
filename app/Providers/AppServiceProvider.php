@@ -5,8 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Resources\Product\CategoryResource;
-use Validator;
-use View;
+use Validator,View;
 use App\Model\Currency;
 use App\Model\Setting\ShopSetting;
 use App\Model\Setting\SeoSetting;
@@ -20,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+         
     }
 
     /**
@@ -31,8 +30,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
-
-        // validator extending 
+        // validator extending
 
         Validator::extend('image64', function ($attribute, $value, $parameters, $validator) {
             $type = explode('/', explode(':', substr($value, 0, strpos($value, ';')))[1])[1];
@@ -53,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
         $shop_info = ShopSetting::orderBy('id','desc')->first();
         $seo_info = SeoSetting::orderBy('id','desc')->first();
 
-        return View::share(['current_currency' => $current_currency, 'shop_info' => $shop_info,'seo_info' => $seo_info]); 
+        return View::share(['current_currency' => $current_currency, 'shop_info' => $shop_info,'seo_info' => $seo_info]);
  
     }
 }

@@ -7,7 +7,7 @@
   @stack('style')
 </head>
 
-<body id="app_body">
+<body id="app_body" onload="loaded()">
   <div id="front-wrapper">
     <header class="header" style="background: #E3106E;">
         <div class="container-fluid">
@@ -94,15 +94,17 @@
 
 
 <script type="text/javascript">
-    function loaded(){
-      // $('.sub_category_active').parents('ul').removeAttr("style").hide();
-      // $('.sub_category_active').parents('ul').prev().removeAttr("style");
+     function loaded(){
+      // var cl = document.getElementsByClassName('initially_selected');
+        // $('.sidebar li').removeClass('initially_selected');
+        
+       }
 
-      $(document).on("click",".sub_category_active",function(){
-        $(this).addClass('active').siblings().removeClass('active');
-        $(this).parents().siblings().clildren().removeClass('active');
-    })
-    } 
+       // $(document).ready(function(){
+          // $('.initially_selected').siblings('li').removeClass('selected');
+          // $('.initially_selected').find('>ul').slideToggle();
+        // $('.sidebar li.initially_selected').siblings('li').children('ul').slideUp();
+       // })
 </script>
 
 
