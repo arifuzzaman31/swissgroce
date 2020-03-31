@@ -36,8 +36,8 @@
                     <div class="footer-menu contact-info">
                         <h4>Contact Us</h4>
                         <ul>
-                            <li class="telephone"> <i class="fa fa-phone" aria-hidden="true"></i> +880 1824143370
-                            <li class="address"> <i class="fa fa-map-marker" aria-hidden="true"></i> 17/4, tallabag, Sukrabad, Sher Bangla Nagar, Dhaka-1207</li>
+                            <li class="telephone"> <i class="fa fa-phone" aria-hidden="true"></i> {!! $shop_info->phone !!}
+                            <li class="address"> <i class="fa fa-map-marker" aria-hidden="true"></i> {!! $shop_info->address !!}</li>
                         </ul>
                     </div>
                 </div>
@@ -61,7 +61,7 @@
             </div>
                 <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="footer-copyright ">
-                        <span>Copyright @ 2020<a href="#"> Ecommerce</a> All Rights Reserved.</span>
+                        <span>{!! $shop_info->footer_text !!}</span>
                     </div>
                 </div>
                 <div class="col-md-6">

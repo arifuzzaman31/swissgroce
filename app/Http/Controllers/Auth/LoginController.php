@@ -52,7 +52,7 @@ class LoginController extends Controller
         $user = User::where('email',$userSocial->getEmail())->orWhere('phone',$userSocial->getId())->first();
         if($user){
             Auth::login($user);
-            return redirect('/');
+            return redirect($this->$redirectTo);
             // redirect()->action('Front\WebController@index');
         } else {
             $user = User::create([
@@ -61,7 +61,7 @@ class LoginController extends Controller
                 'phone'         => $userSocial->getId()
             ]);
             Auth::login($user);
-         return redirect('/');
+         return redirect($this->$redirectTo);
          // return redirect()->action('Front\WebController@index');
         }
         // return $userSocial->getId();
