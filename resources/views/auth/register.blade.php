@@ -1,7 +1,7 @@
 @extends('front.master.master')
 
 @section('title')
-{{ $shop_info->shop_name }} | Signups
+{{ $shop_info->shop_name }} | Signup
 @endsection
 
 @section('meta')
@@ -13,7 +13,7 @@
     <!-- Open Graph  -->
     <meta property="og:title" content="{{ $seo_info->title }}" />
     <meta property="og:type" content="Ecommerce Site" />
-    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:url" content="{{ url('register') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
     <meta property="og:description" content="{{ $seo_info->description }}" />
 

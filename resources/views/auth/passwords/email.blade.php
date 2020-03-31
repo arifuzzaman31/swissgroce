@@ -1,47 +1,66 @@
-@extends('layouts.app')
+@extends('front.master.master')
 
+@section('title')
+ {{ $shop_info->shop_name }} | Password Reset
+@endsection
+
+@section('meta')
+    <!-- Twitter Card  -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@my_twitter">
+    <meta name="twitter:creator" content="@my_twitter">
+
+    <!-- Open Graph  -->
+    <meta property="og:title" content="{{ $seo_info->title }}" />
+    <meta property="og:type" content="Ecommerce Site" />
+    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
+    <meta property="og:description" content="{{ $seo_info->description }}" />
+
+@endsection
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
+        <section class="forget-password">
+            <div class="bg-overlay pt50 pb50">
+                <div class="container">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 col-sm-12">
+                                <div class="form bg-white bg-shadow">
+                                    <div class="heading text-center clearfix">
+                                        <h4 class="pt10 color-dark">Password Reset</h4>
+                                        <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+                                    </div>
 
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
+                                    <div class="p30">
+                                        <div class="forget-pass pb30 text-center">
+                                            <h4>Reset Your Password</h4>
+                                            <p>Please provide the email address which u used for creating the account.</p>
+                                        </div>
+                                        <form method="" action="#" id="#">
+                                            <div class="form-group">
+                                                <label for="email">Type Your Account Email: <span class="text-danger">*</span></label>
+                                                <input value="" class="form-control" name="email" placeholder="Email" type="text" id="email">
+                                                <p class="ptsan-regular"></p>
+                                            </div>
 
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="form-group row">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                                            <a href="#" class="button button-md bg-dark2 color-white mb20" style="width: 100%">Submit</a>
+                                        </form>
+                                        <div class="account-info clearfix width-res">
+                                            <h5 class="color-dark">
+                                                <a class="float-l te-und-ho" href="{{ route('login') }}">Login</a>
+                                                <a href="{{ route('register') }}" class=" float-r te-und-ho">Create Account?</a>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
+        </section>
 @endsection
+
+@push('script')
+<script src="{{ asset('public/js/front.js') }}"></script>
+@endpush
