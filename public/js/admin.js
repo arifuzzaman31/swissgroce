@@ -22232,6 +22232,14 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {// $('.select2_demo_2').select2();
     // $('.multiselect__input').addClass('form-control');
+  },
+  filters: {
+    formatPrice: function formatPrice(value) {
+      return Number(value).toFixed(2);
+    },
+    strippedContent: function strippedContent(string) {
+      return string.replace(/<\/?[^>]+>/ig, " ");
+    }
   }
 });
 

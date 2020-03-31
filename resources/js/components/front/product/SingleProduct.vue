@@ -4,10 +4,10 @@
    </a>
    <div class="content">
     <a :href="url+'product/'+product.id+'/'+product.product_slug" class="name">{{ product.product_name }}</a>
-    <span class="regular-price" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount }}</span>                                
+    <span class="regular-price" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount | formatPrice }}</span>                                
     <span class="regular-price" v-else>{{ currency.symbol }}{{ product.selling_price }}</span>
 
-    <span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price }}</span>
+    <span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
 
     <a @click.prevent="addToCart(product.id,
       product.product_name,
@@ -70,4 +70,5 @@
   }
 }   
 </script>
+
 

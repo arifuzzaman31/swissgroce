@@ -8,7 +8,7 @@
            <h2>My cart(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
 
            <div v-if="shipping.shipping_status == 1">
-             <span class="shipping-discount" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
+             <span class="shipping-discount" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal | formatPrice  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
 
              <span class="shipping-discount bg-success" v-else-if="shipping.discount_status == 1 && cartTotal > shipping.order_amount">You have saved {{ currency.symbol }}{{ shipping.discount_amount  }} fee</span>
 
@@ -39,9 +39,9 @@
                            </td>
                            <td>
                                <span class="title">{{ value.name }}</span>
-                               <span class="price">{{ currency.symbol }}{{ value.price }}</span>
+                               <span class="price">{{ currency.symbol }}{{ value.price | formatPrice }}</span>
                            </td>
-                           <td>{{ currency.symbol }}{{ value.qty * value.price }}</td>
+                           <td>{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</td>
                            <td><a @click.prevent="removeItem(value.rowId)" href=""><i class='lni lni-close '></i></a></td>
                        </tr>
 
@@ -59,7 +59,7 @@
                <span>Subtotal: </span>
                <strong class="float-right">
                    <span class="woocommerce-Price-amount amount">
-                       <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal }}</span>
+                       <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal | formatPrice }}</span>
                </strong>
            </div>
            <a v-if="cartCount > 0" class="slider_right_order" :href="url+'checkout'">Checkout</a>
