@@ -18,7 +18,7 @@ class SubCategoryResource extends JsonResource
          
          'id'                       => $this->id,
          'sub_category_name'        => $this->sub_category_name,
-         'sub_category_slug'        => strtolower(str_replace(' ', '-', $this->sub_category_name)),         
+         'sub_category_slug'        => str_replace(' ', '-', $this->sub_category_name),         
          'sub_category_native_name' => $this->sub_category_native_name,
          'category_id'              => $this->category_id,
          'sub_category_name'        => $this->sub_category_name,
