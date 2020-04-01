@@ -4,6 +4,11 @@ namespace App\Http\Controllers\Front\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Auth;
+use App\User;
+use Image;
+use App\Model\Order\Order;
+use App\Model\Order\OrderDetails;
 
 class UserController extends Controller
 {
@@ -17,6 +22,19 @@ class UserController extends Controller
         return view('front.user.dashboard');
     }
 
+    public function dashboardData()
+    {
+     
+     $order   = Order::where('user_id','=',Auth::user()->id)->count();
+     $product = OrderDetails::where('user_id','=',Auth::user()->id)->sum('quantity');
+
+     return response()->json([
+        'total_order' => $order,
+        'total_product' => $product
+       ]);
+
+    }
+
     public function profileUpdate()
     {
         return view('front.user.update_profile');
@@ -27,69 +45,65 @@ class UserController extends Controller
         return view('front.user.orders');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function authenticateUser()
     {
-        //
+        $user = Auth::user();
+
+        return $user;
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
+    public function storeUpdateProfile(Request $request)
     {
-        //
+
+        $request->validate([
+         'name'      => 'required',
+         'email'     => 'required|email|unique:users,email,'.$request->id,
+         'phone'     => 'required|unique:users,phone,'.$request->id,
+         'address'   => 'required',
+         'image'     => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
+        ],[
+         'image.image64' => 'image must have to be jpeg,png,gif,jpg,webp,bmp'
+        ]);
+        
+        try{
+            
+            $user               = User::find(Auth::user()->id);
+            $user->name         = $request->name;
+            $user->email        = $request->email;
+            $user->phone        = $request->phone;
+            $user->address      = $request->address;
+
+            $imageData          = $request->get('image');
+
+            if($imageData)
+            {
+
+            if (file_exists('images/avatar/'.$user->avatar) && !empty($user->avatar)) 
+            {
+                
+                unlink('images/avatar/'.$user->avatar);
+            }
+            
+            $fileName        = str_replace(' ','-', $user->name).'_'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+            Image::make($request->get('image'))->save('images/avatar/'.$fileName);
+            
+            $user->avatar    =  $fileName;
+
+             } 
+
+             $user->update();
+
+             return response()->json(['status'=>'success','message'=>'Profile Updated']);           
+
+        }
+        catch(\Exception $e)
+        {
+         return $e;
+         return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
+
+        }
+
+
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
 }

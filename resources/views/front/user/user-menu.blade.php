@@ -1,10 +1,13 @@
               <div class="profile bg-shadow xs-mb15">
                   <div class="user-avatar">
                       <!-- start avatar -->
-                      <a href="#">
-                          <img src="assets/image/user/avatar.jpg" class="img-fluid" alt="">
+                      <a href="{{ route('user.profile') }}" title="{{ Auth::user()->name }}">
+                          @php 
+                          $user_photo = Auth::user()->avatar ? Auth::user()->avatar : 'avatar.png';
+                          @endphp
+                          <img src="{{ asset('images/avatar/'.$user_photo ) }}" class="img-fluid" alt="{{ Auth::user()->name }}">
                       </a>
-                      <p>John Doe</p>
+                      <p>{{ Auth::user()->name }}</p>
                       <!--end avatar -->
                   </div>
 

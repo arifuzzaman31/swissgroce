@@ -11,6 +11,8 @@ Route::get('profile',
     ]
 );
 
+Route::get('user-dashboard-data','Front\User\UserController@dashboardData');
+
 Route::get('profile/update',
 	[
 	  'as'   => 	'user.information',
@@ -31,6 +33,10 @@ Route::get('profile/change-password',
 		'uses' => 'Front\User\UserController@passwordChange'
     ]
 );
+
+
+Route::get('authenticate-user','Front\User\UserController@authenticateUser');
+Route::post('update-profile','Front\User\UserController@storeUpdateProfile');
 
 
 });

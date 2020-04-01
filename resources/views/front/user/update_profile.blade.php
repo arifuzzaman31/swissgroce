@@ -48,46 +48,7 @@
                     </div>
                     <!--  end breadcrumn-->
                     <div class="row">
-                        <div class="col-lg-12 col-sm-12">
-                            <div class="user-info bg-white bg-shadow ">
-                                <div class="p20">
-                                    <form method="POST" action="#" id="user-form">
-                                        <div class="form-group col-lg-12 col-sm-12">
-                                            <label for="user-name" class="">User Name<span class="text-danger"></span></label>
-                                            <input value="" id="user-name" class="form-control" name="user-name" placeholder="User Name" type="text">
-                                        </div>
-                                        <div class="form-group col-lg-12 col-sm-12">
-                                            <label for="phone-number" class="">Phone Number<span class="text-danger"></span></label>
-                                            <input value="" id="phone-number" class="form-control" name="phone-number" placeholder="Phone Number" type="text">
-                                        </div>
-                                        <div class="form-group col-lg-12 col-sm-12">
-                                            <label for="email-address" class="">Email Address<span class="text-danger"></span></label>
-                                            <input value="" id="email-address" class="form-control" name="Email address" placeholder="Email Address" type="email">
-                                        </div>
-                                        <div class="form-group col-lg-12 col-sm-12">
-                                            <label for="gender" class="customer-form-text "> Gender<span class="text-danger"></span></label>
-                                            <div class="select-box">
-                                                <select class="form-control form-book" name="gender" id="gender">
-                                                    <option value="">Select Gender</option>
-                                                    <option value="1">Male</option>
-                                                    <option value="2">Female</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="form-group col-lg-12 col-sm-12">
-                                            <label for="gender" class="customer-form-text "> Gender<span class="text-danger"></span></label>
-                                            <div class="check">
-                                                <input type="radio" name="gender" value="" id="male"><label for="male">Male</label>
-                                                <input type="radio" name="gender" value="" id="female"><label for="female">Female</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12 col-sm-12">
-                                            <button type="submit" class="button button-md bg-dark2 color-white">Profile Update</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
+                     <profile-update></profile-update>
                     </div>
                 </div>
 
