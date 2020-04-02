@@ -12,25 +12,33 @@
     <header class="header" style="background: #E3106E;">
         <div class="container-fluid">
             <div class="row">
-                <div class="col col-lg-1 col-sm-1">
+                <div class="col-6 col-lg-1 col-sm-1">
                     <div class="left-menu-toggle">
                         <a id="sidebarCollapse" href="#" class="toggle-nav btn-nav nav-toggle-btn">
                             <i class="lni-menu"></i>
                         </a>
                     </div>
                 </div>
-                <div class="col col-lg-2 col-sm-2 ">
+                <div class="col-6 col-lg-2 col-sm-2 ">
                     <div class="logo">
                         <a href="{{ url('/') }}"><img src="{{ url('images/logo/'.$shop_info->logo_header) }}" alt="logo" class="img-fluid"></a>
                     </div>
                 </div>
-            <div class="col-lg-6 col-sm-6">
+            <div class="col-9 col-lg-6 col-sm-6">
               <search-box></search-box>
             </div>
-            <div class="col-lg-2 col-sm-2 text-center">
-                <div class="language">
-                    <a class="#">EN</a> <span>|</span> <a class="#">BN</a>
-                </div>
+            <div class="col-3 col-lg-3 col-sm-3 text-center">
+                    <div class="user-menu">
+                        <a href="">
+                            <i class="lni lni-user" style="font-size: 20px"></i>
+                        </a>
+                        <ul class="dropdown-menu1">
+                            <li><a href="#"><span>Signin</span></a></li>
+                            <li><a href="#"><span>Create User</span></a></li>
+                            <li><a href="#"><span>Signin</span></a></li>
+                            <li><a href="#"><span>Create User</span></a></li>
+                        </ul>
+                    </div>
             </div>
         </div>
     </div>

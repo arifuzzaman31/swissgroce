@@ -2793,6 +2793,155 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3064,6 +3213,24 @@ function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.
 
 function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = new Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -10700,15 +10867,16 @@ var render = function() {
                   ])
                 : _vm._e(),
               _vm._v(" "),
-              _c("div", { staticClass: "quantity-select" }, [
-                _c("span", { staticClass: "minus" }, [_vm._v("QUANTITY:")]),
+              _c("div", { staticClass: "cart-product-quantity" }, [
+                _c("span", { staticClass: "minus" }, [_vm._v("Quantity:")]),
                 _vm._v(" "),
-                _c("div", { staticClass: "num" }, [
-                  _c("i", {
-                    staticClass: "lni lni-plus",
+                _c("div", { staticClass: "quantity" }, [
+                  _c("input", {
+                    staticClass: "minus",
+                    attrs: { type: "button", value: "-" },
                     on: {
                       click: function($event) {
-                        _vm.cart.qty++
+                        _vm.cart.qty > 1 ? _vm.cart.qty-- : (_vm.cart.qty = 1)
                       }
                     }
                   }),
@@ -10722,8 +10890,8 @@ var render = function() {
                         expression: "cart.qty"
                       }
                     ],
-                    staticClass: "field",
-                    attrs: { type: "text", id: "2", min: "1" },
+                    staticClass: "qty",
+                    attrs: { type: "text", min: "1", title: "Qty", size: "4" },
                     domProps: { value: _vm.cart.qty },
                     on: {
                       input: function($event) {
@@ -10735,11 +10903,12 @@ var render = function() {
                     }
                   }),
                   _vm._v(" "),
-                  _c("i", {
-                    staticClass: "lni lni-minus",
+                  _c("input", {
+                    staticClass: "plus",
+                    attrs: { type: "button", value: "+" },
                     on: {
                       click: function($event) {
-                        _vm.cart.qty > 1 ? _vm.cart.qty-- : (_vm.cart.qty = 1)
+                        _vm.cart.qty++
                       }
                     }
                   })
@@ -10819,130 +10988,470 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("section", { staticClass: "details-tab mt50 " }, [
+    return _c("section", { staticClass: "tabs-details mt50 mb30 " }, [
       _c("div", { staticClass: "container" }, [
         _c("div", { staticClass: "row" }, [
-          _c(
-            "div",
-            { staticClass: "navbar navbar-light bg-faded navbar-custom" },
-            [
+          _c("div", { staticClass: "col-lg-12  col-sm-12" }, [
+            _c("div", { staticClass: "tabs bg-white bg-shadow" }, [
               _c(
-                "div",
-                {
-                  staticClass: "nav nav-pills nav-custom",
-                  attrs: { id: "myTab" }
-                },
+                "ul",
+                { staticClass: "nav nav-tabs", attrs: { role: "tablist" } },
                 [
-                  _c(
-                    "a",
-                    {
-                      staticClass: "nav-item nav-link active",
-                      attrs: { href: "#des-1", "data-toggle": "tab" }
-                    },
-                    [_vm._v("Description")]
-                  ),
+                  _c("li", { staticClass: "nav-item" }, [
+                    _c(
+                      "a",
+                      {
+                        staticClass: "nav-link active",
+                        attrs: {
+                          id: "description-info-tab",
+                          "data-toggle": "tab",
+                          href: "#description-info",
+                          role: "tab",
+                          "aria-controls": "description-info",
+                          "aria-selected": "false"
+                        }
+                      },
+                      [_vm._v("Description")]
+                    )
+                  ]),
                   _vm._v(" "),
-                  _c(
-                    "a",
-                    {
-                      staticClass: "nav-item nav-link",
-                      attrs: { href: "#des-2", "data-toggle": "tab" }
-                    },
-                    [_vm._v("\n        \t\t\t\t\tReview")]
-                  ),
+                  _c("li", { staticClass: "nav-item" }, [
+                    _c(
+                      "a",
+                      {
+                        staticClass: "nav-link",
+                        attrs: {
+                          id: "specification-tab",
+                          "data-toggle": "tab",
+                          href: "#specification",
+                          role: "tab",
+                          "aria-controls": "specification",
+                          "aria-selected": "false"
+                        }
+                      },
+                      [_vm._v("Specification")]
+                    )
+                  ]),
                   _vm._v(" "),
-                  _c(
-                    "a",
-                    {
-                      staticClass: "nav-item nav-link",
-                      attrs: { href: "#des-3", "data-toggle": "tab" }
-                    },
-                    [_vm._v("Description")]
-                  )
+                  _c("li", { staticClass: "nav-item" }, [
+                    _c(
+                      "a",
+                      {
+                        staticClass: "nav-link",
+                        attrs: {
+                          id: "Reviews-tab",
+                          "data-toggle": "tab",
+                          href: "#Reviews",
+                          role: "tab",
+                          "aria-controls": "Reviews",
+                          "aria-selected": "false"
+                        }
+                      },
+                      [_vm._v("Reviews")]
+                    )
+                  ])
                 ]
-              )
-            ]
-          ),
-          _vm._v(" "),
-          _c("div", { staticClass: "tab-content custom-content" }, [
-            _c(
-              "div",
-              { staticClass: "tab-pane active", attrs: { id: "des-1" } },
-              [
-                _c("p", [
-                  _vm._v(
-                    "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                  )
-                ]),
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "tab-content shop-info-tab" }, [
+                _c(
+                  "div",
+                  {
+                    staticClass: "tab-pane fade active show",
+                    attrs: {
+                      id: "description-info",
+                      role: "tabpanel",
+                      "aria-labelledby": "description-info-tab"
+                    }
+                  },
+                  [
+                    _c("div", { staticClass: "description-t p10" }, [
+                      _c("p", [
+                        _vm._v(
+                          "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.\n                                     Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
+                        )
+                      ]),
+                      _vm._v(" "),
+                      _c("br"),
+                      _vm._v(" "),
+                      _c("ul", [
+                        _c("li", [_vm._v("Size: 85mm×85×32mm")]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Weight: 0.3kg")]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v("Packing box size: 141mm×103×47mm")]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Panel: Tempered Crystal Glass")]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Bottom Materials: Retardant PC")]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(" Rated voltage: AC 100-250V 50/60Hz")
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(" Rated current/Max Current: 3A/10A")
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Rated Load: 200W")]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(
+                            " Load type: Incandescent lamp, energy saving lamp, fluorescent"
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(" Wireless Wi-Fi standard: 802.11b/g/n")
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(
+                            " Wireless Wi-Fi Security: WEP/WPA/WPA2( AES-TKIP-Personal)"
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(
+                            " Wi-Fi performance Transmission power: +20dBm,11Mbps(CCK)"
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(
+                            " Wi-Fi performance Receiver sensitivity: -89dBm,11Mbps(CCK)W"
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Standby Current: 0.001A")]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Standby power: 0.25W")]),
+                        _vm._v(" "),
+                        _c("li", [
+                          _vm._v(
+                            " Operating temperature: -25 degree to +60 degree"
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _c("li", [_vm._v(" Relative humidity:95%")])
+                      ])
+                    ])
+                  ]
+                ),
                 _vm._v(" "),
-                _c("p", [
-                  _vm._v(
-                    "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                  )
-                ]),
+                _c(
+                  "div",
+                  {
+                    staticClass: "tab-pane fade",
+                    attrs: {
+                      id: "specification",
+                      role: "tabpanel",
+                      "aria-labelledby": "specification-tab"
+                    }
+                  },
+                  [
+                    _c("div", { staticClass: "table-responsive p10" }, [
+                      _c("span", [
+                        _c("b", [_vm._v("specification :")]),
+                        _vm._v("specification")
+                      ]),
+                      _vm._v(" "),
+                      _c(
+                        "table",
+                        { staticClass: "table table-bordered mt10" },
+                        [
+                          _c("tbody", [
+                            _c("tr", [
+                              _c("td", [_vm._v("Size")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("85mm×85×32mm")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v(" Weight: ")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("0.3kg")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v("Packing box size:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("141mm×103×47mm")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v("Panel:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("Tempered Crystal Glass")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v(" Bottom Materials:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v(" Retardant PC")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v("Panel:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("Tempered Crystal Glass")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v("Rated voltage:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("AC 100-250V 50/60Hz")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v("Rated current/Max Current:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("3A/10A")])
+                            ]),
+                            _vm._v(" "),
+                            _c("tr", [
+                              _c("td", [_vm._v("Rated Load:")]),
+                              _vm._v(" "),
+                              _c("td", [_vm._v("200W")])
+                            ])
+                          ])
+                        ]
+                      )
+                    ])
+                  ]
+                ),
                 _vm._v(" "),
-                _c("p", [
-                  _vm._v(
-                    "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                  )
-                ])
-              ]
-            ),
-            _vm._v(" "),
-            _c("div", { staticClass: "tab-pane", attrs: { id: "des-2" } }, [
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ])
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "tab-pane", attrs: { id: "des-3" } }, [
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                )
-              ]),
-              _vm._v(" "),
-              _c("p", [
-                _vm._v(
-                  "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
+                _c(
+                  "div",
+                  {
+                    staticClass: "tab-pane fade",
+                    attrs: {
+                      id: "Reviews",
+                      role: "tabpanel",
+                      "aria-labelledby": "Reviews-tab"
+                    }
+                  },
+                  [
+                    _c("div", { staticClass: "p10" }, [
+                      _c("div", { staticClass: "comments" }, [
+                        _c("h5", { staticClass: "product-tab-title" }, [
+                          _vm._v("2 Review "),
+                          _c("span")
+                        ]),
+                        _vm._v(" "),
+                        _c("ul", { staticClass: "comment-list mt-4" }, [
+                          _c("li", [
+                            _c("div", { staticClass: "comment-img" }, [
+                              _c("img", {
+                                staticClass: "img-fluid",
+                                attrs: {
+                                  src: "assets/image/user/user1.jpg",
+                                  alt: "user1"
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "comment-block" }, [
+                              _c("div", { staticClass: "rating-wrap" }, [
+                                _c("div", { staticClass: "rating" }, [
+                                  _c("span", { attrs: { "data-value": "1" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "2" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "3" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "4" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "5" } }, [
+                                    _c("i", { staticClass: "lni lni-star" })
+                                  ])
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("p", { staticClass: "customer-meta" }, [
+                                _c("span", { staticClass: "review-author" }, [
+                                  _vm._v("sayeed jony")
+                                ]),
+                                _vm._v(" "),
+                                _c("span", { staticClass: "comment-date" }, [
+                                  _vm._v("March 28, 2020")
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "description" }, [
+                                _c("p", [
+                                  _vm._v(
+                                    "Lorem Ipsumin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vulputate"
+                                  )
+                                ])
+                              ])
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("li", [
+                            _c("div", { staticClass: "comment-img" }, [
+                              _c("img", {
+                                staticClass: "img-fluid",
+                                attrs: {
+                                  src: "assets/image/user/user2.jpg",
+                                  alt: "user1"
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "comment-block" }, [
+                              _c("div", { staticClass: "rating-wrap" }, [
+                                _c("div", { staticClass: "rating" }, [
+                                  _c("span", { attrs: { "data-value": "1" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "2" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "3" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "4" } }, [
+                                    _c("i", {
+                                      staticClass: "lni lni-star-filled"
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("span", { attrs: { "data-value": "5" } }, [
+                                    _c("i", { staticClass: "lni lni-star" })
+                                  ])
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("p", { staticClass: "customer-meta" }, [
+                                _c("span", { staticClass: "review-author" }, [
+                                  _vm._v("sayeed jony")
+                                ]),
+                                _vm._v(" "),
+                                _c("span", { staticClass: "comment-date" }, [
+                                  _vm._v("June 17, 2018")
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "description" }, [
+                                _c("p", [
+                                  _vm._v(
+                                    "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters"
+                                  )
+                                ])
+                              ])
+                            ])
+                          ])
+                        ])
+                      ]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "review-form field-form p30" }, [
+                        _c("h5", [_vm._v("Add a review")]),
+                        _vm._v(" "),
+                        _c("form", { staticClass: "row mt-3" }, [
+                          _c("div", { staticClass: "form-group col-12" }, [
+                            _c("div", { staticClass: "star-rating" }, [
+                              _c("span", { attrs: { "data-value": "1" } }, [
+                                _c("i", { staticClass: "lni lni-star" })
+                              ]),
+                              _vm._v(" "),
+                              _c("span", { attrs: { "data-value": "2" } }, [
+                                _c("i", { staticClass: "lni lni-star" })
+                              ]),
+                              _vm._v(" "),
+                              _c("span", { attrs: { "data-value": "3" } }, [
+                                _c("i", { staticClass: "lni lni-star" })
+                              ]),
+                              _vm._v(" "),
+                              _c("span", { attrs: { "data-value": "4" } }, [
+                                _c("i", { staticClass: "lni lni-star" })
+                              ]),
+                              _vm._v(" "),
+                              _c("span", { attrs: { "data-value": "5" } }, [
+                                _c("i", { staticClass: "lni lni-star" })
+                              ])
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group col-12" }, [
+                            _c("textarea", {
+                              staticClass: "form-control",
+                              attrs: {
+                                required: "required",
+                                placeholder: "Your review *",
+                                name: "message",
+                                rows: "4"
+                              }
+                            })
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group col-md-6" }, [
+                            _c("input", {
+                              staticClass: "form-control",
+                              attrs: {
+                                required: "required",
+                                placeholder: "Enter Name *",
+                                name: "name",
+                                type: "text"
+                              }
+                            })
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group col-md-6" }, [
+                            _c("input", {
+                              staticClass: "form-control",
+                              attrs: {
+                                required: "required",
+                                placeholder: "Enter Email *",
+                                name: "email",
+                                type: "email"
+                              }
+                            })
+                          ]),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "form-group col-12" }, [
+                            _c(
+                              "button",
+                              {
+                                staticClass: "btn commbtn ",
+                                attrs: {
+                                  type: "submit",
+                                  name: "submit",
+                                  value: "Submit"
+                                }
+                              },
+                              [_vm._v("Submit Review")]
+                            )
+                          ])
+                        ])
+                      ])
+                    ])
+                  ]
                 )
               ])
             ])
@@ -11186,6 +11695,8 @@ var render = function() {
       ])
     ]),
     _vm._v(" "),
+    _vm._m(0),
+    _vm._v(" "),
     _c(
       "div",
       { staticClass: "row offers" },
@@ -11228,7 +11739,110 @@ var render = function() {
     )
   ])
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "row category-brand" }, [
+      _c("div", { staticClass: "col-lg-12 col-sm-12 " }, [
+        _c("div", { staticClass: "brands clearfix " }, [
+          _c("ul", { staticClass: "inline-links" }, [
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: { src: "assets/image/brand/sm.png", alt: "" }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: { src: "assets/image/brand/aarong.png", alt: "" }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: {
+                    src: "assets/image/brand/grameen-uniqlo.jpeg",
+                    alt: ""
+                  }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: { src: "assets/image/brand/sm.png", alt: "" }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: { src: "assets/image/brand/aarong.png", alt: "" }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: {
+                    src: "assets/image/brand/grameen-uniqlo.jpeg",
+                    alt: ""
+                  }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: { src: "assets/image/brand/sm.png", alt: "" }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: { src: "assets/image/brand/aarong.png", alt: "" }
+                })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c("a", { attrs: { href: "#" } }, [
+                _c("img", {
+                  staticClass: "img-fluid",
+                  attrs: {
+                    src: "assets/image/brand/grameen-uniqlo.jpeg",
+                    alt: ""
+                  }
+                })
+              ])
+            ])
+          ])
+        ])
+      ])
+    ])
+  }
+]
 render._withStripped = true
 
 
@@ -25870,15 +26484,14 @@ __webpack_require__.r(__webpack_exports__);
 /*!*****************************************************************!*\
   !*** ./resources/js/components/front/profile/ProfileUpdate.vue ***!
   \*****************************************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ProfileUpdate_vue_vue_type_template_id_5d86ff2a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProfileUpdate.vue?vue&type=template&id=5d86ff2a& */ "./resources/js/components/front/profile/ProfileUpdate.vue?vue&type=template&id=5d86ff2a&");
 /* harmony import */ var _ProfileUpdate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProfileUpdate.vue?vue&type=script&lang=js& */ "./resources/js/components/front/profile/ProfileUpdate.vue?vue&type=script&lang=js&");
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _ProfileUpdate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _ProfileUpdate_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-/* harmony import */ var _ProfileUpdate_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ProfileUpdate.vue?vue&type=style&index=0&lang=css& */ "./resources/js/components/front/profile/ProfileUpdate.vue?vue&type=style&index=0&lang=css&");
+/* empty/unused harmony star reexport *//* harmony import */ var _ProfileUpdate_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ProfileUpdate.vue?vue&type=style&index=0&lang=css& */ "./resources/js/components/front/profile/ProfileUpdate.vue?vue&type=style&index=0&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -25910,7 +26523,7 @@ component.options.__file = "resources/js/components/front/profile/ProfileUpdate.
 /*!******************************************************************************************!*\
   !*** ./resources/js/components/front/profile/ProfileUpdate.vue?vue&type=script&lang=js& ***!
   \******************************************************************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

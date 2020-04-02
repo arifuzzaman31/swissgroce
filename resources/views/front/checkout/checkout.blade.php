@@ -44,47 +44,7 @@ text-align: center;
 
 @endpush
 @section('content')
-
-    <div class="container">
-      <div class="row category mt50">
-        <div class="col-md-12">
-            <div class="title text-center">
-                <h4>Checkout</h4>
-            </div>                  
-        </div>
-
-        </div>
-       <div class="row">
-        <div class="col-md-12 text-center">
-            <div class="table-responsive">
-                <table class="table table-stripe table-condensed table-bordered">
-                   <thead>
-                       <tr>
-                           <th>Product</th>
-                           <th>Image</th>
-                           <th>Qty</th>
-                           <th>Unit Price</th>
-                           <th>Total</th>
-                       </tr>
-                   </thead>
-
-                   <tbody>
-                       <tr>
-                           <td>Lorem</td>
-                           <td>ispum</td>
-                           <td>                              
-                            <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-chevron-up '></i>
-                       <input type="text" :id="index" :value="1" class="field" />
-                       <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-chevron-down'></i>
-                          </td>
-                           <td>Suit</td>
-                           <td>Imor</td>
-                       </tr>
-                   </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="col-md-12 text-center">
+<!--         <div class="col-md-12 text-center">
          <div class="cart-empty">
            <div class="cart-icon">
                <i class='lni lni-shopping-basket'></i>
@@ -92,9 +52,184 @@ text-align: center;
            <span class="mt10">Your shopping bag is empty.</span>
             <a href="" class="shopping-now">Start shopping now.</a>
        </div>
-        </div>
-       </div>
-    </div>
+        </div> -->
+
+           <section class="checkout">
+            <div class="bg-overlay pt50 pb50">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="bg-white bg-shadow ">
+                                <div class="heading  clearfix p10">
+                                    <h4 class=" color-black">User Information</h4>
+                                </div>
+                                <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+
+
+                                <div class="clearfix p20">
+                                    <form method="" action="#" id="#">
+                                        <div class="form-group">
+                                            <label for="name">Name <span class="text-danger">*</span></label>
+                                            <input value="" class="form-control" name="name" placeholder="Name" type="text" id="name">
+                                            <p class="ptsan-regular"></p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="address">Address <span class="text-danger">*</span></label>
+                                            <textarea rows="3" class="form-control" name="address" placeholder="Address" id="address"></textarea>
+                                            <p class="ptsan-regular"></p>
+                                        </div>
+                                        <div class="form-group select-box">
+                                            <label>Country</label>
+                                            <select class="form-control">
+                                                <option value="">Select Country</option>
+                                                <option value="1">Bangladesh</option>
+                                                <option value="2">India</option>
+                                                <option value="3">United State</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="state">State/Country <span class="text-danger">*</span></label>
+                                            <input value="" class="form-control" name="state" placeholder="State/Country" type="text" id="state">
+                                            <p class="ptsan-regular"></p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="code">Zip/Postal Code <span class="text-danger">*</span></label>
+                                            <input value="" class="form-control" name="code" placeholder="Zip/Postal Code" type="text" id="code">
+                                            <p class="ptsan-regular"></p>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <!--   end user info-->
+                            <div class="form bg-white bg-shadow mt30">
+                                <div class="heading  clearfix p10">
+                                    <h4 class="color-black">Payment Method</h4>
+                                </div>
+                                <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+                                <div class="p20">
+                                    <div class="payment-form ">
+                                        <div class="payment-method">
+                                            <input id="payment-method-cod" class="input-radio" name="payment-method" checked="checked" value="cod" type="radio">
+                                            <label for="payment-method-cod">Cash on Delivery</label>
+                                            <div class="pay-box payment-method-cash ">
+                                                <p>Pay with cash upon delivery.</p>
+                                            </div>
+                                        </div>
+                                        <!-- cash-->
+                                        <div class="payment-method">
+                                            <input id="payment-method-paypal" class="input-radio" name="payment-method" value="paypal" type="radio">
+                                            <label for="payment-method-paypal"> PayPal <a href="#"></a></label>
+                                            <img src="assets/image/payment/paypal-payment-icon.png" alt="">
+                                            <div class="pay-box payment-method-paypal" style="display:none;">
+                                                <p>Pay via PayPal; you can pay with your credit card if you don’t have a PayPal account.</p>
+                                            </div>
+                                        </div>
+                                        <!-- paypal-->
+                                        <div class="payment-method">
+                                            <input id="payment-method-stripe" class="input-radio" name="payment-method" value="stripe" type="radio">
+                                            <label for="payment-method-stripe"> Stripe <a href="#"></a></label>
+                                            <img src="assets/image/payment/stripe-payment-icon.png" alt="">
+
+                                            <div class="pay-box payment_method_stripe" style="display:none;">
+                                                <p>Pay via Stripe; you can pay with your credit card if you don’t have a Stripe account.</p>
+                                            </div>
+                                        </div>
+                                        <!-- stripe-->
+
+                                        <button class="button button-md bg-purple color-white mb20 w-100" type="submit">Place Order</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--left-->
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="form product-info bg-white bg-shadow">
+                                <div class="heading  clearfix p10">
+                                    <h4 class="color-black">Cart Summary</h4>
+                                </div>
+                                <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+                                <div class="table-responsive">
+                                    <table class="">
+                                        <tbody>
+                                            <tr>
+                                                <td><i class='lni lni-close remove_cart'></i></td>
+                                                <td class="quantity-td">
+                                                    <div class="quantity">
+                                                        <input type="button" value="-" class="minus">
+                                                        <input type="text" name="quantity" value="1" title="Qty" class="qty" size="4">
+                                                        <input type="button" value="+" class="plus">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <img src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
+                                                </td>
+                                                <td>
+                                                    <span class="title">Fruits and Vegetables Fruits and Vegetables Fruits and Vegetables</span>
+                                                    <span class="price">1x$10</span>
+                                                </td>
+                                                <td><span class="total">$10</span></td>
+
+                                            </tr>
+                                            <!-- product item-->
+                                            <tr>
+                                                <td><i class='lni lni-close remove_cart'></i></td>
+                                                <td class="quantity-td">
+                                                    <div class="quantity">
+                                                        <input type="button" value="-" class="minus">
+                                                        <input type="text" name="quantity" value="1" title="Qty" class="qty" size="4">
+                                                        <input type="button" value="+" class="plus">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
+                                                </td>
+                                                <td> <span class="title">Fruits and Vegetables</span>
+                                                    <span class="price">3x$10</span>
+                                                <td><span class="total">$30</span></td>
+
+                                            </tr>
+                                            <!-- product item-->
+                                            <tr>
+                                                <td><i class='lni lni-close remove_cart'></i></td>
+                                                <td class="quantity-td">
+                                                    <div class="quantity">
+                                                        <input type="button" value="-" class="minus">
+                                                        <input type="text" name="quantity" value="1" title="Qty" class="qty" size="4">
+                                                        <input type="button" value="+" class="plus">
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
+                                                </td>
+                                                <td> <span class="title">Fruits and Vegetables</span>
+                                                    <span class="price">10x$10</span>
+                                                </td>
+                                                <td><span class="total">$100</span></td>
+
+                                            </tr>
+                                            <!-- product item-->
+                                            <tr>
+                                                <td colspan="4"><span class="totitle">SubTotal</span></td>
+                                                <td><span class="total">$140</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="4"><span class="totitle"> Delivery Change</span></td>
+                                                <td><span class="total">$100</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="4"><span class="totitle">Total</span></td>
+                                                <td><span class="total">$240</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!--left-->
+                    </div>
+                </div>
+            </div>
+        </section>
 
 @endsection
 

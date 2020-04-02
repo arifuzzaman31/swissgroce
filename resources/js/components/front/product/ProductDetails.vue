@@ -56,13 +56,14 @@
                             <div class="short-des" v-if="product.product_description">
                             	<p>{{ product.product_description | strippedContent }}</p>
                             </div>
-                            <div class="quantity-select">
-                            	<span class="minus">QUANTITY:</span>
-                            	<div class="num">
-                            		<i @click="cart.qty++" class="lni lni-plus"></i>
-                            		<input type="text" id="2" v-model="cart.qty" min="1" class="field">
-                            		<i @click="cart.qty > 1 ? cart.qty-- : cart.qty = 1" class="lni lni-minus"></i>
-                            	</div>
+
+                           <div class="cart-product-quantity">
+                                <span class="minus">Quantity:</span>
+                                <div class="quantity">
+                                    <input @click="cart.qty > 1 ? cart.qty-- : cart.qty = 1" type="button" value="-" class="minus">
+                                    <input type="text" v-model="cart.qty" min="1" title="Qty" class="qty" size="4">
+                                    <input  @click="cart.qty++" type="button" value="+" class="plus">
+                                </div>
                             </div>
 
 
@@ -98,44 +99,192 @@
             </div>
         </section>
 
-        <section class="details-tab mt50 ">
-        	<div class="container">
-        		<div class="row">
-        			<div class="navbar navbar-light bg-faded navbar-custom">
-        				<div class="nav nav-pills nav-custom" id="myTab">
-        					<a class="nav-item nav-link active" href="#des-1" data-toggle="tab">Description</a>
-        					<a class="nav-item nav-link" href="#des-2" data-toggle="tab">
-        					Review</a>
-        					<a class="nav-item nav-link" href="#des-3" data-toggle="tab">Description</a>
-        				</div>
-        			</div> <!-- Tab panes -->
-        			<div class="tab-content custom-content">
-        				<div class="tab-pane active" id="des-1">
+        <section class="tabs-details mt50 mb30 ">
+         <div class="container">
+             <div class="row">
+                 <div class="col-lg-12  col-sm-12">
+                     <div class="tabs bg-white bg-shadow">
+                         <ul class="nav nav-tabs" role="tablist">
+                             <li class="nav-item">
+                                 <a class="nav-link active" id="description-info-tab" data-toggle="tab" href="#description-info" role="tab" aria-controls="description-info" aria-selected="false">Description</a>
+                             </li>
+                             <li class="nav-item">
+                                 <a class="nav-link" id="specification-tab" data-toggle="tab" href="#specification" role="tab" aria-controls="specification" aria-selected="false">Specification</a>
+                             </li>
+                             <li class="nav-item">
+                                 <a class="nav-link" id="Reviews-tab" data-toggle="tab" href="#Reviews" role="tab" aria-controls="Reviews" aria-selected="false">Reviews</a>
+                             </li>
+                         </ul>
 
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
 
-        				</div>
-        				<div class="tab-pane" id="des-2">
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                         <div class="tab-content shop-info-tab">
+                             <!--  start description-->
+                             <div class="tab-pane fade active show" id="description-info" role="tabpanel" aria-labelledby="description-info-tab">
+                                 <div class="description-t p10">
+                                     <p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.
+                                     Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
+                                     <br>
+                                     <ul>
+                                         <li>Size: 85mm×85×32mm</li>
+                                         <li> Weight: 0.3kg</li>
+                                         <li>Packing box size: 141mm×103×47mm</li>
+                                         <li> Panel: Tempered Crystal Glass</li>
+                                         <li> Bottom Materials: Retardant PC</li>
+                                         <li> Rated voltage: AC 100-250V 50/60Hz</li>
+                                         <li> Rated current/Max Current: 3A/10A</li>
+                                         <li> Rated Load: 200W</li>
+                                         <li> Load type: Incandescent lamp, energy saving lamp, fluorescent</li>
+                                         <li> Wireless Wi-Fi standard: 802.11b/g/n</li>
+                                         <li> Wireless Wi-Fi Security: WEP/WPA/WPA2( AES-TKIP-Personal)</li>
+                                         <li> Wi-Fi performance Transmission power: +20dBm,11Mbps(CCK)</li>
+                                         <li> Wi-Fi performance Receiver sensitivity: -89dBm,11Mbps(CCK)W</li>
+                                         <li> Standby Current: 0.001A</li>
+                                         <li> Standby power: 0.25W</li>
+                                         <li> Operating temperature: -25 degree to +60 degree</li>
+                                         <li> Relative humidity:95%</li>
+                                     </ul>
+                                 </div>
+                             </div> <!-- end description-->
+                             <!--  start specification-->
+                             <div class="tab-pane fade" id="specification" role="tabpanel" aria-labelledby="specification-tab">
 
-        				</div>
-        				<div class="tab-pane" id="des-3">
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        					<p>Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.</p>
-        				</div>
-        			</div>
-        		</div>
-        	</div>
-        </section>
-    </div>
+                                 <div class="table-responsive p10">
+                                     <span><b>specification :</b>specification</span>
+                                     <table class="table table-bordered mt10">
+                                         <tbody>
+                                             <tr>
+                                                 <td>Size</td>
+                                                 <td>85mm×85×32mm</td>
+                                             </tr>
+                                             <tr>
+                                                 <td> Weight: </td>
+                                                 <td>0.3kg</td>
+                                             </tr>
+                                             <tr>
+                                                 <td>Packing box size:</td>
+                                                 <td>141mm×103×47mm</td>
+                                             </tr>
+                                             <tr>
+                                                 <td>Panel:</td>
+                                                 <td>Tempered Crystal Glass</td>
+                                             </tr>
+                                             <tr>
+                                                 <td> Bottom Materials:</td>
+                                                 <td> Retardant PC</td>
+                                             </tr>
+                                             <tr>
+                                                 <td>Panel:</td>
+                                                 <td>Tempered Crystal Glass</td>
+                                             </tr>
+                                             <tr>
+                                                 <td>Rated voltage:</td>
+                                                 <td>AC 100-250V 50/60Hz</td>
+                                             </tr>
+                                             <tr>
+                                                 <td>Rated current/Max Current:</td>
+                                                 <td>3A/10A</td>
+                                             </tr>
+                                             <tr>
+                                                 <td>Rated Load:</td>
+                                                 <td>200W</td>
+                                             </tr>
+                                         </tbody>
+                                     </table>
+                                 </div>
+                             </div>
+                             <!--  end specification-->
+                             <!--  start Reviews-->
+                             <div class="tab-pane fade" id="Reviews" role="tabpanel" aria-labelledby="Reviews-tab">
+                                 <div class="p10">
+                                     <div class="comments">
+                                         <h5 class="product-tab-title">2 Review <span></span></h5>
+                                         <ul class="comment-list mt-4">
+                                             <li>
+                                                 <div class="comment-img">
+                                                     <img src="assets/image/user/user1.jpg" class="img-fluid" alt="user1">
+                                                 </div>
+                                                 <div class="comment-block">
+                                                     <div class="rating-wrap">
+                                                         <div class="rating">
+                                                             <span data-value="1"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="2"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="3"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="4"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="5"><i class="lni lni-star"></i></span>
+                                                         </div>
+                                                     </div>
+                                                     <p class="customer-meta">
+                                                         <span class="review-author">sayeed jony</span>
+                                                         <span class="comment-date">March 28, 2020</span>
+                                                     </p>
+                                                     <div class="description">
+                                                         <p>Lorem Ipsumin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vulputate</p>
+                                                     </div>
+                                                 </div>
+                                             </li>
+                                             <li>
+                                                 <div class="comment-img">
+                                                     <img src="assets/image/user/user2.jpg" class="img-fluid" alt="user1">
+                                                 </div>
+                                                 <div class="comment-block">
+                                                     <div class="rating-wrap">
+                                                         <div class="rating">
+                                                             <span data-value="1"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="2"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="3"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="4"><i class="lni lni-star-filled"></i></span>
+                                                             <span data-value="5"><i class="lni lni-star"></i></span>
+                                                         </div>
+                                                     </div>
+                                                     <p class="customer-meta">
+                                                         <span class="review-author">sayeed jony</span>
+                                                         <span class="comment-date">June 17, 2018</span>
+                                                     </p>
+                                                     <div class="description">
+                                                         <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters</p>
+                                                     </div>
+                                                 </div>
+                                             </li>
+                                         </ul>
+                                     </div>
+                                     <div class="review-form field-form p30">
+                                         <h5>Add a review</h5>
+                                         <form class="row mt-3">
+                                             <div class="form-group col-12">
+                                                 <div class="star-rating">
+                                                     <span data-value="1"><i class="lni lni-star"></i></span>
+                                                     <span data-value="2"><i class="lni lni-star"></i></span>
+                                                     <span data-value="3"><i class="lni lni-star"></i></span>
+                                                     <span data-value="4"><i class="lni lni-star"></i></span>
+                                                     <span data-value="5"><i class="lni lni-star"></i></span>
+
+                                                 </div>
+                                             </div>
+                                             <div class="form-group col-12">
+                                                 <textarea required="required" placeholder="Your review *" class="form-control" name="message" rows="4"></textarea>
+                                             </div>
+                                             <div class="form-group col-md-6">
+                                                 <input required="required" placeholder="Enter Name *" class="form-control" name="name" type="text">
+                                             </div>
+                                             <div class="form-group col-md-6">
+                                                 <input required="required" placeholder="Enter Email *" class="form-control" name="email" type="email">
+                                             </div>
+
+                                             <div class="form-group col-12">
+                                                 <button type="submit" class="btn commbtn " name="submit" value="Submit">Submit Review</button>
+                                             </div>
+                                         </form>
+                                     </div>
+                                 </div>
+                             </div>
+                             <!--  end Reviews-->
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+ </div>
 </template>
 
 <script>
@@ -162,37 +311,37 @@
 		},
 
 		methods : {
-		addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image)
-		{
+          addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image)
+          {
 
-		  axios.post(base_url+'add-to-cart',{
-		    'id'            : id,
-		    'product_name'  : product_name,
-		    'qty_unit'      : qty_unit,
-		    'qty'           : qty,
-		    'current_qty'   : current_qty,
-		    'price'         : price,
-		    'product_image' : product_image
-		  })
-		  .then(response => {
+            axios.post(base_url+'add-to-cart',{
+              'id'            : id,
+              'product_name'  : product_name,
+              'qty_unit'      : qty_unit,
+              'qty'           : qty,
+              'current_qty'   : current_qty,
+              'price'         : price,
+              'product_image' : product_image
+          })
+            .then(response => {
 
-		   if (response.data.status === 'success'){
-		    this.successMessage(response.data);
+               if (response.data.status === 'success'){
+                  this.successMessage(response.data);
 		        // dispatch a store commit 
 		        this.$store.dispatch("getCart");
-		      }
-		      else
-		      {
-		        this.successMessage(response.data);
-		      }
+            }
+            else
+            {
+              this.successMessage(response.data);
+          }
 
-		    })
+      })
 
 
-		}
+        }
 
-		}
-	}   
+    }
+}   
 </script>
 
 

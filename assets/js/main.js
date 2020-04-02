@@ -7,7 +7,7 @@
 --------------------------------------------------------------------------------------- */
 
 $(document).ready(function($){
-    "use strict";
+        "use strict";
     $.noConflict();
 
     var method;
@@ -30,9 +30,9 @@ $(document).ready(function($){
         }
     }
 
-    /*----------------------------
-      heaer fix
-      ------------------------------ */
+    /* =================================
+     === header fix          
+     =================================== */
 
     $(window).scroll(function () {
         if ($(this).scrollTop() > 0) {
@@ -42,7 +42,9 @@ $(document).ready(function($){
         }
     });
 
-
+    /* =================================
+     ===  right cart   
+     =================================== */
     $(".slide-right_cart").click(function (event) {
         event.preventDefault();
         $("body").toggleClass('sidebar_right_js_open');
@@ -56,26 +58,22 @@ $(document).ready(function($){
         $("body").addClass('sidebar_right_js_open');
     });
 
-
     $(".sidebar_right_cart").click(function (event) {
         event.preventDefault();
         $("body").toggleClass('sidebar_right_js_open');
     });
 
-    $('.remove_cart').on('click', function () {
-        $(this).closest('tr').remove();
-    });
+    // $('.remove_cart').on('click', function () {
+    //     $(this).closest('tr').remove();
+    // });
 
 
     /* =================================
      === sidemenu           
      =================================== */
-
     $('#sidebarCollapse').on('click', function () {
         $('nav').toggleClass('active');
     });
-
-
     $('.sidebar li').on('click', function (e) {
         e.preventDefault();
         $(this).toggleClass('selected');
@@ -89,36 +87,55 @@ $(document).ready(function($){
         $('.sidebar li.selected').siblings('li').children('ul').slideUp();
     });
 
+    /*----------------------------
+     popup
+    ------------------------------ */
+
+    $('.common-popoup-js').magnificPopup({
+        type: 'inline',
+
+        fixedContentPos: false,
+        fixedBgPos: true,
+
+        overflowY: 'auto',
+
+        closeBtnInside: true,
+        preloader: false,
+
+        midClick: true,
+        removalDelay: 300,
+        mainClass: 'my-mfp-zoom-in'
+    });
+
+    /* =================================
+     ===  checkout payment radio filtering           
+     =================================== */
+    $("input[name='payment-method']").click(function (e) {
+        var _val = $(this).val();
+        $(".payment-method .pay-box").hide();
+        $(this).parent(".payment-method").find(".pay-box").slideDown("100");
+    });
+
     /* =================================
      ===  Quantity Input             
      =================================== */
 
-    // $('.add').click(function () {
-    //     $(this).prev().val(+$(this).prev().val() + 1);
-    // });
-    // $('.sub').click(function () {
-    //     if ($(this).next().val() > 0) $(this).next().val(+$(this).next().val() - 1);
-    // });
-
-
-    // $('.minus-btn').click(function (e) {
-    //     e.preventDefault();
-    //     var input = $(this).parent().find('input');
-    //     var currentVal = parseInt(input.val());
-    //     if (currentVal > 1) {
-    //         input.val(currentVal - 1).change();
+    // $('.plus').on('click', function () {
+    //     if ($(this).prev().val()) {
+    //         $(this).prev().val(+$(this).prev().val() + 1);
     //     }
     // });
-    // $('.plus-btn').click(function (e) {
-    //     e.preventDefault();
-    //     var input = $(this).parent().find('input');
-    //     var currentVal = parseInt(input.val());
-    //     input.val(currentVal + 1).change();
-    // });
-    // $('.quantity input').focusin(function () {
-    //     $(this).data('oldValue', $(this).val());
+    // $('.minus').on('click', function () {
+    //     if ($(this).next().val() > 1) {
+    //         if ($(this).next().val() > 1) $(this).next().val(+$(this).next().val() - 1);
+    //     }
     // });
 
+
+
+    /* =================================
+     === scroll top down          
+     =================================== */
 
     $(window).scroll(function () {
 
@@ -139,7 +156,10 @@ $(document).ready(function($){
 
     $('#back-top').tooltip('hide');
 
-    // Product zoom
+
+    /* =================================
+     === Product zoom          
+     =================================== */
     $("#product_zoom").elevateZoom({
         gallery: 'product_small',
         zoomType: "inner",
@@ -149,5 +169,4 @@ $(document).ready(function($){
         galleryActiveClass: "active"
 
     });
-
 });

@@ -7,6 +7,23 @@
 	      			</div>
 	      		</div>
 	      	</div>
+          <div class="row category-brand">
+            <div class="col-lg-12 col-sm-12 ">
+              <div class="brands clearfix ">
+                <ul class="inline-links">
+                  <li><a href="#"><img src="assets/image/brand/sm.png" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/aarong.png" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/grameen-uniqlo.jpeg" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/sm.png" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/aarong.png" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/grameen-uniqlo.jpeg" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/sm.png" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/aarong.png" alt="" class="img-fluid"></a></li>
+                  <li><a href="#"><img src="assets/image/brand/grameen-uniqlo.jpeg" alt="" class="img-fluid"></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
             <div class="row offers">
 
                     <div class="col-lg-3 col-sm-6" v-for="(value,index) in subCategoryProducts" :key="index">
@@ -21,6 +38,7 @@
 
             </div>
         </div>
+
 </template>
 
 <script>
