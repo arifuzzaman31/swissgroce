@@ -9,13 +9,23 @@
 
     <span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
 
-    <a @click.prevent="addToCart(product.id,
+
+      <div class="cart-btn" v-if="havingProduct">
+        <div class="quantity">
+          <input title="Add one more" @click="updateCart(havingProduct.rowId,'decrement')"  type="button" value="-" class="minus">
+          <span>{{ havingProduct.qty }} in bag</span>
+          <input title="Remove one" @click="updateCart(havingProduct.rowId,'increment')" type="button" value="+" class="plus">
+        </div>
+      </div>
+
+      <a v-else @click.prevent="addToCart(product.id,
       product.product_name,
       product.quantity_unit,
       1,
       product.current_quantity,
       product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
-      product.feature_image)" href="" class="button button-sm add_to_cart_button "> Add to card <i class="lni-shopping-basket"></i></a>
+      product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)" href="" class="button button-sm add_to_cart_button "> Add to card <i class="lni-shopping-basket"></i></a>
+
     </div>
   </div>  
 </template>
@@ -37,8 +47,15 @@
 
   },
 
+  computed : {
+   
+    havingProduct(){
+      return this.$store.getters.productWithId(this.product.id); 
+    }
+  },
+
   methods : {
-    addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image)
+    addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image,discount)
     {
 
       axios.post(base_url+'add-to-cart',{
@@ -48,7 +65,8 @@
         'qty'           : qty,
         'current_qty'   : current_qty,
         'price'         : price,
-        'product_image' : product_image
+        'product_image' : product_image,
+        'discount'      : discount,
       })
       .then(response => {
 
@@ -65,10 +83,38 @@
         })
 
 
-    }
+    },
+    updateCart(id,status)
+    {
+      axios.get(base_url+'cart/update/'+id+'/'+status)
+           .then(response => {
+            
+            if(response.data.status === 'success'){
+             this.$store.dispatch("getCart");
+            }
+            else
+            {
+              this.successMessage(response.data);
+            }
+
+           })
+    },
 
   }
 }   
 </script>
+
+<style>
+  
+  .cart-btn
+  {
+border: 1px solid rgba(37, 37, 37, .2);
+color: #252525;
+transition: 1s ease all;
+margin-top: 15px;
+width: 100%;
+  }
+
+</style>
 
 

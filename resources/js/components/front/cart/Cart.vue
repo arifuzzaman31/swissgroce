@@ -40,6 +40,8 @@
                            <td>
                                <span class="title">{{ value.name }}</span>
                                <span class="price">{{ currency.symbol }}{{ value.price | formatPrice }}</span>
+
+                               <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
                            </td>
                            <td>{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</td>
                            <td><a @click.prevent="removeItem(value.rowId)" href=""><i class='lni lni-close '></i></a></td>
@@ -165,25 +167,7 @@
 </script>
 
 <style scoped="">
-  .cart_animate{
-    animation-name: animate_cart;
-    animation-delay: 3s;
-  }
 
-  @keyframes animate_cart{
-
-    0% { 
-      
-      background-color:  #999;
-
-    }
-
-    100% {
-      
-      background-color: #000;
-
-    }
-  }
   .shipping-discount {
     height: 30px;
     line-height: 30px;
@@ -194,4 +178,12 @@
     font-weight: 700;
     font-size: 14px;
   }
+  .discount-price{
+  text-decoration: line-through;
+  color: red;
+}
+
 </style>
+
+
+

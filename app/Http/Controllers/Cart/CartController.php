@@ -69,6 +69,7 @@ class CartController extends Controller
         $current_qty  = $request->current_qty;
         $image        = $request->product_image;
         $qty_unit     = $request->qty_unit;
+        $discount      = $request->discount;
 
         if ($qty_unit != '') 
         {
@@ -95,9 +96,8 @@ class CartController extends Controller
 
          }
 
-         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image,'stock' => $current_qty],'discount' => 0]);
+         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image,'stock' => $current_qty,'discount' => $discount],'discount' => 0]);
 
-         // Cart::destroy();
          
          return response()->json(['status' => 'success','message' => 'Product Added To Cart']);
    
