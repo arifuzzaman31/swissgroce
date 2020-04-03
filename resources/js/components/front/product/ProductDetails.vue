@@ -74,7 +74,7 @@
                             		cart.qty,
                             		product.current_quantity,
                             		product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
-                            		product.feature_image)" class="button btn-cart" href="">
+                            		product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)" class="button btn-cart" href="">
                             		<i class="lni lni-shopping-basket"></i>
                             		Add to Cart
                             	</a>
@@ -311,7 +311,7 @@
 		},
 
 		methods : {
-          addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image)
+          addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image,discount)
           {
 
             axios.post(base_url+'add-to-cart',{
@@ -321,7 +321,8 @@
               'qty'           : qty,
               'current_qty'   : current_qty,
               'price'         : price,
-              'product_image' : product_image
+              'product_image' : product_image,
+              'discount'      : discount
           })
             .then(response => {
 
