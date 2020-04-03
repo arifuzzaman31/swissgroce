@@ -41,7 +41,7 @@
                                     <div class="float-r">
                                         <div class="breadcrumbs">
                                             <a href="#">Home <i class="lni lni-chevron-right"></i></a>
-                                            <a href="#">Deshboard</a>
+                                            <a href="{{ route('user.profile') }}">Deshboard</a>
                                         </div>
                                     </div>
                                 </div>
@@ -49,31 +49,7 @@
                         </div>
                     </div>
                     <!--  end breadcrumn-->
-
-                    <div class="row">
-                        <div class="col-lg-4 col-sm-4 xs-mb15">
-                            <div class="list red">
-                                <span class="red"><i class='lni lni-cart'></i></span>
-                                <h4>100 Products</h4>
-                            </div>
-                        </div>
-                        <!-- end list -->
-                        <div class="col-lg-4 col-sm-4 xs-mb15">
-                            <div class="list green">
-                                <span class="green"><i class='lni lni-cart'></i></span>
-                                <h4>100 Products</h4>
-                            </div>
-                        </div>
-                        <!-- end list -->
-                        <div class="col-lg-4 col-sm-4 xs-mb15">
-                            <div class="list blue">
-                                <span class="blue"><i class='lni lni-cart'></i></span>
-                                <h4>100 Products</h4>
-                            </div>
-                        </div>
-                        <!-- end list -->
-                    </div>
-                    <!-- end list-->
+               <user-dashboard></user-dashboard>
 
                     <div class="row">
                         <div class="col-lg-12 col-sm-12">
@@ -87,23 +63,23 @@
                                     <tbody>
                                         <tr>
                                             <td scope="row">Name:</td>
-                                            <td>John Doe</td>
+                                            <td>{{ Auth::user()->name }}</td>
                                         </tr>
                                         <tr>
                                             <td scope="row">Email:</td>
-                                            <td>johndoe@gmail.com</td>
+                                            <td>{{ Auth::user()->email }}</td>
                                         </tr>
                                         <tr>
                                             <td scope="row">Phone:</td>
-                                            <td>01824143370</td>
+                                            <td>{{ Auth::user()->phone }}</td>
                                         </tr>
                                         <tr>
-                                            <td scope="row">Gender:</td>
-                                            <td>Mail</td>
+                                            <td scope="row">Address:</td>
+                                            <td>{{ Auth::user()->address }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
-                                <a href="user-infomation.php" class="button button-sm bg-dark2 color-white "> Edit</a>
+                                <a href="{{ route('user.information') }}" class="button button-sm bg-dark2 color-white "> Edit</a>
                             </div>
                         </div>
                     </div>

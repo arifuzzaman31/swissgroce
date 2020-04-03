@@ -11,16 +11,19 @@ Route::get('profile',
     ]
 );
 
+Route::get('profile/logout',
+	[
+	  'as'   => 	'user.logout',
+	  'uses' => 	'Front\User\UserController@logout',
+    ]
+);
+
+Route::get('user-dashboard-data','Front\User\UserController@dashboardData');
+
 Route::get('profile/update',
 	[
 	  'as'   => 	'user.information',
 	  'uses' => 	'Front\User\UserController@profileUpdate',
-    ]
-);
-Route::post('profile/update',
-	[
-	  'as'   => 	'user.information.store',
-	  'uses' => 	'Front\User\UserController@Update',
     ]
 );
 
@@ -51,6 +54,10 @@ Route::post('profile/change-password',
 		'uses' => 'Front\User\UserController@storeNewPassword'
     ]
 );
+
+
+Route::get('authenticate-user','Front\User\UserController@authenticateUser');
+Route::post('update-profile','Front\User\UserController@storeUpdateProfile');
 
 
 });

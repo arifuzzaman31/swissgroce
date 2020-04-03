@@ -1,5 +1,4 @@
 <template>
-	
 	<div id="modal-form" class="modal fade" aria-hidden="true">
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
@@ -9,9 +8,6 @@
 				<div class="modal-body">
 					<div class="row">
 						<div class="col-sm-8 b-r"><h3 class="m-t-none m-b">Add Brand</h3>
-
-
-
 							<form @submit.prevent="save()" role="form">
 								<div class="form-group">
 									<label>Brand Name *</label> 

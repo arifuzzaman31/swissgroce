@@ -1,10 +1,13 @@
               <div class="profile bg-shadow xs-mb15">
                   <div class="user-avatar">
                       <!-- start avatar -->
-                      <a href="#">
-                          <img src="{{asset('assets/image/user/avatar.jpg')}}" class="img-fluid" alt="User-profile-avatar">
+                      <a href="{{ route('user.profile') }}" title="{{ Auth::user()->name }}">
+                          @php 
+                          $user_photo = Auth::user()->avatar ? Auth::user()->avatar : 'avatar.png';
+                          @endphp
+                          <img src="{{ asset('images/avatar/'.$user_photo ) }}" class="img-fluid" alt="{{ Auth::user()->name }}">
                       </a>
-                      <p>John Doe</p>
+                      <p>{{ Auth::user()->name }}</p>
                       <!--end avatar -->
                   </div>
 
@@ -16,7 +19,7 @@
                           <li><a href="#"><i class='lni lni-wallet'></i> Wallet</a></li>
                           <li><a href="#"> <i class='lni lni-cart'></i> Order View</a></li>
                           <li><a href="{{ route('user.change.password')}}"> <i class='lni lni-pencil-alt'></i> Change Password</a></li>
-                          <li><i class='lni lni-lock'></i><form method="POST" action="{{ route('logout') }}"> @csrf <a type="button">Logout</a></form></li>
+                          <li><a href="{{ route('user.logout') }}"> <i class='lni lni-lock'></i> Signout</a></li>
                       </ul>
                   </nav>
               </div>

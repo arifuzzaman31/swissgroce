@@ -9,6 +9,14 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::get('order/print/{id}','Order\OrderController@printLoad');
 	Route::get('order/payment-status/{id}','Order\OrderController@changePaymentStatus');
 	Route::get('order/{value}/process-status/{id}','Order\OrderController@changeProcessStatus');
+	// Route::get('order.area','Order\OrderController@getOrderArea');
 	Route::get('shop/address','Setting\ShopSettingController@getAddress');
+
+	// Shipping Area
+	Route::get('order-area',['as' => 'order-area.index','uses' => 'Setting\ShippingAreaController@index']);
+	Route::get('order-area-list','Setting\ShippingAreaController@getAreaData');
+	Route::get('change/shipping/status/{id}','Setting\ShippingAreaController@changeStatus');
+	Route::get('area/delete/{id}','Setting\ShippingAreaController@destroy');
+	Route::post('area/store','Setting\ShippingAreaController@store');
 
 });

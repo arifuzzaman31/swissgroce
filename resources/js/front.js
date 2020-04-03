@@ -26,9 +26,13 @@ Vue.component('sub-category-product', require('./components/front/product/SubCat
 Vue.component('page-info', require('./components/front/page/Page.vue').default);
 Vue.component('product-details', require('./components/front/product/ProductDetails.vue').default);
 
+
+
+// profile 
 Vue.component('order-history', require('./components/front/user/Orders.vue').default);
 
-
+Vue.component('profile-update',require('./components/front/profile/ProfileUpdate.vue').default);
+Vue.component('user-dashboard',require('./components/front/profile/UserDashboard.vue').default);
 
 import VueLazyload from 'vue-lazyload';
  
