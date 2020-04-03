@@ -26,6 +26,8 @@ Vue.component('sub-category-product', require('./components/front/product/SubCat
 Vue.component('page-info', require('./components/front/page/Page.vue').default);
 Vue.component('product-details', require('./components/front/product/ProductDetails.vue').default);
 
+Vue.component('order-history', require('./components/front/user/Orders.vue').default);
+
 
 
 import VueLazyload from 'vue-lazyload';

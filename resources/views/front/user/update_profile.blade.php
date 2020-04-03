@@ -51,28 +51,33 @@
                         <div class="col-lg-12 col-sm-12">
                             <div class="user-info bg-white bg-shadow ">
                                 <div class="p20">
-                                    <form method="POST" action="#" id="user-form">
+                                    <form method="POST" action="{{ route('user.information.store') }}" id="user-form">
+                                        @csrf
                                         <div class="form-group col-lg-12 col-sm-12">
                                             <label for="user-name" class="">User Name<span class="text-danger"></span></label>
-                                            <input value="" id="user-name" class="form-control" name="user-name" placeholder="User Name" type="text">
+                                            <input id="user-name" class="form-control @error('username') is-invalid @enderror" name="username" value="{{ $user->name }}" type="text">
+                                            @error('username')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
                                         </div>
                                         <div class="form-group col-lg-12 col-sm-12">
                                             <label for="phone-number" class="">Phone Number<span class="text-danger"></span></label>
-                                            <input value="" id="phone-number" class="form-control" name="phone-number" placeholder="Phone Number" type="text">
+                                            <input value="{{ $user->phone }}" id="phone-number" class="form-control" name="phone" type="text">
                                         </div>
                                         <div class="form-group col-lg-12 col-sm-12">
                                             <label for="email-address" class="">Email Address<span class="text-danger"></span></label>
-                                            <input value="" id="email-address" class="form-control" name="Email address" placeholder="Email Address" type="email">
+                                            <input value="{{ $user->email }}" id="email-address" class="form-control @error('email') is-invalid @enderror" name="email" type="email">
+                                            @error('email')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
                                         </div>
                                         <div class="form-group col-lg-12 col-sm-12">
-                                            <label for="gender" class="customer-form-text "> Gender<span class="text-danger"></span></label>
-                                            <div class="select-box">
-                                                <select class="form-control form-book" name="gender" id="gender">
-                                                    <option value="">Select Gender</option>
-                                                    <option value="1">Male</option>
-                                                    <option value="2">Female</option>
-                                                </select>
-                                            </div>
+                                            <label for="address" class="">Address<span class="text-danger"></span></label>
+                                            <input value="{{ $user->address }}" id="address" class="form-control" name="address" type="text">
                                         </div>
                                         <div class="form-group col-lg-12 col-sm-12">
                                             <label for="gender" class="customer-form-text "> Gender<span class="text-danger"></span></label>

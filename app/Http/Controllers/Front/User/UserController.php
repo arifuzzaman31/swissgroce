@@ -4,6 +4,10 @@ namespace App\Http\Controllers\Front\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Auth;
+use Hash;
+use App\Model\Order\Order;
+use App\User;
 
 class UserController extends Controller
 {
@@ -14,17 +18,25 @@ class UserController extends Controller
      */
     public function index()
     {
+        
         return view('front.user.dashboard');
     }
 
     public function profileUpdate()
     {
-        return view('front.user.update_profile');
+        $users = User::find(Auth::id())->first();
+        return view('front.user.update_profile',['user' => $users]);
     }
 
     public function order()
     {
         return view('front.user.orders');
+    }
+
+    public function getUserOrder()
+    {
+        $orders = Order::where('user_id',Auth::id())->paginate(8);
+        return $orders;
     }
 
     /**
@@ -77,9 +89,20 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        //
+        $request->validate([
+            'username' => 'required|max:100',
+            'email' => 'required|email|unique:users,email,'.Auth::id(),
+        ]);
+
+        $user = User::find(Auth::id())->first();
+        $user->name = $request->username;
+        $user->email = $request->email;
+        $user->phone = $request->phone;
+        $user->address = $request->address;
+        $user->update();
+        return redirect()->back()->with('success','Profile Updated Successfully!');
     }
 
     /**
@@ -91,5 +114,30 @@ class UserController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function passwordChange()
+    {
+        return view('auth.changePassword');
+    }
+
+    public function storeNewPassword(Request $request)
+    {
+        $request->validate([
+            'oldpassword' => 'required',
+            'password' => 'required|confirmed|min:6'
+        ]);
+
+       $hasPassword = Auth::user()->password;
+
+       if(Hash::check($request->oldpassword,$hasPassword)){
+          $user = User::find(Auth::id());
+          $user->password = Hash::make($request->password);
+          $user->save();
+          Auth::logout();
+          return redirect()->route('login')->with('success','Password is Changed Successfully!');
+       } else {
+         return redirect()->back()->with('error','Current Password is Invalid!');
+       }
     }
 }

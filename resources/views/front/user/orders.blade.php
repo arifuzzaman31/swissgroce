@@ -47,92 +47,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-lg-12 col-sm-12">
-                            <div class="user-info bg-white bg-shadow table-responsive ">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Code</th>
-                                            <th scope="col">Date</th>
-                                            <th scope="col">Amount</th>
-                                            <th scope="col">Delivery Status</th>
-                                            <th scope="col">Payment Status</th>
-                                            <th scope="col"> Options</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th scope="row">#3547687</th>
-                                            <td>24-03-2020</td>
-                                            <td><i class='lni lni-dollar doller'></i> 500.00</td>
-                                            <td>Delivered</td>
-                                            <td><i class='lni lni-shield color-green'></i> Paid</td>
-                                            <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
-                                        </tr>
-                                        <!-- order end-->
-                                        <tr>
-                                            <th scope="row">#157687</th>
-                                            <td>24-03-2020</td>
-                                            <td><i class='lni lni-dollar doller'></i> 500.00</td>
-                                            <td>Delivered</td>
-                                            <td><i class='lni lni-shield color-red'></i> Unpaid</td>
-                                            <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
-
-                                        </tr>
-                                        <!-- order end-->
-
-                                        <tr>
-                                            <th scope="row">#3547687</th>
-                                            <td>24-03-2020</td>
-                                            <td><i class='lni lni-dollar doller'></i> 500.00</td>
-                                            <td>Delivered</td>
-                                            <td><i class='lni lni-shield color-green'></i> Paid</td>
-                                            <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
-                                        </tr>
-                                        <!-- order end-->
-                                        <tr>
-                                            <th scope="row">#157687</th>
-                                            <td>24-03-2020</td>
-                                            <td><i class='lni lni-dollar doller'></i> 500.00</td>
-                                            <td>Delivered</td>
-                                            <td><i class='lni lni-shield color-red'></i> Unpaid</td>
-                                            <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
-
-                                        </tr>
-                                        <!-- order end-->
-
-                                        <tr>
-                                            <th scope="row">#3547687</th>
-                                            <td>24-03-2020</td>
-                                            <td><i class='lni lni-dollar doller'></i> 500.00</td>
-                                            <td>Delivered</td>
-                                            <td><i class='lni lni-shield color-green'></i> Paid</td>
-                                            <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
-                                        </tr>
-                                        <!-- order end-->
-                                        <tr>
-                                            <th scope="row">#157687</th>
-                                            <td>24-03-2020</td>
-                                            <td><i class='lni lni-dollar doller'></i> 500.00</td>
-                                            <td>Delivered</td>
-                                            <td><i class='lni lni-shield color-red'></i> Unpaid</td>
-                                            <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
-
-                                        </tr>
-                                        <!-- order end-->
-                                    </tbody>
-                                </table>
-
-                            </div>
-                        </div>
-                    </div>
+            <order-history :currency="{{ $current_currency }}"></order-history>
                 </div>
-
             </div>
         </div>
     </div>
-
 </section>
 @endsection
 
