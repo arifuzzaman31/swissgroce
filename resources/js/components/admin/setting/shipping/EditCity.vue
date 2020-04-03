@@ -7,7 +7,7 @@
 			</div>
 			<div class="modal-body">
 				<div class="row">
-					<div class="col-sm-12"><h3 class="m-t-none m-b">Add City</h3>
+					<div class="col-sm-12"><h3 class="m-t-none m-b">Update City</h3>
 						<form @submit.prevent="save()" role="form">
 							<div class="form-group">
 								<label>City Name *</label> 
@@ -17,7 +17,7 @@
 							<label>Status *</label>
                               <div class="switch">
                                 <div class="onoffswitch">
-                                    <input type="checkbox" v-model="area.status" :checked="area.status == 1 ? true : false" class="onoffswitch-checkbox" id="cityname2">
+                                    <input type="checkbox" v-model="area.status" :checked="area.status" class="onoffswitch-checkbox" id="cityname2">
                                     <label class="onoffswitch-label" for="cityname2">
                                         <span class="onoffswitch-inner"></span>
                                         <span class="onoffswitch-switch"></span>
@@ -64,11 +64,12 @@
 			return {
 
 				area : {
+					'id' : '',
 					'name' : '',   
 					'status' : ''
 				},
 
-				button_name : "Save",
+				button_name : "Update",
 				validation_error : null, 
 			}
 		},
@@ -76,33 +77,34 @@
 		mounted(){
 			var _this = this;
 			EventBus.$on('edit-area',function(value){
-				$('#update-modal').modal('show');
 	        	_this.setData(value);
+				$('#update-modal').modal('show');
 	        	
 	        });
 		},
 
 		methods : {
 			setData(value){
+				this.area.id = value.id;
 				this.area.name = value.city;
-				this.status = value.status
+				this.area.status = value.status == 1 ? true : false;
 			},
 			save(){
 
-             this.button_name = "Saving...";    
+             this.button_name = "Updating...";    
              axios.post(base_url+'admin/area/store',this.area)
                 .then(response => {
                 	console.log(response.data)
                     if(response.data.status === 'success'){
 
 
-                    $('#modal-form').modal('hide');
+                    $('#update-modal').modal('hide');
 
                     this.resetForm();
                     this.successMessage(response.data);
                     EventBus.$emit('order-area');
 
-                    this.button_name = "Save";
+                    this.button_name = "Update";
 
 
                     }
@@ -116,7 +118,7 @@
 
                     this.validationError();
 
-                    this.button_name = "Save";
+                    this.button_name = "Update";
                 } 
                 else 
                 {
@@ -125,7 +127,7 @@
 
                     this.isloading = false;
 
-                    this.button_name = "Save";
+                    this.button_name = "Update";
                 }
              })
 
@@ -134,17 +136,14 @@
          resetForm(){
           
           this.area = {
-
+          			'id' : '',
 					'name' : '',   
-					'status' : 1
+					'status' : ''
 				}
 
 		  this.validation_error = null;		
 
          }
-
-
-
      }
 
  }

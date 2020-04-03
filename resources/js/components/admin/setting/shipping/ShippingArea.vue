@@ -3,7 +3,7 @@
     <div class="col-lg-12" >
         <div class="ibox animated fadeInRightBig">
             <div class="ibox-title">
-                <h5>Order List</h5>
+                <h5>City Name</h5>
                 <div class="ibox-tools">
                     <a class="collapse-link">
                         <i class="fa fa-chevron-up"></i>
@@ -26,17 +26,20 @@
                 <div class="row">
                     <div class="col-sm-3">
                         <div class="input-group">
-                        <input placeholder="Search By Order ID" type="text" class="form-control form-control-sm"> 
+                        <input placeholder="Search By City" v-model="keyword" type="text" class="form-control form-control-sm" @keyup="getOrderArea()"> 
                      </div>
                     </div>                	
                     <div class="col-md-3 m-b-xs">
-                    	<div class="input-group">
-                     <select class="form-control" v-model="status" @change="getOrderArea()" >
-                        <option value="0">Inactive</option>
-                     	<option value="1">Active</option>
-                     </select>                    		
-                    	</div>
+                    <div class="input-group">
+                        <select class="form-control" v-model="status" @change="getOrderArea()" >
+                          <option value="0">Inactive</option>
+                     	  <option value="1">Active</option>
+                        </select>                    		
+                    </div>
 
+                    </div>
+                    <div class="col-sm-5 m-b-xs">
+                      <button @click="clearFilter()" class="btn btn-primary">Clear Filter</button>
                     </div>
                 </div>
                 <div class="table-responsive" style="margin-top: 15px;" v-if="!isLoading">
@@ -67,7 +70,7 @@
                            
                             <td>
                                 <a @click.prevent="edit(value)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a>
-                                <a @click.prevent="deletearea(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
+                                <a @click.prevent="deletearea(value)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
                             </td>
                         </tr>
 
@@ -115,8 +118,8 @@
 
             isLoading : false,
 
-            status : 'Select One',
-
+            status : '',
+            keyword : '',
             url : base_url,
 
          }
@@ -124,16 +127,15 @@
        },
 
        mounted(){
-        // this  will not work in eventBus that why 
-        // we are initializing with _this
-
+        
         var _this = this;
 
         _this.getOrderArea();
 
         EventBus.$on('order-area',function(){
-        _this.getOrderArea();
-        });
+            _this.getOrderArea();
+        })
+
        },
 
        methods : {
@@ -143,7 +145,7 @@
 
            this.isLoading = true;
          
-         axios.get(base_url+'admin/order-area-list?page='+page+'&status='+this.status)
+         axios.get(base_url+'admin/order-area-list?page='+page+'&keyword='+this.keyword+'&status='+this.status)
               .then(response => {
                console.log(response.data)
                this.areas = response.data;
@@ -174,9 +176,9 @@
         },
 
         // delete order 
-        deletearea(id){
+        deletearea(value){
         Swal.fire({
-            title: 'Are you sure ?',
+            title: 'Delete '+value.city+', sure?',
             text: "You won't be able to revert this!",
             type: 'warning',
             showCancelButton: true,
@@ -188,7 +190,7 @@
         }).then((result) => {
             if (result.value) {
 
-                axios.get(base_url+'admin/area/delete/'+id)
+                axios.get(base_url+'admin/area/delete/'+value.id)
                 .then(res => {
 
                     this.successMessage(res.data);
@@ -199,7 +201,13 @@
 
        },
 
+       clearFilter(){
+        
+         this.keyword = '';
+         this.status = '';
+         this.getOrderArea();   
 
+        },
 
        }
 

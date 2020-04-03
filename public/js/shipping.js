@@ -2186,10 +2186,11 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       area: {
+        'id': '',
         'name': '',
         'status': ''
       },
-      button_name: "Save",
+      button_name: "Update",
       validation_error: null
     };
   },
@@ -2197,32 +2198,33 @@ __webpack_require__.r(__webpack_exports__);
     var _this = this;
 
     _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('edit-area', function (value) {
-      $('#update-modal').modal('show');
-
       _this.setData(value);
+
+      $('#update-modal').modal('show');
     });
   },
   methods: {
     setData: function setData(value) {
+      this.area.id = value.id;
       this.area.name = value.city;
-      this.status = value.status;
+      this.area.status = value.status == 1 ? true : false;
     },
     save: function save() {
       var _this2 = this;
 
-      this.button_name = "Saving...";
+      this.button_name = "Updating...";
       axios.post(base_url + 'admin/area/store', this.area).then(function (response) {
         console.log(response.data);
 
         if (response.data.status === 'success') {
-          $('#modal-form').modal('hide');
+          $('#update-modal').modal('hide');
 
           _this2.resetForm();
 
           _this2.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-area');
-          _this2.button_name = "Save";
+          _this2.button_name = "Update";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
@@ -2230,19 +2232,20 @@ __webpack_require__.r(__webpack_exports__);
 
           _this2.validationError();
 
-          _this2.button_name = "Save";
+          _this2.button_name = "Update";
         } else {
           _this2.successMessage(err);
 
           _this2.isloading = false;
-          _this2.button_name = "Save";
+          _this2.button_name = "Update";
         }
       });
     },
     resetForm: function resetForm() {
       this.area = {
+        'id': '',
         'name': '',
-        'status': 1
+        'status': ''
       };
       this.validation_error = null;
     }
@@ -2356,6 +2359,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 
 
 
@@ -2370,13 +2376,12 @@ __webpack_require__.r(__webpack_exports__);
     return {
       areas: [],
       isLoading: false,
-      status: 'Select One',
+      status: '',
+      keyword: '',
       url: base_url
     };
   },
   mounted: function mounted() {
-    // this  will not work in eventBus that why 
-    // we are initializing with _this
     var _this = this;
 
     _this.getOrderArea();
@@ -2391,7 +2396,7 @@ __webpack_require__.r(__webpack_exports__);
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/order-area-list?page=' + page + '&status=' + this.status).then(function (response) {
+      axios.get(base_url + 'admin/order-area-list?page=' + page + '&keyword=' + this.keyword + '&status=' + this.status).then(function (response) {
         console.log(response.data);
         _this2.areas = response.data;
         _this2.isLoading = false;
@@ -2417,11 +2422,11 @@ __webpack_require__.r(__webpack_exports__);
       _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('edit-area', value);
     },
     // delete order 
-    deletearea: function deletearea(id) {
+    deletearea: function deletearea(value) {
       var _this4 = this;
 
       Swal.fire({
-        title: 'Are you sure ?',
+        title: 'Delete ' + value.city + ', sure?',
         text: "You won't be able to revert this!",
         type: 'warning',
         showCancelButton: true,
@@ -2430,13 +2435,18 @@ __webpack_require__.r(__webpack_exports__);
         confirmButtonText: 'Yes, delete it!'
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios.get(base_url + 'admin/area/delete/' + id).then(function (res) {
+          axios.get(base_url + 'admin/area/delete/' + value.id).then(function (res) {
             _this4.successMessage(res.data);
 
             _this4.getOrderArea();
           });
         }
       });
+    },
+    clearFilter: function clearFilter() {
+      this.keyword = '';
+      this.status = '';
+      this.getOrderArea();
     }
   }
 });
@@ -7162,7 +7172,9 @@ var render = function() {
           _c("div", { staticClass: "modal-body" }, [
             _c("div", { staticClass: "row" }, [
               _c("div", { staticClass: "col-sm-12" }, [
-                _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add City")]),
+                _c("h3", { staticClass: "m-t-none m-b" }, [
+                  _vm._v("Update City")
+                ]),
                 _vm._v(" "),
                 _c(
                   "form",
@@ -7219,7 +7231,7 @@ var render = function() {
                             staticClass: "onoffswitch-checkbox",
                             attrs: { type: "checkbox", id: "cityname2" },
                             domProps: {
-                              checked: _vm.area.status == 1 ? true : false,
+                              checked: _vm.area.status,
                               checked: Array.isArray(_vm.area.status)
                                 ? _vm._i(_vm.area.status, null) > -1
                                 : _vm.area.status
@@ -7365,7 +7377,34 @@ var render = function() {
           _vm._v(" "),
           _c("div", { staticClass: "ibox-content" }, [
             _c("div", { staticClass: "row" }, [
-              _vm._m(1),
+              _c("div", { staticClass: "col-sm-3" }, [
+                _c("div", { staticClass: "input-group" }, [
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.keyword,
+                        expression: "keyword"
+                      }
+                    ],
+                    staticClass: "form-control form-control-sm",
+                    attrs: { placeholder: "Search By City", type: "text" },
+                    domProps: { value: _vm.keyword },
+                    on: {
+                      keyup: function($event) {
+                        return _vm.getOrderArea()
+                      },
+                      input: function($event) {
+                        if ($event.target.composing) {
+                          return
+                        }
+                        _vm.keyword = $event.target.value
+                      }
+                    }
+                  })
+                ])
+              ]),
               _vm._v(" "),
               _c("div", { staticClass: "col-md-3 m-b-xs" }, [
                 _c("div", { staticClass: "input-group" }, [
@@ -7413,6 +7452,21 @@ var render = function() {
                     ]
                   )
                 ])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "col-sm-5 m-b-xs" }, [
+                _c(
+                  "button",
+                  {
+                    staticClass: "btn btn-primary",
+                    on: {
+                      click: function($event) {
+                        return _vm.clearFilter()
+                      }
+                    }
+                  },
+                  [_vm._v("Clear Filter")]
+                )
               ])
             ]),
             _vm._v(" "),
@@ -7425,7 +7479,7 @@ var render = function() {
                   },
                   [
                     _c("table", { staticClass: "table table-bordered" }, [
-                      _vm._m(2),
+                      _vm._m(1),
                       _vm._v(" "),
                       _c(
                         "tbody",
@@ -7500,7 +7554,7 @@ var render = function() {
                                   on: {
                                     click: function($event) {
                                       $event.preventDefault()
-                                      return _vm.deletearea(value.id)
+                                      return _vm.deletearea(value)
                                     }
                                   }
                                 },
@@ -7548,7 +7602,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "ibox-title" }, [
-      _c("h5", [_vm._v("Order List")]),
+      _c("h5", [_vm._v("City Name")]),
       _vm._v(" "),
       _c("div", { staticClass: "ibox-tools" }, [
         _c("a", { staticClass: "collapse-link" }, [
@@ -7581,19 +7635,6 @@ var staticRenderFns = [
         _c("a", { staticClass: "close-link" }, [
           _c("i", { staticClass: "fa fa-times" })
         ])
-      ])
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "col-sm-3" }, [
-      _c("div", { staticClass: "input-group" }, [
-        _c("input", {
-          staticClass: "form-control form-control-sm",
-          attrs: { placeholder: "Search By Order ID", type: "text" }
-        })
       ])
     ])
   },

@@ -15,42 +15,55 @@ class ShippingAreaController extends Controller
 
     public function getAreaData(Request $request)
     {
-    	$result = new ShippingArea();
+    	$result = ShippingArea::orderBy('created_at','desc');
     	if($request->status != ''){
-    		$result->where('status',$request->status);
+    		$result->where('status','=',$request->status);
+    	}
+    	if($request->keyword != ''){
+    		$result->where('city','LIKE','%'.$request->keyword.'%');
     	}
 
-    	 return $result->orderBy('id')->paginate(5);
-    	 return $result;
+    	$result = $result->paginate(5);
+    	return $result;
     }
 
     public function store(Request $request)
     {
     	$request->validate([
     		'name' => 'required|max:100' ]);
-    	try {
-    		$status = $request->status == true ? 1 : 0;
-    		$result = ShippingArea::create([
-    			'city' => $request->name,
-    			'status' => $status
-    		]);
-    		return response()->json(['status' => 'success', 'message' => 'New City Added!']);
+    	$find = ShippingArea::find($request->id);
+    	$status = $request->status == true ? 1 : 0;
+    	if($find){
+    		$msg = 'City Name '.$find->city.' replaced by '.$request->name;
+			$find->city = $request->name;
+			$find->status = $status;
+			$find->update();
+    		return response()->json(['status' => 'success', 'message' => $msg]);
+    	}else{
 
-    	} catch (Exception $e) {
+	    	try {
+	    		$result = ShippingArea::create([
+	    			'city' => $request->name,
+	    			'status' => $status
+	    		]);
+	    		return response()->json(['status' => 'success', 'message' => 'New City '.$request->name.' Added!']);
 
-    		return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
+	    	} catch (Exception $e) {
+
+	    		return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
+	    	}
     	}
     }
 
     public function changeStatus($id)
     {
-    	$result = ShippingArea::find($id)->first();
+    	$result = ShippingArea::find($id);
     	if($result->status == 0){
     		$result->status = 1;
-    		$msg = 'Area is Active!';
+    		$msg = $result->city.' City is Activeted!';
     	}else{
     		$result->status = 0;
-    		$msg = 'Area is Deactive!';
+    		$msg = $result->city.' City is Deactiveted!';
     	}
     	$result->update();
         return response()->json(['status' => 'success','message' => $msg]);
