@@ -10,6 +10,7 @@ use App\User;
 use Image;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use PDF;
 
 class UserController extends Controller
 {
@@ -20,7 +21,6 @@ class UserController extends Controller
      */
     public function index()
     {
-        
         return view('front.user.dashboard');
     }
 
@@ -50,8 +50,45 @@ class UserController extends Controller
 
     public function getUserOrder()
     {
-        $orders = Order::where('user_id',Auth::id())->paginate(8);
+        $orders = Order::where('user_id',Auth::id())->paginate(10);
         return $orders;
+    }
+
+    public function userOrderPdf()
+    {
+        $orders = Order::where('user_id',Auth::id())->get();
+        $pdf = PDF::loadView('front.user.pdf.orderpdf',['order' => $orders]);
+
+        $pdf->setPaper('A4', 'landscape');
+        return $pdf->download("order-Pdf.pdf");
+    }
+
+    public function userOrderPrint()
+    {
+        $orders = Order::where('user_id',Auth::id())->get();
+        return view('front.user.print.orderprint',['order' => $orders]);
+    }
+
+    public function getUserOrderDetails($id)
+    {
+
+        $orderdetails = OrderDetails::with(['product:id,product_name','brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])->where('order_id','=',$id)->paginate(10);
+        return $orderdetails;
+    }
+
+    public function OrderDetailsPdf($id)
+    {
+        $orderdetails = OrderDetails::with(['product:id,product_name','brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])->where('order_id','=',$id)->get();
+        $pdf = PDF::loadView('front.user.pdf.orderdetailspdf',['orderdetails' => $orderdetails, 'order_no' => $id]);
+
+        $pdf->setPaper('A4', 'landscape');
+        return $pdf->download("orderdetails-Pdf-".$id.".pdf");
+    }
+
+    public function OrderDetailsPrint($id)
+    {
+        $orderdetails = OrderDetails::with(['product:id,product_name','brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])->where('order_id','=',$id)->get();
+        return view('front.user.print.orderdetailsprint',['orderdetails' => $orderdetails, 'order_no' => $id]);
     }
 
     /**

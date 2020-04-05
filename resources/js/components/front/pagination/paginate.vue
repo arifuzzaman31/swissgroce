@@ -1,6 +1,6 @@
 <template>
 <div class="row">
-	<div class="pagination-section col-md-12 m-auto clearfix text-center" v-if="pageData.last_page > 1">
+	<div class="pagination-section col-md-12 clearfix text-center" v-if="pageData.last_page > 1">
 	    <div class="pagination-main ">
 	        <ul class="pagination mt20">
 	        	<li :class="[ ((pageData.current_page == 1) ? 'disabled' : '') ]">

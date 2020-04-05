@@ -24,7 +24,7 @@
             </div>
             <div class="ibox-content">
                 <div class="row">
-                    <div class="col-sm-2 m-b-xs">
+                    <div class="col-sm-3 m-b-xs">
                             <multiselect
                             v-model="category"
                             deselect-label
@@ -72,7 +72,7 @@
                       <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                     </div>
 
-                    <div class="col-sm-1">
+                    <div class="col-sm-2 m-b-xs">
                         <button class="btn btn-primary" @click="clearFilter()">Clear Filter</button>
                     </div>
                 </div>

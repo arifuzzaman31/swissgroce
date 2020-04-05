@@ -12895,7 +12895,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-2 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -13018,7 +13018,7 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-1" }, [
+            _c("div", { staticClass: "col-sm-2 m-b-xs" }, [
               _c(
                 "button",
                 {

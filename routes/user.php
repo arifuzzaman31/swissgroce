@@ -41,6 +41,13 @@ Route::get('user-order-list',
     ]
 );
 
+Route::get('user-order-pdf','Front\User\UserController@userOrderPdf');
+Route::get('user-order-print','Front\User\UserController@userOrderPrint');
+
+Route::get('user/order/{id}/details','Front\User\UserController@getUserOrderDetails');
+Route::get('user-order-details-pdf/{id}','Front\User\UserController@OrderDetailsPdf');
+Route::get('user-order-details-print/{id}','Front\User\UserController@OrderDetailsPrint');
+
 Route::get('profile/change-password',
 	[
 		'as'   => 'user.change.password',

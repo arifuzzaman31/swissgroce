@@ -28,7 +28,7 @@
 	                    	<span v-if="order.payment_status == 1">Paid</span>
                             <span v-else>Unpaid</span>
 	                    </td>
-	                    <td><a href="#" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
+	                    <td><a href="#" @click.prevent="viewDetails(order.id)" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
 	                </tr>
 	            </tbody>
 	        </table>
@@ -36,24 +36,36 @@
 	    </div>
 	</div>
 </div>
-	    <pagination v-if="orders" :pageData="orders"></pagination>
+	    
 		<div class="row" v-else>
 	        <div class="col-md-12 text-center">
 	            <img :src="url+'images/loading.gif'">
 	        </div>            	
 	    </div>
+<div class="row">
+	<div class="col-9">
+	    <pagination v-if="orders" :pageData="orders"></pagination>
+	</div>
+	<div class="col-3 mt-4">
+	    <a :href="url+'user-order-pdf'" class="btn btn-primary btn-sm">PDF</a>
+
+	    <a :href="url+'user-order-print'" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+	</div>
+</div>
+	<order-details></order-details>
 </div>
 </template>
 
 <script>
 	import {EventBus} from  '../../../vue-assets';
-	// import Pagination from  '../../admin/pagination/Pagination';
 	import Pagination from  '../pagination/paginate.vue';
-	import Mixin from  '../../../mixin';
+	import Mixin from  '../../../mixin'
+	import OrderDetails from  './OrderDetails'
 	export default {
 		props : ['currency'],
 		mixins : [Mixin],
-		components : { 'pagination' : Pagination },
+		components : { 'pagination' : Pagination,
+					'order-details' : OrderDetails },
 		data(){
 			return {
 				orders : [],
@@ -69,7 +81,6 @@
 			fetchUserOrder: function(page = 1) {
 				this.isLoading = true;
 		        axios.get(base_url+'user-order-list?page='+page)
-		        // axios.get(base_url+'user-order-list')
 		        .then(response => {
 		        	console.log(response.data);
 		        	this.orders = response.data;
@@ -81,6 +92,10 @@
 	        var vm = this;
 	        vm.fetchUserOrder(pageNo);
 	      },
+
+	      viewDetails(id){
+	      	EventBus.$emit('view-details',id)
+	      }
 		}
 	}
 </script>
