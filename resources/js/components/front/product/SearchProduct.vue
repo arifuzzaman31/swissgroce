@@ -13,10 +13,15 @@
    <single-product :currency="currency" :product="value">  
    </single-product>
  </div>
-  <infinite-loading spinner="bubbles" :identifier="infiniteId" @infinite="infiniteHandler">
-      <span class="text-red text-center" slot="no-more"></span>
-      <span class="text-red text-center" slot="no-result">no more</span>
-  </infinite-loading>
+ <infinite-loading spinner="bubbles" :identifier="infiniteId" @infinite="infiniteHandler">
+   <div slot="spinner">
+    <div class="col-md-12 text-center">
+      <img :src="url+'images/loading.gif'">
+    </div> 
+  </div>
+  <div slot="no-more"></div>
+  <div slot="no-results"></div>
+</infinite-loading>
 </div>
 
 </div>
@@ -33,8 +38,8 @@
     mixins : [Mixin],
     components : {
      'single-product' : SingleProduct,
-    },
-    data(){
+   },
+   data(){
 
      return {
 
@@ -54,70 +59,70 @@
     EventBus.$on('scrol-to-result',function(keyword){
       _this.keyword = keyword;
       _this.chnageType();
-    var elmnt = document.getElementById("searchItem");
-     elmnt.scrollIntoView();
+      var elmnt = document.getElementById("searchItem");
+      elmnt.scrollIntoView();
     });
 
   },
 
-methods : {
-  
-        fetchProduct: function() {
-      
-        return axios.get(base_url+'search-product?page='+this.page+'&keyword='+this.keyword);
-      },
-      
-      infiniteHandler: function($state) {
-          setTimeout(function () {
-            this.fetchProduct()
-                .then(response => {
-                    if (response.data.data.length > 0) {
-                      this.lastPage = response.data.meta.last_page;
-                        this.searchProducts.push(...response.data.data);
-                  
-                      if (this.page === this.lastPage) {
-                        this.page = 1;
-                        $state.complete();
-                      } else {
-                        this.page += 1;
-                      }
-                      $state.loaded();
-                    } else {
-                      this.page = 1;
-                      $state.complete();
-                    }
-                })
-                .catch(e => console.log(e));
-            }.bind(this), 1000);
-      },
-     
+  methods : {
 
-     initialData()
-     {
-       if(this.keyword != '' && this.keyword != ' ')
-       {
-          this.fetchProduct()
-          .then(response => {
-            if (response.data.data.length > 0) {
-              this.searchProducts = response.data.data;
+    fetchProduct: function() {
+
+      return axios.get(base_url+'search-product?page='+this.page+'&keyword='+this.keyword);
+    },
+
+    infiniteHandler: function($state) {
+      setTimeout(function () {
+        this.fetchProduct()
+        .then(response => {
+          if (response.data.data.length > 0) {
+            this.lastPage = response.data.meta.last_page;
+            this.searchProducts.push(...response.data.data);
+
+            if (this.page === this.lastPage) {
+              this.page = 1;
+              $state.complete();
+            } else {
               this.page += 1;
             }
-          })
-          .catch(e => console.log(e))
+            $state.loaded();
+          } else {
+            this.page = 1;
+            $state.complete();
+          }
+        })
+        .catch(e => console.log(e));
+      }.bind(this), 1000);
+    },
 
-       }
-       else{
-         this.searchProducts = [];
-       }
 
-     },
-      chnageType()
-      {
-        this.page = 1;
-        this.searchProducts = [];
-        this.infiniteId += 1;
-        this.initialData();
-      }
+    initialData()
+    {
+     if(this.keyword != '' && this.keyword != ' ')
+     {
+      this.fetchProduct()
+      .then(response => {
+        if (response.data.data.length > 0) {
+          this.searchProducts = response.data.data;
+          this.page += 1;
+        }
+      })
+      .catch(e => console.log(e))
+
+    }
+    else{
+     this.searchProducts = [];
+   }
+
+ },
+ chnageType()
+ {
+  this.page = 1;
+  this.searchProducts = [];
+  this.infiniteId += 1;
+  this.initialData();
+}
 
 }
 }	

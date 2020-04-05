@@ -2104,6 +2104,9 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 //
 //
 //
+//
+//
+//
 
 
 
@@ -2119,7 +2122,8 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
     return {
       categoryProducts: [],
       page: 1,
-      lastPage: 0
+      lastPage: 0,
+      url: base_url
     };
   },
   mounted: function mounted() {
@@ -3145,6 +3149,11 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 
@@ -3399,12 +3408,13 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 //
 //
 //
+//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currency', 'sub_category'],
+  props: ['currency', 'sub_category', 'brands'],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
     'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
@@ -3412,9 +3422,12 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
   },
   data: function data() {
     return {
+      brand_id: '',
       subCategoryProducts: [],
       page: 1,
-      lastPage: 0
+      lastPage: 0,
+      infiniteId: +new Date(),
+      url: base_url
     };
   },
   mounted: function mounted() {
@@ -3433,7 +3446,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + 'sub-category-product-list/' + this.sub_category.id + '?page=' + this.page);
+      return axios.get(base_url + 'sub-category-product-list/' + this.sub_category.id + '?page=' + this.page + '&brand_id=' + this.brand_id);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
@@ -3463,6 +3476,12 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
           return console.log(e);
         });
       }.bind(this), 1000);
+    },
+    filterProduct: function filterProduct(brand_id) {
+      this.page = 1;
+      this.brand_id = brand_id;
+      this.subCategoryProducts = [];
+      this.infiniteId += 1;
     }
   }
 });
@@ -10636,17 +10655,15 @@ var render = function() {
             on: { infinite: _vm.infiniteHandler }
           },
           [
-            _c("div", {
-              staticClass: "text-red text-center",
-              attrs: { slot: "no-more" },
-              slot: "no-more"
-            }),
+            _c("div", { attrs: { slot: "spinner" }, slot: "spinner" }, [
+              _c("div", { staticClass: "col-md-12 text-center" }, [
+                _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
+              ])
+            ]),
             _vm._v(" "),
-            _c("div", {
-              staticClass: "text-red text-center",
-              attrs: { slot: "no-result" },
-              slot: "no-result"
-            })
+            _c("div", { attrs: { slot: "no-more" }, slot: "no-more" }),
+            _vm._v(" "),
+            _c("div", { attrs: { slot: "no-results" }, slot: "no-results" })
           ]
         )
       ],
@@ -12201,21 +12218,15 @@ var render = function() {
             on: { infinite: _vm.infiniteHandler }
           },
           [
-            _c("span", {
-              staticClass: "text-red text-center",
-              attrs: { slot: "no-more" },
-              slot: "no-more"
-            }),
+            _c("div", { attrs: { slot: "spinner" }, slot: "spinner" }, [
+              _c("div", { staticClass: "col-md-12 text-center" }, [
+                _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
+              ])
+            ]),
             _vm._v(" "),
-            _c(
-              "span",
-              {
-                staticClass: "text-red text-center",
-                attrs: { slot: "no-result" },
-                slot: "no-result"
-              },
-              [_vm._v("no more")]
-            )
+            _c("div", { attrs: { slot: "no-more" }, slot: "no-more" }),
+            _vm._v(" "),
+            _c("div", { attrs: { slot: "no-results" }, slot: "no-results" })
           ]
         )
       ],
@@ -12409,7 +12420,47 @@ var render = function() {
       ])
     ]),
     _vm._v(" "),
-    _vm._m(0),
+    _c("div", { staticClass: "row category-brand" }, [
+      _c("div", { staticClass: "col-lg-12 col-sm-12 " }, [
+        _c("div", { staticClass: "brands clearfix " }, [
+          _c(
+            "ul",
+            { staticClass: "inline-links" },
+            _vm._l(_vm.brands, function(brand, index) {
+              return _c("li", { key: index }, [
+                _c(
+                  "a",
+                  {
+                    attrs: { href: "", title: brand.brand_name },
+                    on: {
+                      click: function($event) {
+                        $event.preventDefault()
+                        return _vm.filterProduct(brand.id)
+                      }
+                    }
+                  },
+                  [
+                    _c("img", {
+                      directives: [
+                        {
+                          name: "lazy",
+                          rawName: "v-lazy",
+                          value: brand.image,
+                          expression: "brand.image"
+                        }
+                      ],
+                      staticClass: "img-fluid",
+                      attrs: { alt: "" }
+                    })
+                  ]
+                )
+              ])
+            }),
+            0
+          )
+        ])
+      ])
+    ]),
     _vm._v(" "),
     _c(
       "div",
@@ -12421,7 +12472,11 @@ var render = function() {
             { key: index, staticClass: "col-lg-3 col-sm-6" },
             [
               _c("single-product", {
-                attrs: { currency: _vm.currency, product: value }
+                attrs: {
+                  currency: _vm.currency,
+                  identifier: _vm.infiniteId,
+                  product: value
+                }
               })
             ],
             1
@@ -12435,17 +12490,15 @@ var render = function() {
             on: { infinite: _vm.infiniteHandler }
           },
           [
-            _c("span", {
-              staticClass: "text-red text-center",
-              attrs: { slot: "no-more" },
-              slot: "no-more"
-            }),
+            _c("div", { attrs: { slot: "spinner" }, slot: "spinner" }, [
+              _c("div", { staticClass: "col-md-12 text-center" }, [
+                _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
+              ])
+            ]),
             _vm._v(" "),
-            _c("span", {
-              staticClass: "text-red text-center",
-              attrs: { slot: "no-result" },
-              slot: "no-result"
-            })
+            _c("div", { attrs: { slot: "no-more" }, slot: "no-more" }),
+            _vm._v(" "),
+            _c("div", { attrs: { slot: "no-results" }, slot: "no-results" })
           ]
         )
       ],
@@ -12453,110 +12506,7 @@ var render = function() {
     )
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "row category-brand" }, [
-      _c("div", { staticClass: "col-lg-12 col-sm-12 " }, [
-        _c("div", { staticClass: "brands clearfix " }, [
-          _c("ul", { staticClass: "inline-links" }, [
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: { src: "assets/image/brand/sm.png", alt: "" }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: { src: "assets/image/brand/aarong.png", alt: "" }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: {
-                    src: "assets/image/brand/grameen-uniqlo.jpeg",
-                    alt: ""
-                  }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: { src: "assets/image/brand/sm.png", alt: "" }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: { src: "assets/image/brand/aarong.png", alt: "" }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: {
-                    src: "assets/image/brand/grameen-uniqlo.jpeg",
-                    alt: ""
-                  }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: { src: "assets/image/brand/sm.png", alt: "" }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: { src: "assets/image/brand/aarong.png", alt: "" }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("li", [
-              _c("a", { attrs: { href: "#" } }, [
-                _c("img", {
-                  staticClass: "img-fluid",
-                  attrs: {
-                    src: "assets/image/brand/grameen-uniqlo.jpeg",
-                    alt: ""
-                  }
-                })
-              ])
-            ])
-          ])
-        ])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -28194,7 +28144,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   filters: {
     formatPrice: function formatPrice(value) {
-      return Number(value).toFixed(2);
+      return parseFloat(value).toFixed(2);
     },
     strippedContent: function strippedContent(string) {
       return string.replace(/<\/?[^>]+>/ig, " ");

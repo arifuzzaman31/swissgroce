@@ -15,10 +15,13 @@
                     </div>
 
   <infinite-loading spinner="bubbles" @infinite="infiniteHandler">
-      <div class="text-red text-center" slot="no-more"></div>
-
-      <div class="text-red text-center" slot="no-result"></div>
-
+   <div slot="spinner">
+    <div class="col-md-12 text-center">
+      <img :src="url+'images/loading.gif'">
+    </div> 
+  </div>
+  <div slot="no-more"></div>
+  <div slot="no-results"></div>
   </infinite-loading>
 
             </div>
@@ -44,6 +47,7 @@
             categoryProducts : [],
             page: 1,
             lastPage: 0,
+            url : base_url,
            }
 
         },

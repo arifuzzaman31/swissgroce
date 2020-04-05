@@ -11,15 +11,11 @@
             <div class="col-lg-12 col-sm-12 ">
               <div class="brands clearfix ">
                 <ul class="inline-links">
-                  <li><a href="#"><img src="assets/image/brand/sm.png" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/aarong.png" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/grameen-uniqlo.jpeg" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/sm.png" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/aarong.png" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/grameen-uniqlo.jpeg" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/sm.png" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/aarong.png" alt="" class="img-fluid"></a></li>
-                  <li><a href="#"><img src="assets/image/brand/grameen-uniqlo.jpeg" alt="" class="img-fluid"></a></li>
+                  <li v-for="(brand,index) in brands" :key="index">
+                    <a href="" @click.prevent="filterProduct(brand.id)" :title="brand.brand_name">
+                    <img v-lazy="brand.image" alt="" class="img-fluid">
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -27,13 +23,18 @@
             <div class="row offers">
 
                     <div class="col-lg-3 col-sm-6" v-for="(value,index) in subCategoryProducts" :key="index">
-   <single-product :currency="currency" :product="value">  
+   <single-product :currency="currency" :identifier="infiniteId" :product="value">  
    </single-product>
                     </div>
 
   <infinite-loading spinner="bubbles" @infinite="infiniteHandler">
-      <span class="text-red text-center" slot="no-more"></span>
-      <span class="text-red text-center" slot="no-result"></span>
+     <div slot="spinner">
+                <div class="col-md-12 text-center">
+                    <img :src="url+'images/loading.gif'">
+                </div> 
+      </div>
+      <div slot="no-more"></div>
+      <div slot="no-results"></div>
   </infinite-loading>
 
             </div>
@@ -48,7 +49,7 @@
   import InfiniteLoading from 'vue-infinite-loading';
 
 	export default {
-	props : ['currency','sub_category'],
+	props : ['currency','sub_category','brands'],
     mixins : [Mixin],
     components : {
      'single-product' : SingleProduct,
@@ -56,10 +57,13 @@
     },    
         data(){
            
-           return {      
+           return {
+            brand_id : '',      
             subCategoryProducts : [],
             page: 1,
             lastPage: 0,
+            infiniteId: +new Date(), 
+            url : base_url,           
            }
 
         },
@@ -79,7 +83,7 @@ mounted: function() {
     methods: {
       fetchProduct: function() {
       
-        return axios.get(base_url+'sub-category-product-list/'+this.sub_category.id+'?page='+this.page);
+        return axios.get(base_url+'sub-category-product-list/'+this.sub_category.id+'?page='+this.page+'&brand_id='+this.brand_id);
       },
       
       infiniteHandler: function($state) {
@@ -104,6 +108,17 @@ mounted: function() {
                 })
                 .catch(e => console.log(e));
             }.bind(this), 1000);
+      },
+
+      filterProduct(brand_id)
+      {
+
+        this.page = 1;
+        this.brand_id = brand_id;
+        this.subCategoryProducts = [];
+        this.infiniteId += 1;
+
+
       }
     },
 
