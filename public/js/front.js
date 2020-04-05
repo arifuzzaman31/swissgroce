@@ -2944,6 +2944,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2957,6 +2959,11 @@ __webpack_require__.r(__webpack_exports__);
       }
     };
   },
+  computed: {
+    havingProduct: function havingProduct() {
+      return this.$store.getters.productWithId(this.product.id);
+    }
+  },
   methods: {
     addToCart: function addToCart(id, product_name, qty_unit, qty, current_qty, price, product_image, discount) {
       var _this = this;
@@ -2965,7 +2972,7 @@ __webpack_require__.r(__webpack_exports__);
         'id': id,
         'product_name': product_name,
         'qty_unit': qty_unit,
-        'qty': qty,
+        'qty': 1,
         'current_qty': current_qty,
         'price': price,
         'product_image': product_image,
@@ -2978,6 +2985,17 @@ __webpack_require__.r(__webpack_exports__);
           _this.$store.dispatch("getCart");
         } else {
           _this.successMessage(response.data);
+        }
+      });
+    },
+    updateCart: function updateCart(id, status) {
+      var _this2 = this;
+
+      axios.get(base_url + 'cart/update/' + id + '/' + status).then(function (response) {
+        if (response.data.status === 'success') {
+          _this2.$store.dispatch("getCart");
+        } else {
+          _this2.successMessage(response.data);
         }
       });
     }
@@ -3721,7 +3739,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\r\n", ""]);
+exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 30px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 15px;\n}\r\n", ""]);
 
 // exports
 
@@ -10963,91 +10981,85 @@ var render = function() {
                   ])
                 : _vm._e(),
               _vm._v(" "),
-              _c("div", { staticClass: "cart-product-quantity" }, [
-                _c("span", { staticClass: "minus" }, [_vm._v("Quantity:")]),
-                _vm._v(" "),
-                _c("div", { staticClass: "quantity" }, [
-                  _c("input", {
-                    staticClass: "minus",
-                    attrs: { type: "button", value: "-" },
-                    on: {
-                      click: function($event) {
-                        _vm.cart.qty > 1 ? _vm.cart.qty-- : (_vm.cart.qty = 1)
-                      }
-                    }
-                  }),
-                  _vm._v(" "),
-                  _c("input", {
-                    directives: [
-                      {
-                        name: "model",
-                        rawName: "v-model",
-                        value: _vm.cart.qty,
-                        expression: "cart.qty"
-                      }
-                    ],
-                    staticClass: "qty",
-                    attrs: { type: "text", min: "1", title: "Qty", size: "4" },
-                    domProps: { value: _vm.cart.qty },
-                    on: {
-                      input: function($event) {
-                        if ($event.target.composing) {
-                          return
+              _vm.havingProduct
+                ? _c("div", { staticClass: "cart-product-quantity" }, [
+                    _c("div", { staticClass: "quantity" }, [
+                      _c("input", {
+                        staticClass: "minus",
+                        attrs: {
+                          title: "Remove one",
+                          type: "button",
+                          value: "-"
+                        },
+                        on: {
+                          click: function($event) {
+                            return _vm.updateCart(
+                              _vm.havingProduct.rowId,
+                              "decrement"
+                            )
+                          }
                         }
-                        _vm.$set(_vm.cart, "qty", $event.target.value)
-                      }
-                    }
-                  }),
-                  _vm._v(" "),
-                  _c("input", {
-                    staticClass: "plus",
-                    attrs: { type: "button", value: "+" },
-                    on: {
-                      click: function($event) {
-                        _vm.cart.qty++
-                      }
-                    }
-                  })
-                ])
-              ]),
-              _vm._v(" "),
-              _c("span", { staticClass: "button-wrapper" }, [
-                _c(
-                  "a",
-                  {
-                    staticClass: "button btn-cart",
-                    attrs: { href: "" },
-                    on: {
-                      click: function($event) {
-                        $event.preventDefault()
-                        return _vm.addToCart(
-                          _vm.product.id,
-                          _vm.product.product_name,
-                          _vm.product.quantity_unit,
-                          _vm.cart.qty,
-                          _vm.product.current_quantity,
-                          _vm.product.discount_status == 1 &&
-                            _vm.product.discount_amount > 0
-                            ? _vm.product.selling_price -
-                                _vm.product.discount_amount
-                            : _vm.product.selling_price,
-                          _vm.product.feature_image,
-                          _vm.product.discount_status == 1 &&
-                            _vm.product.discount_amount > 0
-                            ? _vm.product.discount_amount
-                            : 0
+                      }),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "qty_text" }, [
+                        _vm._v(_vm._s(_vm.havingProduct.qty) + " item in cart")
+                      ]),
+                      _vm._v(" "),
+                      _c("input", {
+                        staticClass: "plus",
+                        attrs: {
+                          title: "Add one more",
+                          type: "button",
+                          value: "+"
+                        },
+                        on: {
+                          click: function($event) {
+                            return _vm.updateCart(
+                              _vm.havingProduct.rowId,
+                              "increment"
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ])
+                : _c("span", { staticClass: "button-wrapper" }, [
+                    _c(
+                      "a",
+                      {
+                        staticClass: "button btn-cart",
+                        attrs: { href: "" },
+                        on: {
+                          click: function($event) {
+                            $event.preventDefault()
+                            return _vm.addToCart(
+                              _vm.product.id,
+                              _vm.product.product_name,
+                              _vm.product.quantity_unit,
+                              _vm.cart.qty,
+                              _vm.product.current_quantity,
+                              _vm.product.discount_status == 1 &&
+                                _vm.product.discount_amount > 0
+                                ? _vm.product.selling_price -
+                                    _vm.product.discount_amount
+                                : _vm.product.selling_price,
+                              _vm.product.feature_image,
+                              _vm.product.discount_status == 1 &&
+                                _vm.product.discount_amount > 0
+                                ? _vm.product.discount_amount
+                                : 0
+                            )
+                          }
+                        }
+                      },
+                      [
+                        _c("i", { staticClass: "lni lni-shopping-basket" }),
+                        _vm._v(
+                          "\n                            \t\tAdd to Cart\n                            \t"
                         )
-                      }
-                    }
-                  },
-                  [
-                    _c("i", { staticClass: "lni lni-shopping-basket" }),
-                    _vm._v(
-                      "\n                            \t\tAdd to Cart\n                            \t"
+                      ]
                     )
-                  ]
-                )
-              ]),
+                  ]),
               _vm._v(" "),
               _vm._m(0)
             ])
@@ -11064,7 +11076,7 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "follow " }, [
+    return _c("div", { staticClass: "follow mt10" }, [
       _c("span", [_vm._v("share:")]),
       _vm._v(" "),
       _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
@@ -27059,11 +27071,6 @@ __webpack_require__.r(__webpack_exports__);
     cart_loading: function cart_loading(state) {
       return state.isLoading;
     },
-    // productWithId(state){ 
-    //  keyword => state.cart_items.filter(item =>{
-    // return item.id === keyword
-    // });
-    // },
     productWithId: function productWithId(state) {
       return function (id) {
         var ob = Object.values(state.cart_items);
@@ -27071,8 +27078,7 @@ __webpack_require__.r(__webpack_exports__);
           return todo.id == id;
         });
       };
-    } // productWithId: state => param => state.cart_items.find(el => el.id === param)
-
+    }
   },
   actions: {
     getCart: function getCart(context) {

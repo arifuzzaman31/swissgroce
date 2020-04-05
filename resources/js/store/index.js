@@ -23,12 +23,6 @@ export default {
             return state.isLoading
         },
 
-        // productWithId(state){ 
-        //  keyword => state.cart_items.filter(item =>{
-        // return item.id === keyword
-        // });
-        // },
-
         productWithId: (state) => (id) => {
             
 
@@ -36,9 +30,6 @@ export default {
 
              return ob.find(todo => todo.id == id)
         }
-
-        // productWithId: state => param => state.cart_items.find(el => el.id === param)
-
     },
     actions:{
         getCart(context){

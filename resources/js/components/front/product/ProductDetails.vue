@@ -57,17 +57,19 @@
                             	<p>{{ product.product_description | strippedContent }}</p>
                             </div>
 
-                           <div class="cart-product-quantity">
-                                <span class="minus">Quantity:</span>
+
+                              <div class="cart-product-quantity" v-if="havingProduct">
                                 <div class="quantity">
-                                    <input @click="cart.qty > 1 ? cart.qty-- : cart.qty = 1" type="button" value="-" class="minus">
-                                    <input type="text" v-model="cart.qty" min="1" title="Qty" class="qty" size="4">
-                                    <input  @click="cart.qty++" type="button" value="+" class="plus">
+                                  <input title="Remove one" @click="updateCart(havingProduct.rowId,'decrement')"  type="button" value="-" class="minus">
+                                  <span class="qty_text">{{ havingProduct.qty }} item in cart</span>
+                                  <input title="Add one more" @click="updateCart(havingProduct.rowId,'increment')" type="button" value="+" class="plus">
                                 </div>
-                            </div>
+                              </div>
 
 
-                            <span class="button-wrapper">
+
+
+                            <span class="button-wrapper" v-else>
                             	<a @click.prevent="addToCart(product.id,
                             		product.product_name,
                             		product.quantity_unit,
@@ -85,7 +87,7 @@
                                     add to favourites
                                 </a>
                             </span> -->
-                            <div class="follow ">
+                            <div class="follow mt10">
                             	<span>share:</span>
                             	<a class="entry" href="#"><i class='lni lni-facebook-filled'></i></a>
                             	<a class="entry" href="#"><i class='lni lni-twitter-filled'></i></a>
@@ -310,6 +312,13 @@
 
 		},
 
+        computed : {
+
+        havingProduct(){
+          return this.$store.getters.productWithId(this.product.id); 
+        }
+        },
+
 		methods : {
           addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image,discount)
           {
@@ -318,7 +327,7 @@
               'id'            : id,
               'product_name'  : product_name,
               'qty_unit'      : qty_unit,
-              'qty'           : qty,
+              'qty'           : 1,
               'current_qty'   : current_qty,
               'price'         : price,
               'product_image' : product_image,
@@ -339,9 +348,27 @@
       })
 
 
-        }
+        },
 
-    }
+    updateCart(id,status)
+    {
+      axios.get(base_url+'cart/update/'+id+'/'+status)
+           .then(response => {
+            
+            if(response.data.status === 'success'){
+             this.$store.dispatch("getCart");
+            }
+            else
+            {
+              this.successMessage(response.data);
+            }
+
+           })
+    },
+
+    },
+
+
 }   
 </script>
 
@@ -354,5 +381,19 @@
 .num {
 
 	display: inline;
+}
+.qty_text
+{
+
+float: left;
+/*width: 34px;*/
+height: 30px;
+border: none;
+background-color: transparent;
+text-align: center;
+padding: 0px 10px 0px 10px;
+margin: 0px;
+font-size: 15px;
+
 }
 </style>
