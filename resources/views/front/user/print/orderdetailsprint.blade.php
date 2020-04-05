@@ -13,7 +13,7 @@
       <div id="logo">
         <img src="{{asset('assets/image/logo.png')}}">
       </div>
-      <h1>Details of Order: #<strong>{{ $order_no }}</strong></h1>
+      <h1>Invoice-<strong>{{ $order_no }}</strong></h1>
     </header>
     <main>
       <table>
