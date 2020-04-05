@@ -54,7 +54,12 @@
                             	<span class="item-val" v-else>NO</span>
                             </div>
                             <div class="short-des" v-if="product.product_description">
-                            	<p>{{ product.product_description | strippedContent }}</p>
+                            	<p><span v-if="!readMoreActive">{{ product.product_description.slice(0, 200) | strippedContent}}
+                                    <a class="text-info" v-if="!readMoreActive" @click="activateReadMore" href="#">...Read more</a></span>
+
+                                    <span v-else>{{ product.product_description | strippedContent}}
+                                    <a class="text-info" v-if="readMoreActive" @click="activateLessText" href="#">---Less text</a></span>
+                                </p>
                             </div>
 
 
@@ -304,9 +309,11 @@
 
 				cart : {
 
-					'qty'           : 1,
+					'qty' : 1,
 
-				}
+				},
+
+                readMoreActive : false
 
 			}
 
@@ -365,6 +372,14 @@
 
            })
     },
+
+        activateReadMore(){
+            this.readMoreActive = true
+        },
+
+        activateLessText(){
+            this.readMoreActive = false
+        },
 
     },
 

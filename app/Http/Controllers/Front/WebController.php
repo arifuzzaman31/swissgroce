@@ -9,9 +9,12 @@ use App\Model\Category;
 use App\Model\SubCategory;
 use App\Model\Product;
 use App\Model\Campaign;
+use App\Model\Brand;
+use App\Model\SubCategoryBrand;
 use App\Http\Resources\Product\CategoryResource;
 use App\Http\Resources\Product\SubCategoryResource;
 use App\Http\Resources\Product\ProductResource;
+use App\Http\Resources\Product\BrandResource;
 use App\Http\Resources\Offer\CampaignResource;
 use App\Model\Subscribe;
 use App\Cart\Cart;
@@ -141,18 +144,35 @@ class WebController extends Controller
         $sub_category = SubCategory::with('category:id,category_name')
                                    ->find($id);
 
+       $brand_id = SubCategoryBrand::where('sub_category_id','=',$id)
+       ->where('status','=',AllStatic::$active)
+       ->pluck('brand_id');
+
+        $sub_category_brand = Brand::select('id','brand_name','brand_native_name','brand_logo')
+       ->orderBy('brand_name','asc')
+       ->whereIn('id',$brand_id)->where('status',AllStatic::$active)->get();
+
         return view('front.sub-category.sub_category',
-         ['sub_category' => new SubCategoryResource($sub_category)]
-        );                          
+         [
+            'sub_category' => new SubCategoryResource($sub_category),
+            'brands' => BrandResource::collection($sub_category_brand)
+         ]);                          
 
     }
 
-    public function subCategoryProductList($id)
+    public function subCategoryProductList(Request $request,$id)
     {
 
         $product = Product::where('status','=',AllStatic::$active)
-                          ->where('sub_category_id','=',$id)
-                          ->paginate(8);
+                          ->where('sub_category_id','=',$id);
+
+                   if($request->brand_id != '') 
+                    {
+                      $product->where('brand_id','=',$request->brand_id);        
+                    }       
+ 
+
+         $product = $product->paginate(8);
 
         return ProductResource::collection($product);
 

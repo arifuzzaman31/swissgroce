@@ -11,7 +11,7 @@
     <meta name="twitter:creator" content="@my_twitter">
 
     <!-- Open Graph  -->
-    <meta property="og:title" content="{{ $shop_info->shop_name }} | {{ $sub_category->sub_category }}" />
+    <meta property="og:title" content="{{ $shop_info->shop_name }} | {{ $sub_category->sub_category_name }}" />
     <meta property="og:type" content="Product" />
     <meta property="og:url" content="{{ route('subcategory.product',['id' => $sub_category->id,'slug' => str_replace(' ', '-', $sub_category->sub_category_name)]) }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
@@ -20,10 +20,8 @@
 @endsection
 
 @section('content')
-
-
         <!--  start category product  -->
-         <sub-category-product  :sub_category='@json($sub_category)' :currency="{{ $current_currency }}"></sub-category-product>
+         <sub-category-product  :sub_category='@json($sub_category)' :brands='@json($brands)' :currency="{{ $current_currency }}"></sub-category-product>
         <!--  end   category product -->
 @endsection
 

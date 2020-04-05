@@ -44,7 +44,7 @@ class CartController extends Controller
 
        return response()->json([
         'cart_items' => $cart_items, 
-        'cart_total' => $cart_total, 
+        'cart_total' => (float)  $cart_total, 
         'cart_count' => $cart_count 
        ]);
 
@@ -96,7 +96,7 @@ class CartController extends Controller
 
          }
 
-         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image,'stock' => $current_qty,'discount' => $discount],'discount' => 0]);
+         Cart::add(['id' => $id, 'name' => $product_name, 'qty' => $qty, 'price' => $price, 'weight' => 0, 'options' => ['image' => $image,'stock' => $current_qty,'discount' => (float) $discount],'discount' => 0]);
 
          
          return response()->json(['status' => 'success','message' => 'Product Added To Cart']);

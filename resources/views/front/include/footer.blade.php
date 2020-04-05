@@ -23,7 +23,12 @@
                         <h4>Individual user</h4>
                         <ul>
                             <li><a href="#"><i class='lni lni-chevron-right'></i> Create account</a>
-                            <li><a href="{{ url('login') }}"><i class='lni lni-chevron-right'></i> Login</a></li>
+                            <li>@if(Auth::user())
+                                <a href="{{ route('user.logout') }}"><i class='lni lni-chevron-right'></i> Logout</a>
+                                @else
+                                <a href="{{ url('login') }}"><i class='lni lni-chevron-right'></i> Login</a>
+                                @endif
+                            </li>
                             <li><a href="#"><i class='lni lni-chevron-right'></i> FAQ</a></li>
                             <li><a href="#"><i class='lni lni-chevron-right'></i> Help</a></li>
                             <li><a href="#"><i class='lni lni-chevron-right'></i> Terms & Conditions</a></li>

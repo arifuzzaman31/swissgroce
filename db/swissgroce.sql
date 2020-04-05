@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 4.9.1
+-- version 5.0.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 23, 2020 at 10:22 AM
--- Server version: 10.4.8-MariaDB
--- PHP Version: 7.2.23
+-- Generation Time: Apr 05, 2020 at 08:29 AM
+-- Server version: 10.4.11-MariaDB
+-- PHP Version: 7.3.15
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -45,7 +45,7 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`id`, `name`, `email`, `password`, `role_id`, `avatar`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'Shakhawat Vaia', 'admin@swissgroce.com', '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 1, 'avatar5e5b929a67826.jpeg', 1, '2020-03-22 10:14:02', '2020-03-01 04:47:10'),
+(1, 'Shakhawat Vaia', 'admin@swissgroce.com', '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 1, 'avatar5e5b929a67826.jpeg', 1, NULL, '2020-03-01 04:47:10'),
 (2, 'Arifuzzaman', 'arifuzzaman@gmail.com', '$2y$10$TFVEFfcRIPt2d58UifI.Q.tPGgzP3L1N6r1V6iYL4mqLk0Kc8ROTW', 2, 'banner_image_5e56537be26c9.jpeg', 1, '2020-02-26 05:16:11', '2020-03-01 00:16:07');
 
 -- --------------------------------------------------------
@@ -72,12 +72,15 @@ INSERT INTO `brands` (`id`, `brand_name`, `brand_native_name`, `brand_logo`, `st
 (1, 'Limmex', 'Limmex', '5e0da30737af7.png', 1, '2020-01-02 02:00:07', '2020-01-02 02:00:07'),
 (2, 'Automation', 'Limmex Automation', '5e0da43ba47bd.png', 1, '2020-01-02 02:02:06', '2020-01-02 02:05:15'),
 (3, 'Constructions', 'Limmex Construction', '5e0da3b606904.png', 1, '2020-01-02 02:03:02', '2020-01-02 02:21:09'),
-(5, 'Teer', 'Teer', '5e11c047bb9b8.png', 1, '2020-01-05 04:54:00', '2020-01-05 04:54:00'),
+(5, 'Teer', 'Teer', '5e896fec70d47.png', 1, '2020-01-05 04:54:00', '2020-04-04 23:43:08'),
 (6, 'Boshundara', 'dddd', '5e11c06b5596e.png', 1, '2020-01-05 04:54:35', '2020-01-05 04:54:35'),
 (7, 'Dog Foods', 'kuttar khanas', '5e11c08202f8f.png', 0, '2020-01-05 04:54:58', '2020-01-12 05:29:30'),
 (8, 'All Time', 'All Time', '5e11c09170ec2.png', 1, '2020-01-05 04:55:13', '2020-01-05 04:55:13'),
-(9, 'Fresh', 'Fresh', '5e27ec26443e3.png', 1, '2020-01-22 00:31:02', '2020-01-22 00:31:02'),
-(10, 'Pran', 'pran', '5e27ec3a334a7.png', 1, '2020-01-22 00:31:22', '2020-01-22 00:31:22');
+(9, 'Fresh', 'Fresh', '5e896fe1709bc.png', 1, '2020-01-22 00:31:02', '2020-04-04 23:42:57'),
+(10, 'Arong', 'Arong', '5e896fbfdb37e.png', 1, '2020-01-22 00:31:22', '2020-04-04 23:42:30'),
+(11, 'Nestle', 'Nestle', '5e75b0a5f056a.png', 1, '2020-03-21 00:13:58', '2020-03-21 00:13:58'),
+(12, 'Dano', 'Dano', '5e75b8eb08996.png', 1, '2020-03-21 00:49:15', '2020-03-21 00:49:15'),
+(13, 'Farlin', 'Farlin', '5e75bb09753df.png', 1, '2020-03-21 00:58:17', '2020-03-21 00:58:17');
 
 -- --------------------------------------------------------
 
@@ -134,7 +137,7 @@ INSERT INTO `categories` (`id`, `category_name`, `category_native_name`, `icon`,
 (5, 'Food Items', 'Khabar Samogri', '5e0b42b562923.png', 1, 1, '2019-12-31 06:44:37', '2019-12-31 06:44:37'),
 (6, 'Fruits & Vegitable', 'Fol & Shobzi', '5e243bb4a16d6.png', 1, 1, '2020-01-19 05:21:28', '2020-01-19 05:21:28'),
 (7, 'chicken & Meat', 'Murgi & Mangsho', '5e662750f2ea7.png', 1, 1, '2020-03-09 05:24:01', '2020-03-09 05:24:01'),
-(8, 'Masala', 'Moshla', '5e66282e6a383.png', 1, 1, '2020-03-09 05:27:42', '2020-03-09 05:27:42');
+(8, 'Cooking Item', 'Rannar Item', '5e66282e6a383.png', 1, 1, '2020-03-09 05:27:42', '2020-03-19 02:51:37');
 
 -- --------------------------------------------------------
 
@@ -282,7 +285,7 @@ INSERT INTO `currency` (`id`, `country`, `currency`, `code`, `symbol`, `currency
 (121, 'Tuvalu', 'Dollars', 'TVD', '$', 0, 1, NULL, NULL),
 (122, 'Ukraine', 'Hryvnia', 'UAH', '₴', 0, 1, NULL, NULL),
 (123, 'United Kingdom', 'Pounds', 'GBP', '£', 0, 1, NULL, NULL),
-(124, 'United States of America', 'Dollars', 'USD', '$', 1, 1, NULL, '2020-03-05 03:43:06'),
+(124, 'United States of America', 'Dollars', 'USD', '$', 0, 1, NULL, '2020-03-21 00:40:24'),
 (125, 'Uruguay', 'Pesos', 'UYU', '$U', 0, 1, NULL, '2020-02-03 01:20:55'),
 (126, 'Uzbekistan', 'Sums', 'UZS', 'лв', 0, 1, NULL, NULL),
 (127, 'Vatican City', 'Euro', 'EUR', '€', 0, 1, NULL, '2020-02-03 23:44:40'),
@@ -290,7 +293,7 @@ INSERT INTO `currency` (`id`, `country`, `currency`, `code`, `symbol`, `currency
 (129, 'Vietnam', 'Dong', 'VND', '₫', 0, 1, NULL, '2020-02-09 00:14:06'),
 (130, 'Yemen', 'Rials', 'YER', '﷼', 0, 1, NULL, NULL),
 (131, 'Zimbabwe', 'Zimbabwe Dollars', 'ZWD', 'Z$', 0, 1, NULL, '2020-02-03 01:20:40'),
-(133, 'Bangladesh', 'bangladeshi taka', 'BDT', '৳', 0, 1, '2020-02-03 00:38:33', '2020-03-05 03:43:06');
+(133, 'Bangladesh', 'bangladeshi taka', 'BDT', '৳', 1, 1, '2020-02-03 00:38:33', '2020-03-21 00:40:24');
 
 -- --------------------------------------------------------
 
@@ -343,6 +346,13 @@ CREATE TABLE `emails` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `emails`
+--
+
+INSERT INTO `emails` (`id`, `driver`, `host`, `port`, `username`, `password`, `encryption`, `from_address`, `from_name`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'smtp', 'smtp.mailtrap.io', '2525', '76556e377f3170', '313afeb9513814', 'tls', 'no-reply@gmail.com', 'Swissgroce', 1, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -425,10 +435,12 @@ INSERT INTO `menus` (`id`, `parent_id`, `name`, `icon`, `menu_url`, `president`,
 (20, 6, 'Seo Setting', NULL, 'seo.index', 6, 0, NULL, NULL),
 (21, 6, 'Messenger & Google Analytics', NULL, 'message.analytics', 7, 0, NULL, NULL),
 (22, 6, 'Mail Setting', NULL, 'email-setting.index', 8, 0, NULL, NULL),
-(27, 0, 'Report', 'fa-fire', NULL, 9, 0, NULL, NULL),
-(28, 27, 'Stock Report', NULL, 'stock.report', 1, 0, NULL, NULL),
-(29, 27, 'Sales Report', NULL, 'sales.report', 2, 0, NULL, NULL),
-(30, 27, 'Invoice Report', NULL, 'invoice.report', 3, 0, NULL, NULL);
+(23, 6, 'Shipping Cost Setting', NULL, 'shipping.index', 2, 0, NULL, NULL),
+(24, 0, 'Report', 'fa-fire', NULL, 9, 0, NULL, NULL),
+(25, 24, 'Stock Report', NULL, 'stock.report', 1, 0, NULL, NULL),
+(26, 24, 'Sales Report', NULL, 'sales.report', 2, 0, NULL, NULL),
+(27, 24, 'Invoice Report', NULL, 'invoice.report', 3, 0, NULL, NULL),
+(28, 6, 'Order Area', NULL, 'order-area.index', 9, 0, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -498,7 +510,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (36, '2020_02_13_062611_create_shipping_costs_table', 12),
 (37, '2020_02_25_123355_create_emails_table', 13),
 (38, '2020_03_07_150336_create_customers_table', 14),
-(39, '2020_03_22_182842_create_subscribers_table', 14);
+(39, '2020_03_22_182842_create_subscribers_table', 15),
+(40, '2020_04_03_115233_create_shipping_areas_table', 16);
 
 -- --------------------------------------------------------
 
@@ -538,7 +551,7 @@ CREATE TABLE `orders` (
 --
 
 INSERT INTO `orders` (`id`, `customer_name`, `user_id`, `phone`, `email`, `address`, `shipping_amount`, `total_item`, `total_amount`, `total_buying_amount`, `cupon`, `cash_back`, `discount`, `payment_id`, `payer_id`, `payment_status`, `payment_method`, `order_date`, `delivery_date`, `delivered_by`, `confirmed_by`, `status`, `created_at`, `updated_at`) VALUES
-(1001, 'Shakhawat Hossain', 1, '01834394211', 'shakhawatfci@gmail.com', 'feni bangladesh', 20, 3, 300, 280, NULL, NULL, 0, NULL, NULL, 0, 1, '2020-02-28', '', 0, 0, 3, '2020-03-17 09:15:51', '2020-03-17 05:12:03');
+(1001, 'Shakhawat Hossain', 1, '01834394211', 'shakhawatfci@gmail.com', 'feni bangladesh', 20, 3, 300, 280, NULL, NULL, 0, NULL, NULL, 0, 1, '2020-02-28', '', 0, 0, 3, NULL, '2020-04-03 01:31:33');
 
 -- --------------------------------------------------------
 
@@ -569,7 +582,7 @@ CREATE TABLE `order_details` (
 --
 
 INSERT INTO `order_details` (`id`, `order_id`, `category_id`, `sub_category_id`, `brand_id`, `product_id`, `user_id`, `quantity`, `selling_price`, `buying_price`, `total_buying_price`, `total_selling_price`, `status`, `created_at`, `updated_at`) VALUES
-(1, 1001, 6, 10, 0, 3, 1, 3, 100, 93.33, 280, 300, 0, '2020-03-17 12:20:31', '2020-03-17 12:20:33');
+(1, 1001, 6, 10, 0, 3, 1, 3, 100, 93.33, 280, 300, 0, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -671,32 +684,34 @@ INSERT INTO `permissions` (`id`, `role_id`, `menu_id`, `created_at`, `updated_at
 (117, 4, 11, '2020-02-25 05:55:50', '2020-02-25 05:55:50'),
 (118, 4, 10, '2020-02-25 05:55:50', '2020-02-25 05:55:50'),
 (119, 4, 2, '2020-02-25 05:55:50', '2020-02-25 05:55:50'),
-(168, 1, 9, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(169, 1, 8, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(170, 1, 1, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(171, 1, 28, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(172, 1, 29, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(173, 1, 30, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(174, 1, 27, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(175, 1, 7, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(176, 1, 15, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(177, 1, 22, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(178, 1, 21, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(179, 1, 20, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(180, 1, 19, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(181, 1, 18, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(182, 1, 17, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(183, 1, 16, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(184, 1, 6, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(185, 1, 5, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(186, 1, 4, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(187, 1, 14, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(188, 1, 3, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(189, 1, 10, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(190, 1, 11, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(191, 1, 12, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(192, 1, 13, '2020-03-15 11:17:37', '2020-03-15 11:17:37'),
-(193, 1, 2, '2020-03-15 11:17:37', '2020-03-15 11:17:37');
+(167, 1, 8, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(168, 1, 9, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(169, 1, 1, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(170, 1, 25, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(171, 1, 26, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(172, 1, 27, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(173, 1, 24, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(174, 1, 7, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(175, 1, 23, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(176, 1, 22, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(177, 1, 21, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(178, 1, 20, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(179, 1, 19, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(180, 1, 18, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(181, 1, 17, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(182, 1, 16, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(183, 1, 15, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(184, 1, 28, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(185, 1, 6, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(186, 1, 5, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(187, 1, 4, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(188, 1, 14, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(189, 1, 3, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(190, 1, 13, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(191, 1, 12, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(192, 1, 11, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(193, 1, 10, '2020-04-05 00:26:15', '2020-04-05 00:26:15'),
+(194, 1, 2, '2020-04-05 00:26:15', '2020-04-05 00:26:15');
 
 -- --------------------------------------------------------
 
@@ -754,7 +769,23 @@ INSERT INTO `products` (`id`, `category_id`, `sub_category_id`, `brand_id`, `pro
 (12, 5, 13, 5, 'Snicker', 'Snicker', '5e2d91cacd2cd.jpeg', NULL, '<p>lorem ispum dolor tag</p>', 'chocklet, kitkat, candy, mimi', 200, 200, 'undefined', 30, 35, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-01-26 07:19:07', '2020-02-13 05:10:28'),
 (13, 5, 13, 5, 'Center Fresh Stick 20gm', 'Center Fruit', '5e2d92ea6d65f.jpeg', NULL, '<p>lorem ispum dolor suit imor simply dummy text</p>', 'fruit, center, swingum, cingam', 23, 23, 'undefined', 23, 25, 0, 0, 0, 2, 1, 30, 7.5, 1, 1, 1, 1, 0, 1, '2020-01-26 07:23:54', '2020-02-27 03:44:50'),
 (14, 5, 4, 5, 'Bela Biscuit', 'Bela Buiscuit', '5e38ff451e96d.jpeg', NULL, '<p>lorem ispum dolor</p>', 'bela, khaja biscuite, dolor', 12, 12, 'undefined', 200, 220, 0, 0, 0, 2, 1, 2, 4.4, 7, 1, 1, 1, 0, 1, '2020-02-03 23:21:09', '2020-03-10 03:26:05'),
-(15, 5, 14, NULL, 'Egg Layer', 'Lal Dim', '5e67429647edd.png', NULL, '<p>lorem ispum dolor suit</p>', 'dim, anda, egg', 12, 12, '6pc / packet', 45, 48, 0, 0, 0, 1, 1, 0, 0, 6, 1, NULL, 1, 0, 1, '2020-03-10 01:32:38', '2020-03-10 03:26:25');
+(15, 5, 14, NULL, 'Egg Layer', 'Lal Dim', '5e67429647edd.png', NULL, '<p>lorem ispum dolor suit</p>', 'dim, anda, egg', 12, 12, '6pc / packet', 45, 48, 0, 0, 0, 2, 1, 2, 0.96, 6, 1, NULL, 1, 0, 1, '2020-03-10 01:32:38', '2020-03-30 04:52:23'),
+(16, 2, 16, 2, 'Angel Selicon Nipple 6 month', 'feeder but', '5e75a2c0d2ee8.webp', NULL, '<p>feeder lorem ispum dolor suit imor simple dummy text</p>', 'feeder, baby feeder, feeder nipple', 120, 120, 'each', 40, 60, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-20 23:14:41', '2020-03-20 23:14:41'),
+(17, 2, 16, 3, 'Twinkel Feeder Nipple', 'Twinkel Feeder Nipple', '5e75a32ebe09c.webp', NULL, '<p>twinkel baby feeder nipple </p>', 'feeder, baby, feeder nipple', 320, 320, 'each', 220, 230, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-20 23:16:31', '2020-03-20 23:16:31'),
+(18, 2, 16, 2, 'Angel Baby Feeding Bottle', 'Angel Baby Feeding Bottle', '5e75a419c1150.webp', NULL, '<p>lorem ispum dolor</p>', 'bottle, feeder, shishu', 12, 12, 'undefined', 230, 300, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-03-20 23:18:23', '2020-03-20 23:20:25'),
+(19, 2, 16, 3, 'Pur baby standard Nipple', 'Pur Nipple', '5e75a47446eef.webp', NULL, NULL, 'nipple', 23, 23, 'each', 120, 140, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-20 23:21:56', '2020-03-20 23:21:56'),
+(20, 2, 15, 6, 'Boshundara diaper', 'boshudara diapers', '5e75a78c72ff6.webp', NULL, '<p>boshundara xxl diapers lorem ispum dorol suit imor simple dummy text</p>', 'dipers, baby diapers', 123, 123, 'undefined', 340, 460, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-03-20 23:33:39', '2020-03-20 23:35:08'),
+(21, 2, 15, 9, 'Love Baby baby Diapers', 'morplix diapers', '5e75a8d115a76.webp', NULL, '<p>lorem ispum dolor suit diapers and wipes category </p>', 'wipes, morplex', 34, 34, '60 pieces', 123, 321, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-03-20 23:37:20', '2020-03-20 23:40:33'),
+(22, 2, 17, 2, 'Nestlé LACTOGEN 4 Follow Up Formula (2-5years) BIB', 'Nestlé LACTOGEN 4 Follow Up Formula (2-5years) BIB', '5e75acaccef98.webp', NULL, '<p>neslte nan </p>', 'nestle, baby food', 12, 12, '400gm', 800, 830, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-03-20 23:54:23', '2020-03-24 01:24:55'),
+(23, 2, 17, 6, 'Nestlé Cerelac 1 Wheat With 3 Fruits (6 months +) BIB', 'Nestlé Cerelac 1 Wheat With 3 Fruits (6 months +) BIB', '5e75ae2be63e0.webp', NULL, NULL, 'cerelak', 345, 345, '350gm', 400, 450, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 1, 1, '2020-03-21 00:03:24', '2020-03-21 00:04:00'),
+(24, 2, 17, 6, 'Cow & Gate Follow On Milk 2 (From Six Months)', 'Cow & Gate Follow On Milk 2 (From Six Months)', '5e75afaec9a0d.webp', NULL, NULL, 'nestle, cow milk', 34, 34, '800 gm', 1000, 1095, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-03-21 00:09:51', '2020-03-21 00:11:29'),
+(25, 2, 17, 11, 'Baby Luck 2 (6-18 months) Tin', 'Baby Luck 2 (6-18 months) Tin', '5e75b294e594d.webp', NULL, '<p>baby luck semi lorem ispum dolor 2-6 years </p>', 'baby luck', 34, 34, '800gm', 500, 590, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 00:22:13', '2020-03-21 00:22:13'),
+(26, 2, 17, 11, 'Biomil AR (Infants)', 'Biomil AR (Infants)', '5e75b34920dba.webp', NULL, NULL, 'biomil', 23, 23, '400 gm', 400, 450, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 00:25:13', '2020-03-24 01:25:27'),
+(27, 2, 17, 11, 'Gerber MultiGrain Cereal', 'Gerber MultiGrain Cereal', '5e75b6608ae1e.webp', NULL, '<p>baby food lorem ispum dolor suit imor simple dummy</p>', 'garbel', 34, 34, '220 gm', 900, 915, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 00:38:24', '2020-03-24 01:25:29'),
+(28, 2, 17, 11, 'Ensure Plus Vanilla Flavour Powder Jar', 'Ensure Plus Vanilla Flavour Powder Jar', '5e75b771834bd.webp', NULL, '<h1>Ensure Plus Vanilla Flavour Powder Jar</h1><p><br></p>', 'ensure, baby food', 65, 65, '500 gm', 234, 435, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 1, 1, '2020-03-21 00:42:57', '2020-03-24 01:25:21'),
+(29, 2, 17, 12, 'Fasska Gastro-Fix Special Formula Tin', 'Fasska Gastro-Fix Special Formula Tin', '5e75b999af447.webp', NULL, NULL, 'fasko', 76, 76, '200 gm', 1200, 1300, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 00:52:09', '2020-03-24 01:25:23'),
+(30, 2, 19, 13, 'Smartcare Silicon Nipple (6+ months) L', 'Smartcare Silicon Nipple (6+ months) L', '5e75bbba2410c.webp', NULL, NULL, 'nipple', 23, 23, 'each', 45, 55, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 01:01:14', '2020-03-24 01:25:39'),
+(31, 2, 19, 13, 'Birthday Celebration Balloon', 'Birthday Celebration Balloon', '5e75bd108e961.webp', NULL, NULL, 'farlin, balun, baby khelna', 145, 145, '22 pc', 80, 60, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 01:06:56', '2020-03-24 01:25:22');
 
 -- --------------------------------------------------------
 
@@ -777,7 +808,11 @@ CREATE TABLE `product_images` (
 
 INSERT INTO `product_images` (`id`, `product_id`, `image_name`, `status`, `created_at`, `updated_at`) VALUES
 (6, 8, '1580036302_1800.jpg', 1, '2020-01-26 04:58:22', '2020-01-26 04:58:22'),
-(7, 14, '1580793670_3693.jpg', 1, '2020-02-03 23:21:10', '2020-02-03 23:21:10');
+(7, 14, '1580793670_3693.jpg', 1, '2020-02-03 23:21:10', '2020-02-03 23:21:10'),
+(8, 18, '1584767975_3453.webp', 1, '2020-03-20 23:19:35', '2020-03-20 23:19:35'),
+(9, 20, '1584768908_2043.webp', 1, '2020-03-20 23:35:08', '2020-03-20 23:35:08'),
+(12, 21, '1584769233_2197.webp', 1, '2020-03-20 23:40:33', '2020-03-20 23:40:33'),
+(13, 24, '1584771089_3449.webp', 1, '2020-03-21 00:11:29', '2020-03-21 00:11:29');
 
 -- --------------------------------------------------------
 
@@ -851,7 +886,36 @@ INSERT INTO `product_keywords` (`id`, `product_id`, `keyword_name`, `code`, `sta
 (133, 12, 'mimi', NULL, 1, '2020-03-09 00:43:38', '2020-03-09 00:43:38'),
 (134, 15, 'dim', NULL, 1, '2020-03-10 01:32:38', '2020-03-10 01:32:38'),
 (135, 15, 'anda', NULL, 1, '2020-03-10 01:32:39', '2020-03-10 01:32:39'),
-(136, 15, 'egg', NULL, 1, '2020-03-10 01:32:39', '2020-03-10 01:32:39');
+(136, 15, 'egg', NULL, 1, '2020-03-10 01:32:39', '2020-03-10 01:32:39'),
+(137, 16, 'feeder', NULL, 1, '2020-03-20 23:14:41', '2020-03-20 23:14:41'),
+(138, 16, 'baby feeder', NULL, 1, '2020-03-20 23:14:41', '2020-03-20 23:14:41'),
+(139, 16, 'feeder nipple', NULL, 1, '2020-03-20 23:14:41', '2020-03-20 23:14:41'),
+(140, 17, 'feeder', NULL, 1, '2020-03-20 23:16:31', '2020-03-20 23:16:31'),
+(141, 17, 'baby', NULL, 1, '2020-03-20 23:16:31', '2020-03-20 23:16:31'),
+(142, 17, 'feeder nipple', NULL, 1, '2020-03-20 23:16:31', '2020-03-20 23:16:31'),
+(152, 18, 'bottle', NULL, 1, '2020-03-20 23:20:25', '2020-03-20 23:20:25'),
+(153, 18, 'feeder', NULL, 1, '2020-03-20 23:20:25', '2020-03-20 23:20:25'),
+(154, 18, 'shishu', NULL, 1, '2020-03-20 23:20:25', '2020-03-20 23:20:25'),
+(155, 19, 'nipple', NULL, 1, '2020-03-20 23:21:56', '2020-03-20 23:21:56'),
+(158, 20, 'dipers', NULL, 1, '2020-03-20 23:35:08', '2020-03-20 23:35:08'),
+(159, 20, 'baby diapers', NULL, 1, '2020-03-20 23:35:08', '2020-03-20 23:35:08'),
+(172, 21, 'wipes', NULL, 1, '2020-03-20 23:40:33', '2020-03-20 23:40:33'),
+(173, 21, 'morplex', NULL, 1, '2020-03-20 23:40:33', '2020-03-20 23:40:33'),
+(180, 22, 'nestle', NULL, 1, '2020-03-21 00:01:26', '2020-03-21 00:01:26'),
+(181, 22, 'baby food', NULL, 1, '2020-03-21 00:01:26', '2020-03-21 00:01:26'),
+(182, 23, 'cerelak', NULL, 1, '2020-03-21 00:03:24', '2020-03-21 00:03:24'),
+(185, 24, 'nestle', NULL, 1, '2020-03-21 00:11:29', '2020-03-21 00:11:29'),
+(186, 24, 'cow milk', NULL, 1, '2020-03-21 00:11:29', '2020-03-21 00:11:29'),
+(187, 25, 'baby luck', NULL, 1, '2020-03-21 00:22:13', '2020-03-21 00:22:13'),
+(188, 26, 'biomil', NULL, 1, '2020-03-21 00:25:13', '2020-03-21 00:25:13'),
+(189, 27, 'garbel', NULL, 1, '2020-03-21 00:38:24', '2020-03-21 00:38:24'),
+(190, 28, 'ensure', NULL, 1, '2020-03-21 00:42:57', '2020-03-21 00:42:57'),
+(191, 28, 'baby food', NULL, 1, '2020-03-21 00:42:57', '2020-03-21 00:42:57'),
+(192, 29, 'fasko', NULL, 1, '2020-03-21 00:52:09', '2020-03-21 00:52:09'),
+(193, 30, 'nipple', NULL, 1, '2020-03-21 01:01:14', '2020-03-21 01:01:14'),
+(194, 31, 'farlin', NULL, 1, '2020-03-21 01:06:56', '2020-03-21 01:06:56'),
+(195, 31, 'balun', NULL, 1, '2020-03-21 01:06:56', '2020-03-21 01:06:56'),
+(196, 31, 'baby khelna', NULL, 1, '2020-03-21 01:06:56', '2020-03-21 01:06:56');
 
 -- --------------------------------------------------------
 
@@ -899,9 +963,10 @@ INSERT INTO `seo_keywords` (`id`, `seo_setting_id`, `keyword`, `created_at`, `up
 (6, 2, 'dd', '2020-02-09 00:05:30', '2020-02-09 00:05:30'),
 (7, 2, 'c', '2020-02-09 00:05:30', '2020-02-09 00:05:30'),
 (8, 2, 'l', '2020-02-09 00:05:30', '2020-02-09 00:05:30'),
-(18, 1, 'lorem', '2020-02-09 03:46:47', '2020-02-09 03:46:47'),
-(19, 1, 'dolor', '2020-02-09 03:46:47', '2020-02-09 03:46:47'),
-(20, 1, 'ispum', '2020-02-09 03:46:47', '2020-02-09 03:46:47');
+(28, 1, 'Limmex Groce', '2020-03-23 23:37:53', '2020-03-23 23:37:53'),
+(29, 1, 'grocery', '2020-03-23 23:37:53', '2020-03-23 23:37:53'),
+(30, 1, 'ecommerce', '2020-03-23 23:37:53', '2020-03-23 23:37:53'),
+(31, 1, 'home applience', '2020-03-23 23:37:53', '2020-03-23 23:37:53');
 
 -- --------------------------------------------------------
 
@@ -926,7 +991,21 @@ CREATE TABLE `seo_settings` (
 --
 
 INSERT INTO `seo_settings` (`id`, `title`, `meta_image`, `sitemap_link`, `keyword`, `author`, `description`, `created_at`, `updated_at`) VALUES
-(1, 'Swissgroce | largest Grocery Shop in Swizerland', '5e3fd507396be.jpeg', 'sitemap.com', 'lorem, dolor, ispum', 'Shakhawat hosaain', '<p>hello lorem ispum odlo suit imor ss</p>', '2020-02-09 00:05:09', '2020-02-09 03:46:47');
+(1, 'Limmex Grocery | largest Grocery Shop in your country', '5e799cb0c4f72.jpeg', 'sitemap.com', 'Limmex Groce, grocery, ecommerce, home applience', 'Limmex Automation', '<p>Limmex Grocery is a Laravel and Vue.js based online grocery shop which will provide you fastest start of your grocery business within no time.you can use it multipurposely for any kind of online shop.Fastest Searcing and filtering on frontend and also in admin panel will give u less time rendring ever !</p>', '2020-02-09 00:05:09', '2020-03-23 23:37:53');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shipping_areas`
+--
+
+CREATE TABLE `shipping_areas` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `city` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` tinyint(4) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -944,6 +1023,13 @@ CREATE TABLE `shipping_costs` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `shipping_costs`
+--
+
+INSERT INTO `shipping_costs` (`id`, `shipping_amount`, `order_amount`, `discount_amount`, `shipping_status`, `discount_status`, `created_at`, `updated_at`) VALUES
+(1, 30, 1500, 20, 1, 1, NULL, '2020-04-03 00:53:26');
 
 -- --------------------------------------------------------
 
@@ -974,7 +1060,7 @@ CREATE TABLE `shop_settings` (
 --
 
 INSERT INTO `shop_settings` (`id`, `shop_name`, `shop_short_name`, `address`, `footer_text`, `phone`, `email`, `facebook`, `twitter`, `youtube`, `logo_header`, `logo_footer`, `favicon`, `created_at`, `updated_at`) VALUES
-(1, 'Swissgroce Shop', NULL, '219 muktobangla complex , Dhaka-1205', '2020 all right reserve by @ Shakhawat Hossain', '01834394216', '94shakha.18@gmail.com', 'https://facebook.com', 'https://twitter.com', 'https://youtube.com', '5e412ab4def97.png', '5e412ab57fdd1.png', '5e412ab589ffc.png', '2020-02-10 03:00:06', '2020-02-12 23:56:51');
+(1, 'Swissgroce Shop', NULL, '219 muktobangla complex , Dhaka-1205', '2020 all right reserve by @ Shakhawat Hossain', '01834394216', '94shakha.18@gmail.com', 'https://facebook.com', 'https://twitter.com', 'https://youtube.com', '5e759b56c5a61.png', '5e759b5799f97.png', '5e79a83a61687.png', '2020-02-10 03:00:06', '2020-03-24 00:27:06');
 
 -- --------------------------------------------------------
 
@@ -999,7 +1085,8 @@ CREATE TABLE `social_creadentials` (
 
 INSERT INTO `social_creadentials` (`id`, `provider`, `app_id`, `app_secret`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
 (1, 'facebook', 'your_facebook_app_id', 'your_facebook_app_secret', 1, 1, NULL, '2020-02-05 00:01:27'),
-(2, 'google', 'your_google_app_id', 'your_google_app_secret', 1, 1, NULL, '2020-02-05 00:45:49');
+(2, 'google', 'your_google_app_id', 'your_google_app_secret', 1, 1, NULL, '2020-02-05 00:45:49'),
+(3, 'twitter', 'your_twitter_app_id', 'your_twitter_app_secret', 1, 1, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -1014,15 +1101,6 @@ CREATE TABLE `subscribers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `subscribers`
---
-
-INSERT INTO `subscribers` (`id`, `email`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'sanita@gmail.com', 0, '2020-03-23 02:36:27', '2020-03-23 02:36:27'),
-(2, 'Nimata@email.com', 0, '2020-03-23 03:19:18', '2020-03-23 03:19:18'),
-(3, 'Namata@email.com', 0, '2020-03-23 03:20:24', '2020-03-23 03:20:24');
 
 -- --------------------------------------------------------
 
@@ -1056,7 +1134,12 @@ INSERT INTO `sub_categories` (`id`, `category_id`, `sub_category_name`, `sub_cat
 (11, 5, 'Drinks', 'Panio', '5e27ec77d57d5.png', 1, 1, '2020-01-22 00:32:23', '2020-01-22 00:32:23'),
 (12, 5, 'oil', 'তেল', '5e2d90013dc0c.jpeg', 1, 1, '2020-01-26 07:11:29', '2020-01-26 07:11:29'),
 (13, 5, 'Chocolates & Candies', 'Chocolates & Candies', '5e2d9114a8861.jpeg', 1, 1, '2020-01-26 07:16:04', '2020-01-26 07:16:04'),
-(14, 5, 'Cooking  Item', 'Protin Item', '5e673d846bb26.png', 1, 1, '2020-03-10 01:11:00', '2020-03-10 01:11:00');
+(14, 5, 'Cooking  Item', 'Protin Item', '5e673d846bb26.png', 1, 1, '2020-03-10 01:11:00', '2020-03-10 01:11:00'),
+(15, 2, 'Dipers & wipes', 'Dipers & wipes', '5e7322d86d49a.png', 1, 1, '2020-03-19 01:44:25', '2020-03-19 01:44:25'),
+(16, 2, 'Feeders', 'piter', '5e732300d991a.png', 1, 1, '2020-03-19 01:45:04', '2020-03-19 01:45:04'),
+(17, 2, 'Baby Fooding', 'bacchader khawar', '5e732321bfe60.png', 1, 1, '2020-03-19 01:45:37', '2020-03-19 01:45:37'),
+(18, 2, 'Bath & SkinCare', 'Baby Skin Care', '5e73269c251d7.png', 1, 1, '2020-03-19 02:00:28', '2020-03-19 02:00:28'),
+(19, 2, 'Baby Accessories', 'hola hainer jinish', '5e7326db63877.png', 1, 1, '2020-03-19 02:01:31', '2020-03-19 02:01:31');
 
 -- --------------------------------------------------------
 
@@ -1107,7 +1190,23 @@ INSERT INTO `sub_category_brands` (`id`, `sub_category_id`, `brand_id`, `status`
 (78, 8, 5, 1, '2020-01-26 07:29:45', '2020-01-26 07:29:45'),
 (79, 14, 8, 1, '2020-03-10 01:11:01', '2020-03-10 01:11:01'),
 (80, 14, 6, 1, '2020-03-10 01:11:01', '2020-03-10 01:11:01'),
-(81, 14, 2, 1, '2020-03-10 01:11:01', '2020-03-10 01:11:01');
+(81, 14, 2, 1, '2020-03-10 01:11:01', '2020-03-10 01:11:01'),
+(82, 15, 2, 1, '2020-03-19 01:44:26', '2020-03-19 01:44:26'),
+(83, 15, 6, 1, '2020-03-19 01:44:26', '2020-03-19 01:44:26'),
+(84, 15, 9, 1, '2020-03-19 01:44:26', '2020-03-19 01:44:26'),
+(85, 16, 2, 1, '2020-03-19 01:45:05', '2020-03-19 01:45:05'),
+(86, 16, 3, 1, '2020-03-19 01:45:05', '2020-03-19 01:45:05'),
+(89, 18, 2, 1, '2020-03-19 02:00:28', '2020-03-19 02:00:28'),
+(90, 18, 3, 1, '2020-03-19 02:00:28', '2020-03-19 02:00:28'),
+(91, 18, 8, 1, '2020-03-19 02:00:28', '2020-03-19 02:00:28'),
+(101, 17, 2, 1, '2020-03-21 00:58:46', '2020-03-21 00:58:46'),
+(102, 17, 6, 1, '2020-03-21 00:58:46', '2020-03-21 00:58:46'),
+(103, 17, 12, 1, '2020-03-21 00:58:46', '2020-03-21 00:58:46'),
+(104, 17, 11, 1, '2020-03-21 00:58:46', '2020-03-21 00:58:46'),
+(105, 17, 13, 1, '2020-03-21 00:58:46', '2020-03-21 00:58:46'),
+(106, 19, 8, 1, '2020-03-21 01:00:13', '2020-03-21 01:00:13'),
+(107, 19, 6, 1, '2020-03-21 01:00:13', '2020-03-21 01:00:13'),
+(108, 19, 13, 1, '2020-03-21 01:00:13', '2020-03-21 01:00:13');
 
 -- --------------------------------------------------------
 
@@ -1121,6 +1220,7 @@ CREATE TABLE `users` (
   `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
   `phone` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `address` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `avatar` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT 'avatar.png',
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `points` double NOT NULL DEFAULT 0 COMMENT 'according points user will get bonus',
@@ -1134,8 +1234,10 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `phone`, `address`, `email_verified_at`, `password`, `points`, `status`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Mokhlesur Rahman', 'mokhles@gmail.com', '018934394216', NULL, '2020-03-04 12:29:52', NULL, 20, 1, NULL, NULL, NULL);
+INSERT INTO `users` (`id`, `name`, `email`, `phone`, `address`, `avatar`, `email_verified_at`, `password`, `points`, `status`, `remember_token`, `created_at`, `updated_at`) VALUES
+(1, 'Mokhlesur Rahman', 'mokhles@gmail.com', '018934394216', 'laskerhat feni', '', '2020-03-04 12:29:52', '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 20, 1, NULL, NULL, '2020-04-05 00:03:26'),
+(2, 'user', 'user@swissgroce.com', '04943434334', '219 muktobangla complex , Dhaka-1205', 'user_5e84c7231cd79.jpeg', NULL, '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 0, 1, 'YssYphjfUVoyfACNZ5VZP0ZJCvQGRDNnhMEbEfvBSUGjXQrg2Ywk5Kpt9iMS', NULL, '2020-04-01 11:13:29'),
+(3, 'shakhawat hossain', 'shakhawat@gmail.com', NULL, 'Lorem ispum dolor suit imor simply text', '', NULL, '$2y$10$YlYPBazbWlQOHPHaD8IB2ux3BxQ2l63xFGRo9srRHvrURocDkTpV6', 0, 1, 'Iqj959LsIVDcfziQBVVbfdrwPfh8pi5UftMTzv0W45FYV80FKzupklqrlZfM', '2020-03-31 11:59:52', '2020-03-31 11:59:52');
 
 --
 -- Indexes for dumped tables
@@ -1293,6 +1395,12 @@ ALTER TABLE `seo_settings`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `shipping_areas`
+--
+ALTER TABLE `shipping_areas`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `shipping_costs`
 --
 ALTER TABLE `shipping_costs`
@@ -1315,7 +1423,7 @@ ALTER TABLE `social_creadentials`
 --
 ALTER TABLE `subscribers`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`);
+  ADD UNIQUE KEY `subscribers_email_unique` (`email`);
 
 --
 -- Indexes for table `sub_categories`
@@ -1351,7 +1459,7 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `brands`
 --
 ALTER TABLE `brands`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `campaigns`
@@ -1387,7 +1495,7 @@ ALTER TABLE `customers`
 -- AUTO_INCREMENT for table `emails`
 --
 ALTER TABLE `emails`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -1405,7 +1513,7 @@ ALTER TABLE `google_analytics`
 -- AUTO_INCREMENT for table `menus`
 --
 ALTER TABLE `menus`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `messengers`
@@ -1417,7 +1525,7 @@ ALTER TABLE `messengers`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT for table `order_details`
@@ -1441,25 +1549,25 @@ ALTER TABLE `payment_settings`
 -- AUTO_INCREMENT for table `permissions`
 --
 ALTER TABLE `permissions`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=194;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=195;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `product_images`
 --
 ALTER TABLE `product_images`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `product_keywords`
 --
 ALTER TABLE `product_keywords`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=137;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=197;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -1471,7 +1579,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `seo_keywords`
 --
 ALTER TABLE `seo_keywords`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `seo_settings`
@@ -1480,10 +1588,16 @@ ALTER TABLE `seo_settings`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
+-- AUTO_INCREMENT for table `shipping_areas`
+--
+ALTER TABLE `shipping_areas`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `shipping_costs`
 --
 ALTER TABLE `shipping_costs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `shop_settings`
@@ -1495,31 +1609,31 @@ ALTER TABLE `shop_settings`
 -- AUTO_INCREMENT for table `social_creadentials`
 --
 ALTER TABLE `social_creadentials`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `subscribers`
 --
 ALTER TABLE `subscribers`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `sub_categories`
 --
 ALTER TABLE `sub_categories`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `sub_category_brands`
 --
 ALTER TABLE `sub_category_brands`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=82;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=109;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

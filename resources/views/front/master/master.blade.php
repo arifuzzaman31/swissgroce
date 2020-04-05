@@ -33,10 +33,14 @@
                             <i class="lni lni-user" style="font-size: 20px"></i>
                         </a>
                         <ul class="dropdown-menu1">
-                            <li><a href="#"><span>Signin</span></a></li>
+                            <li>@if(Auth::user())
+                              <a href="{{ route('user.logout') }}"><span>Signout</span></a>
+                              @else
+                              <a href="{{ url('login') }}"><span>Signin</span></a>
+                              @endif
+                            </li>
                             <li><a href="#"><span>Create User</span></a></li>
-                            <li><a href="#"><span>Signin</span></a></li>
-                            <li><a href="#"><span>Create User</span></a></li>
+                            <li><a href="{{ route('user.profile')}}"><span>Dashboard</span></a></li>
                         </ul>
                     </div>
             </div>

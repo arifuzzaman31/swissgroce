@@ -46,11 +46,11 @@
 	<div class="col-9">
 	    <pagination v-if="orders" :pageData="orders"></pagination>
 	</div>
-	<div class="col-3 mt-4">
+	<!-- <div class="col-3 mt-4">
 	    <a :href="url+'user-order-pdf'" class="btn btn-primary btn-sm">PDF</a>
 
 	    <a :href="url+'user-order-print'" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
-	</div>
+	</div> -->
 </div>
 	<order-details></order-details>
 </div>
