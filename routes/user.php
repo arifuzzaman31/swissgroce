@@ -11,6 +11,13 @@ Route::get('profile',
     ]
 );
 
+Route::get('profile/logout',
+	[
+	  'as'   => 	'user.logout',
+	  'uses' => 	'Front\User\UserController@logout',
+    ]
+);
+
 Route::get('user-dashboard-data','Front\User\UserController@dashboardData');
 
 Route::get('profile/update',
@@ -27,10 +34,31 @@ Route::get('profile/order',
     ]
 );
 
+Route::get('user-order-list',
+	[
+		'as'   => 'user-order-list',
+		'uses' => 'Front\User\UserController@getUserOrder'
+    ]
+);
+
+Route::get('user-order-pdf','Front\User\UserController@userOrderPdf');
+Route::get('user-order-print','Front\User\UserController@userOrderPrint');
+
+Route::get('user/order/{id}/details','Front\User\UserController@getUserOrderDetails');
+Route::get('user-order-details-pdf/{id}','Front\User\UserController@OrderDetailsPdf');
+Route::get('user-order-details-print/{id}','Front\User\UserController@OrderDetailsPrint');
+
 Route::get('profile/change-password',
 	[
 		'as'   => 'user.change.password',
 		'uses' => 'Front\User\UserController@passwordChange'
+    ]
+);
+
+Route::post('profile/change-password',
+	[
+		'as'   => 'change.password.post',
+		'uses' => 'Front\User\UserController@storeNewPassword'
     ]
 );
 

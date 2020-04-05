@@ -18,7 +18,8 @@
                           <li><a href="{{ route('user.order') }}"> <i class='lni lni-menu'></i> Order History</a></li>
                           <li><a href="#"><i class='lni lni-wallet'></i> Wallet</a></li>
                           <li><a href="#"> <i class='lni lni-cart'></i> Order View</a></li>
-                          <li><a href="signin.php"> <i class='lni lni-lock'></i> Signout</a></li>
+                          <li><a href="{{ route('user.change.password')}}"> <i class='lni lni-pencil-alt'></i> Change Password</a></li>
+                          <li><a href="{{ route('user.logout') }}"> <i class='lni lni-lock'></i> Signout</a></li>
                       </ul>
                   </nav>
               </div>

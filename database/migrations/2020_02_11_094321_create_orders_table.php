@@ -17,6 +17,7 @@ class CreateOrdersTable extends Migration
             $table->integer('id')->unsigned();
             $table->primary('id');
             $table->integer('user_id')->comment = "customer id";
+            $table->integer('shipping_area_id')->nullable()->comment = "shipping area id";
             $table->string('customer_name')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();

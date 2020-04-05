@@ -30,7 +30,6 @@
                                         <h4 class="pt10 color-dark">{{ __('Login') }}</h4>
                                         <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                                     </div>
-
                                     <div class="p30">
                                         <form method="POST" action="{{ route('login') }}">
                                             @csrf

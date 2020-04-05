@@ -7,7 +7,7 @@
   @stack('style')
 </head>
 
-<body id="app_body" onload="loaded()">
+<body id="app_body" >
   <div id="front-wrapper">
     <header class="header" style="background: #E3106E;">
         <div class="container-fluid">
@@ -59,6 +59,13 @@
 <!-- search result apear  -->
 <search-product :currency="{{ $current_currency }}"></search-product>
 <!-- search result apear  -->
+<div class="message" style="width: 100%; height: 75px;background: #032c44; display: none;">
+  @foreach (['warning', 'success', 'error'] as $msg)
+    @if(Session::has($msg))
+     <p class="text-center" style="padding-top: 20px; font-size: 22px; color: #fff;">{{Session::get($msg)}}</p>
+    @endif
+  @endforeach
+</div>
     @yield('content')
 
 <!--start email subscribe-->
@@ -108,13 +115,14 @@
         
        }
 
-       // $(document).ready(function(){
-          // $('.initially_selected').siblings('li').removeClass('selected');
-          // $('.initially_selected').find('>ul').slideToggle();
-        // $('.sidebar li.initially_selected').siblings('li').children('ul').slideUp();
-       // })
+       $(document).ready(function($){
+          @foreach (['warning', 'success', 'error'] as $msg)
+            @if(Session::has($msg))
+              $('.message').slideDown("slow").delay(1500).slideUp("slow");
+            @endif
+        @endforeach
+       })
 </script>
-
 
 </body>
 

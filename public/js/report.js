@@ -12895,7 +12895,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-2 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -13018,7 +13018,7 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-1" }, [
+            _c("div", { staticClass: "col-sm-2 m-b-xs" }, [
               _c(
                 "button",
                 {
@@ -26164,7 +26164,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
 
 
 /***/ })
