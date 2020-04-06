@@ -39,7 +39,7 @@
                               <a href="{{ url('login') }}"><span>Signin</span></a>
                               @endif
                             </li>
-                            <li><a href="#"><span>Create User</span></a></li>
+                            <li><a href="{{ url('register') }}"><span>Create User</span></a></li>
                             <li><a href="{{ route('user.profile')}}"><span>Dashboard</span></a></li>
                         </ul>
                     </div>
