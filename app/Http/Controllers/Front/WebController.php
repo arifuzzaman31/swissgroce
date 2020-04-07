@@ -138,7 +138,7 @@ class WebController extends Controller
 
     }
 
-    public function subCategory($id,$slug)
+    public function subCategory($id,$slug = null)
     {
 
         $sub_category = SubCategory::with('category:id,category_name')

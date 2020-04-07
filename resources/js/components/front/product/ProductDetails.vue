@@ -54,7 +54,7 @@
                             	<span class="item-val" v-else>NO</span>
                             </div>
                             <div class="short-des" v-if="product.product_description">
-                            	<p><span v-if="!readMoreActive">{{ product.product_description.slice(0, 200) | strippedContent}}
+                            	<p><span v-if="!readMoreActive && product.product_description.length > 199">{{ product.product_description.slice(0, 200) | strippedContent}}
                                     <a class="text-info" v-if="!readMoreActive" @click="activateReadMore" href="#">...Read more</a></span>
 
                                     <span v-else>{{ product.product_description | strippedContent}}

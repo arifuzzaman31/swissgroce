@@ -75,10 +75,10 @@ $(document).ready(function($){
         $('nav').toggleClass('active');
     });
     $('.sidebar li').on('click', function (e) {
-        e.preventDefault();
         $(this).toggleClass('selected');
         $(this).find('> ul').slideToggle();
         $(this).siblings('li').children('ul').slideUp();
+        // e.preventDefault();
         e.stopPropagation();
     });
 

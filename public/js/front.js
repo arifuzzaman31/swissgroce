@@ -11567,7 +11567,8 @@ var render = function() {
               _vm.product.product_description
                 ? _c("div", { staticClass: "short-des" }, [
                     _c("p", [
-                      !_vm.readMoreActive
+                      !_vm.readMoreActive &&
+                      _vm.product.product_description.length > 199
                         ? _c("span", [
                             _vm._v(
                               _vm._s(
