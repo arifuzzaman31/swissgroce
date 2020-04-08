@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Cart;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Cart;
+use App\Model\Setting\ShippingArea;
 use App\Model\Setting\ShippingCost;
+use App\Model\Product;
+use DB;
 
 class CartController extends Controller
 {
@@ -112,7 +115,24 @@ class CartController extends Controller
 
     public function checkOutPage()
     {
-     return view('front.checkout.checkout');
+     $shipping_area = ShippingArea::select('id','city')->where('status','=',1)->get();
+     return view('front.checkout.checkout',['shipping_area' => $shipping_area]);
+    }
+
+
+    public function checkoutStore(Request $request)
+    {
+        $request->validate(
+        [
+          'name'                 => 'required',
+          'phone'                => 'required',
+          'delivery_area'        => 'required',
+          'address'              => 'required',
+          'payment_method'       => 'required',
+          'cart_total'           => 'required|numeric|gt:0',
+        ]);
+
+
     }
 
     /**
