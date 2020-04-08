@@ -59,15 +59,16 @@ text-align: center;
                                 </div>
 
                                 @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-    
-@endif
+                                holy shiit
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+
+                                @endif
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
 
 

@@ -8,7 +8,10 @@ use Cart;
 use App\Model\Setting\ShippingArea;
 use App\Model\Setting\ShippingCost;
 use App\Model\Product;
+use App\Model\Order\Order;
+use App\Model\Order\OrderDetails;
 use DB;
+use Auth;
 
 class CartController extends Controller
 {
@@ -122,6 +125,8 @@ class CartController extends Controller
 
     public function checkoutStore(Request $request)
     {
+
+        // return $request->all();
         $request->validate(
         [
           'name'                 => 'required',
@@ -131,6 +136,87 @@ class CartController extends Controller
           'payment_method'       => 'required',
           'cart_total'           => 'required|numeric|gt:0',
         ]);
+
+        try
+        {
+
+            $order_id = generate_order_no();
+
+            DB::beginTransaction();
+
+            $total_discount       = 0;
+            $total_buying_amount  = 0;
+
+            foreach (Cart::content() as  $value) {
+
+                $product  = Product::find($value->id);
+
+                $details = new OrderDetails;
+
+                $details->order_id             = $order_id; 
+                $details->category_id          = $product->category_id; 
+                $details->sub_category_id      = $product->sub_category_id; 
+                $details->brand_id             = $product->brand_id ? $product->brand_id : 0; 
+                $details->product_id           = $value->id; 
+                $details->user_id              = Auth::user()->id; 
+                $details->quantity             = $value->qty; 
+                $details->selling_price        = $value->price; 
+                $details->buying_price         = $product->buying_price; 
+                $details->total_buying_price   = $product->buying_price*$value->qty; 
+                $details->total_selling_price  = $value->price*$value->qty; 
+                $details->unit_discount        = $value->options->discount*$value->qty; 
+                $details->total_discount       = $value->options->discount*$value->qty; 
+
+                $details->save();
+                
+                // total discount 
+                $total_discount      += $value->qty*$value->options->discount; 
+                // total buying amount 
+                $total_buying_amount += $value->qty*$product->buying_price;
+                // minus from stock 
+                $product->current_quantity  = $product->current_quantity - $value->qty;
+                $product->total_sold        = $product->total_sold + $value->qty;
+
+                $product->update();
+
+            }
+
+            $order = new Order;
+
+            $order->id                     = $order_id;
+            $order->user_id                = Auth::user()->id;
+            $order->shipping_area_id       = $request->delivery_area;
+            $order->customer_name          = $request->name;
+            $order->phone                  = $request->phone;
+            $order->email                  = $request->email;
+            $order->address                = $request->address;
+            $order->shipping_amount        = $request->delivery_cost;
+            $order->total_item             = Cart::count();
+            $order->total_amount           = $request->cart_total;
+            $order->discount               = $total_discount;
+            $order->total_buying_amount    = $total_buying_amount;
+            $order->payment_status         = 0;
+            $order->payment_method         = 0;
+            $order->order_date             = date('Y-m-d');
+            $order->status                 = 0;
+            $order->save();
+
+            DB::commit();
+
+            Cart::destroy();
+
+            return redirect()->route('user.order');
+           
+        }
+
+        catch(\Exception $e)
+        {
+           
+            DB::rollback();
+
+            return  $e;
+
+        }
 
 
     }

@@ -2127,6 +2127,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3830,6 +3832,7 @@ __webpack_require__.r(__webpack_exports__);
     return {
       total_order: 0,
       total_product: 0,
+      total_discount: 0,
       isLoading: false
     };
   },
@@ -3844,6 +3847,7 @@ __webpack_require__.r(__webpack_exports__);
       axios.get(base_url + 'user-dashboard-data').then(function (response) {
         _this.total_order = response.data.total_order;
         _this.total_product = response.data.total_product;
+        _this.total_discount = response.data.total_discount;
         _this.isLoading = false;
       });
     }
@@ -11057,6 +11061,11 @@ var render = function() {
                   _c("input", {
                     attrs: { type: "hidden", name: "delivery_cost" },
                     domProps: { value: _vm.shippingCost }
+                  }),
+                  _vm._v(" "),
+                  _c("input", {
+                    attrs: { type: "hidden", name: "cart_total" },
+                    domProps: { value: _vm.cartTotal }
                   })
                 ])
               ],
@@ -13336,7 +13345,13 @@ var render = function() {
       ])
     ]),
     _vm._v(" "),
-    _vm._m(2)
+    _c("div", { staticClass: "col-lg-4 col-sm-4 xs-mb15" }, [
+      _c("div", { staticClass: "list blue" }, [
+        _vm._m(2),
+        _vm._v(" "),
+        _c("h4", [_vm._v(_vm._s(_vm.total_discount) + " discount")])
+      ])
+    ])
   ])
 }
 var staticRenderFns = [
@@ -13345,7 +13360,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("span", { staticClass: "red" }, [
-      _c("i", { staticClass: "lni lni-cart" })
+      _c("i", { staticClass: "lni lni-list" })
     ])
   },
   function() {
@@ -13353,21 +13368,15 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("span", { staticClass: "green" }, [
-      _c("i", { staticClass: "lni lni-cart" })
+      _c("i", { staticClass: "lni lni-gift" })
     ])
   },
   function() {
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "col-lg-4 col-sm-4 xs-mb15" }, [
-      _c("div", { staticClass: "list blue" }, [
-        _c("span", { staticClass: "blue" }, [
-          _c("i", { staticClass: "lni lni-cart" })
-        ]),
-        _vm._v(" "),
-        _c("h4", [_vm._v("100 Products")])
-      ])
+    return _c("span", { staticClass: "blue" }, [
+      _c("i", { staticClass: "lni lni-offer" })
     ])
   }
 ]
