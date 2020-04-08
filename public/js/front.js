@@ -2127,6 +2127,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -11065,6 +11067,11 @@ var render = function() {
                   _c("input", {
                     attrs: { type: "hidden", name: "delivery_cost" },
                     domProps: { value: _vm.shippingCost }
+                  }),
+                  _vm._v(" "),
+                  _c("input", {
+                    attrs: { type: "hidden", name: "cart_total" },
+                    domProps: { value: _vm.cartTotal }
                   })
                 ])
               ],
