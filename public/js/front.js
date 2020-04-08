@@ -2055,6 +2055,150 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
+/* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  props: ['currency'],
+  data: function data() {
+    return {
+      // search_keyword : {}
+      url: base_url,
+      shipping: {}
+    };
+  },
+  mounted: function mounted() {
+    this.$store.dispatch("getCart");
+    this.getShipping();
+  },
+  methods: {
+    removeItem: function removeItem(id) {
+      var _this = this;
+
+      axios.get(base_url + 'cart/remove/' + id).then(function (response) {
+        _this.$store.dispatch("getCart");
+      });
+    },
+    updateCart: function updateCart(id, status) {
+      var _this2 = this;
+
+      axios.get(base_url + 'cart/update/' + id + '/' + status).then(function (response) {
+        if (response.data.status === 'success') {
+          _this2.$store.dispatch("getCart");
+        } else {
+          _this2.successMessage(response.data);
+        }
+      });
+    },
+    getShipping: function getShipping() {
+      var _this3 = this;
+
+      axios.get(base_url + 'get-shipping').then(function (response) {
+        _this3.shipping = response.data;
+      });
+    }
+  },
+  computed: {
+    cartCount: function cartCount() {
+      return this.$store.getters.cart_count;
+    },
+    cartTotal: function cartTotal() {
+      return this.$store.getters.cart_total;
+    },
+    isLoading: function isLoading() {
+      return this.$store.getters.cart_loading;
+    },
+    cartItems: function cartItems() {
+      return this.$store.getters.cart_items;
+    },
+    shippingCost: function shippingCost() {
+      if (this.shipping.shipping_status == 1) {
+        if (this.shipping.discount_status == 1 && this.cartTotal > this.shipping.order_amount) {
+          return this.shipping.shipping_amount - this.shipping.discount_amount;
+        } else {
+          return this.shipping.shipping_amount;
+        }
+      } else {
+        return 0;
+      }
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/category/CategoryProduct.vue?vue&type=script&lang=js&":
 /*!*****************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/category/CategoryProduct.vue?vue&type=script&lang=js& ***!
@@ -3295,7 +3439,8 @@ __webpack_require__.r(__webpack_exports__);
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
-      url: base_url
+      url: base_url,
+      cart_button: 'Add to Cart'
     };
   },
   computed: {
@@ -3307,6 +3452,7 @@ __webpack_require__.r(__webpack_exports__);
     addToCart: function addToCart(id, product_name, qty_unit, qty, current_qty, price, product_image, discount) {
       var _this = this;
 
+      this.cart_button = 'Adding...';
       axios.post(base_url + 'add-to-cart', {
         'id': id,
         'product_name': product_name,
@@ -3322,8 +3468,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
           _this.$store.dispatch("getCart");
+
+          _this.cart_button = 'Add to Cart';
         } else {
           _this.successMessage(response.data);
+
+          _this.cart_button = 'Add to Cart';
         }
       });
     },
@@ -3409,6 +3559,11 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 
@@ -3431,18 +3586,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
     };
   },
   mounted: function mounted() {
-    var _this = this;
-
-    this.fetchProduct().then(function (response) {
-      if (response.data.data.length > 0) {
-        _this.subCategoryProducts = response.data.data;
-        _this.page += 1;
-      } else {
-        console.log('No users found.');
-      }
-    })["catch"](function (e) {
-      return console.log(e);
-    });
+    this.initialData();
   },
   methods: {
     fetchProduct: function fetchProduct() {
@@ -3450,26 +3594,26 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
-        var _this2 = this;
+        var _this = this;
 
         this.fetchProduct().then(function (response) {
           if (response.data.data.length > 0) {
-            var _this2$subCategoryPro;
+            var _this$subCategoryProd;
 
-            _this2.lastPage = response.data.meta.last_page;
+            _this.lastPage = response.data.meta.last_page;
 
-            (_this2$subCategoryPro = _this2.subCategoryProducts).push.apply(_this2$subCategoryPro, _toConsumableArray(response.data.data));
+            (_this$subCategoryProd = _this.subCategoryProducts).push.apply(_this$subCategoryProd, _toConsumableArray(response.data.data));
 
-            if (_this2.page === _this2.lastPage) {
-              _this2.page = 1;
+            if (_this.page === _this.lastPage) {
+              _this.page = 1;
               $state.complete();
             } else {
-              _this2.page += 1;
+              _this.page += 1;
             }
 
             $state.loaded();
           } else {
-            _this2.page = 1;
+            _this.page = 1;
             $state.complete();
           }
         })["catch"](function (e) {
@@ -3477,11 +3621,25 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
         });
       }.bind(this), 1000);
     },
-    filterProduct: function filterProduct(brand_id) {
+    initialData: function initialData() {
+      var _this2 = this;
+
+      this.fetchProduct().then(function (response) {
+        if (response.data.data.length > 0) {
+          _this2.subCategoryProducts = response.data.data;
+          _this2.page += 1;
+        }
+      })["catch"](function (e) {
+        return console.log(e);
+      });
+    },
+    filterProduct: function filterProduct() {
+      var brand_id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
       this.page = 1;
       this.brand_id = brand_id;
       this.subCategoryProducts = [];
       this.infiniteId += 1;
+      this.initialData();
     }
   }
 });
@@ -4084,6 +4242,25 @@ exports.push([module.i, "\n.shipping-discount[data-v-57fb646e] {\n    height: 30
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.shipping-discount[data-v-3b0b59d4] {\n    height: 30px;\n    line-height: 30px;\n    background: #E3106E;\n    display: block;\n    color: #fff;\n    padding-left: 5px;\n    font-weight: 700;\n    font-size: 14px;\n}\n.discount-price[data-v-3b0b59d4]{\n  text-decoration: line-through;\n  color: red;\n}\n\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/pagination/paginate.vue?vue&type=style&index=0&id=646448aa&scoped=true&lang=css&":
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/pagination/paginate.vue?vue&type=style&index=0&id=646448aa&scoped=true&lang=css& ***!
@@ -4135,6 +4312,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 // module
 exports.push([module.i, "\n.cart-btn\n  {\nborder: 1px solid rgba(37, 37, 37, .2);\ncolor: #252525;\ntransition: 1s ease all;\nmargin-top: 15px;\nwidth: 100%;\n}\n\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.brand_active[data-v-917a053c] {\r\n \r\n border: 1px solid #E3106E !important;\n}\r\n", ""]);
 
 // exports
 
@@ -4689,6 +4885,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/pagination/paginate.vue?vue&type=style&index=0&id=646448aa&scoped=true&lang=css&":
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/pagination/paginate.vue?vue&type=style&index=0&id=646448aa&scoped=true&lang=css& ***!
@@ -4758,6 +4984,36 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./SingleProduct.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SingleProduct.vue?vue&type=style&index=0&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -10607,6 +10863,268 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true&":
+/*!**************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true& ***!
+  \**************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "form product-info bg-white bg-shadow" }, [
+    _vm._m(0),
+    _vm._v(" "),
+    _c("small", {
+      staticClass:
+        "heading heading-solid center-block heading-width-100 border-light"
+    }),
+    _vm._v(" "),
+    _vm.cartCount > 0
+      ? _c("div", { staticClass: "table-responsive" }, [
+          _c("table", { staticClass: "table-condensed" }, [
+            _c(
+              "tbody",
+              [
+                _vm._l(_vm.cartItems, function(value, index) {
+                  return _c("tr", [
+                    _c("td", [
+                      _c(
+                        "a",
+                        {
+                          attrs: { href: "" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.removeItem(value.rowId)
+                            }
+                          }
+                        },
+                        [_c("i", { staticClass: "lni lni-close remove_cart" })]
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _c("td", { staticClass: "quantity-td" }, [
+                      _c("div", { staticClass: "quantity" }, [
+                        _c("input", {
+                          staticClass: "minus",
+                          attrs: {
+                            title: "Remove one",
+                            type: "button",
+                            value: "-"
+                          },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.updateCart(value.rowId, "decrement")
+                            }
+                          }
+                        }),
+                        _vm._v(" "),
+                        _c("input", {
+                          staticClass: "qty",
+                          attrs: {
+                            type: "text",
+                            id: index,
+                            title: "Qty",
+                            size: "4"
+                          },
+                          domProps: { value: value.qty }
+                        }),
+                        _vm._v(" "),
+                        _c("input", {
+                          staticClass: "plus",
+                          attrs: {
+                            title: "Add one more",
+                            type: "button",
+                            value: "+"
+                          },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.updateCart(value.rowId, "increment")
+                            }
+                          }
+                        })
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("img", {
+                        directives: [
+                          {
+                            name: "lazy",
+                            rawName: "v-lazy",
+                            value: value.options.image,
+                            expression: "value.options.image"
+                          }
+                        ],
+                        staticClass: "img-fluid",
+                        attrs: { alt: "product-image" }
+                      })
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", { staticClass: "title" }, [
+                        _vm._v(_vm._s(value.name))
+                      ]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "price" }, [
+                        _vm._v(
+                          _vm._s(value.qty) +
+                            " x " +
+                            _vm._s(_vm.currency.symbol) +
+                            _vm._s(_vm._f("formatPrice")(value.price))
+                        )
+                      ]),
+                      _vm._v(" "),
+                      value.options.discount > 0
+                        ? _c("span", { staticClass: "price discount-price" }, [
+                            _vm._v(
+                              _vm._s(_vm.currency.symbol) +
+                                _vm._s(
+                                  _vm._f("formatPrice")(
+                                    value.price + value.options.discount
+                                  )
+                                )
+                            )
+                          ])
+                        : _vm._e()
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", { staticClass: "total" }, [
+                        _vm._v(
+                          _vm._s(_vm.currency.symbol) +
+                            _vm._s(
+                              _vm._f("formatPrice")(value.qty * value.price)
+                            )
+                        )
+                      ])
+                    ])
+                  ])
+                }),
+                _vm._v(" "),
+                _c("tr", [
+                  _vm._m(1),
+                  _vm._v(" "),
+                  _c("td", [
+                    _c("span", { staticClass: "total" }, [
+                      _vm._v(
+                        _vm._s(_vm.currency.symbol) +
+                          _vm._s(_vm._f("formatPrice")(_vm.cartTotal))
+                      )
+                    ])
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("tr", [
+                  _vm._m(2),
+                  _vm._v(" "),
+                  _c("td", [
+                    _c("span", { staticClass: "total" }, [
+                      _vm._v(
+                        _vm._s(_vm.currency.symbol) +
+                          " " +
+                          _vm._s(_vm.shippingCost)
+                      )
+                    ])
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("tr", [
+                  _vm._m(3),
+                  _vm._v(" "),
+                  _c("td", [
+                    _c("span", { staticClass: "total" }, [
+                      _vm._v(
+                        _vm._s(_vm.currency.symbol) +
+                          _vm._s(
+                            _vm._f("formatPrice")(
+                              _vm.cartTotal + _vm.shippingCost
+                            )
+                          )
+                      )
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("input", {
+                    attrs: { type: "hidden", name: "delivery_cost" },
+                    domProps: { value: _vm.shippingCost }
+                  })
+                ])
+              ],
+              2
+            )
+          ])
+        ])
+      : _c("div", { staticClass: "text-center" }, [_vm._m(4)])
+  ])
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "heading  clearfix p10" }, [
+      _c("h4", { staticClass: "color-black" }, [_vm._v("Cart Summary")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { attrs: { colspan: "4" } }, [
+      _c("span", { staticClass: "totitle" }, [_vm._v("SubTotal")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { attrs: { colspan: "4" } }, [
+      _c("span", { staticClass: "totitle" }, [_vm._v(" Delivery Change")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { attrs: { colspan: "4" } }, [
+      _c("span", { staticClass: "totitle" }, [_vm._v("Total")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "cart-empty" }, [
+      _c("div", { staticClass: "cart-icon" }, [
+        _c("i", { staticClass: "lni lni-shopping-basket" })
+      ]),
+      _vm._v(" "),
+      _c("span", { staticClass: "mt10" }, [
+        _vm._v("Your shopping bag is empty.")
+      ]),
+      _vm._v(" "),
+      _c("a", { staticClass: "shopping-now", attrs: { href: "" } }, [
+        _vm._v("Start shopping now.")
+      ])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/category/CategoryProduct.vue?vue&type=template&id=be9523de&":
 /*!*********************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/category/CategoryProduct.vue?vue&type=template&id=be9523de& ***!
@@ -12341,7 +12859,7 @@ var render = function() {
                 }
               }),
               _vm._v(" "),
-              _c("span", [_vm._v(_vm._s(_vm.havingProduct.qty) + " in bag")]),
+              _c("span", [_vm._v(_vm._s(_vm.havingProduct.qty) + " in Cart")]),
               _vm._v(" "),
               _c("input", {
                 staticClass: "plus",
@@ -12382,7 +12900,7 @@ var render = function() {
               }
             },
             [
-              _vm._v(" Add to card "),
+              _vm._v(" " + _vm._s(_vm.cart_button) + " "),
               _c("i", { staticClass: "lni-shopping-basket" })
             ]
           )
@@ -12396,10 +12914,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&":
-/*!***********************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c& ***!
-  \***********************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true&":
+/*!***********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true& ***!
+  \***********************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -12426,37 +12944,62 @@ var render = function() {
           _c(
             "ul",
             { staticClass: "inline-links" },
-            _vm._l(_vm.brands, function(brand, index) {
-              return _c("li", { key: index }, [
+            [
+              _c("li", { class: _vm.brand_id == "" ? "brand_active" : "" }, [
                 _c(
                   "a",
                   {
-                    attrs: { href: "", title: brand.brand_name },
+                    attrs: { href: "" },
                     on: {
                       click: function($event) {
                         $event.preventDefault()
-                        return _vm.filterProduct(brand.id)
+                        return _vm.filterProduct()
                       }
                     }
                   },
+                  [_vm._v("\n           ALL BRANDS\n         ")]
+                )
+              ]),
+              _vm._v(" "),
+              _vm._l(_vm.brands, function(brand, index) {
+                return _c(
+                  "li",
+                  {
+                    key: index,
+                    class: _vm.brand_id == brand.id ? "brand_active" : ""
+                  },
                   [
-                    _c("img", {
-                      directives: [
-                        {
-                          name: "lazy",
-                          rawName: "v-lazy",
-                          value: brand.image,
-                          expression: "brand.image"
+                    _c(
+                      "a",
+                      {
+                        attrs: { href: "", title: brand.brand_name },
+                        on: {
+                          click: function($event) {
+                            $event.preventDefault()
+                            return _vm.filterProduct(brand.id)
+                          }
                         }
-                      ],
-                      staticClass: "img-fluid",
-                      attrs: { alt: "" }
-                    })
+                      },
+                      [
+                        _c("img", {
+                          directives: [
+                            {
+                              name: "lazy",
+                              rawName: "v-lazy",
+                              value: brand.image,
+                              expression: "brand.image"
+                            }
+                          ],
+                          staticClass: "img-fluid",
+                          attrs: { alt: "" }
+                        })
+                      ]
+                    )
                   ]
                 )
-              ])
-            }),
-            0
+              })
+            ],
+            2
           )
         ])
       ])
@@ -26644,6 +27187,93 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/front/cart/CheckoutCart.vue":
+/*!*************************************************************!*\
+  !*** ./resources/js/components/front/cart/CheckoutCart.vue ***!
+  \*************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _CheckoutCart_vue_vue_type_template_id_3b0b59d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true& */ "./resources/js/components/front/cart/CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true&");
+/* harmony import */ var _CheckoutCart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CheckoutCart.vue?vue&type=script&lang=js& */ "./resources/js/components/front/cart/CheckoutCart.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css& */ "./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _CheckoutCart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _CheckoutCart_vue_vue_type_template_id_3b0b59d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _CheckoutCart_vue_vue_type_template_id_3b0b59d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "3b0b59d4",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/front/cart/CheckoutCart.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/front/cart/CheckoutCart.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/components/front/cart/CheckoutCart.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./CheckoutCart.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css&":
+/*!**********************************************************************************************************************!*\
+  !*** ./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=style&index=0&id=3b0b59d4&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_style_index_0_id_3b0b59d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./resources/js/components/front/cart/CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true&":
+/*!********************************************************************************************************!*\
+  !*** ./resources/js/components/front/cart/CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true& ***!
+  \********************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_template_id_3b0b59d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/CheckoutCart.vue?vue&type=template&id=3b0b59d4&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_template_id_3b0b59d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CheckoutCart_vue_vue_type_template_id_3b0b59d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/front/category/CategoryProduct.vue":
 /*!********************************************************************!*\
   !*** ./resources/js/components/front/category/CategoryProduct.vue ***!
@@ -27535,9 +28165,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _SubCategoryProduct_vue_vue_type_template_id_917a053c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SubCategoryProduct.vue?vue&type=template&id=917a053c& */ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&");
+/* harmony import */ var _SubCategoryProduct_vue_vue_type_template_id_917a053c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true& */ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true&");
 /* harmony import */ var _SubCategoryProduct_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SubCategoryProduct.vue?vue&type=script&lang=js& */ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css& */ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -27545,13 +28177,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _SubCategoryProduct_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _SubCategoryProduct_vue_vue_type_template_id_917a053c___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _SubCategoryProduct_vue_vue_type_template_id_917a053c___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _SubCategoryProduct_vue_vue_type_template_id_917a053c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _SubCategoryProduct_vue_vue_type_template_id_917a053c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "917a053c",
   null
   
 )
@@ -27577,19 +28209,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&":
-/*!*****************************************************************************************************!*\
-  !*** ./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c& ***!
-  \*****************************************************************************************************/
+/***/ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************!*\
+  !*** ./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=style&index=0&id=917a053c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_style_index_0_id_917a053c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true&":
+/*!*****************************************************************************************************************!*\
+  !*** ./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true& ***!
+  \*****************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_template_id_917a053c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./SubCategoryProduct.vue?vue&type=template&id=917a053c& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_template_id_917a053c___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_template_id_917a053c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/SubCategoryProduct.vue?vue&type=template&id=917a053c&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_template_id_917a053c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_template_id_917a053c___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SubCategoryProduct_vue_vue_type_template_id_917a053c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -28069,8 +28717,10 @@ Vue.component('home-category', __webpack_require__(/*! ./components/front/catego
 Vue.component('category-subcategory', __webpack_require__(/*! ./components/front/category/CategorySubCategory.vue */ "./resources/js/components/front/category/CategorySubCategory.vue")["default"]);
 Vue.component('category-product', __webpack_require__(/*! ./components/front/category/CategoryProduct.vue */ "./resources/js/components/front/category/CategoryProduct.vue")["default"]);
 Vue.component('home-offers', __webpack_require__(/*! ./components/front/offer/HomeOffer.vue */ "./resources/js/components/front/offer/HomeOffer.vue")["default"]);
-Vue.component('hot-deal', __webpack_require__(/*! ./components/front/product/HotDeal.vue */ "./resources/js/components/front/product/HotDeal.vue")["default"]);
+Vue.component('hot-deal', __webpack_require__(/*! ./components/front/product/HotDeal.vue */ "./resources/js/components/front/product/HotDeal.vue")["default"]); // cart
+
 Vue.component('cart', __webpack_require__(/*! ./components/front/cart/Cart.vue */ "./resources/js/components/front/cart/Cart.vue")["default"]);
+Vue.component('checkout-cart', __webpack_require__(/*! ./components/front/cart/CheckoutCart.vue */ "./resources/js/components/front/cart/CheckoutCart.vue")["default"]);
 Vue.component('search-box', __webpack_require__(/*! ./components/front/search/SearchBox.vue */ "./resources/js/components/front/search/SearchBox.vue")["default"]);
 Vue.component('search-product', __webpack_require__(/*! ./components/front/product/SearchProduct.vue */ "./resources/js/components/front/product/SearchProduct.vue")["default"]);
 Vue.component('user-subscribe', __webpack_require__(/*! ./components/front/subscribe/Subscribe.vue */ "./resources/js/components/front/subscribe/Subscribe.vue")["default"]);

@@ -13,7 +13,7 @@
       <div class="cart-btn" v-if="havingProduct">
         <div class="quantity">
           <input title="Add one more" @click="updateCart(havingProduct.rowId,'decrement')"  type="button" value="-" class="minus">
-          <span>{{ havingProduct.qty }} in bag</span>
+          <span>{{ havingProduct.qty }} in Cart</span>
           <input title="Remove one" @click="updateCart(havingProduct.rowId,'increment')" type="button" value="+" class="plus">
         </div>
       </div>
@@ -24,7 +24,7 @@
       1,
       product.current_quantity,
       product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
-      product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)" href="" class="button button-sm add_to_cart_button "> Add to card <i class="lni-shopping-basket"></i></a>
+      product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)" href="" class="button button-sm add_to_cart_button "> {{ cart_button }} <i class="lni-shopping-basket"></i></a>
 
     </div>
   </div>  
@@ -42,6 +42,7 @@
      return {
 
       url : base_url,
+      cart_button : 'Add to Cart',
 
     }
 
@@ -57,7 +58,7 @@
   methods : {
     addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image,discount)
     {
-
+      this.cart_button = 'Adding...';
       axios.post(base_url+'add-to-cart',{
         'id'            : id,
         'product_name'  : product_name,
@@ -74,10 +75,12 @@
         this.successMessage(response.data);
             // dispatch a store commit 
             this.$store.dispatch("getCart");
+            this.cart_button = 'Add to Cart';
           }
           else
           {
             this.successMessage(response.data);
+            this.cart_button = 'Add to Cart';            
           }
 
         })
