@@ -20,6 +20,8 @@
     <!--setting css-->
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/setting.css') }}">
     <!--responsive css-->
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/responsive.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/responsive.css') }}">   
+     <!--responsive css-->
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/custom.css') }}">
     <!--google font css-->
     <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">

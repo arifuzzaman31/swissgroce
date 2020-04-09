@@ -28,6 +28,7 @@
     .xs-mb30 {
         margin-bottom: 30px;
     }
+
     .xs-mb15 {
         margin-bottom: 15px;
     }
@@ -63,7 +64,7 @@
     }
 
     .sidebar.active {
-        top: 152px;
+        top: 105px;
     }
 
     .subscribe {
@@ -75,7 +76,7 @@
     }
 
     .sidebar_right_js_open .sidebar_right {
-        top: 150px;
+        top: 105px;
         width: 100%;
     }
 
@@ -93,4 +94,18 @@
         float: none;
     }
 
-    @media only screen and (min-width: 480px) and (max-width: 767px) {}
+    .category-brand .brands ul li a img {
+        height: 25px !important;
+    }
+
+    .product-details-popup {
+        width: 100% !important;
+    }
+
+    .sidebar_right .slider_right_content .slider_right_product {
+        height: calc(100vh - 250px);
+
+    }
+}
+
+@media only screen and (min-width: 480px) and (max-width: 767px) {}

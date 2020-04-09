@@ -1,3 +1,21 @@
+/* ---------------------------------------------------------------------------------------
+* 
+* Template:		Ecommerce Website
+* Author:		abc
+* URL:			https://www.abc.com
+*
+--------------------------------------------------------------------------------------- */
+
+/* ==================================================
+|
+|  Header 
+|  sidebar Menu
+|  Category
+|  subscribe
+|  Offer Product
+|  footer
+|  
+================================================== */
 
 .display-b {
     display: block;
@@ -387,8 +405,10 @@ sidebar Menu
 }
 
 .sidebar_right .slider_right_content .slider_right_product {
-    overflow: auto;
-    height: 650px;
+    background-color: #fff;
+    height: calc(100vh - 220px);
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .sidebar_right .slider_right_content .slider_right_product table tr {
@@ -721,7 +741,7 @@ Offer Product
 }
 
 .offers .offer img {
-    padding: 20px;
+    /*    padding: 20px;*/
     transition: 1s ease all;
 }
 
@@ -772,7 +792,43 @@ Offer Product
 .offers .offer .content a.button:hover {
     background: rgba(37, 37, 37);
     color: #fff;
+}
 
+.offers .offer .quantity {
+    width: 100%;
+    background: #252525;
+    font-size: 14px;
+    padding: 8px 20px;
+    opacity: 0.2;
+    transition: 1s ease all;
+}
+
+.offers .offer:hover .quantity {
+    opacity: 1;
+}
+
+.offers .offer .quantity .minus,
+.offers .offer .quantity .plus {
+    background: #252525;
+    border: none;
+    color: #fff;
+}
+
+.offers .offer .quantity .qty {
+    width: 84%;
+    text-align: center;
+    background: #252525;
+    border: navajowhite;
+    color: #fff;
+}
+
+.offers .offer .quantity .qty::after {
+    content: "sf";
+
+}
+
+.categories .offers .offer .quantity .qty {
+    width: 79%;
 }
 
 /*=====================
