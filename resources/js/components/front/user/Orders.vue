@@ -28,7 +28,10 @@
 	                    	<span v-if="order.payment_status == 1">Paid</span>
                             <span v-else>Unpaid</span>
 	                    </td>
-	                    <td><a href="#" @click.prevent="viewDetails(order.id)" class="button button-xs bg-dark2 color-white "> Order Details</a></td>
+	                    <td>
+	                    	<a href="#" @click.prevent="viewDetails(order.id)" class="button button-xs bg-dark2 color-white "> Order Details</a>
+						    <a :href="url+'user-order-details-pdf/'+order.id" class="btn btn-primary float-center btn-sm" title="Download Pdf"><i class='lni lni-files'></i></a>
+	                    </td>
 	                </tr>
 	            </tbody>
 	        </table>
@@ -52,7 +55,7 @@
 	    <a :href="url+'user-order-print'" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
 	</div> -->
 </div>
-	<order-details></order-details>
+	<order-details :currency="currency"></order-details>
 </div>
 </template>
 

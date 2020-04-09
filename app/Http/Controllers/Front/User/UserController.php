@@ -74,7 +74,7 @@ class UserController extends Controller
     public function getUserOrderDetails($id)
     {
 
-        $orderdetails = OrderDetails::with('product:id,product_name,product_image')->where('order_id','=',$id)->paginate(10);
+        $orderdetails = OrderDetails::with('product:id,product_name,product_image,quantity_unit')->where('order_id','=',$id)->get();
         return $orderdetails;
     }
 

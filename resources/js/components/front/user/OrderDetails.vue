@@ -10,21 +10,26 @@
 				<div class="row" v-if="!isLoading">
 					<div class="col-lg-12 col-sm-12">
 					    <div class="user-info bg-white bg-shadow table-responsive ">
-					        <table class="table table-hover">
+					        <table class="table">
 					            <thead>
 					                <tr>
-					                    <th scope="col">Name</th>
-					                    <th scope="col">Product</th>
+					                    <th scope="col">Image</th>
+                                        <th scope="col">Name</th>
 					                    <th scope="col">Qty</th>
-					                    <th scope="col">Price</th>
+					                    <th scope="col">Unit Price</th>
+					                    <th scope="col">Total Price</th>
 					                </tr>
 					            </thead>
 					            <tbody>
-					                <tr v-for="value in detials_info.data" :key="value.id">
-					                    <td>{{ value.product.product_name }}</td>
-					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>
+					                <tr v-for="value in detials_info" :key="value.id">
+					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>					                	
+					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
 					                    <td>{{ value.quantity }}</td>
-					                    <td>{{ value.total_selling_price }}</td>
+					                    <td>
+					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
+                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ value.selling_price + value.unit_discount }}</span>
+					                    </td>
+					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
 					                </tr>
 					            </tbody>
 					        </table>
@@ -40,7 +45,6 @@
 			    </div>
 			    <div class="row">
 					<div class="col-10">
-					    <pagination v-if="detials_info" :pageData="detials_info"></pagination>
 					</div>
 					<div class="col-2 mt-4">
 					    <a :href="url+'user-order-details-pdf/'+order_no" class="btn btn-primary float-center btn-sm">PDF</a>
@@ -59,13 +63,12 @@
 <script>
 	
 	import {EventBus} from  '../../../vue-assets';
-	import Pagination from  '../pagination/paginate.vue';
 	import Mixin from  '../../../mixin';
 
+
 	export default {
-		// props : ['currency'],
+		props : ['currency'],
 		mixins : [Mixin],
-		components : { 'pagination' : Pagination },
 		data(){
 			return {
 				detials_info : [],
@@ -87,10 +90,10 @@
 
 		methods : {
 
-			userOrderDetails(page=1){
+			userOrderDetails(){
   				// this.order_no = id
   				this.isLoading = true
-             axios.get(base_url+'user/order/'+this.order_no+'/details?page='+page)
+             axios.get(base_url+'user/order/'+this.order_no+'/details')
                 .then(response => {
                 	// console.log(response.data)
   					this.detials_info = response.data
@@ -99,11 +102,6 @@
                 .catch(err => console.log(err))
 
         	},
-
-        	pageClicked(pageNo){
-		        var vm = this;
-		        vm.userOrderDetails(pageNo);
-		    },
      	}
  }
 
