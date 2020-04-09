@@ -1,0 +1,32 @@
+.user-profile .profile nav ul  .active a{
+
+ color: #000;
+
+}
+
+.user-profile .profile nav ul  .active{
+
+    background-color: rgba(172, 175, 176, 0.07);
+
+}
+
+/*cart discount */
+  .shipping-discount {
+    height: 30px;
+    line-height: 30px;
+    background: #E3106E;
+    display: block;
+    color: #fff;
+    padding-left: 5px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .discount-price{
+  text-decoration: line-through;
+  color: red;
+}
+.slider-right__money{
+  line-height: 0px !important;
+}
+/*cart discount */
+

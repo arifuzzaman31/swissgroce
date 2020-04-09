@@ -1,12 +1,19 @@
 <template>
 <div>
    <div data-hide="" class="sidebar_right " id="hidden_right">
+      <div class="">
        <div class="sidebar_right_inner">
            <a class="sidebar_right_close"><i class='lni lni-close'></i></a>
        </div>
        <div class="slider_right_content " style="opacity: 1;">
            <h2>My cart(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
 
+           
+
+          <div class="cart-body">
+
+           <ul class="slider_right_product">
+                      
            <div v-if="shipping.shipping_status == 1">
              <span class="shipping-discount" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal | formatPrice  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
 
@@ -18,11 +25,6 @@
             <div v-else>
              <span class="shipping-discount bg-success">Free Shipping</span>
            </div>
-           
-
-
-           <ul class="slider_right_product">
-
                <!--cart empty icon-->
                 
                <!--cart product-->
@@ -57,20 +59,23 @@
                    <span>Your shopping bag is empty. Start shopping now.</span>
                </div>
            </ul>
+         </div>
            <div class="slider-right__money p10" v-if="cartCount > 0">
                <span>Subtotal: </span>
                <strong class="float-right">
                    <span class="woocommerce-Price-amount amount">
                        <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal | formatPrice }}</span>
                </strong>
+             <a v-if="cartCount > 0" class="slider_right_order" :href="url+'checkout'">Checkout</a>
            </div>
-           <a v-if="cartCount > 0" class="slider_right_order" :href="url+'checkout'">Checkout</a>
+
+       </div>
        </div>
 
    </div>
 
 
-   <div class="cart-right ">
+   <div class="cart-right">
        <a class="sidebar_right_cart" style="">
            <i class='lni lni-shopping-basket'></i>
            <div class="cart-count">
@@ -167,25 +172,6 @@
 
   }
 </script>
-
-<style scoped="">
-
-  .shipping-discount {
-    height: 30px;
-    line-height: 30px;
-    background: #E3106E;
-    display: block;
-    color: #fff;
-    padding-left: 5px;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .discount-price{
-  text-decoration: line-through;
-  color: red;
-}
-
-</style>
 
 
 

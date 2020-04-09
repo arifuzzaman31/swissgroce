@@ -27,7 +27,7 @@
 </div>
 <div class="row offers">
 
-  <div class="col-lg-3 col-sm-6" v-for="(value,index) in subCategoryProducts" :key="index">
+  <div class="col-6 col-lg-3 col-sm-6" v-for="(value,index) in subCategoryProducts" :key="index">
    <single-product :currency="currency" :identifier="infiniteId" :product="value">  
    </single-product>
  </div>

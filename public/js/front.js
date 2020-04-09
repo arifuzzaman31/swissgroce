@@ -1994,6 +1994,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3799,6 +3804,8 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
+/* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 //
 //
 //
@@ -3827,7 +3834,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
       total_order: 0,
@@ -4224,25 +4234,6 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
 });
-
-/***/ }),
-
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css&":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css& ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.shipping-discount[data-v-57fb646e] {\n    height: 30px;\n    line-height: 30px;\n    background: #E3106E;\n    display: block;\n    color: #fff;\n    padding-left: 5px;\n    font-weight: 700;\n    font-size: 14px;\n}\n.discount-price[data-v-57fb646e]{\n  text-decoration: line-through;\n  color: red;\n}\n\n", ""]);
-
-// exports
-
 
 /***/ }),
 
@@ -4856,36 +4847,6 @@ process.umask = function() { return 0; };
 }(typeof self === "undefined" ? typeof global === "undefined" ? this : global : self));
 
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../webpack/buildin/global.js */ "./node_modules/webpack/buildin/global.js"), __webpack_require__(/*! ./../process/browser.js */ "./node_modules/process/browser.js")))
-
-/***/ }),
-
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css&":
-/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css& ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
 
 /***/ }),
 
@@ -10578,10 +10539,10 @@ var index = {
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&scoped=true&":
-/*!******************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&scoped=true& ***!
-  \******************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e& ***!
+  \******************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -10601,230 +10562,241 @@ var render = function() {
         attrs: { "data-hide": "", id: "hidden_right" }
       },
       [
-        _vm._m(0),
-        _vm._v(" "),
-        _c(
-          "div",
-          {
-            staticClass: "slider_right_content ",
-            staticStyle: { opacity: "1" }
-          },
-          [
-            _c("h2", [
-              _vm._v("My cart("),
-              _c("span", { staticClass: "cart-pro-count" }, [
-                _vm._v(_vm._s(_vm.cartCount))
-              ]),
-              _vm._v(")")
-            ]),
-            _vm._v(" "),
-            _vm.shipping.shipping_status == 1
-              ? _c("div", [
-                  _vm.shipping.discount_status == 1 &&
-                  _vm.cartTotal < _vm.shipping.order_amount
-                    ? _c("span", { staticClass: "shipping-discount" }, [
-                        _vm._v(
-                          "Shop " +
-                            _vm._s(_vm.currency.symbol) +
-                            _vm._s(
-                              _vm._f("formatPrice")(
-                                _vm.shipping.order_amount - _vm.cartTotal
-                              )
-                            ) +
-                            " more and save " +
-                            _vm._s(_vm.currency.symbol) +
-                            _vm._s(_vm.shipping.discount_amount)
-                        )
-                      ])
-                    : _vm.shipping.discount_status == 1 &&
-                      _vm.cartTotal > _vm.shipping.order_amount
-                    ? _c(
-                        "span",
-                        { staticClass: "shipping-discount bg-success" },
-                        [
-                          _vm._v(
-                            "You have saved " +
-                              _vm._s(_vm.currency.symbol) +
-                              _vm._s(_vm.shipping.discount_amount) +
-                              " fee"
-                          )
-                        ]
-                      )
-                    : _c("span", { staticClass: "shipping-discount" }, [
-                        _vm._v(
-                          "Shipping Cost " +
-                            _vm._s(_vm.currency.symbol) +
-                            _vm._s(_vm.shipping.shipping_amount)
-                        )
-                      ])
-                ])
-              : _c("div", [
-                  _c("span", { staticClass: "shipping-discount bg-success" }, [
-                    _vm._v("Free Shipping")
-                  ])
+        _c("div", {}, [
+          _vm._m(0),
+          _vm._v(" "),
+          _c(
+            "div",
+            {
+              staticClass: "slider_right_content ",
+              staticStyle: { opacity: "1" }
+            },
+            [
+              _c("h2", [
+                _vm._v("My cart("),
+                _c("span", { staticClass: "cart-pro-count" }, [
+                  _vm._v(_vm._s(_vm.cartCount))
                 ]),
-            _vm._v(" "),
-            _c("ul", { staticClass: "slider_right_product" }, [
-              _vm.cartCount > 0
-                ? _c("table", { staticClass: "table-responsive" }, [
-                    _c(
-                      "tbody",
-                      _vm._l(_vm.cartItems, function(value, index) {
-                        return _c("tr", { key: index }, [
-                          _c("td", [
-                            _c("i", {
-                              staticClass: "lni lni-plus",
-                              attrs: { title: "Add one more" },
-                              on: {
-                                click: function($event) {
-                                  return _vm.updateCart(
-                                    value.rowId,
-                                    "increment"
-                                  )
-                                }
-                              }
-                            }),
-                            _vm._v(" "),
-                            _c("input", {
-                              staticClass: "field",
-                              attrs: { type: "text", id: index },
-                              domProps: { value: value.qty }
-                            }),
-                            _vm._v(" "),
-                            _c("i", {
-                              staticClass: "lni lni-minus",
-                              attrs: { title: "Remove one" },
-                              on: {
-                                click: function($event) {
-                                  return _vm.updateCart(
-                                    value.rowId,
-                                    "decrement"
-                                  )
-                                }
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("img", {
-                              directives: [
-                                {
-                                  name: "lazy",
-                                  rawName: "v-lazy",
-                                  value: value.options.image,
-                                  expression: "value.options.image"
-                                }
-                              ],
-                              staticClass: "img-fluid",
-                              attrs: { width: "150", alt: "product-image" }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "title" }, [
-                              _vm._v(_vm._s(value.name))
-                            ]),
-                            _vm._v(" "),
-                            _c("span", { staticClass: "price" }, [
+                _vm._v(")")
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "cart-body" }, [
+                _c("ul", { staticClass: "slider_right_product" }, [
+                  _vm.shipping.shipping_status == 1
+                    ? _c("div", [
+                        _vm.shipping.discount_status == 1 &&
+                        _vm.cartTotal < _vm.shipping.order_amount
+                          ? _c("span", { staticClass: "shipping-discount" }, [
                               _vm._v(
-                                _vm._s(_vm.currency.symbol) +
-                                  _vm._s(_vm._f("formatPrice")(value.price))
-                              )
-                            ]),
-                            _vm._v(" "),
-                            value.options.discount > 0
-                              ? _c(
-                                  "span",
-                                  { staticClass: "price discount-price" },
-                                  [
-                                    _vm._v(
-                                      _vm._s(_vm.currency.symbol) +
-                                        _vm._s(
-                                          _vm._f("formatPrice")(
-                                            value.price + value.options.discount
-                                          )
-                                        )
+                                "Shop " +
+                                  _vm._s(_vm.currency.symbol) +
+                                  _vm._s(
+                                    _vm._f("formatPrice")(
+                                      _vm.shipping.order_amount - _vm.cartTotal
                                     )
-                                  ]
+                                  ) +
+                                  " more and save " +
+                                  _vm._s(_vm.currency.symbol) +
+                                  _vm._s(_vm.shipping.discount_amount)
+                              )
+                            ])
+                          : _vm.shipping.discount_status == 1 &&
+                            _vm.cartTotal > _vm.shipping.order_amount
+                          ? _c(
+                              "span",
+                              { staticClass: "shipping-discount bg-success" },
+                              [
+                                _vm._v(
+                                  "You have saved " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    _vm._s(_vm.shipping.discount_amount) +
+                                    " fee"
                                 )
-                              : _vm._e()
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _vm._v(
-                              _vm._s(_vm.currency.symbol) +
-                                _vm._s(
-                                  _vm._f("formatPrice")(value.qty * value.price)
-                                )
+                              ]
                             )
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c(
-                              "a",
-                              {
-                                attrs: { href: "" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.removeItem(value.rowId)
-                                  }
-                                }
-                              },
-                              [_c("i", { staticClass: "lni lni-close " })]
-                            )
-                          ])
-                        ])
-                      }),
-                      0
-                    )
-                  ])
-                : _c("div", { staticClass: "cart-empty" }, [
-                    _vm._m(1),
-                    _vm._v(" "),
-                    _c("span", [
-                      _vm._v("Your shopping bag is empty. Start shopping now.")
-                    ])
-                  ])
-            ]),
-            _vm._v(" "),
-            _vm.cartCount > 0
-              ? _c("div", { staticClass: "slider-right__money p10" }, [
-                  _c("span", [_vm._v("Subtotal: ")]),
-                  _vm._v(" "),
-                  _c("strong", { staticClass: "float-right" }, [
-                    _c(
-                      "span",
-                      { staticClass: "woocommerce-Price-amount amount" },
-                      [
+                          : _c("span", { staticClass: "shipping-discount" }, [
+                              _vm._v(
+                                "Shipping Cost " +
+                                  _vm._s(_vm.currency.symbol) +
+                                  _vm._s(_vm.shipping.shipping_amount)
+                              )
+                            ])
+                      ])
+                    : _c("div", [
                         _c(
                           "span",
-                          { staticClass: "woocommerce-Price-currencySymbol" },
-                          [_vm._v(_vm._s(_vm.currency.symbol))]
-                        ),
-                        _vm._v(_vm._s(_vm._f("formatPrice")(_vm.cartTotal)))
-                      ]
-                    )
-                  ])
+                          { staticClass: "shipping-discount bg-success" },
+                          [_vm._v("Free Shipping")]
+                        )
+                      ]),
+                  _vm._v(" "),
+                  _vm.cartCount > 0
+                    ? _c("table", { staticClass: "table-responsive" }, [
+                        _c(
+                          "tbody",
+                          _vm._l(_vm.cartItems, function(value, index) {
+                            return _c("tr", { key: index }, [
+                              _c("td", [
+                                _c("i", {
+                                  staticClass: "lni lni-plus",
+                                  attrs: { title: "Add one more" },
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.updateCart(
+                                        value.rowId,
+                                        "increment"
+                                      )
+                                    }
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c("input", {
+                                  staticClass: "field",
+                                  attrs: { type: "text", id: index },
+                                  domProps: { value: value.qty }
+                                }),
+                                _vm._v(" "),
+                                _c("i", {
+                                  staticClass: "lni lni-minus",
+                                  attrs: { title: "Remove one" },
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.updateCart(
+                                        value.rowId,
+                                        "decrement"
+                                      )
+                                    }
+                                  }
+                                })
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _c("img", {
+                                  directives: [
+                                    {
+                                      name: "lazy",
+                                      rawName: "v-lazy",
+                                      value: value.options.image,
+                                      expression: "value.options.image"
+                                    }
+                                  ],
+                                  staticClass: "img-fluid",
+                                  attrs: { width: "150", alt: "product-image" }
+                                })
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _c("span", { staticClass: "title" }, [
+                                  _vm._v(_vm._s(value.name))
+                                ]),
+                                _vm._v(" "),
+                                _c("span", { staticClass: "price" }, [
+                                  _vm._v(
+                                    _vm._s(_vm.currency.symbol) +
+                                      _vm._s(_vm._f("formatPrice")(value.price))
+                                  )
+                                ]),
+                                _vm._v(" "),
+                                value.options.discount > 0
+                                  ? _c(
+                                      "span",
+                                      { staticClass: "price discount-price" },
+                                      [
+                                        _vm._v(
+                                          _vm._s(_vm.currency.symbol) +
+                                            _vm._s(
+                                              _vm._f("formatPrice")(
+                                                value.price +
+                                                  value.options.discount
+                                              )
+                                            )
+                                        )
+                                      ]
+                                    )
+                                  : _vm._e()
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _vm._v(
+                                  _vm._s(_vm.currency.symbol) +
+                                    _vm._s(
+                                      _vm._f("formatPrice")(
+                                        value.qty * value.price
+                                      )
+                                    )
+                                )
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _c(
+                                  "a",
+                                  {
+                                    attrs: { href: "" },
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.removeItem(value.rowId)
+                                      }
+                                    }
+                                  },
+                                  [_c("i", { staticClass: "lni lni-close " })]
+                                )
+                              ])
+                            ])
+                          }),
+                          0
+                        )
+                      ])
+                    : _c("div", { staticClass: "cart-empty" }, [
+                        _vm._m(1),
+                        _vm._v(" "),
+                        _c("span", [
+                          _vm._v(
+                            "Your shopping bag is empty. Start shopping now."
+                          )
+                        ])
+                      ])
                 ])
-              : _vm._e(),
-            _vm._v(" "),
-            _vm.cartCount > 0
-              ? _c(
-                  "a",
-                  {
-                    staticClass: "slider_right_order",
-                    attrs: { href: _vm.url + "checkout" }
-                  },
-                  [_vm._v("Checkout")]
-                )
-              : _vm._e()
-          ]
-        )
+              ]),
+              _vm._v(" "),
+              _vm.cartCount > 0
+                ? _c("div", { staticClass: "slider-right__money p10" }, [
+                    _c("span", [_vm._v("Subtotal: ")]),
+                    _vm._v(" "),
+                    _c("strong", { staticClass: "float-right" }, [
+                      _c(
+                        "span",
+                        { staticClass: "woocommerce-Price-amount amount" },
+                        [
+                          _c(
+                            "span",
+                            { staticClass: "woocommerce-Price-currencySymbol" },
+                            [_vm._v(_vm._s(_vm.currency.symbol))]
+                          ),
+                          _vm._v(_vm._s(_vm._f("formatPrice")(_vm.cartTotal)))
+                        ]
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _vm.cartCount > 0
+                      ? _c(
+                          "a",
+                          {
+                            staticClass: "slider_right_order",
+                            attrs: { href: _vm.url + "checkout" }
+                          },
+                          [_vm._v("Checkout")]
+                        )
+                      : _vm._e()
+                  ])
+                : _vm._e()
+            ]
+          )
+        ])
       ]
     ),
     _vm._v(" "),
-    _c("div", { staticClass: "cart-right " }, [
+    _c("div", { staticClass: "cart-right" }, [
       _c("a", { staticClass: "sidebar_right_cart" }, [
         _c("i", { staticClass: "lni lni-shopping-basket" }),
         _vm._v(" "),
@@ -11165,7 +11137,7 @@ var render = function() {
         _vm._l(_vm.categoryProducts, function(value, index) {
           return _c(
             "div",
-            { key: index, staticClass: "col-lg-3 col-sm-6" },
+            { key: index, staticClass: "col-6 col-lg-3 col-sm-6" },
             [
               _c("single-product", {
                 attrs: { currency: _vm.currency, product: value }
@@ -11874,7 +11846,7 @@ var render = function() {
           _vm._l(_vm.hotProducts, function(value) {
             return _c(
               "div",
-              { key: value.id, staticClass: "col-lg-3 col-sm-6" },
+              { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
               [
                 _c("single-product", {
                   attrs: { currency: _vm.currency, product: value }
@@ -12728,7 +12700,7 @@ var render = function() {
         _vm._l(_vm.searchProducts, function(value) {
           return _c(
             "div",
-            { key: value.id, staticClass: "col-lg-3 col-sm-6" },
+            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
             [
               _c("single-product", {
                 attrs: { currency: _vm.currency, product: value }
@@ -13021,7 +12993,7 @@ var render = function() {
         _vm._l(_vm.subCategoryProducts, function(value, index) {
           return _c(
             "div",
-            { key: index, staticClass: "col-lg-3 col-sm-6" },
+            { key: index, staticClass: "col-6 col-lg-3 col-sm-6" },
             [
               _c("single-product", {
                 attrs: {
@@ -13349,7 +13321,11 @@ var render = function() {
       _c("div", { staticClass: "list blue" }, [
         _vm._m(2),
         _vm._v(" "),
-        _c("h4", [_vm._v(_vm._s(_vm.total_discount) + " discount")])
+        _c("h4", [
+          _vm._v(
+            _vm._s(_vm._f("formatPrice")(_vm.total_discount)) + " discount"
+          )
+        ])
       ])
     ])
   ])
@@ -27118,11 +27094,9 @@ module.exports = g;
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Cart_vue_vue_type_template_id_57fb646e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Cart.vue?vue&type=template&id=57fb646e&scoped=true& */ "./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&scoped=true&");
+/* harmony import */ var _Cart_vue_vue_type_template_id_57fb646e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Cart.vue?vue&type=template&id=57fb646e& */ "./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&");
 /* harmony import */ var _Cart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Cart.vue?vue&type=script&lang=js& */ "./resources/js/components/front/cart/Cart.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css& */ "./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -27130,13 +27104,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
   _Cart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Cart_vue_vue_type_template_id_57fb646e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _Cart_vue_vue_type_template_id_57fb646e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Cart_vue_vue_type_template_id_57fb646e___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Cart_vue_vue_type_template_id_57fb646e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  "57fb646e",
+  null,
   null
   
 )
@@ -27162,35 +27136,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css&":
-/*!**************************************************************************************************************!*\
-  !*** ./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css& ***!
-  \**************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=style&index=0&id=57fb646e&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_style_index_0_id_57fb646e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
-
-/***/ }),
-
-/***/ "./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&scoped=true&":
-/*!************************************************************************************************!*\
-  !*** ./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&scoped=true& ***!
-  \************************************************************************************************/
+/***/ "./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e& ***!
+  \************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_template_id_57fb646e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Cart.vue?vue&type=template&id=57fb646e&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_template_id_57fb646e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_template_id_57fb646e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Cart.vue?vue&type=template&id=57fb646e& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/cart/Cart.vue?vue&type=template&id=57fb646e&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_template_id_57fb646e___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_template_id_57fb646e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Cart_vue_vue_type_template_id_57fb646e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
