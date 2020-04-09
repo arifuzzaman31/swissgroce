@@ -17,11 +17,11 @@ class CreateOrdersTable extends Migration
             $table->integer('id')->unsigned();
             $table->primary('id');
             $table->integer('user_id')->comment = "customer id";
-            $table->integer('shipping_area_id')->nullable()->comment = "shipping area id";
             $table->string('customer_name')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
             $table->text('address')->nullable();
+            $table->integer('shipping_area_id')->nullable()->comment = "shipping area id";
             $table->double('shipping_amount')->default(0);
             $table->integer('total_item')->default(0);
             $table->double('total_amount');
@@ -34,7 +34,7 @@ class CreateOrdersTable extends Migration
             $table->tinyInteger('payment_status')->default(0)->comment = "0 not paid 1 = paid";
             $table->tinyInteger('payment_method')->default(0)->comments = "0 not paid , 1 cash , 2 paypal, 3 stripe , 4 SSL";
             $table->string('order_date');
-            $table->string('delivery_date');
+            $table->string('delivery_date')->nullable();
             $table->integer('delivered_by')->default(0);
             $table->integer('confirmed_by')->default(0);
             $table->tinyInteger('status')->default(0)->comment = "0 pending,1=on process,2=on delivery,3 = delivered";

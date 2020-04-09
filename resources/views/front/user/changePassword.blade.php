@@ -62,11 +62,6 @@
 
                                     <button type="submit" class="button button-md bg-dark2 color-white" style="width: 100%">Update</button>
                                 </form>
-                               
-                                <div class="register-social text-center mt20">
-                                    <a href="{{ url('login/facebook') }}" class="button button-md  bg-fb color-white mb10"> <i class="fa fa-facebook" aria-hidden="true"></i> Login With Facebook</a>
-                                    <a href="{{ url('login/google') }}" class="button button-md  bg-plus color-white ml10 "><i class="fa fa-google-plus" aria-hidden="true"></i> Login With Google</a>
-                                </div>
                             </div>
                         </div>
                     </div>

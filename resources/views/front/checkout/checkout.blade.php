@@ -58,16 +58,16 @@ text-align: center;
                                     <h4 class=" color-black">Shipping Information</h4>
                                 </div>
 
-                    @if ($errors->any())
-                        <div class="alert alert-danger my-3">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        
-                    @endif
+                                @if ($errors->any())
+                                holy shiit
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                                @endif
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
 
 

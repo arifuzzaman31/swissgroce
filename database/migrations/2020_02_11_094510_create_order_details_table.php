@@ -26,6 +26,8 @@ class CreateOrderDetailsTable extends Migration
             $table->double('buying_price');
             $table->double('total_buying_price');
             $table->double('total_selling_price');
+            $table->double('unit_discount')->default(0);
+            $table->double('total_discount')->default(0);
             $table->tinyInteger('status')->default(0);
             $table->timestamps();
         });
