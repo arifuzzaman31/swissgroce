@@ -86,8 +86,9 @@
 <div class="message" style="width: 100%; height: 75px;background: #032c44; display: none;">
   @foreach (['warning', 'success', 'error'] as $msg)
     @if(Session::has($msg))
-     <p class="text-center" style="padding-top: 20px; font-size: 22px; color: #fff;">{{Session::get($msg)}}</p>
+     <p class="text-center" style="padding-top: 20px; font-size: 22px; color: #fff;">{{ Session::get($msg) }}</p>
     @endif
+    <!-- {{ Session::forget($msg) }} -->
   @endforeach
 </div>
     @yield('content')
@@ -142,7 +143,7 @@
        $(document).ready(function($){
           @foreach (['warning', 'success', 'error'] as $msg)
             @if(Session::has($msg))
-              $('.message').slideDown("slow").delay(1500).slideUp("slow");
+              $('.message').slideDown("slow").delay(3000).slideUp("slow");
             @endif
         @endforeach
        })
