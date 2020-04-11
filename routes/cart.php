@@ -14,4 +14,10 @@ Route::group(['middleware' => 'auth'],function(){
 Route::get('checkout',['as'=>'checkout.get','uses' => 'Cart\CartController@checkOutPage']);
 Route::post('checkout',['as'=>'checkout.store','uses'=>'Cart\CartController@checkoutStore']);
 
+// route for the payment
+Route::get('paypal',['as' => 'paypal','uses' => 'PaymentController@payWithpaypal']);
+Route::get('status', 'PaymentController@getPaymentStatus')->name('status');
+
 });
+
+Route::get('data-get','Cart\CartController@getdata');

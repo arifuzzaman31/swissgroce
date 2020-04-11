@@ -125,7 +125,6 @@ class CartController extends Controller
 
     public function checkoutStore(Request $request)
     {
-
         // return $request->all();
         $request->validate(
         [
@@ -135,7 +134,7 @@ class CartController extends Controller
           'address'              => 'required',
           'payment_method'       => 'required',
           'cart_total'           => 'required|numeric|gt:0',
-        ]);
+        ]); 
 
         try
         {
@@ -201,11 +200,17 @@ class CartController extends Controller
             $order->status                 = 0;
             $order->save();
 
-            DB::commit();
+            DB::commit(); 
 
             Cart::destroy();
-
-            return redirect()->route('user.order')->with('success','Your Order Have Successfully Completed!');
+            if ($request->payment_method == 1) {
+                return redirect()->route('user.order')->with('success','Pay will Cash on!');
+            }
+            elseif ($request->payment_method == 2) {
+                return redirect()->route('paypal')->with('request',$order_id);
+            }else{
+                return redirect()->route('user.order')->with('success','Process will Stripe!');
+            }
            
         }
 
@@ -300,5 +305,18 @@ class CartController extends Controller
         {
           return $e;
         }
+    }
+
+    public function getdata()
+    {
+         $order_data  = Order::where('id',1001)->first();
+         return $order_data->total_amount;
+         $details_data  = OrderDetails::where('order_id',1001)->get();
+
+        $items = [];
+         foreach ($details_data as $key => $value) {
+            $items[$value->category_id] = $value->order_id;
+         }
+         
     }
 }
