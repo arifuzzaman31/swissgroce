@@ -61,7 +61,7 @@
                                 <td>{{ value.email }}</td>
                                 <td>{{ value.phone }}</td>
                                 <td>{{ value.address }}</td>
-                                <td>{{ value.created_at | moment("Do MMM YYYY") }}</td>
+                                <td>{{ value.created_at | dateToString }}</td>
                                 <td>
                                     <a @click.prevent="viewOrder(value.id,value.name)" class="btn btn-primary" href="#"><i class="fa fa-eye" title="View Orders"></i></a> 
                                     <!-- <a @click.prevent="deletecustomer(value.id)" class="btn btn-danger" href="#">

@@ -28,5 +28,15 @@
 .slider-right__money{
   line-height: 0px !important;
 }
+.qty_unit
+{
+ min-height: 27px;
+}
 /*cart discount */
+
+/*invoice order */
+.invoice-header p{
+  font-size: 13px !important;
+}
+/*invoice order */
 

@@ -74,7 +74,7 @@
                         <tbody>
                         <tr v-for="(value,index) in orders.data" :key="index">
                             <td>{{ value.id }}</td>
-                            <td>{{ value.order_date }}</td>
+                            <td>{{ value.order_date | dateToString }}</td>
                             <td>{{ value.user.name }}</td>
                             <td>{{ value.total_item }}</td>
                             <td>{{ value.total_amount }}</td>

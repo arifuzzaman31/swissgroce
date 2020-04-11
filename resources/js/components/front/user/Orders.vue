@@ -17,7 +17,7 @@
 	            <tbody>
 	                <tr v-for="order in orders.data" :key="order.id">
 	                    <th scope="row">#{{ order.id }}</th>
-	                    <td>{{ order.order_date }}</td>
+	                    <td>{{ order.order_date | dateToString }}</td>
 	                    <td> {{ currency.symbol }}{{ order.total_amount }}</td>
 	                    <td>
 	                    	<span v-if="order.status == 0">Pending</span>
@@ -29,7 +29,7 @@
                             <span v-else>Unpaid</span>
 	                    </td>
 	                    <td>
-	                    	<a href="#" @click.prevent="viewDetails(order.id)" class="button button-xs bg-dark2 color-white "> Order Details</a>
+	                    	<a href="#" @click.prevent="viewDetails(order)" class="button button-xs bg-dark2 color-white ">Details</a>
 						    <a :href="url+'user-order-details-pdf/'+order.id" class="btn btn-primary float-center btn-sm" title="Download Pdf"><i class='lni lni-files'></i></a>
 	                    </td>
 	                </tr>
@@ -64,6 +64,7 @@
 	import Pagination from  '../pagination/paginate.vue';
 	import Mixin from  '../../../mixin'
 	import OrderDetails from  './OrderDetails'
+
 	export default {
 		props : ['currency'],
 		mixins : [Mixin],
@@ -96,9 +97,15 @@
 	        vm.fetchUserOrder(pageNo);
 	      },
 
-	      viewDetails(id){
-	      	EventBus.$emit('view-details',id)
+	      viewDetails(order){
+	      	EventBus.$emit('view-details',order)
 	      }
+		},
+
+		filters : {
+           
+
+
 		}
 	}
 </script>

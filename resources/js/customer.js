@@ -4,7 +4,6 @@ Vue.component('view-customer', require('./components/admin/customers/ViewCustome
 
 import VueLazyload from 'vue-lazyload';
 
-Vue.use(require('vue-moment'))
 
 Vue.use(VueLazyload,{
 

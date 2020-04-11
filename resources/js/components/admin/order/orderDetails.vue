@@ -51,7 +51,7 @@
                                     <abbr title="Phone">Phone: </abbr> {{ order.phone }}
                                 </address>
                                 <p>
-                                    <span><strong>Order Date: </strong>{{ order.order_date }}</span><br/>
+                                    <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
 <!--                                         <span><strong>Due Date:</strong> March 24, 2014</span> -->
                                 </p>
                             </div>

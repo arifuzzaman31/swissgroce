@@ -22,10 +22,10 @@
 <section class="user-profile mt30 mb30">
     <div class="container">
         <div class="row">
-            <div class="col-lg-4 col-sm-12">
+            <div class="col-lg-3 col-sm-12">
                 @include('front.user.user-menu')
             </div>
-            <div class="col-lg-8 col-sm-12">
+            <div class="col-lg-9 col-sm-12">
                 <div class="deshboard ">
                     <div class="row">
                         <div class="col-lg-12 col-sm-12 ">

@@ -32,7 +32,8 @@
                         </a>
                         <ul class="dropdown-menu1">
                             @auth
-                            <li><a href="{{ route('user.profile') }}"><span>Profile</span></a></li>
+                            <li><a href="{{ route('user.profile') }}"><span>Profile</span></a></li>                            
+                            <li><a href="{{ route('user.order') }}"><span>My Orders</span></a></li>
                             <li><a href="{{ route('user.logout') }}"><span>Logout</span></a></li>
                             @endauth
                             @guest

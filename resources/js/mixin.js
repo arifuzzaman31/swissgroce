@@ -1,3 +1,4 @@
+  import { format } from 'date-fns';
 	export default {
 	  
 
@@ -60,7 +61,15 @@
 			},
 			strippedContent: function(string) {
            return string.replace(/<\/?[^>]+>/ig, " "); 
-          }
+          },
+
+            dateToString(datePassed){
+           	
+			const newYears = new Date(datePassed);
+			const formattedDate = format(newYears, 'MMM dd, yyyy');
+			return formattedDate;
+
+           }
 		}
 
 

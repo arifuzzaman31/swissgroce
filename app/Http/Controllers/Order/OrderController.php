@@ -99,6 +99,10 @@ class OrderController extends Controller
     {
         $data = Order::find($id);
         $data->status = $value;
+        if ($value == 3)
+        {
+         $data->delivery_date = date('Y-m-d');
+        }
         $data->update();
         return response()->json(['status' => 'success','message' => 'Delivary status is changed!']);
     }

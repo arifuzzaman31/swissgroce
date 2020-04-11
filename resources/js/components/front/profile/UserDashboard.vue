@@ -18,7 +18,7 @@
 		<div class="col-lg-4 col-sm-4 xs-mb15">
 			<div class="list blue">
 				<span class="blue"><i class='lni lni-offer'></i></span>
-				<h4>{{ total_discount | formatPrice  }} discount</h4>
+				<h4>{{ currency.symbol }} {{ total_discount | formatPrice  }} discount</h4>
 			</div>
 		</div>
 		<!-- end list -->
@@ -30,7 +30,7 @@
   import {EventBus} from  '../../../vue-assets';
   import Mixin from  '../../../mixin';
 	export default {
-
+        props : ['currency'],
 		mixins : [Mixin],
 
 		data(){

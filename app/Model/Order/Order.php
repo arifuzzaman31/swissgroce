@@ -26,4 +26,12 @@ class Order extends Model
       return $this->hasMany('App\Model\Order\OrderDetails');
       // return $this->hasMany('App\Model\Order\OrderDetails','user_id','user_id');
     }
+
+    // relation with area 
+
+    public function shipping_area(){
+       
+       return $this->belongsTo('App\Model\Setting\ShippingArea')->withDefault(['id' => 0,'city' => 'Unknown']);
+
+    }
 }

@@ -3,13 +3,41 @@
 	<div class="modal-dialog modal-custom">
 		<div class="modal-content">
 			<div class="modal-header text-right">
-				<h3 class="modal-title">Details of Oeder no: <strong>{{ order_no }}</strong></h3>
+				<h3 class="modal-title">Invoice<strong>#{{ order_no }}</strong></h3>
 				<button class="btn btn-default" data-dismiss="modal">X</button>
 			</div>
 			<div class="modal-body">
+                    <div class="row pb-2 invoice-header">
+                        <div class="col-md-6">
+                            <p class="font-weight-bold mb-2">Shipping  Information</p>
+                            <p >{{ order.customer_name }}</p>
+                            <p>{{ order.phone }}</p>
+                            <p >{{ order.shipping_area.city }}</p>
+                            <p >{{ order.address }}</p>
+                        </div>
+
+                        <div class="col-md-6 text-right">
+                            <p class="font-weight-bold mb-2">Payment Info</p>
+                            <p ><span class="text-muted">Status: </span>
+                            	<span v-if="order.payment_status == 1">Paid</span>                        	
+
+                            	<span v-else>Unpaid</span>
+                            </p>
+                            <p  v-if="order.payment_status == 1">
+                            	<span class="text-muted">Paid In: </span> 
+                                 
+                                 <span v-if="order.payment_method == 2">Paypal</span>
+                                 <span v-else-if="order.payment_method == 3">Stripe</span>
+                                 <span v-else-if="order.payment_method == 4">SSL Commerz</span>
+                                 <span v-else>Cash on Delivery</span>
+                            </p>
+                            <p ><span class="text-muted">Order Placed: </span> {{ order.order_date | dateToString }}</p>
+                            <p v-if="order.status == 3"><span class="text-muted">Delivery Date: </span> {{ order.delivery_date | dateToString }}</p>
+                        </div>
+                    </div>
 				<div class="row" v-if="!isLoading">
 					<div class="col-lg-12 col-sm-12">
-					    <div class="user-info bg-white bg-shadow table-responsive ">
+					    <div class="table-responsive ">
 					        <table class="table">
 					            <thead>
 					                <tr>
@@ -27,10 +55,32 @@
 					                    <td>{{ value.quantity }}</td>
 					                    <td>
 					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
-                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ value.selling_price + value.unit_discount }}</span>
+                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ value.selling_price + value.unit_discount | formatPrice }}</span>
 					                    </td>
 					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
 					                </tr>
+
+					             <tr>
+    								<td class="thick-line"></td>
+    								<td class="thick-line"></td>
+    								<td class="thick-line"></td>
+    								<td class="thick-line"><strong>Subtotal</strong></td>
+    								<td class="thick-line">{{ currency.symbol }} {{ order.total_amount | formatPrice }}</td>
+    							</tr>
+    							<tr>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"><strong>Shipping</strong></td>
+    								<td class="no-line">{{ currency.symbol }} {{ order.shipping_amount | formatPrice }}</td>
+    							</tr>
+    							<tr>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"><strong>Total</strong></td>
+    								<td class="no-line">{{ currency.symbol }} {{ order.shipping_amount + order.total_amount | formatPrice }}</td>
+    							</tr>
 					            </tbody>
 					        </table>
 
@@ -71,6 +121,7 @@
 		mixins : [Mixin],
 		data(){
 			return {
+				order : {},
 				detials_info : [],
 				order_no : null,
 				url : base_url,
@@ -81,8 +132,9 @@
 		mounted(){
 			var _this = this
 			var _symb = $
-			EventBus.$on('view-details',function(id){
-				_this.order_no = id
+			EventBus.$on('view-details',function(order){
+				_this.order_no = order.id
+				_this.order = order
 				_symb("#modal-form").modal('show')
 				_this.userOrderDetails()
 			})

@@ -4,6 +4,7 @@
    </a>
    <div class="content">
     <a :href="url+'product/'+product.id+'/'+product.product_slug" class="name">{{ product.product_name }}</a>
+    <p class="qty_unit"><small>{{ product.quantity_unit }}</small></p>
     <span class="regular-price" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount | formatPrice }}</span>                                
     <span class="regular-price" v-else>{{ currency.symbol }}{{ product.selling_price }}</span>
 
