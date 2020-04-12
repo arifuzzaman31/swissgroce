@@ -118,8 +118,8 @@ text-align: center;
                                     <input id="payment-method-cod" class="input-radio" name="payment_method" checked="checked" value="1" type="radio">
                                     <label for="payment-method-cod">Cash on Delivery</label>
 <!--                                             <div class="pay-box payment-method-cash ">
-                                        <p>Pay with cash upon delivery.</p>
-                                    </div> -->
+                                    <p>Pay with cash upon delivery.</p>
+                                </div> -->
                                 </div>
                                 <!-- cash-->
                                 <div class="payment-method">
@@ -131,6 +131,18 @@ text-align: center;
                                 <div class="payment-method">
                                     <input id="payment-method-stripe" class="input-radio" name="payment_method" value="3" type="radio">
                                     <label for="payment-method-stripe"> Stripe <a href="#"></a></label>
+                                    <img src="assets/image/payment/stripe-payment-icon.png" alt="">
+                                    <div class="pay-box payment-method-cash ">
+                                        <input type="text" name="" class="form-control" placeholder="card no">                                        
+                                        <input type="text" name="" class="form-control" placeholder="CVC">                                       
+
+                                         <input type="text" name="" class="form-control" placeholder="Expired">
+                                    </div>
+                                </div>
+                                <!-- stripe-->                               
+                                 <div class="payment-method">
+                                    <input id="payment-method-ssl" class="input-radio" name="payment_method" value="4" type="radio">
+                                    <label for="payment-method-ssl"> SSL Commerz <a href="#"></a></label>
                                     <img src="assets/image/payment/stripe-payment-icon.png" alt="">
                                 </div>
                                 <!-- stripe-->
