@@ -133,6 +133,12 @@ text-align: center;
                                     <label for="payment-method-stripe"> Stripe <a href="#"></a></label>
                                     <img src="assets/image/payment/stripe-payment-icon.png" alt="">
                                 </div>
+                                <!-- stripe-->                               
+                                 <div class="payment-method">
+                                    <input id="payment-method-ssl" class="input-radio" name="payment_method" value="4" type="radio">
+                                    <label for="payment-method-ssl"> SSL Commerz <a href="#"></a></label>
+                                    <img src="assets/image/payment/stripe-payment-icon.png" alt="">
+                                </div>
                                 <!-- stripe-->
 
                                 <button class="button button-md bg-purple color-white mb20 w-100" type="submit">Place Order</button>

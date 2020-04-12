@@ -108,7 +108,12 @@ class RouteServiceProvider extends ServiceProvider
        // user profile  route 
         Route::middleware('web')
              ->namespace($this->namespace)
-             ->group(base_path('routes/user.php'));
+             ->group(base_path('routes/user.php'));   
+
+       // payment related route  
+        Route::middleware('web')
+             ->namespace($this->namespace)
+             ->group(base_path('routes/payment.php'));
     }
 
     /**

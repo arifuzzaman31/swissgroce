@@ -204,12 +204,19 @@ class CartController extends Controller
 
             Cart::destroy();
             if ($request->payment_method == 1) {
-                return redirect()->route('user.order')->with('success','Pay will Cash on!');
+                return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
             }
             elseif ($request->payment_method == 2) {
                 return redirect()->route('paypal')->with('request',$order_id);
-            }else{
-                return redirect()->route('user.order')->with('success','Process will Stripe!');
+            }
+            elseif ($request->payment_method == 3) {
+            return redirect()->route('payment.ssl',$order_id);
+            }            
+            elseif ($request->payment_method == 4) {
+            return redirect()->route('payment.ssl',$order_id);
+            }
+            else{
+            return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
             }
            
         }
