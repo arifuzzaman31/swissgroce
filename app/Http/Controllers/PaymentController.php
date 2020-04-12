@@ -19,10 +19,9 @@ use PayPal\Rest\ApiContext;
 use Redirect;
 use Session;
 use URL;
-use App\Model\Product;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
-
+use App\Model\Setting\PaymentSetting;
 
 class PaymentController extends Controller
 {
@@ -32,25 +31,16 @@ class PaymentController extends Controller
      *
      * @return void
      */
-    // public function __construct()
-    // {
-
-    //     /** PayPal api context **/
-    //     $paypal_conf = \Config::get('paypal');
-    //     $this->_api_context = new ApiContext(new OAuthTokenCredential(
-    //         $paypal_conf['client_id'],
-    //         $paypal_conf['secret'])
-    //     );
-    //     $this->_api_context->setConfig($paypal_conf['settings']);
-
-    // }
 
     public function __construct()
 	{
+		$cred = PaymentSetting::where(['provider' => 'paypal','status' => 1, 'live_status' => 1])->first();
 	        /** PayPal api context **/
 	        $settings  = config('paypal.settings');
-	        $client_id = config('paypal.client_id');
-	        $secret    = config('paypal.secret');
+	        // $client_id = config('paypal.client_id');
+	        // $secret    = config('paypal.secret');
+	        $client_id = $cred->client_id;
+	        $secret    = $cred->client_secret;
 	        $this->_api_context = new ApiContext(new OAuthTokenCredential(
 	           $client_id,
 	           $secret)
