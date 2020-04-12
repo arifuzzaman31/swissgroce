@@ -9,7 +9,11 @@ class AllStatic
 {
 	
  public static $active      =  1;
- public static $inactive    =  0;
+ public static $inactive    =  0; 
+ 
+ // payment status 
+ public static $paid      =  1;
+ public static $not_paid    =  0;
  
  // delivery status 
  public static $pending     =  0;

@@ -53,6 +53,7 @@ class UserController extends Controller
     public function getUserOrder()
     {
         $orders = Order::with('shipping_area:id,city')
+                         ->orderBy('id','desc')
                          ->where('user_id',Auth::id())
                          ->paginate(10);
         return $orders;

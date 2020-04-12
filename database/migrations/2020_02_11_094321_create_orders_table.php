@@ -33,6 +33,8 @@ class CreateOrdersTable extends Migration
             $table->text('payer_id')->nullable();
             $table->tinyInteger('payment_status')->default(0)->comment = "0 not paid 1 = paid";
             $table->tinyInteger('payment_method')->default(0)->comments = "0 not paid , 1 cash , 2 paypal, 3 stripe , 4 SSL";
+            $table->string('card_type')->nullable();
+            $table->string('validation_id')->nullable();
             $table->string('order_date');
             $table->string('delivery_date')->nullable();
             $table->integer('delivered_by')->default(0);

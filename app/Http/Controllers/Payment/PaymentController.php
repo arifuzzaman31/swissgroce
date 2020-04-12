@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use App\Model\Product;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use App\Model\Currency;
+use App\Model\Setting\PaymentSetting;
+use App\AllStatic;
 
 class PaymentController extends Controller
 {
@@ -15,17 +18,20 @@ class PaymentController extends Controller
  public function sslCommerz($order_id) 
  {
 
-$order = Order::with('user,shipping_area')->find($order_id);
+$order = Order::with('user','shipping_area')->find($order_id);
 
 $order_details  = OrderDetails::with('product:id,product_name,selling_price')->where('order_id',$order_id)->get();
 
+// payment gateway data 
+ 
+$payment_gateway = PaymentSetting::where('provider','=','ssl-commerz')->first();
 // getting current currency 
 
 $currency = Currency::where('currency_status',1)->first();
 
 $post_data = array();
-$post_data['store_id'] = "limme5e92958f76c27";
-$post_data['store_passwd'] = "limme5e92958f76c27@ssl";
+$post_data['store_id'] = $payment_gateway->client_id;
+$post_data['store_passwd'] = $payment_gateway->client_secret;
 $post_data['total_amount'] = $order->total_amount+$order->shipping_amount;
 $post_data['currency'] = $currency->code;
 $post_data['tran_id'] = $order_id;
@@ -72,7 +78,7 @@ $product_name = [];
 
 foreach ($order_details as  $value) 
 {   
-    $arr = [],
+    $arr = [];
     $arr['product'] = $value->product->product_name;
     $arr['amount']  = $value->total_selling_amount;
 
@@ -134,8 +140,30 @@ else {
 
  public function sslCommerzSuccess(Request $request)
  {
+
    
-   return $request->all();
+   if ($request->status == "VALID") 
+   {
+       
+       $order = Order::find($request->tran_id);
+
+       $order->payment_status = AllStatic::$paid;
+       $order->payment_method = AllStatic::$ssl;
+       $order->card_type      = $request->card_type;
+       $order->validation_id  = $request->val_id;
+       $order->update();
+     
+     $message = 'order no: '.$request->tran_id.' payment done';
+
+     return redirect()->route('user.order')->with('success',$message);
+   }
+
+   else
+   {
+    
+     return redirect()->route('user.order')->with('error','Opps something went wrong!');
+
+   }
 
 
 
