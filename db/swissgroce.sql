@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 11, 2020 at 06:53 PM
+-- Generation Time: Apr 14, 2020 at 05:20 AM
 -- Server version: 10.4.8-MariaDB
 -- PHP Version: 7.2.23
 
@@ -538,6 +538,11 @@ CREATE TABLE `orders` (
   `payer_id` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `payment_status` tinyint(4) NOT NULL DEFAULT 0 COMMENT '0 not paid 1 = paid',
   `payment_method` tinyint(4) NOT NULL DEFAULT 0,
+  `card_no` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cvcnumber` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ccexpiry` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `card_type` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `validation_id` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `order_date` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
   `delivery_date` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `delivered_by` int(11) NOT NULL DEFAULT 0,
@@ -551,18 +556,23 @@ CREATE TABLE `orders` (
 -- Dumping data for table `orders`
 --
 
-INSERT INTO `orders` (`id`, `customer_name`, `user_id`, `phone`, `email`, `address`, `shipping_area_id`, `shipping_amount`, `total_item`, `total_amount`, `total_buying_amount`, `cupon`, `cash_back`, `discount`, `payment_id`, `payer_id`, `payment_status`, `payment_method`, `order_date`, `delivery_date`, `delivered_by`, `confirmed_by`, `status`, `created_at`, `updated_at`) VALUES
-(1001, 'Shakhawat Hossain', 1, '01834394211', 'shakhawatfci@gmail.com', 'feni bangladesh', NULL, 20, 2, 2580, 280, NULL, NULL, 0, NULL, NULL, 0, 1, '2020-02-28', '2020-02-29', 0, 0, 3, '2020-04-05 19:58:59', '2020-04-03 01:31:33'),
-(1002, 'saka-laka', 1, '0222293445', 'shaka@mail.com', 'feni', NULL, 40, 66, 700, 660, NULL, NULL, 0, NULL, NULL, 1, 2, '2020-04-12', '2020-04-14', 1, 1, 2, '2020-04-05 19:58:56', '2020-04-05 19:58:57'),
-(1003, 'saka-lara', 1, '9455432345', 'saka@email.com', 'Noakhali sadar', NULL, 50, 5, 1200, 1150, NULL, NULL, 0, NULL, NULL, 1, 1, '2020-4-23', '2020-4-24', 1, 1, 1, '2020-04-05 20:02:03', '2020-04-05 20:02:06'),
-(1004, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 3, 30, 5, 949, 683, NULL, NULL, 5, NULL, NULL, 0, 0, '2020-04-08', NULL, 0, 0, 0, '2020-04-08 17:36:06', '2020-04-08 17:36:06'),
-(1005, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, fotikchori', 4, 30, 2, 39, 24, NULL, NULL, 0, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:04:19', '2020-04-10 20:04:19'),
-(1006, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, malakhali', 3, 30, 2, 40, 37, NULL, NULL, 5, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:07:11', '2020-04-10 20:07:11'),
-(1007, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, malakhali', 3, 30, 0, 40, 0, NULL, NULL, 0, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:08:17', '2020-04-10 20:08:17'),
-(1008, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, tulatuli', 3, 30, 2, 115, 125, NULL, NULL, 0, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:10:47', '2020-04-10 20:10:47'),
-(1009, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, budadubi', 1, 30, 2, 49, 37, NULL, NULL, 5, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 21:01:43', '2020-04-10 21:01:43'),
-(1010, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 1, 30, 2, 49, 37, NULL, NULL, 5, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 21:05:29', '2020-04-10 21:05:29'),
-(1011, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 4, 30, 1, 15, 12, NULL, NULL, 0, NULL, NULL, 0, 0, '2020-04-11', NULL, 0, 0, 0, '2020-04-11 10:06:28', '2020-04-11 10:06:28');
+INSERT INTO `orders` (`id`, `customer_name`, `user_id`, `phone`, `email`, `address`, `shipping_area_id`, `shipping_amount`, `total_item`, `total_amount`, `total_buying_amount`, `cupon`, `cash_back`, `discount`, `payment_id`, `payer_id`, `payment_status`, `payment_method`, `card_no`, `cvcnumber`, `ccexpiry`, `card_type`, `validation_id`, `order_date`, `delivery_date`, `delivered_by`, `confirmed_by`, `status`, `created_at`, `updated_at`) VALUES
+(1001, 'Shakhawat Hossain', 1, '01834394211', 'shakhawatfci@gmail.com', 'feni bangladesh', NULL, 20, 2, 2580, 280, NULL, NULL, 0, NULL, NULL, 0, 1, NULL, NULL, NULL, NULL, NULL, '2020-02-28', '2020-02-29', 0, 0, 3, '2020-04-05 19:58:59', '2020-04-03 01:31:33'),
+(1002, 'saka-laka', 1, '0222293445', 'shaka@mail.com', 'feni', NULL, 40, 66, 700, 660, NULL, NULL, 0, NULL, NULL, 1, 2, NULL, NULL, NULL, NULL, NULL, '2020-04-12', '2020-04-14', 1, 1, 2, '2020-04-05 19:58:56', '2020-04-05 19:58:57'),
+(1003, 'saka-lara', 1, '9455432345', 'saka@email.com', 'Noakhali sadar', NULL, 50, 5, 1200, 1150, NULL, NULL, 0, NULL, NULL, 1, 1, NULL, NULL, NULL, NULL, NULL, '2020-4-23', '2020-4-24', 1, 1, 1, '2020-04-05 20:02:03', '2020-04-05 20:02:06'),
+(1004, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 3, 30, 5, 949, 683, NULL, NULL, 5, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-08', NULL, 0, 0, 0, '2020-04-08 17:36:06', '2020-04-08 17:36:06'),
+(1005, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, fotikchori', 4, 30, 2, 39, 24, NULL, NULL, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:04:19', '2020-04-10 20:04:19'),
+(1006, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, malakhali', 3, 30, 2, 40, 37, NULL, NULL, 5, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:07:11', '2020-04-10 20:07:11'),
+(1007, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, malakhali', 3, 30, 0, 40, 0, NULL, NULL, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:08:17', '2020-04-10 20:08:17'),
+(1008, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, tulatuli', 3, 30, 2, 115, 125, NULL, NULL, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 20:10:47', '2020-04-10 20:10:47'),
+(1009, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, budadubi', 1, 30, 2, 49, 37, NULL, NULL, 5, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 21:01:43', '2020-04-10 21:01:43'),
+(1010, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 1, 30, 2, 49, 37, NULL, NULL, 5, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-10 21:05:29', '2020-04-10 21:05:29'),
+(1011, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 4, 30, 1, 15, 12, NULL, NULL, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-11 10:06:28', '2020-04-11 10:06:28'),
+(1012, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 3, 30, 2, 39, 24, NULL, NULL, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-11', NULL, 0, 0, 0, '2020-04-11 12:13:33', '2020-04-11 12:13:33'),
+(1013, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni', 3, 30, 1, 15, 12, NULL, NULL, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, '2020-04-12', NULL, 0, 0, 0, '2020-04-12 10:58:28', '2020-04-12 10:58:28'),
+(1014, 'Md. Arifuzzaman', 5, '01949281513', NULL, 'College Gate road, sonagazi.', 1, 30, 2, 39, 24, NULL, NULL, 0, NULL, NULL, 0, 0, '4242424242424242', '321', '04/2021', NULL, NULL, '2020-04-13', NULL, 0, 0, 0, '2020-04-12 18:46:37', '2020-04-12 18:46:37'),
+(1015, 'Md. Arifuzzaman', 5, '01933000449', NULL, 'Kalighat', 3, 30, 1, 25, 25, NULL, NULL, 5, NULL, NULL, 0, 0, '4242424242424242', '456', '03/2023', NULL, NULL, '2020-04-14', NULL, 0, 0, 0, '2020-04-13 21:05:08', '2020-04-13 21:05:08'),
+(1016, 'Mokhlesur Rahman', 1, '018934394216', NULL, 'laskerhat feni, chagol', 3, 30, 2, 95, 110, NULL, NULL, 0, NULL, NULL, 0, 0, '4242424242424242', '345', '06/2026', NULL, NULL, '2020-04-14', NULL, 0, 0, 0, '2020-04-13 21:17:43', '2020-04-13 21:17:43');
 
 -- --------------------------------------------------------
 
@@ -616,7 +626,15 @@ INSERT INTO `order_details` (`id`, `order_id`, `category_id`, `sub_category_id`,
 (29, 1009, 6, 10, 0, 3, 1, 1, 24, 12, 12, 24, 0, 0, 0, '2020-04-10 21:01:43', '2020-04-10 21:01:43'),
 (30, 1010, 5, 11, 9, 6, 1, 1, 25, 25, 25, 25, 5, 5, 0, '2020-04-10 21:05:29', '2020-04-10 21:05:29'),
 (31, 1010, 6, 10, 0, 3, 1, 1, 24, 12, 12, 24, 0, 0, 0, '2020-04-10 21:05:29', '2020-04-10 21:05:29'),
-(32, 1011, 6, 10, 0, 5, 1, 1, 15, 12, 12, 15, 0, 0, 0, '2020-04-11 10:06:28', '2020-04-11 10:06:28');
+(32, 1011, 6, 10, 0, 5, 1, 1, 15, 12, 12, 15, 0, 0, 0, '2020-04-11 10:06:28', '2020-04-11 10:06:28'),
+(33, 1012, 6, 10, 0, 3, 1, 1, 24, 12, 12, 24, 0, 0, 0, '2020-04-11 12:13:32', '2020-04-11 12:13:32'),
+(34, 1012, 6, 10, 0, 5, 1, 1, 15, 12, 12, 15, 0, 0, 0, '2020-04-11 12:13:33', '2020-04-11 12:13:33'),
+(35, 1013, 6, 10, 0, 5, 1, 1, 15, 12, 12, 15, 0, 0, 0, '2020-04-12 10:58:28', '2020-04-12 10:58:28'),
+(36, 1014, 6, 10, 0, 5, 5, 1, 15, 12, 12, 15, 0, 0, 0, '2020-04-12 18:46:37', '2020-04-12 18:46:37'),
+(37, 1014, 6, 10, 0, 3, 5, 1, 24, 12, 12, 24, 0, 0, 0, '2020-04-12 18:46:37', '2020-04-12 18:46:37'),
+(38, 1015, 5, 11, 9, 6, 5, 1, 25, 25, 25, 25, 5, 5, 0, '2020-04-13 21:05:08', '2020-04-13 21:05:08'),
+(39, 1016, 5, 13, 5, 12, 1, 1, 35, 30, 30, 35, 0, 0, 0, '2020-04-13 21:17:43', '2020-04-13 21:17:43'),
+(40, 1016, 2, 19, 13, 31, 1, 1, 60, 80, 80, 60, 0, 0, 0, '2020-04-13 21:17:43', '2020-04-13 21:17:43');
 
 -- --------------------------------------------------------
 
@@ -674,8 +692,9 @@ CREATE TABLE `payment_settings` (
 --
 
 INSERT INTO `payment_settings` (`id`, `provider`, `client_id`, `client_secret`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
-(1, 'paypal', 'Adhj5rnwg3ijUcYWk4pTfa8sMbK5n-9ozAy5qTy99pBkT3sJyp7eYtciYiXuleq7SCV5rFD0MvNM4pD7', 'EBwU_woOYNja3aUgvcJMge97MzLU_VrPRrPtNGYSMGMEChkilQ2jMBFyC9LZTnX0FZgpe-0hIZXKOfic', 1, 1, NULL, '2020-04-11 09:48:52'),
-(2, 'stripe', 'your_stripe_client_key', 'your_stripe_secret', 1, 1, NULL, '2020-02-05 03:04:21');
+(2, 'paypal', 'Adhj5rnwg3ijUcYWk4pTfa8sMbK5n-9ozAy5qTy99pBkT3sJyp7eYtciYiXuleq7SCV5rFD0MvNM4pD7', 'EBwU_woOYNja3aUgvcJMge97MzLU_VrPRrPtNGYSMGMEChkilQ2jMBFyC9LZTnX0FZgpe-0hIZXKOfic', 1, 1, '2020-04-12 16:20:49', '2020-04-11 09:48:52'),
+(3, 'stripe', 'pk_test_76vAdtoXsSBtYoxrZNCQAFPm007T5F0FL6', 'sk_test_6mdHPx4HzdfgvHl03vQeeKB500lLcs7oAy', 1, 1, '2020-04-12 16:20:50', '2020-02-05 03:04:21'),
+(4, 'ssl-commerz', 'limme5e92958f76c27', 'limme5e92958f76c27@ssl ', 1, 1, '2020-04-12 16:20:45', '2020-04-12 16:20:47');
 
 -- --------------------------------------------------------
 
@@ -791,16 +810,16 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `category_id`, `sub_category_id`, `brand_id`, `product_name`, `product_native_name`, `product_image`, `product_thumb`, `product_description`, `product_keyword`, `stock_quantity`, `current_quantity`, `quantity_unit`, `buying_price`, `selling_price`, `total_view`, `total_sold`, `price`, `discount_type`, `discount_status`, `discount`, `discount_amount`, `campaign_id`, `created_by`, `updated_by`, `home_view`, `hot_deal`, `status`, `created_at`, `updated_at`) VALUES
-(3, 6, 10, NULL, 'Kochur Chora', 'Kochur Chora', '5e27e57c1bddd.jpeg', NULL, '<p>kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .</p><p><br></p><p>lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .</p>', 'kochu, kochur chora, chora, kochur mathi', 21, 17, 'undefined', 12, 24, 0, 4, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-01-22 00:02:36', '2020-04-10 21:05:29'),
+(3, 6, 10, NULL, 'Kochur Chora', 'Kochur Chora', '5e27e57c1bddd.jpeg', NULL, '<p>kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .kochur chora is very healthy vegitable .</p><p><br></p><p>lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .lorem ispum dolor suit imor .</p>', 'kochu, kochur chora, chora, kochur mathi', 21, 15, 'undefined', 12, 24, 0, 6, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-01-22 00:02:36', '2020-04-12 18:46:37'),
 (4, 4, 7, 5, 'Dog Delicasi', 'Kuttar Mojadar Khana', '5e27e9db55cbd.jpeg', NULL, '<p>kuttar mojar mojar khana dana</p>', 'kuttar khana, dog food, kuttar mojadar, mojai moja', 20, 20, 'undefined', 300, 340, 0, 0, 0, 2, 1, 15, 51, 1, 1, 1, 1, 0, 1, '2020-01-22 00:21:16', '2020-02-03 23:45:38'),
-(5, 6, 10, NULL, 'Lady Finger', 'vendi', '5e27eb7db3e98.jpeg', NULL, '<p>Lady finger is very healthy food said by legend marzuk vai</p>', 'vendi, dedosh, ladi, finger', 12, 8, '1/2 kg', 12, 15, 0, 4, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 1, 1, '2020-01-22 00:28:13', '2020-04-11 10:06:28'),
-(6, 5, 11, 9, 'Fresh Drinking Water 2 litter', 'Fresh khawar pani', '5e27ed8551fa2.jpeg', NULL, '<p>Fresh Drinking water </p>', 'pani, water, jol, lorem', 30, 26, 'undefined', 25, 30, 0, 4, 0, 1, 1, 5, 5, 7, 1, 1, 1, 1, 1, '2020-01-22 00:36:53', '2020-04-10 21:05:29'),
+(5, 6, 10, NULL, 'Lady Finger', 'vendi', '5e27eb7db3e98.jpeg', NULL, '<p>Lady finger is very healthy food said by legend marzuk vai</p>', 'vendi, dedosh, ladi, finger', 12, 5, '1/2 kg', 12, 15, 0, 7, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 1, 1, '2020-01-22 00:28:13', '2020-04-12 18:46:37'),
+(6, 5, 11, 9, 'Fresh Drinking Water 2 litter', 'Fresh khawar pani', '5e27ed8551fa2.jpeg', NULL, '<p>Fresh Drinking water </p>', 'pani, water, jol, lorem', 30, 25, 'undefined', 25, 30, 0, 5, 0, 1, 1, 5, 5, 7, 1, 1, 1, 1, 1, '2020-01-22 00:36:53', '2020-04-13 21:05:08'),
 (7, 5, 4, 5, 'Beauty Achar 250 g bottle', 'Aamer achar', '5e27eee6741c6.webp', NULL, '<p>khub tass</p>', 'achar, amer achar, beauty', 10, 10, 'undefined', 60, 80, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-01-22 00:42:46', '2020-02-27 04:21:07'),
 (8, 3, 8, 5, 'Rui Fish - 4kgs', 'rui deshis', '5e2d5dee01de0.jpeg', NULL, '<p>lorem ispum dolor </p>', 'mas, fish, rui, deshi, deshi mas, pukurer mas', 104, 104, 'undefined', 2001, 2135, 0, 0, 0, 2, 1, 30, 639.6, 1, 1, 1, 1, 1, 1, '2020-01-26 03:37:50', '2020-03-10 01:32:49'),
 (9, 3, 8, 5, 'Hilsha Fish . 1kg size', 'Ilish Mas 1kg ojon', '5e2d898d6a19d.jpeg', NULL, '<p>Ilish is very Delicious fish famous in bangladesh .</p><p><br></p><p>we provide the fresh ilish from the river fodma </p>', 'mas, ilish, podmar ilish, hilsha of podma', 11, 11, 'undefined', 500, 600, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, '2020-01-26 06:43:57', '2020-02-10 23:37:03'),
 (10, 3, 7, 5, 'Sea Koi fish', 'Sagorer koi', '5e2d8ed2a087f.jpeg', NULL, '<p>this is most exciting lorem ispum odolro</p>', 'mas, sagorer mas, কই, মাছ', 20, 20, '1/2 kg', 100, 200, 0, 0, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-01-26 07:06:28', '2020-02-02 00:09:27'),
 (11, 5, 12, 5, 'Teer Soyabin oil 1kg pack', 'তীর সয়াবিন ১কেজি প্যাকেট', '5e2d90a4247ab.jpeg', NULL, NULL, 'tel, oil, pum oil, palm oil, soyabin', 20, 20, '1kg pack', 120, 125, 0, 0, 0, 1, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-01-26 07:14:12', '2020-02-02 00:09:27'),
-(12, 5, 13, 5, 'Snicker', 'Snicker', '5e2d91cacd2cd.jpeg', NULL, '<p>lorem ispum dolor tag</p>', 'chocklet, kitkat, candy, mimi', 200, 200, 'undefined', 30, 35, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-01-26 07:19:07', '2020-02-13 05:10:28'),
+(12, 5, 13, 5, 'Snicker', 'Snicker', '5e2d91cacd2cd.jpeg', NULL, '<p>lorem ispum dolor tag</p>', 'chocklet, kitkat, candy, mimi', 200, 199, 'undefined', 30, 35, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, '2020-01-26 07:19:07', '2020-04-13 21:17:43'),
 (13, 5, 13, 5, 'Center Fresh Stick 20gm', 'Center Fruit', '5e2d92ea6d65f.jpeg', NULL, '<p>lorem ispum dolor suit imor simply dummy text</p>', 'fruit, center, swingum, cingam', 23, 23, 'undefined', 23, 25, 0, 0, 0, 2, 1, 30, 7.5, 1, 1, 1, 1, 0, 1, '2020-01-26 07:23:54', '2020-02-27 03:44:50'),
 (14, 5, 4, 5, 'Bela Biscuit', 'Bela Buiscuit', '5e38ff451e96d.jpeg', NULL, '<p>lorem ispum dolor</p>', 'bela, khaja biscuite, dolor', 12, 12, 'undefined', 200, 220, 0, 0, 0, 2, 1, 2, 4.4, 7, 1, 1, 1, 0, 1, '2020-02-03 23:21:09', '2020-03-10 03:26:05'),
 (15, 5, 14, NULL, 'Egg Layer', 'Lal Dim', '5e67429647edd.png', NULL, '<p>lorem ispum dolor suit</p>', 'dim, anda, egg', 12, 12, '6pc / packet', 45, 48, 0, 0, 0, 2, 1, 2, 0.96, 6, 1, NULL, 1, 0, 1, '2020-03-10 01:32:38', '2020-03-30 04:52:23'),
@@ -819,7 +838,7 @@ INSERT INTO `products` (`id`, `category_id`, `sub_category_id`, `brand_id`, `pro
 (28, 2, 17, 11, 'Ensure Plus Vanilla Flavour Powder Jar', 'Ensure Plus Vanilla Flavour Powder Jar', '5e75b771834bd.webp', NULL, '<h1>Ensure Plus Vanilla Flavour Powder Jar</h1><p><br></p>', 'ensure, baby food', 65, 64, '500 gm', 234, 435, 0, 1, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 1, 1, '2020-03-21 00:42:57', '2020-04-08 17:36:06'),
 (29, 2, 17, 12, 'Fasska Gastro-Fix Special Formula Tin', 'Fasska Gastro-Fix Special Formula Tin', '5e75b999af447.webp', NULL, NULL, 'fasko', 76, 76, '200 gm', 1200, 1300, 0, 0, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 00:52:09', '2020-03-24 01:25:23'),
 (30, 2, 19, 13, 'Smartcare Silicon Nipple (6+ months) L', 'Smartcare Silicon Nipple (6+ months) L', '5e75bbba2410c.webp', NULL, NULL, 'nipple', 23, 22, 'each', 45, 55, 0, 1, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 01:01:14', '2020-04-10 20:10:47'),
-(31, 2, 19, 13, 'Birthday Celebration Balloon', 'Birthday Celebration Balloon', '5e75bd108e961.webp', NULL, NULL, 'farlin, balun, baby khelna', 145, 144, '22 pc', 80, 60, 0, 1, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 01:06:56', '2020-04-10 20:10:47');
+(31, 2, 19, 13, 'Birthday Celebration Balloon', 'Birthday Celebration Balloon', '5e75bd108e961.webp', NULL, NULL, 'farlin, balun, baby khelna', 145, 143, '22 pc', 80, 60, 0, 2, 0, 0, 0, 0, 0, 0, 1, NULL, 1, 0, 1, '2020-03-21 01:06:56', '2020-04-13 21:17:43');
 
 -- --------------------------------------------------------
 
@@ -1279,10 +1298,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `phone`, `address`, `avatar`, `email_verified_at`, `password`, `points`, `status`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Mokhlesur Rahman', 'mokhles@gmail.com', '018934394216', 'laskerhat feni', 'Mokhlesur-Rahman_5e8a3760607f7.jpeg', '2020-03-04 12:29:52', '$2y$10$GXtMpsGUHvWhjQDjVRU1XOr2u0apH08nI4aE19THLh//wj5y7jFyu', 20, 1, NULL, NULL, '2020-04-05 13:54:08'),
+(1, 'Mokhlesur Rahman', 'mokhles@gmail.com', '018934394216', 'laskerhat feni', 'Mokhlesur-Rahman_5e8a3760607f7.jpeg', '2020-03-04 12:29:52', '$2y$10$P0k8g.CUq1wClpdRBlppe.HGFshLO5c7/tLRpJ.r4P/S/fo41AVqe', 20, 1, NULL, NULL, '2020-04-13 21:15:23'),
 (2, 'user', 'user@swissgroce.com', '04943434334', '219 muktobangla complex , Dhaka-1205', 'user_5e84c7231cd79.jpeg', NULL, '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 0, 1, 'YssYphjfUVoyfACNZ5VZP0ZJCvQGRDNnhMEbEfvBSUGjXQrg2Ywk5Kpt9iMS', NULL, '2020-04-01 11:13:29'),
 (3, 'shakhawat hossain', 'shakhawat@gmail.com', NULL, 'Lorem ispum dolor suit imor simply text', '', NULL, '$2y$10$YlYPBazbWlQOHPHaD8IB2ux3BxQ2l63xFGRo9srRHvrURocDkTpV6', 0, 1, 'Iqj959LsIVDcfziQBVVbfdrwPfh8pi5UftMTzv0W45FYV80FKzupklqrlZfM', '2020-03-31 11:59:52', '2020-03-31 11:59:52'),
-(4, 'sibly Rahman', 'sibly@mail.com', '01333000449', 'Kalabagan', 'sibly-Rahman_5e8a3202a35a3.jpeg', NULL, '$2y$10$GXtMpsGUHvWhjQDjVRU1XOr2u0apH08nI4aE19THLh//wj5y7jFyu', 0, 1, NULL, '2020-04-05 13:29:17', '2020-04-05 13:31:15');
+(4, 'sibly Rahman', 'sibly@mail.com', '01333000449', 'Kalabagan', 'sibly-Rahman_5e8a3202a35a3.jpeg', NULL, '$2y$10$GXtMpsGUHvWhjQDjVRU1XOr2u0apH08nI4aE19THLh//wj5y7jFyu', 0, 1, NULL, '2020-04-05 13:29:17', '2020-04-05 13:31:15'),
+(5, 'Md. Arifuzzaman', 'arifuzzaman.rb@gmail.com', '01933000449', 'Kalighat', 'Md.-Arifuzzaman_5e94d07e3283f.jpeg', NULL, NULL, 0, 1, NULL, '2020-04-12 18:45:37', '2020-04-13 14:50:06');
 
 --
 -- Indexes for dumped tables
@@ -1576,7 +1596,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `order_details`
 --
 ALTER TABLE `order_details`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT for table `pages`
@@ -1588,7 +1608,7 @@ ALTER TABLE `pages`
 -- AUTO_INCREMENT for table `payment_settings`
 --
 ALTER TABLE `payment_settings`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `permissions`
@@ -1678,7 +1698,7 @@ ALTER TABLE `sub_category_brands`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

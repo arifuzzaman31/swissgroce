@@ -1,5 +1,5 @@
 <?php
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Payment;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Input;
@@ -23,7 +23,7 @@ use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Setting\PaymentSetting;
 
-class PaymentController extends Controller
+class PaypalController extends Controller
 {
     private $_api_context;
     /**
@@ -31,6 +31,8 @@ class PaymentController extends Controller
      *
      * @return void
      */
+
+    public $order_id;
 
     public function __construct()
 	{
@@ -48,9 +50,9 @@ class PaymentController extends Controller
 	        $this->_api_context->setConfig($settings);
 	}
 
-    public function payWithpaypal()
+    public function payWithpaypal($order_id)
     {
-    	$order_id = Session::get('request');
+        $this->order_id = $order_id;
     	$order_data  = Order::find($order_id);
     	$details_data  = OrderDetails::with('product:id,product_name,selling_price')->where('order_id',$order_id)->get();
     	
@@ -164,6 +166,10 @@ class PaymentController extends Controller
         $result = $payment->execute($execution, $this->_api_context);
 
         if ($result->getState() == 'approved') {
+            // $order = Order::where('id', $this->order_id);
+            // $order->payment_status = 1;
+            // $order->payment_method = 2;
+            // $order->update();
 
             \Session::put('success', 'Payment success with Paypal');
             return Redirect::to('/');
