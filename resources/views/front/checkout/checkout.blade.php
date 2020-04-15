@@ -133,10 +133,11 @@ text-align: center;
                                     <label for="payment-method-stripe"> Stripe <a href="#"></a></label>
                                     <img src="assets/image/payment/stripe-payment-icon.png" alt="">
                                     <div class="pay-box payment-method-cash ">
-                                        <input type="text" name="" class="form-control" placeholder="card no">                                        
-                                        <input type="text" name="" class="form-control" placeholder="CVC">                                       
+                                        <input type="text" name="card_no" class="form-control" placeholder="card no">                                        
+                                        <input type="text" name="cvvNumber" class="form-control" placeholder="CVC">                                       
 
-                                         <input type="text" name="" class="form-control" placeholder="Expired">
+                                         <input type="text" name="ccExpiry" class="form-control" placeholder="Expired Month/Year">
+                                         <!-- <input type="text" name="ccExpiryYear" class="form-control" placeholder="Expired Year"> -->
                                     </div>
                                 </div>
                                 <!-- stripe-->                               

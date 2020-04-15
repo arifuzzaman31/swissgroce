@@ -160,8 +160,7 @@ class UserController extends Controller
         }
         catch(\Exception $e)
         {
-         return $e;
-         return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
+         return response()->json(['status'=>'error','message' => $e->getMessage()]);
 
         }
     }

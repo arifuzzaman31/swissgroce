@@ -35,3 +35,16 @@ Route::group(['middleware'=>'auth'],function(){
 			'uses' => 'Payment\PaymentController@sslCommerzCancel'
 		] 
 	);
+
+	// route for the paypal
+	Route::get('paypal/{order_id}',[
+		'as' => 'paypal','uses' => 'Payment\PaypalController@payWithpaypal'
+	]);
+	Route::get('status', 'Payment\PaypalController@getPaymentStatus')
+			->name('status');
+
+	// route for the stripe
+	Route::get('stripe/{order_id}',[
+		'as' => 'addmoney.stripe',
+		'uses' => 'Payment\StripeController@postPaymentStripe'
+	]);
