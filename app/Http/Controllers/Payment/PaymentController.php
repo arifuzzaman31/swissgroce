@@ -158,10 +158,19 @@ else {
      return redirect()->route('user.order')->with('success',$message);
    }
 
+   elseif ($request->status == 'FAILED') 
+   {
+           return "faild by hit";
+
+           return redirect()->route('user.order')->with('error','Transaction is declined by customer\'s Issuer Bank!');
+   }
+
    else
    {
+
+    return "payment canceld";
     
-     return redirect()->route('user.order')->with('error','Opps something went wrong!');
+     return redirect()->route('user.order')->with('error','you have canceled the payment!');
 
    }
 
@@ -169,7 +178,7 @@ else {
 
  } 
 
- public function sslCommerzFaild(Request $request)
+ public function sslCommerzFailed(Request $request)
  {
    
    return "faild";
