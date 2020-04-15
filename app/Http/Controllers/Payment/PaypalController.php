@@ -1,6 +1,6 @@
 <?php
 namespace App\Http\Controllers\Payment;
-
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Input;
 use PayPal\Api\Amount;
@@ -19,9 +19,11 @@ use PayPal\Rest\ApiContext;
 use Redirect;
 use Session;
 use URL;
+use App\Model\Currency;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Setting\PaymentSetting;
+use App\AllStatic;
 
 class PaypalController extends Controller
 {
@@ -32,7 +34,7 @@ class PaypalController extends Controller
      * @return void
      */
 
-    public $order_id;
+    // public $order_id;
 
     public function __construct()
 	{
@@ -52,10 +54,10 @@ class PaypalController extends Controller
 
     public function payWithpaypal($order_id)
     {
-        $this->order_id = $order_id;
+        // $this->order_id = $order_id;
     	$order_data  = Order::find($order_id);
     	$details_data  = OrderDetails::with('product:id,product_name,selling_price')->where('order_id',$order_id)->get();
-    	
+    	$currency = Currency::where('currency_status',1)->first();
         $payer = new Payer();
         $payer->setPaymentMethod('paypal');
    
@@ -65,7 +67,7 @@ class PaypalController extends Controller
 	    	$item = 'name'.$value->id;
 			$item = new Item();
 			$item->setName($value->product->product_name)
-			  ->setCurrency('USD')
+			  ->setCurrency("$currency->code")
 			  ->setQuantity($value->quantity)
 			  ->setPrice($value->total_selling_price);
 			$all_item[] = $item;
@@ -77,7 +79,7 @@ class PaypalController extends Controller
 
 		// Set payment amount
 		$amount = new Amount();
-		$amount->setCurrency("USD")
+		$amount->setCurrency($currency->code)
 		  ->setTotal((float) $order_data->total_amount);
 
 		$transaction = new Transaction();
@@ -86,8 +88,8 @@ class PaypalController extends Controller
             ->setDescription('Your transaction description');
  
         $redirectUrls = new RedirectUrls();
-        $redirectUrls->setReturnUrl(URL::route('status')) /** Specify return URL **/
-            ->setCancelUrl(URL::route('status'));
+        $redirectUrls->setReturnUrl(URL::route('status',$order_id)) /** Specify return URL **/
+            ->setCancelUrl(URL::route('status',$order_id));
 
 		// Create the full payment object
 		  $payment = new Payment();
@@ -144,7 +146,7 @@ class PaypalController extends Controller
 
     }
 
-    public function getPaymentStatus()
+    public function getPaymentStatus($order_id)
     {
         /** Get the payment ID before session clear **/
         $payment_id = Session::get('paypal_payment_id');
@@ -166,10 +168,11 @@ class PaypalController extends Controller
         $result = $payment->execute($execution, $this->_api_context);
 
         if ($result->getState() == 'approved') {
-            // $order = Order::where('id', $this->order_id);
-            // $order->payment_status = 1;
-            // $order->payment_method = 2;
-            // $order->update();
+            $order = Order::find($order_id);
+
+           $order->payment_status = AllStatic::$paid;
+           $order->payment_method = AllStatic::$paypal;
+           $order->update();
 
             \Session::put('success', 'Payment success with Paypal');
             return Redirect::to('/');

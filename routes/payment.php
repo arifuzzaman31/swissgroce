@@ -40,7 +40,7 @@ Route::group(['middleware'=>'auth'],function(){
 	Route::get('paypal/{order_id}',[
 		'as' => 'paypal','uses' => 'Payment\PaypalController@payWithpaypal'
 	]);
-	Route::get('status', 'Payment\PaypalController@getPaymentStatus')
+	Route::get('status/{order_id}', 'Payment\PaypalController@getPaymentStatus')
 			->name('status');
 
 	// route for the stripe

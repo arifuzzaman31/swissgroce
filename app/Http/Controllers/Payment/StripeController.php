@@ -15,6 +15,8 @@ use Stripe;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Setting\PaymentSetting;
+use App\Model\Currency;
+use App\AllStatic;
 
 class StripeController extends Controller
 {
@@ -22,6 +24,7 @@ class StripeController extends Controller
 public function postPaymentStripe($order_id)
  {
      $cred = PaymentSetting::where(['provider' => 'stripe','status' => 1, 'live_status' => 1])->first();
+     $currency = Currency::where('currency_status',1)->first();
      $order_data  = Order::find($order_id);
      $expire = explode('/', $order_data->ccexpiry);
 
@@ -43,13 +46,17 @@ public function postPaymentStripe($order_id)
 	 }
 	 $charge = $stripe->charges()->create([
 	 'card' => $token['id'],
-	 'currency' => 'USD',
+	 'currency' => $currency->code,
 	 'amount' => (float) $order_data->total_amount,
 	 'description' => 'wallet',
 	 ]);
 	 
 	 if($charge['status'] == 'succeeded') {
+	 	$order = Order::find($order_id);
 
+        $order->payment_status = AllStatic::$paid;
+        $order->payment_method = AllStatic::$stripe;
+        $order->update();
           \Session::put('success','Payment Successfull by Stripe!!');
           return Redirect::to('/');
 	 	// return redirect()->route('checkout.get');
