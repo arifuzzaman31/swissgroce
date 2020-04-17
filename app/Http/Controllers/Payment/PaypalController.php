@@ -63,6 +63,7 @@ class PaypalController extends Controller
    
 	    // Set item list
 	    $all_item = [];
+        $subtotal = 0;
 	    foreach ($details_data as $value) {
 	    	$item = 'name'.$value->id;
 			$item = new Item();
@@ -71,16 +72,23 @@ class PaypalController extends Controller
 			  ->setQuantity($value->quantity)
 			  ->setPrice($value->total_selling_price);
 			$all_item[] = $item;
+            $subtotal += $value->total_selling_price;
 	    }
 
 		$itemList = new ItemList();
 		$itemList->setItems($all_item);
 
-
+        $details = new Details();
+        $details->setSubtotal((float)$subtotal)
+                // ->setTax(5)
+                ->setShipping((float) $order_data->shipping_amount);
+                
 		// Set payment amount
+        $total = $order_data->total_amount+$order_data->shipping_amount;
 		$amount = new Amount();
 		$amount->setCurrency($currency->code)
-		  ->setTotal((float) $order_data->total_amount);
+		  ->setTotal((float) $total)
+          ->setDetails($details);
 
 		$transaction = new Transaction();
         $transaction->setAmount($amount)

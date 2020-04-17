@@ -26,7 +26,7 @@ class OrderController extends Controller
 
     public function pdfLoad($id)
     {
-        $order = Order::with(['user:id,name','order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
         // return view('admin.order.pdf.invoicepdf',['order' => $order]);
         $pdf = PDF::loadView('admin.order.pdf.invoicepdf',['order' => $order]);
 
@@ -36,7 +36,7 @@ class OrderController extends Controller
 
     public function printLoad($id)
     {
-        $order = Order::with(['user:id,name','order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
         return view('admin.order.pdf.invoiceprint',['order' => $order]);
     }
 
@@ -76,7 +76,7 @@ class OrderController extends Controller
 
     public function show($id)
     { 
-        $order = Order::with(['user:id,name','order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
 
         return $order;
     }

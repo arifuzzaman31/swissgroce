@@ -25,7 +25,7 @@
         <div><span>ORDER NO.</span> {{ $order->id }}</div>
         <div><span>CLIENT</span> {{ $order->customer_name }}</div>
         <div><span>ADDRESS</span> {{ $order->address }}</div>
-        <div><span>EMAIL</span>{{ $order->email }}</div>
+        <div><span>EMAIL</span>{{ $order->user->email }}</div>
         <div><span>PHONE</span> {{ $order->phone }}</div>
         <div><span>DATE</span> {{ $order->order_date }}</div>
       </div>
