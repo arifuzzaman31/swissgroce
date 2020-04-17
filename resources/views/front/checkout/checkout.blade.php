@@ -18,31 +18,7 @@
     <meta property="og:description" content="{{ $seo_info->description }}" />
 
 @endsection
-@push('style')
-<style >
-  .cart-icon{
- background-color: rgba(227, 16, 110, 0.1);
-border-radius: 50px;
-width: 100px;
-height: 100px;
-color: #fff;
-margin: 0 auto;
-text-align: center;   
-}
-.cart-icon i {
-    color: #e3106e;
-    font-size: 50px;
-    line-height: 100px;
-}
 
-.shopping-now
-{
-    color: #e3106e;
-}
-  
-</style>
-
-@endpush
 @section('content')
 
 <section class="checkout">
@@ -57,39 +33,39 @@ text-align: center;
                             <h4 class=" color-black">Shipping Information</h4>
                         </div>
 
-                        @if ($errors->any())
-                        holy shiit
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        @endif
                         <small class="heading heading-solid center-block heading-width-100 border-light"></small>
 
 
                         <div class="clearfix p20">
-                            
+
                                 <div class="form-group">
                                     <label for="name">Name <span class="text-danger">*
-                                    @if($errors->has('name'))
-                                    something 
-                                    @endif
+                                    @error('name')
+                                    {{ $message }}
+                                    @enderror
                                     </span>
                                     </label>
                                     <input value="{{ Auth::user()->name }}" class="form-control" name="name" placeholder="Name" type="text" id="name">
                                     <p class="ptsan-regular"></p>
-                                </div>                                        
+                                </div>
                                 <div class="form-group">
-                                    <label for="name">Phone <span class="text-danger">*</span></label>
+                                    <label for="name">Phone <span class="text-danger">*
+                                    @error('phone')
+                                    {{ $message }}
+                                    @enderror
+                                    </span></label>
                                     <input value="{{ Auth::user()->phone }}" class="form-control" name="phone" placeholder="Phone" type="text" id="name">
                                     <p class="ptsan-regular"></p>
                                 </div>
 
                                 <div class="form-group select-box">
-                                    <label>Delivery Area</label>
+                                    <label>Delivery Area
+                                    <span class="text-danger">*
+                                    @error('delivery_area')
+                                    {{ $message }}
+                                    @enderror
+                                    </span>
+                                    </label>
                                     <select class="form-control" name="delivery_area">
                                         <option value="">Select Area</option>
                                         @foreach($shipping_area as $area)
@@ -99,7 +75,11 @@ text-align: center;
                                 </div>
 
                                <div class="form-group">
-                                    <label for="address">Address <span class="text-danger">*</span></label>
+                                    <label for="address">Address <span class="text-danger">*
+                                    @error('address')
+                                    {{ $message }}
+                                    @enderror
+                                    </span></label>
                                     <textarea rows="3" class="form-control" name="address" placeholder="Address" id="address">{{ Auth::user()->address }}</textarea>
                                     <p class="ptsan-regular"></p>
                                 </div>
@@ -113,48 +93,78 @@ text-align: center;
                         </div>
                         <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                         <div class="p20">
+                        @error('payment_method')
+                        <span class="text-danger">
+                                    {{ $message }}
+                        </span>
+                        @enderror
                             <div class="payment-form ">
-                                <div class="payment-method">
-                                    <input id="payment-method-cod" class="input-radio" name="payment_method" checked="checked" value="1" type="radio">
-                                    <label for="payment-method-cod">Cash on Delivery</label>
-<!--                                             <div class="pay-box payment-method-cash ">
-                                    <p>Pay with cash upon delivery.</p>
-                                </div> -->
-                                </div>
-                                <!-- cash-->
-                                <div class="payment-method">
-                                    <input id="payment-method-paypal" class="input-radio" name="payment_method" value="2" type="radio">
-                                    <label for="payment-method-paypal"> PayPal <a href="#"></a></label>
-                                    <img src="assets/image/payment/paypal-payment-icon.png" alt="">
-                                </div>
-                                <!-- paypal-->
-                                <div class="payment-method">
-                                    <input id="payment-method-stripe" class="input-radio" name="payment_method" value="3" type="radio">
-                                    <label for="payment-method-stripe"> Stripe <a href="#"></a></label>
-                                    <img src="assets/image/payment/stripe-payment-icon.png" alt="">
-                                    <div class="pay-box payment-method-cash ">
-                                        <input type="text" name="card_no" class="form-control" placeholder="card no">                                        
-                                        <input type="text" name="cvvNumber" class="form-control" placeholder="CVC">                                       
 
-                                         <input type="text" name="ccExpiry" class="form-control" placeholder="Expired Month/Year">
-                                         <!-- <input type="text" name="ccExpiryYear" class="form-control" placeholder="Expired Year"> -->
+                            @foreach($payment_method as $value)
+                                <div class="payment-method">
+                                    <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" class="input-radio" name="payment_method"  value="{{ $value->id }}" type="radio">
+                                    <label for="payment-method-{{ str_replace(' ','-',$value->provider) }}">{{ ucwords(str_replace('-',' ',$value->provider)) }}</label>
+                                    @if($value->id == 2) 
+                                    <img  src="{{ url('assets/image/payment/paypal-payment-icon.png') }}" alt="Paypal Image">
+                                    @endif
+                                    @if($value->id == 3) 
+                                    <img  src="{{ url('assets/image/payment/stripe-payment-icon.png') }}" alt="Stripe Image">
+                                    @endif
+                                    @if($value->id == 4) 
+                                    <img  src="{{ url('assets/image/payment/stripe-payment-icon.png') }}" alt="SSL  Commerz">
+                                    @endif
+                               
+                               <!-- card no option for stripe payment  -->
+                                    @if($value->id == 3) 
+                                    <div class="pay-box payment_method_stripe">
+                                        <input type="text" name="card_no"
+                                        class="form-control stripe_input" 
+                                        placeholder="Card No">
+                                        @error('card_no')
+                                        <span class="text-danger">
+
+                                    {{ $message }}
+
+                                    </span>
+                                    @enderror
+                                        <input type="text" name="cvvNumber"
+                                         class="form-control stripe_input"
+                                          placeholder="CVC">
+                                        @error('cvvNumber')
+                                        <span class="text-danger">
+
+                                    {{ $message }}
+
+                                    </span>
+                                    @enderror
+                                         <input type="text" name="ccExpiry" 
+                                         class="form-control stripe_input"
+                                          placeholder="Expired MM/YYYY">
+                                         @error('ccExpiry')
+                                         <span class="text-danger">
+
+                                    {{ $message }}
+
+                                    </span>
+                                    @enderror
                                     </div>
+                                    @endif
                                 </div>
-                                <!-- stripe-->                               
-                                 <div class="payment-method">
-                                    <input id="payment-method-ssl" class="input-radio" name="payment_method" value="4" type="radio">
-                                    <label for="payment-method-ssl"> SSL Commerz <a href="#"></a></label>
-                                    <img src="assets/image/payment/stripe-payment-icon.png" alt="">
-                                </div>
-                                <!-- stripe-->
+                            @endforeach    
 
-                                <button class="button button-md bg-purple color-white mb20 w-100" type="submit">Place Order</button>
+                                <button class="button button-md bg-custom color-white mb20 w-100" type="submit">Place Order</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!--left-->
                 <div class="col-lg-6 col-sm-12">
+                @error('cart_total')
+                                         <h5 class="text-danger text-center">
+
+                                    {{ $message }}
+                                    <h5>
+                   @enderror                 
                  <checkout-cart :currency="{{ $current_currency }}"></checkout-cart>
                 </div>
                 <!--left-->

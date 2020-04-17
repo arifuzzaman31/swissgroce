@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Order;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Model\Order\Order;
-use App\Model\Order\OrderDetails;
-use App\User;
 use App\AllStatic;
+use App\Http\Controllers\Controller;
+use App\Model\Order\Order;
+use Illuminate\Http\Request;
 use PDF;
+
 // use App\Model\Setting\ShopSetting;
 
 class OrderController extends Controller
@@ -26,57 +25,51 @@ class OrderController extends Controller
 
     public function pdfLoad($id)
     {
-        $order = Order::with(['user:id,name','order_details.product'])->find($id);
+        $order = Order::with(['user:id,name', 'order_details.product'])->find($id);
         // return view('admin.order.pdf.invoicepdf',['order' => $order]);
-        $pdf = PDF::loadView('admin.order.pdf.invoicepdf',['order' => $order]);
+        $pdf = PDF::loadView('admin.order.pdf.invoicepdf', ['order' => $order]);
 
         $pdf->setPaper('A4', 'landscape');
-        return $pdf->download("invoice-Pdf-".$id.".pdf");
+        return $pdf->download("invoice-Pdf-" . $id . ".pdf");
     }
 
     public function printLoad($id)
     {
-        $order = Order::with(['user:id,name','order_details.product'])->find($id);
-        return view('admin.order.pdf.invoiceprint',['order' => $order]);
+        $order = Order::with(['user:id,name', 'order_details.product'])->find($id);
+        return view('admin.order.pdf.invoiceprint', ['order' => $order]);
     }
 
     public function orderList(Request $request)
     {
-     
 
-     $order = Order::with('user:id,name')->orderBy('id','desc');
+        $order = Order::with('user:id,name')->orderBy('id', 'desc');
 
-     if($request->status != '')
-     {
-         $order->where('status','=',$request->status);
-     }        
+        if ($request->status != '') {
+            $order->where('status', '=', $request->status);
+        }
 
-     if($request->order_id != '')
-     {
-         $order->where('id','LIKE','%'.$request->order_id.'%');
-     }     
+        if ($request->order_id != '') {
+            $order->where('id', 'LIKE', '%' . $request->order_id . '%');
+        }
 
-     if($request->user_id != '')
-     {
-         $order->where('user_id','=',$request->user_id);
-     }
+        if ($request->user_id != '') {
+            $order->where('user_id', '=', $request->user_id);
+        }
 
-     $order = $order->paginate(10);
+        $order = $order->paginate(10);
 
-
-     return $order;
-
+        return $order;
 
     }
-    
+
     public function store(Request $request)
     {
         //
     }
 
     public function show($id)
-    { 
-        $order = Order::with(['user:id,name','order_details.product'])->find($id);
+    {
+        $order = Order::with(['user:id,name', 'order_details.product'])->find($id);
 
         return $order;
     }
@@ -86,25 +79,24 @@ class OrderController extends Controller
         $data = Order::find($id);
         if ($data->payment_status == 1) {
             $data->payment_status = AllStatic::$inactive;
-            $message = 'Payment is Unpaid';
-        }else{
+            $message = 'Order Change as  Unpaid';
+        } else {
             $data->payment_status = AllStatic::$active;
-            $message = 'Payment is Paid';
+            $message = 'Order Change as Paid';
         }
         $data->update();
-        return response()->json(['status' => 'success','message' => $message]);
+        return response()->json(['status' => 'success', 'message' => $message]);
     }
 
-    public function changeProcessStatus($value,$id)
+    public function changeProcessStatus($value, $id)
     {
         $data = Order::find($id);
         $data->status = $value;
-        if ($value == 3)
-        {
-         $data->delivery_date = date('Y-m-d');
+        if ($value == 3) {
+            $data->delivery_date = date('Y-m-d');
         }
         $data->update();
-        return response()->json(['status' => 'success','message' => 'Delivary status is changed!']);
+        return response()->json(['status' => 'success', 'message' => 'Delivary status is changed!']);
     }
     /**
      * Show the form for editing the specified resource.

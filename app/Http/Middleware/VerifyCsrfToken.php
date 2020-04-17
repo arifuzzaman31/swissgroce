@@ -21,7 +21,7 @@ class VerifyCsrfToken extends Middleware
     protected $except = [
         // 
         'ssl/success',
-        'ssl/faild',
+        'ssl/failed',
         'ssl/cancel'
     ];
 }

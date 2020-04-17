@@ -2,194 +2,185 @@
 
 namespace App\Http\Controllers\Payment;
 
+use App\AllStatic;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
-use App\Model\Product;
+use App\Model\Currency;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
-use App\Model\Currency;
+use App\Model\Product;
 use App\Model\Setting\PaymentSetting;
-use App\AllStatic;
+use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
 
- public function sslCommerz($order_id) 
- {
+    public function sslCommerz($order_id)
+    {
 
-$order = Order::with('user','shipping_area')->find($order_id);
+        $order = Order::with('user', 'shipping_area')->find($order_id);
 
-$order_details  = OrderDetails::with('product:id,product_name,selling_price')->where('order_id',$order_id)->get();
+        $order_details = OrderDetails::with('product:id,product_name,selling_price')->where('order_id', $order_id)->get();
 
-// payment gateway data 
- 
-$payment_gateway = PaymentSetting::where('provider','=','ssl-commerz')->first();
-// getting current currency 
+// payment gateway data
 
-$currency = Currency::where('currency_status',1)->first();
+        $payment_gateway = PaymentSetting::where('provider', '=', 'ssl-commerz')->first();
+// getting current currency
 
-$post_data = array();
-$post_data['store_id'] = $payment_gateway->client_id;
-$post_data['store_passwd'] = $payment_gateway->client_secret;
-$post_data['total_amount'] = $order->total_amount+$order->shipping_amount;
-$post_data['currency'] = $currency->code;
-$post_data['tran_id'] = $order_id;
-$post_data['success_url'] = route('ssl.success');
-$post_data['fail_url'] =    route('ssl.failed');
-$post_data['cancel_url'] =  route('ssl.cancel');
+        $currency = Currency::where('currency_status', 1)->first();
+
+        $post_data = array();
+        $post_data['store_id'] = $payment_gateway->client_id;
+        $post_data['store_passwd'] = $payment_gateway->client_secret;
+        $post_data['total_amount'] = $order->total_amount + $order->shipping_amount;
+        $post_data['currency'] = $currency->code;
+        $post_data['tran_id'] = $order_id;
+        $post_data['success_url'] = route('ssl.success');
+        $post_data['fail_url'] = route('ssl.failed');
+        $post_data['cancel_url'] = route('ssl.cancel');
 # $post_data['multi_card_name'] = "mastercard,visacard,amexcard";  # DISABLE TO DISPLAY ALL AVAILABLE
 
 # EMI INFO
-$post_data['emi_option'] = "1";
-$post_data['emi_max_inst_option'] = "9";
-$post_data['emi_selected_inst'] = "9";
+        $post_data['emi_option'] = "1";
+        $post_data['emi_max_inst_option'] = "9";
+        $post_data['emi_selected_inst'] = "9";
 
 # CUSTOMER INFORMATION
-$post_data['cus_name'] = $order->user->name;
-$post_data['cus_email'] = $order->user->email;
-$post_data['cus_add1'] = $order->shipping_area->city;
-$post_data['cus_add2'] = $order->shipping_area->city;
-$post_data['cus_city'] = $order->shipping_area->city;
-$post_data['cus_state'] = $order->shipping_area->city;
-$post_data['cus_postcode'] = "1000";
-$post_data['cus_country'] = "Bangladesh";
-$post_data['cus_phone'] = $order->user->phone ? $order->user->phone : $order->phone;
-$post_data['cus_fax'] = "01711111111";
+        $post_data['cus_name'] = $order->user->name;
+        $post_data['cus_email'] = $order->user->email;
+        $post_data['cus_add1'] = $order->shipping_area->city;
+        $post_data['cus_add2'] = $order->shipping_area->city;
+        $post_data['cus_city'] = $order->shipping_area->city;
+        $post_data['cus_state'] = $order->shipping_area->city;
+        $post_data['cus_postcode'] = "1000";
+        $post_data['cus_country'] = "Bangladesh";
+        $post_data['cus_phone'] = $order->user->phone ? $order->user->phone : $order->phone;
+        $post_data['cus_fax'] = "01711111111";
 
 # SHIPMENT INFORMATION
-$post_data['ship_name'] = "testlimme56kq";
-$post_data['shipping_method'] = "NO";
-$post_data['ship_add1 '] = "Dhaka";
-$post_data['ship_add2'] = "Dhaka";
-$post_data['ship_city'] = "Dhaka";
-$post_data['ship_state'] = "Dhaka";
-$post_data['ship_postcode'] = "1000";
-$post_data['ship_country'] = "Bangladesh";
+        $post_data['ship_name'] = "testlimme56kq";
+        $post_data['shipping_method'] = "NO";
+        $post_data['ship_add1 '] = "Dhaka";
+        $post_data['ship_add2'] = "Dhaka";
+        $post_data['ship_city'] = "Dhaka";
+        $post_data['ship_state'] = "Dhaka";
+        $post_data['ship_postcode'] = "1000";
+        $post_data['ship_country'] = "Bangladesh";
 
 # OPTIONAL PARAMETERS
-$post_data['value_a'] = "ref001";
-$post_data['value_b '] = "ref002";
-$post_data['value_c'] = "ref003";
-$post_data['value_d'] = "ref004";
+        // $post_data['value_a'] = "ref001";
+        // $post_data['value_b '] = "ref002";
+        // $post_data['value_c'] = "ref003";
+        // $post_data['value_d'] = "ref004";
 
 # CART PARAMETERS
-$product_name = [];
+        $product_name = [];
 
-foreach ($order_details as  $value) 
-{   
-    $arr = [];
-    $arr['product'] = $value->product->product_name;
-    $arr['amount']  = $value->total_selling_amount;
+        foreach ($order_details as $value) {
+            $arr = [];
+            $arr['product'] = $value->product->product_name;
+            $arr['amount'] = $value->total_selling_amount;
 
-    array_push($product_name, $arr);
-}
+            array_push($product_name, $arr);
+        }
 
-$post_data['product_name'] = json_encode($product_name);
+        $post_data['product_name'] = json_encode($product_name);
 
-$post_data['product_category'] = "online shop";
-$post_data['product_profile'] = "general";
-$post_data['product_amount'] = $order->total_amount+$order->shipping_amount;
-$post_data['vat'] = "5";
-$post_data['discount_amount'] = "5";
-$post_data['convenience_fee'] = "3";
+        $post_data['product_category'] = "online shop";
+        $post_data['product_profile'] = "general";
+        $post_data['product_amount'] = $order->total_amount + $order->shipping_amount;
+        $post_data['vat'] = "5";
+        $post_data['discount_amount'] = "5";
+        $post_data['convenience_fee'] = "3";
 
-$direct_api_url = "https://sandbox.sslcommerz.com/gwprocess/v4/api.php";
+        $direct_api_url = "https://sandbox.sslcommerz.com/gwprocess/v4/api.php";
 
-$handle = curl_init();
-curl_setopt($handle, CURLOPT_URL, $direct_api_url );
-curl_setopt($handle, CURLOPT_TIMEOUT, 30);
-curl_setopt($handle, CURLOPT_CONNECTTIMEOUT, 30);
-curl_setopt($handle, CURLOPT_POST, 1 );
-curl_setopt($handle, CURLOPT_POSTFIELDS, $post_data);
-curl_setopt($handle, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($handle, CURLOPT_SSL_VERIFYPEER, FALSE); # KEEP IT FALSE IF YOU RUN FROM LOCAL PC
+        $handle = curl_init();
+        curl_setopt($handle, CURLOPT_URL, $direct_api_url);
+        curl_setopt($handle, CURLOPT_TIMEOUT, 30);
+        curl_setopt($handle, CURLOPT_CONNECTTIMEOUT, 30);
+        curl_setopt($handle, CURLOPT_POST, 1);
+        curl_setopt($handle, CURLOPT_POSTFIELDS, $post_data);
+        curl_setopt($handle, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($handle, CURLOPT_SSL_VERIFYPEER, false); # KEEP IT FALSE IF YOU RUN FROM LOCAL PC
 
+        $content = curl_exec($handle);
 
-$content = curl_exec($handle);
+        $code = curl_getinfo($handle, CURLINFO_HTTP_CODE);
 
-$code = curl_getinfo($handle, CURLINFO_HTTP_CODE);
-
-if($code == 200 && !( curl_errno($handle))) {
-    curl_close( $handle);
-    $sslcommerzResponse = $content;
-} else {
-    curl_close( $handle);
-    echo "FAILED TO CONNECT WITH SSLCOMMERZ API";
-    exit;
-}
+        if ($code == 200 && !(curl_errno($handle))) {
+            curl_close($handle);
+            $sslcommerzResponse = $content;
+        } else {
+            curl_close($handle);
+            echo "FAILED TO CONNECT WITH SSLCOMMERZ API";
+            exit;
+        }
 
 # PARSE THE JSON RESPONSE
- $sslcz = json_decode($sslcommerzResponse, true );
+        $sslcz = json_decode($sslcommerzResponse, true);
 
-if(isset($sslcz['GatewayPageURL']) && $sslcz['GatewayPageURL']!="" ) {
-        # THERE ARE MANY WAYS TO REDIRECT - Javascript, Meta Tag or Php Header Redirect or Other
-        # echo "<script>window.location.href = '". $sslcz['GatewayPageURL'] ."';</script>";
-    echo "<meta http-equiv='refresh' content='0;url=".$sslcz['GatewayPageURL']."'>";
-    # header("Location: ". $sslcz['GatewayPageURL']);
+        if (isset($sslcz['GatewayPageURL']) && $sslcz['GatewayPageURL'] != "") {
+            echo "<meta http-equiv='refresh' content='0;url=" . $sslcz['GatewayPageURL'] . "'>";
+            exit;
+        } else {
 
-    // return "redirect somewhere";
+            echo "JSON Data parsing error!";
+        }
 
-    exit;
-} 
-else {
-    echo "JSON Data parsing error!";
-}
+    }
 
- }
+    public function sslCommerzSuccess(Request $request)
+    {
 
- public function sslCommerzSuccess(Request $request)
- {
+        if ($request->status == "VALID") {
 
-   
-   if ($request->status == "VALID") 
-   {
-       
-       $order = Order::find($request->tran_id);
+            $order = Order::find($request->tran_id);
 
-       $order->payment_status = AllStatic::$paid;
-       $order->payment_method = AllStatic::$ssl;
-       $order->card_type      = $request->card_type;
-       $order->validation_id  = $request->val_id;
-       $order->update();
-     
-     $message = 'order no: '.$request->tran_id.' payment done';
+            $order->payment_status = AllStatic::$paid;
+            $order->payment_method = AllStatic::$ssl;
+            $order->card_type = $request->card_type;
+            $order->validation_id = $request->val_id;
+            $order->update();
 
-     return redirect()->route('user.order')->with('success',$message);
-   }
+            $message = 'order no: ' . $request->tran_id . ' payment done';
 
-   elseif ($request->status == 'FAILED') 
-   {
-           return "faild by hit";
+            return redirect()->route('user.order')->with('success', $message);
+        } elseif ($request->status == 'FAILED') {
+            return "faild by hit";
 
-           return redirect()->route('user.order')->with('error','Transaction is declined by customer\'s Issuer Bank!');
-   }
+            return redirect()->route('user.order')->with('error', 'Transaction is declined by customer\'s Issuer Bank!');
+        } else {
 
-   else
-   {
+            return "payment canceld";
 
-    return "payment canceld";
-    
-     return redirect()->route('user.order')->with('error','you have canceled the payment!');
+            return redirect()->route('user.order')->with('error', 'you have canceled the payment!');
 
-   }
+        }
 
+    }
 
+    public function sslCommerzFailed(Request $request)
+    {
 
- } 
+        if ($request->status == 'FAILED') {
 
- public function sslCommerzFailed(Request $request)
- {
-   
-   return "faild";
+            $message = 'payment failed due to ' . $request->error;
 
- } 
+            return redirect()->route('user.order')->with('error', $message);
+        } else {
 
- public function sslCommerzCancel(Request $request)
- {
-   
-   return "canceled";
+            return redirect()->route('user.order')->with('error', 'Payment Failed');
+        }
 
- }
- 
+    }
+
+    public function sslCommerzCancel(Request $request)
+    {
+
+        // return $request->all();
+
+        return redirect()->route('user.order')->with('error', 'Payment Canceled');
+
+    }
+
 }
