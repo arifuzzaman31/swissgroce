@@ -12,7 +12,7 @@
                             <p class="font-weight-bold mb-2">Shipping  Information</p>
                             <p >{{ order.customer_name }}</p>
                             <p>{{ order.phone }}</p>
-                            <p >{{ order.shipping_area.city }}</p>
+                            <p v-if="order.shipping_area">{{ order.shipping_area.city }}</p>
                             <p >{{ order.address }}</p>
                         </div>
 
@@ -135,8 +135,9 @@
 			EventBus.$on('view-details',function(order){
 				_this.order_no = order.id
 				_this.order = order
+		        _this.userOrderDetails()
 				_symb("#modal-form").modal('show')
-				_this.userOrderDetails()
+
 			})
 		},
 

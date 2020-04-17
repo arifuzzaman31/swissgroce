@@ -24,9 +24,9 @@
                             <span v-if="order.status == 1">On Process</span>
                             <span v-if="order.status == 2">On Delivery</span>
                             <span v-if="order.status == 3">Delivered</span></td>
-	                    <td><i class='lni lni-shield color-green'></i>
-	                    	<span v-if="order.payment_status == 1">Paid</span>
-                            <span v-else>Unpaid</span>
+	                    <td>
+	                    	<span v-if="order.payment_status == 1"><i class='lni lni-shield color-green'></i> Paid</span>
+                            <a href="" @click.prevent="makePayment(order)" class="btn button-xs bg-custom text-white" v-else>Pay Now</a>
 	                    </td>
 	                    <td>
 	                    	<a href="#" @click.prevent="viewDetails(order)" class="button button-xs bg-dark2 color-white ">Details</a>
@@ -56,6 +56,7 @@
 	</div> -->
 </div>
 	<order-details :currency="currency"></order-details>
+	<payment :currency="currency"></payment>
 </div>
 </template>
 
@@ -64,12 +65,16 @@
 	import Pagination from  '../pagination/paginate.vue';
 	import Mixin from  '../../../mixin'
 	import OrderDetails from  './OrderDetails'
+	import Payment from  './Payment.vue'
 
 	export default {
 		props : ['currency'],
 		mixins : [Mixin],
-		components : { 'pagination' : Pagination,
-					'order-details' : OrderDetails },
+		components : { 
+			'pagination' : Pagination,
+			'order-details' : OrderDetails,
+			'payment' : Payment,
+					 },
 		data(){
 			return {
 				orders : [],
@@ -86,7 +91,6 @@
 				this.isLoading = true;
 		        axios.get(base_url+'user-order-list?page='+page)
 		        .then(response => {
-		        	console.log(response.data);
 		        	this.orders = response.data;
 		        	this.isLoading = false;
 		        })
@@ -99,7 +103,13 @@
 
 	      viewDetails(order){
 	      	EventBus.$emit('view-details',order)
-	      }
+		  },
+		  
+		  makePayment(order){
+		   
+		   EventBus.$emit('make-payment',order);
+
+		  }
 		},
 
 		filters : {

@@ -122,7 +122,7 @@ class CartController extends Controller
     {
 
      $shipping_area  = ShippingArea::select('id','city')->where('status','=',1)->get();
-     $payment_method = PaymentSetting::where('status','=',1)->get();
+     $payment_method = PaymentSetting::select('id','provider')->where('status','=',1)->get();
      return view('front.checkout.checkout',[
          'shipping_area'  => $shipping_area,
          'payment_method' => $payment_method

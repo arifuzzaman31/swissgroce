@@ -13,6 +13,11 @@ Route::group(['middleware'=>'auth'],function(){
 
 });
 
+
+  // getting available payment method form database 
+
+  Route::get('payment-method-list','Setting\PaymentSettingController@frontMethodList');
+
  // ssl call back 
 	Route::post('ssl/success',
 		[
