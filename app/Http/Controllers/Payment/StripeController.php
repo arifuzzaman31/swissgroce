@@ -32,11 +32,11 @@ public function postPaymentStripe($order_id)
 
 	 try {
 	 $token = $stripe->tokens()->create([
-		'card' => [
-		'number' => $order_data->card_no,
+		'card'  => [
+		'number'    => $order_data->card_no,
 		'exp_month' => $expire[0],
-		'exp_year' => $expire[1],
-		'cvc' => $order_data->cvcnumber,
+		'exp_year'  => $expire[1],
+		'cvc'       => $order_data->cvcnumber,
 		],
 	 ]);
 

@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use Cart;
 use App\Model\Setting\ShippingArea;
 use App\Model\Setting\ShippingCost;
+use App\Model\Setting\PaymentSetting;
 use App\Model\Product;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use App\AllStatic;
 use DB;
 use Auth;
 
@@ -118,14 +120,20 @@ class CartController extends Controller
 
     public function checkOutPage()
     {
-     $shipping_area = ShippingArea::select('id','city')->where('status','=',1)->get();
-     return view('front.checkout.checkout',['shipping_area' => $shipping_area]);
+
+     $shipping_area  = ShippingArea::select('id','city')->where('status','=',1)->get();
+     $payment_method = PaymentSetting::where('status','=',1)->get();
+     return view('front.checkout.checkout',[
+         'shipping_area'  => $shipping_area,
+         'payment_method' => $payment_method
+         ]);
+
     }
 
 
     public function checkoutStore(Request $request)
     {
-        // return $request->all();
+
         $request->validate(
         [
           'name'                 => 'required',
@@ -134,17 +142,18 @@ class CartController extends Controller
           'address'              => 'required',
           'payment_method'       => 'required',
           'cart_total'           => 'required|numeric|gt:0',
+          'card_no'              => 'required_if:payment_method,3',
+          'cvvNumber'            => 'required_if:payment_method,3|max:4',
+          'ccExpiry'             => 'nullable|required_if:payment_method,3|date_format:m/Y'
+        ],
+        [
+         'payment_method.required'    => 'please chose a payment method',
+         'card_no.required_if'    => 'Please Enter Card No',
+         'cvvNumber.required_if'  => 'Please Enter CVC',
+         'ccExpiry.required_if'   => 'Please Enter Expired Month/Year',
+         'ccExpiry.date_format'   => 'Invalid format try mm/yyyy',
+         'cart_total.*'           => 'Your Cart is Empty',
         ]); 
-
-        if($request->payment_method == 3)
-        {
-            $request->validate(
-            [
-              'card_no'       => 'required',
-              'cvvNumber'     => 'required',
-              'ccExpiry'      => 'required'
-            ]); 
-        } 
 
         try
         {
@@ -219,20 +228,23 @@ class CartController extends Controller
             DB::commit(); 
 
             Cart::destroy(); 
-            if ($request->payment_method == 1) {
+            if ($request->payment_method == AllStatic::$cash) {
                 return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
             }
-            elseif ($request->payment_method == 2) {
+            elseif ($request->payment_method == AllStatic::$paypal) {
                 return redirect()->route('paypal',$order_id);
             }
-            elseif ($request->payment_method == 3) {
+            elseif ($request->payment_method == AllStatic::$stripe) {
                 // return $request->payment_method;
                 return redirect()->route('addmoney.stripe',$order_id);
             }            
-            elseif ($request->payment_method == 4) {
+            elseif ($request->payment_method == AllStatic::$ssl) {
                 return redirect()->route('payment.ssl',$order_id);
             }
             else{
+
+                // default order will save as cash on delivery 
+
             return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
             }
            

@@ -32,6 +32,12 @@
 {
  min-height: 27px;
 }
+
+.bg-custom {
+ 
+  background-color: #E3106E;
+
+}
 /*cart discount */
 
 /*invoice order */
@@ -39,4 +45,39 @@
   font-size: 13px !important;
 }
 /*invoice order */
+
+/* checkout cart empty design  */
+
+.cart-icon{
+  background-color: rgba(227, 16, 110, 0.1);
+ border-radius: 50px;
+ width: 100px;
+ height: 100px;
+ color: #fff;
+ margin: 0 auto;
+ text-align: center;
+ }
+ .cart-icon i {
+     color: #e3106e;
+     font-size: 50px;
+     line-height: 100px;
+ }
+ 
+ .shopping-now
+ {
+     color: #e3106e;
+ }
+
+/* checkout cart empty design  */
+
+/* custome input box stripe  */
+
+.stripe_input {
+
+   margin-top: 10px;
+   background-color: #fff;
+
+}
+
+/* custome input box stripe  */
 

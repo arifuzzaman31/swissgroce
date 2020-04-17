@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------------------
 * 
-* Template:		Ecommerce Website
-* Author:		abc
-* URL:			https://www.abc.com
+* Template:     Ecommerce Website
+* Author:       abc
+* URL:          https://www.abc.com
 *
 --------------------------------------------------------------------------------------- */
 
@@ -795,40 +795,45 @@ Offer Product
 }
 
 .offers .offer .quantity {
-    width: 100%;
-    background: #252525;
-    font-size: 14px;
+    background-color: #E3106E;
+}
+
+.offers .offer .quantity .minus-h {
+    float: left;
+    border-right: 1px solid #9a0547;
+}
+
+.offers .offer .quantity .plus-h {
+    float: right;
+    border-left: 1px solid #9a0547;
+}
+
+.offers .offer .quantity .minus-h,
+.offers .offer .quantity .plus-h {
     padding: 8px 20px;
-    opacity: 0.2;
-    transition: 1s ease all;
+    cursor: pointer;
+    background-color: #E3106E;
+    font-size: 16px;
 }
 
-.offers .offer:hover .quantity {
-    opacity: 1;
-}
-
-.offers .offer .quantity .minus,
-.offers .offer .quantity .plus {
-    background: #252525;
-    border: none;
+.offers .offer .quantity span {
     color: #fff;
 }
 
-.offers .offer .quantity .qty {
-    width: 84%;
+.offers .offer .quantity .count {
+    width: 38px;
     text-align: center;
-    background: #252525;
-    border: navajowhite;
+    border: none;
+    background: none;
+    padding: 8px 0px;
     color: #fff;
-}
-
-.offers .offer .quantity .qty::after {
-    content: "sf";
 
 }
 
-.categories .offers .offer .quantity .qty {
-    width: 79%;
+
+.categories .offers .offer .quantity .minus-h,
+.categories .offers .offer .quantity .plus-h {
+    padding: 8px 8px;
 }
 
 /*=====================
@@ -838,6 +843,7 @@ Product Details
 #product_zoom {
     border: 1px solid #ddd;
     border-radius: 4px;
+    cursor: pointer;
 }
 
 #product_small .active img {
@@ -1598,7 +1604,7 @@ checkout page
 .checkout .product-info table tr {
     border-bottom: 1px solid #ddd;
     padding: 10px;
-    /*                                        background: rgba(233, 30, 99, 0.02);*/
+    /*   background: rgba(233, 30, 99, 0.02);*/
 }
 
 .checkout .product-info table tr td {
@@ -1836,7 +1842,6 @@ pagination
     height: 40px;
     line-height: 40px;
     text-align: center;
-
 }
 
 .pagination-main ul li a:hover {
