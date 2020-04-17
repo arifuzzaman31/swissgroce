@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Setting;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Model\Setting\PaymentSetting;
+use Illuminate\Http\Request;
 
 class PaymentSettingController extends Controller
 {
@@ -14,15 +14,27 @@ class PaymentSettingController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {   
+    {
         return view('admin.setting.payment.payment');
     }
 
-    public function paymentMethodList(){
+    public function paymentMethodList()
+    {
 
         $payment_gateway = PaymentSetting::all();
 
         return $payment_gateway;
+    }
+
+    public function frontMethodList()
+    {
+        // taking all active payment method list without cash on delivery method
+        $payment_methods = PaymentSetting::where('status', '=', 1)
+            ->where('id', '!=', 1)
+            ->get();
+
+            return $payment_methods;
+
     }
 
     /**
@@ -44,25 +56,23 @@ class PaymentSettingController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-          'provider' => 'required',
-          'client_id' => 'required',
-          'client_secret' => 'required',
+            'provider' => 'required',
+            'client_id' => 'required',
+            'client_secret' => 'required',
         ]);
 
         try
         {
 
             $payment = new PaymentSetting;
-            $payment->provider      = $request->provider; 
-            $payment->client_id     = $request->client_id; 
-            $payment->client_secret = $request->client_secret; 
+            $payment->provider = $request->provider;
+            $payment->client_id = $request->client_id;
+            $payment->client_secret = $request->client_secret;
             $payment->save();
-            return response()->json(['status'=>'success','message' => 'Payment Credential Created']);
+            return response()->json(['status' => 'success', 'message' => 'Payment Credential Created']);
 
-        }
-        catch(\Exception $e)
-        {
-         return response()->json(['status' => 'error' , 'message' => 'Something went wrong !']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Something went wrong !']);
         }
     }
 
@@ -98,26 +108,24 @@ class PaymentSettingController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-          'client_id' => 'required',
-          'client_secret' => 'required',
-          'status' => 'required',
+            'client_id' => 'required',
+            'client_secret' => 'required',
+            'status' => 'required',
         ]);
 
         try
         {
 
-            $payment =  PaymentSetting::find($id);
-            $payment->client_id     = $request->client_id; 
-            $payment->client_secret = $request->client_secret; 
-            $payment->status = $request->status; 
+            $payment = PaymentSetting::find($id);
+            $payment->client_id = $request->client_id;
+            $payment->client_secret = $request->client_secret;
+            $payment->status = $request->status;
             $payment->update();
-            return response()->json(['status'=>'success','message' => 'Payment Credential Updated']);
+            return response()->json(['status' => 'success', 'message' => 'Payment Credential Updated']);
 
-        }
-        catch(\Exception $e)
-        {
-         return $e;
-         return response()->json(['status' => 'error' , 'message' => 'Something went wrong !']);
+        } catch (\Exception $e) {
+            return $e;
+            return response()->json(['status' => 'error', 'message' => 'Something went wrong !']);
         }
     }
 
