@@ -21,22 +21,23 @@ use App\AllStatic;
 class StripeController extends Controller
 {
 
-public function postPaymentStripe($order_id)
+public function postPaymentStripe($order_id,$cvc,$card_no,$ccexpiry)
  {
+ 	// return $card_no.'-'.$cvc.'-'.$order_id.'-'.$ccexpiry;
      $cred = PaymentSetting::where(['provider' => 'stripe','status' => 1, 'live_status' => 1])->first();
      $currency = Currency::where('currency_status',1)->first();
      $order_data  = Order::find($order_id);
-     $expire = explode('/', $order_data->ccexpiry);
+     $expire = explode('-', $ccexpiry);
 
      $stripe = Stripe::setApiKey("$cred->client_secret");
 
 	 try {
 	 $token = $stripe->tokens()->create([
 		'card'  => [
-		'number'    => $order_data->card_no,
-		'exp_month' => $expire[0],
-		'exp_year'  => $expire[1],
-		'cvc'       => $order_data->cvcnumber,
+			'number'    => $card_no,
+			'exp_month' => $expire[0],
+			'exp_year'  => $expire[1],
+			'cvc'       => $order_data->cvcnumber,
 		],
 	 ]);
 
@@ -45,10 +46,10 @@ public function postPaymentStripe($order_id)
 		return redirect()->route('checkout.get');
 	 }
 	 $charge = $stripe->charges()->create([
-	 'card' => $token['id'],
-	 'currency' => $currency->code,
-	 'amount' => (float) $order_data->total_amount,
-	 'description' => 'wallet',
+		'card' => $token['id'],
+		'currency' => $currency->code,
+		'amount' => (float) $order_data->total_amount,
+		'description' => 'wallet',
 	 ]);
 	 
 	 if($charge['status'] == 'succeeded') {

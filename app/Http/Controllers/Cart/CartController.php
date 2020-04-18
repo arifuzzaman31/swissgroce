@@ -134,7 +134,7 @@ class CartController extends Controller
     public function checkoutStore(Request $request)
     {
 
-      /*  $request->validate(
+        $request->validate(
         [
           'name'                 => 'required',
           'phone'                => 'required',
@@ -144,7 +144,7 @@ class CartController extends Controller
           'cart_total'           => 'required|numeric|gt:0',
           'card_no'              => 'required_if:payment_method,3',
           'cvvNumber'            => 'required_if:payment_method,3|max:4',
-          'ccExpiry'             => 'nullable|required_if:payment_method,3|date_format:m/Y'
+          'ccExpiry'             => 'nullable|required_if:payment_method,3|date_format:m-Y'
         ],
         [
          'payment_method.required'    => 'please chose a payment method',
@@ -153,20 +153,17 @@ class CartController extends Controller
          'ccExpiry.required_if'   => 'Please Enter Expired Month/Year',
          'ccExpiry.date_format'   => 'Invalid format try mm/yyyy',
          'cart_total.*'           => 'Your Cart is Empty',
-        ]); */
+        ]); 
 
         try
         {
 
-         /*   $order_id = generate_order_no();
+            $order_id = generate_order_no();
 
             DB::beginTransaction();
 
             $total_discount       =  0;
             $total_buying_amount  =  0;
-            $card_no = $request->card_no ? $request->card_no : '';
-            $cvcnumber = $request->cvvNumber ? $request->cvvNumber : '';
-            $ccexpiry = $request->ccExpiry ? $request->ccExpiry : '';
 
             foreach (Cart::content() as  $value) {
 
@@ -218,25 +215,22 @@ class CartController extends Controller
             $order->total_buying_amount    = $total_buying_amount;
             $order->payment_status         = 0;
             $order->payment_method         = 0;
-            $order->card_no                = $card_no;
-            $order->cvcnumber              = $cvcnumber;
-            $order->ccexpiry               = $ccexpiry;
             $order->order_date             = date('Y-m-d');
             $order->status                 = 0;
             $order->save();
 
             DB::commit(); 
 
-            Cart::destroy(); */
+            Cart::destroy(); 
             if ($request->payment_method == AllStatic::$cash) {
                 return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
             }
             elseif ($request->payment_method == AllStatic::$paypal) {
-                return redirect()->route('paypal',1017);
+                return redirect()->route('paypal',$order_id);
             }
             elseif ($request->payment_method == AllStatic::$stripe) {
                 // return $request->payment_method;
-                return redirect()->route('addmoney.stripe',$order_id);
+                return redirect()->route('addmoney.stripe',['order_id'=>$order_id,'cvc'=>$request->cvvNumber,'card_no'=>$request->card_no,'ccexpiry'=>$request->ccExpiry]);
             }            
             elseif ($request->payment_method == AllStatic::$ssl) {
                 return redirect()->route('payment.ssl',$order_id);

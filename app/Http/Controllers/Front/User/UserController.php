@@ -4,13 +4,10 @@ namespace App\Http\Controllers\Front\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Auth;
-use Hash;
+use Auth, Session, Hash, Image, PDF;
 use App\User;
-use Image;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
-use PDF;
 
 class UserController extends Controller
 {
@@ -184,16 +181,18 @@ class UserController extends Controller
           $user->password = Hash::make($request->password);
           $user->save();
           Auth::logout();
-          return redirect()->route('login')->with('success','Password is Changed Successfully!');
+          Session::flash('success','Password is Changed Successfully!');
+          return redirect()->route('login');
        } else {
-
-         return redirect()->back()->with('error','Current Password is Invalid!');
+         Session::flash('error','Current Password is Invalid!');
+         return redirect()->back();
        }
     }
 
     public function logout()
     {
         Auth::logout();
-        return redirect()->route('login')->with('success','You are Logout!');
+        Session::flash('success','You are Logout!');
+        return redirect()->route('login');
     }
 }

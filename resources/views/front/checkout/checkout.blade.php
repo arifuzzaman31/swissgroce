@@ -139,7 +139,7 @@
                                     @enderror
                                          <input type="text" name="ccExpiry" 
                                          class="form-control stripe_input"
-                                          placeholder="Expired MM/YYYY">
+                                          placeholder="Expired MM-YYYY">
                                          @error('ccExpiry')
                                          <span class="text-danger">
 

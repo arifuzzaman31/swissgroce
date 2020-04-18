@@ -56,7 +56,7 @@ class OrderController extends Controller
             $order->where('id', 'LIKE', '%' . $request->order_id . '%');
         }
 
-        if ($request->city != '') {
+        if ($request->city !='undefined') {
             $order->where('shipping_area_id', '=', $request->city);
         }
 
