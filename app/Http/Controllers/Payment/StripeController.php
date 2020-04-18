@@ -57,7 +57,7 @@ public function postPaymentStripe($order_id)
         $order->payment_status = AllStatic::$paid;
         $order->payment_method = AllStatic::$stripe;
         $order->update();
-          \Session::put('success','Payment Successfull by Stripe!!');
+          \Session::flash('success','Payment Successfull by Stripe!!');
           return Redirect::to('/');
 	 	// return redirect()->route('checkout.get');
 	 } else {
@@ -67,13 +67,13 @@ public function postPaymentStripe($order_id)
 	 	return Redirect::to('/');
 	 }
 	 } catch (Exception $e) {
-	 	\Session::put('error',$e->getMessage());
+	 	\Session::flash('error',$e->getMessage());
 	 	return redirect()->route('checkout.get');
 	 } catch(\Cartalyst\Stripe\Exception\CardErrorException $e) {
-	 	\Session::put('error',$e->getMessage());
+	 	\Session::flash('error',$e->getMessage());
 	 	return Redirect::to('/');
 	 } catch(\Cartalyst\Stripe\Exception\MissingParameterException $e) {
-	 	\Session::put('error',$e->getMessage());
+	 	\Session::flash('error',$e->getMessage());
 	 	return Redirect::to('/');
 	 }
      }

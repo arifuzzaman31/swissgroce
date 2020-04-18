@@ -38,26 +38,33 @@ class PaypalController extends Controller
 
     public function __construct()
 	{
-		$cred = PaymentSetting::where(['provider' => 'paypal','status' => 1, 'live_status' => 1])->first();
-	        /** PayPal api context **/
-	        $settings  = config('paypal.settings');
-	        // $client_id = config('paypal.client_id');
-	        // $secret    = config('paypal.secret');
-	        $client_id = $cred->client_id;
-	        $secret    = $cred->client_secret;
-	        $this->_api_context = new ApiContext(new OAuthTokenCredential(
-	           $client_id,
-	           $secret)
-	        );
-	        $this->_api_context->setConfig($settings);
+        /** PayPal api context **/
+        $paypal_conf = \Config::get('paypal');
+        $this->_api_context = new ApiContext(new OAuthTokenCredential(
+            'AXhhMYItOyEdhEUJCF-wFASr9JGyPFd1f38jv32OtDzrxPiKUwBTLV9ewjgJJuZb8C_G7Nh-YXOil-vj',
+            'EF8JKcIf4YOMKtYTLBPiEx9VPenq6qiv5DNXlpJkDuPlIMUCYi16B08RDuLOY8r1VriMRNG563x_InvS')
+        );
+        $this->_api_context->setConfig($paypal_conf['settings']);
+		// $cred = PaymentSetting::where(['provider' => 'paypal','status' => 1, 'live_status' => 1])->first();
+	 //        /** PayPal api context **/
+	 //        $settings  = config('paypal.settings');
+	 //        $client_id = config('paypal.client_id');
+	 //        $secret    = config('paypal.secret');
+	 //        // $client_id = $cred->client_id;
+	 //        // $secret    = $cred->client_secret;
+	 //        $this->_api_context = new ApiContext(new OAuthTokenCredential(
+	 //           $client_id,
+	 //           $secret)
+	 //        );
+	 //        $this->_api_context->setConfig($settings);
 	}
 
     public function payWithpaypal($order_id)
     {
-        // $this->order_id = $order_id;
     	$order_data  = Order::find($order_id);
     	$details_data  = OrderDetails::with('product:id,product_name,selling_price')->where('order_id',$order_id)->get();
     	$currency = Currency::where('currency_status',1)->first();
+
         $payer = new Payer();
         $payer->setPaymentMethod('paypal');
    
@@ -70,31 +77,31 @@ class PaypalController extends Controller
 			$item->setName($value->product->product_name)
 			  ->setCurrency("$currency->code")
 			  ->setQuantity($value->quantity)
-			  ->setPrice($value->total_selling_price);
+			  ->setPrice(10);
 			$all_item[] = $item;
             $subtotal += $value->total_selling_price;
 	    }
-
 		$itemList = new ItemList();
 		$itemList->setItems($all_item);
 
-        $details = new Details();
-        $details->setSubtotal((float)$subtotal)
-                // ->setTax(5)
-                ->setShipping((float) $order_data->shipping_amount);
+        // $details = new Details();
+        // $details->setSubtotal((float)$subtotal)
+        //         // ->setTax(5)
+        //         ->setShipping((float) $order_data->shipping_amount);
                 
 		// Set payment amount
         $total = $order_data->total_amount+$order_data->shipping_amount;
 		$amount = new Amount();
 		$amount->setCurrency($currency->code)
-		  ->setTotal((float) $total)
-          ->setDetails($details);
+		  ->setTotal(10);
+          // ->setDetails($details);
 
 		$transaction = new Transaction();
         $transaction->setAmount($amount)
             ->setItemList($itemList)
             ->setDescription('Your transaction description');
  
+        // dd($transaction);
         $redirectUrls = new RedirectUrls();
         $redirectUrls->setReturnUrl(URL::route('status',$order_id)) /** Specify return URL **/
             ->setCancelUrl(URL::route('status',$order_id));
@@ -106,7 +113,7 @@ class PaypalController extends Controller
 		        ->setRedirectUrls($redirectUrls)
 		        ->setTransactions(array($transaction));
 
-        // dd($payment->create($this->_api_context)); exit; 
+        dd($payment->create($this->_api_context)); exit; 
 
         try {
 
@@ -116,12 +123,12 @@ class PaypalController extends Controller
 
             if (\Config::get('app.debug')) {
 
-                \Session::put('error', 'Connection timeout');
+                \Session::flash('error', 'Connection timeout');
                 return Redirect::to('/');
 
             } else {
 
-                \Session::put('error', 'Some error occur, sorry for inconvenient');
+                \Session::flash('error', 'Some error occur, sorry for inconvenient');
                 return Redirect::to('/');
 
             }
@@ -149,7 +156,7 @@ class PaypalController extends Controller
 
         }
 
-        \Session::put('error', 'Unknown error occurred');
+        \Session::flash('error', 'Unknown error occurred');
         return Redirect::to('/');
 
     }
@@ -182,12 +189,12 @@ class PaypalController extends Controller
            $order->payment_method = AllStatic::$paypal;
            $order->update();
 
-            \Session::put('success', 'Payment success with Paypal');
+            \Session::flash('success', 'Payment success with Paypal');
             return Redirect::to('/');
 
         }
 
-        \Session::put('error', 'Payment failed!');
+        \Session::flash('error', 'Payment failed!');
         return Redirect::to('/');
 
     }

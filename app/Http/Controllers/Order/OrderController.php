@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Order;
 use App\AllStatic;
 use App\Http\Controllers\Controller;
 use App\Model\Order\Order;
+use App\Model\Setting\ShippingArea;
 use Illuminate\Http\Request;
 use PDF;
 
@@ -45,7 +46,7 @@ class OrderController extends Controller
     public function orderList(Request $request)
     {
 
-        $order = Order::with('user:id,name')->orderBy('id', 'desc');
+        $order = Order::with(['user:id,name','shipping_area:id,city'])->orderBy('id', 'desc');
 
         if ($request->status != '') {
             $order->where('status', '=', $request->status);
@@ -53,6 +54,14 @@ class OrderController extends Controller
 
         if ($request->order_id != '') {
             $order->where('id', 'LIKE', '%' . $request->order_id . '%');
+        }
+
+        if ($request->city != '') {
+            $order->where('shipping_area_id', '=', $request->city);
+        }
+
+        if ($request->payment != '') {
+            $order->where('payment_status', '=', $request->payment);
         }
 
         if ($request->user_id != '') {
@@ -65,9 +74,14 @@ class OrderController extends Controller
 
     }
 
-    public function store(Request $request)
+    public function getCity()
     {
-        //
+        // return [
+        //     1 => 'mohammodpur',
+        //     2 => 'Kalabagam',
+        //     3 => 'new market'
+        // ];
+        return ShippingArea::where('status',1)->get();
     }
 
     public function show($id)

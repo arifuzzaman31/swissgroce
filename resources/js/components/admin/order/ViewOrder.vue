@@ -33,7 +33,7 @@
                     </span>
                      </div>
                     </div>                	
-                    <div class="col-md-3 m-b-xs">
+                    <div class="col-md-2 m-b-xs">
                     	<div class="input-group">
                      <select class="form-control" @change="getOrder()"  v-model="status" >
                      	<option value="">All Order</option>
@@ -45,18 +45,33 @@
                     	</div>
 
                     </div>
-                    <div class="col-sm-3 m-b-xs">
+                    <div class="col-sm-2 m-b-xs">
 	                <div class="input-group">
-	                        <select class="form-control" @change="getOrder()">
-	                     	<option value="">All Customer</option>
-	                     	<option value="0">Pending</option>
-	                     	<option value="1">On Process</option>
-	                     	<option value="2">On Delivery</option>
-	                     	<option value="3">Delivered</option>
+	                        <select class="form-control" @change="getOrder()" v-model="payment_status" >
+	                     	<option value="">Payment</option>
+	                     	<option value="1">Paid</option>
+	                     	<option value="0">Unpaid</option>
+	                     	
 	                     </select>
 	                 </div>
                     </div>
-
+                    <div class="col-sm-3 m-b-xs">
+                    <multiselect
+                            v-model="city"
+                            deselect-label
+                            track-by="id"
+                            label="city"
+                            :searchable="true" 
+                            open-direction="bottom"
+                            placeholder="Filter By City"
+                            :options="cities"
+                            @input="getCity()"
+                            :disabled="false"
+                            ></multiselect>
+                    </div>
+                    <div class="col-sm-1">
+                        <button class="btn btn-primary" @click="clearFilter()">Clear Filter</button>
+                    </div>
                 </div>
                 <div class="table-responsive" style="margin-top: 15px;" v-if="!isLoading">
                     <table class="table table-bordered">
@@ -65,8 +80,10 @@
                             <th>Order ID</th>
                             <th>Date</th>
                             <th>Customer</th>
+                            <th>City</th>
                             <th>Total Item</th>
-                            <th>Total Amount</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -76,8 +93,13 @@
                             <td>{{ value.id }}</td>
                             <td>{{ value.order_date | dateToString }}</td>
                             <td>{{ value.user.name }}</td>
+                            <td>{{ value.shipping_area.city }}</td>
                             <td>{{ value.total_item }}</td>
                             <td>{{ value.total_amount }}</td>
+                            <td>
+                                <span v-if="value.payment_status==0">Unpaid</span>
+                                <span v-else>Paid</span>
+                            </td>
                             <td>
                                 <span v-if="value.status==0">Pending</span>
                                 <span v-else-if="value.status == 1">Processing</span>
@@ -110,10 +132,6 @@
         </div> 
     </div>
 
-
-
-
-
 </div>
 </template>
 
@@ -124,7 +142,7 @@
     import Mixin from  '../../../mixin';
 
     import Pagination from  '../pagination/Pagination';
-
+    import Multiselect from 'vue-multiselect';
     import OrderDetails from './orderDetails';
 	
 	export default {
@@ -135,6 +153,7 @@
          
          'pagination'    : Pagination,
          'order-details' : OrderDetails,
+         Multiselect
 
         },
 
@@ -143,7 +162,9 @@
          return {
             
             orders : [],
-
+            cities : [],
+            city : '',
+            payment_status : '',
             isLoading : false,
 
             status :   '',
@@ -167,8 +188,8 @@
         // we are initializing with _this
 
         var _this = this;
-
         _this.getOrder();
+        _this.getCity();
 
         EventBus.$on('order-created',function(){
         _this.getOrder();
@@ -182,7 +203,7 @@
 
            this.isLoading = true;
          
-         axios.get(base_url+'admin/order-list?page='+page+'&order_id='+this.order_id+'&status='+this.status+'&user_id='+this.user.id)
+         axios.get(base_url+'admin/order-list?page='+page+'&order_id='+this.order_id+'&status='+this.status+'&city='+this.city+'&payment='+this.payment_status+'&user_id='+this.user.id)
               .then(response => {
                
                this.orders = response.data;
@@ -197,6 +218,16 @@
         vm.getOrder(pageNo);
         },
 
+        getCity()
+        {
+
+           axios.get(base_url+'admin/all-cities')
+           .then(response => {
+              this.cities = response.data;
+          });
+
+       },
+
         // edit order 
 
         getDetails(id){
@@ -205,6 +236,15 @@
 
         },
 
+        clearFilter(){
+
+           this.cities       = [];
+           this.city   = '';
+           this.payment_status = '';
+           this.status        = '';
+           this.getOrder();
+
+       },
         // delete order 
         deleteorder(id){
         Swal.fire({
