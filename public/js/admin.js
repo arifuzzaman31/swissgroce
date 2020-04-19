@@ -1998,6 +1998,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2009,11 +2013,13 @@ __webpack_require__.r(__webpack_exports__);
         'email': '',
         'password': '',
         'password_confirmation': '',
+        'area': '',
         'role_id': '',
         'status': 1,
         'image': ''
       },
       roleList: [],
+      cities: [],
       button_name: "Save",
       validation_error: null,
       url: base_url
@@ -2021,6 +2027,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     this.getRoleList();
+    this.getAreaList();
   },
   methods: {
     getRoleList: function getRoleList() {
@@ -2028,6 +2035,13 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'admin/all-role').then(function (response) {
         _this.roleList = response.data;
+      });
+    },
+    getAreaList: function getAreaList() {
+      var _this2 = this;
+
+      axios.get(base_url + 'admin/all-area').then(function (response) {
+        _this2.cities = response.data;
       });
     },
     onImageChange: function onImageChange(e) {
@@ -2046,32 +2060,32 @@ __webpack_require__.r(__webpack_exports__);
       reader.readAsDataURL(file);
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.button_name = "Saving...";
       axios.post(base_url + 'admin/admin', this.admin).then(function (response) {
         if (response.data.status === 'success') {
           $('#modal-form').modal('hide');
 
-          _this2.resetForm();
+          _this3.resetForm();
 
-          _this2.successMessage(response.data);
+          _this3.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('admin-created');
-          _this2.button_name = "Save";
+          _this3.button_name = "Save";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
-          _this2.validation_error = err.response.data.errors;
+          _this3.validation_error = err.response.data.errors;
 
-          _this2.validationError();
+          _this3.validationError();
 
-          _this2.button_name = "Save";
+          _this3.button_name = "Save";
         } else {
-          _this2.successMessage(err);
+          _this3.successMessage(err);
 
-          _this2.isloading = false;
-          _this2.button_name = "Save";
+          _this3.isloading = false;
+          _this3.button_name = "Save";
         }
       });
     },
@@ -2190,6 +2204,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2200,6 +2221,7 @@ __webpack_require__.r(__webpack_exports__);
         'id': '',
         'name': '',
         'email': '',
+        'area': '',
         'role_id': '',
         'avatar': '',
         'view_image': '',
@@ -2209,6 +2231,7 @@ __webpack_require__.r(__webpack_exports__);
       },
       url: base_url,
       roleList: [],
+      cities: [],
       button_name: "Update",
       validation_error: null
     };
@@ -2218,6 +2241,8 @@ __webpack_require__.r(__webpack_exports__);
     var _this = this;
 
     _this.getRoleList();
+
+    _this.getAreaList();
 
     _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('update-admin', function (id) {
       _this.getAdmin(id);
@@ -2233,6 +2258,7 @@ __webpack_require__.r(__webpack_exports__);
         _this2.admin.id = response.data.id;
         _this2.admin.name = response.data.name;
         _this2.admin.email = response.data.email;
+        _this2.admin.area = response.data.admin_area_id;
         _this2.admin.role_id = response.data.role_id;
         _this2.admin.view_image = response.data.avatar;
         _this2.admin.status = response.data.status;
@@ -2243,6 +2269,13 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'admin/all-role').then(function (response) {
         _this3.roleList = response.data;
+      });
+    },
+    getAreaList: function getAreaList() {
+      var _this4 = this;
+
+      axios.get(base_url + 'admin/all-area').then(function (response) {
+        _this4.cities = response.data;
       });
     },
     onImageChange: function onImageChange(e) {
@@ -2263,32 +2296,32 @@ __webpack_require__.r(__webpack_exports__);
       reader.readAsDataURL(file);
     },
     save: function save() {
-      var _this4 = this;
+      var _this5 = this;
 
       this.button_name = "Updating...";
       axios.post(base_url + 'admin/admin/update/' + this.admin.id, this.admin).then(function (response) {
         if (response.data.status === 'success') {
           $('#update-admin').modal('hide');
 
-          _this4.resetForm();
+          _this5.resetForm();
 
-          _this4.successMessage(response.data);
+          _this5.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('admin-created');
-          _this4.button_name = "Update";
+          _this5.button_name = "Update";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
-          _this4.validation_error = err.response.data.errors;
+          _this5.validation_error = err.response.data.errors;
 
-          _this4.validationError();
+          _this5.validationError();
 
-          _this4.button_name = "Update";
+          _this5.button_name = "Update";
         } else {
-          _this4.successMessage(err);
+          _this5.successMessage(err);
 
-          _this4.isloading = false;
-          _this4.button_name = "Update";
+          _this5.isloading = false;
+          _this5.button_name = "Update";
         }
       });
     },
@@ -25935,6 +25968,59 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Admin Area")]),
+                      _vm._v(" "),
+                      _c(
+                        "select",
+                        {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.admin.area,
+                              expression: "admin.area"
+                            }
+                          ],
+                          staticClass: "form-control",
+                          attrs: { name: "area" },
+                          on: {
+                            change: function($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function(o) {
+                                  return o.selected
+                                })
+                                .map(function(o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.$set(
+                                _vm.admin,
+                                "area",
+                                $event.target.multiple
+                                  ? $$selectedVal
+                                  : $$selectedVal[0]
+                              )
+                            }
+                          }
+                        },
+                        [
+                          _c("option", { attrs: { value: "" } }, [
+                            _vm._v("Chose Admin Area")
+                          ]),
+                          _vm._v(" "),
+                          _vm._l(_vm.cities, function(value) {
+                            return _c(
+                              "option",
+                              { key: value.id, domProps: { value: value.id } },
+                              [_vm._v(_vm._s(value.city))]
+                            )
+                          })
+                        ],
+                        2
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Admin Role")]),
                       _vm._v(" "),
                       _c(
@@ -26301,6 +26387,53 @@ var render = function() {
                             ]
                           )
                         ]
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Area *")]),
+                      _vm._v(" "),
+                      _c(
+                        "select",
+                        {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.admin.area,
+                              expression: "admin.area"
+                            }
+                          ],
+                          staticClass: "form-control",
+                          attrs: { name: "area" },
+                          on: {
+                            change: function($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function(o) {
+                                  return o.selected
+                                })
+                                .map(function(o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.$set(
+                                _vm.admin,
+                                "area",
+                                $event.target.multiple
+                                  ? $$selectedVal
+                                  : $$selectedVal[0]
+                              )
+                            }
+                          }
+                        },
+                        _vm._l(_vm.cities, function(city) {
+                          return _c(
+                            "option",
+                            { domProps: { value: city.id } },
+                            [_vm._v(_vm._s(city.city))]
+                          )
+                        }),
+                        0
                       )
                     ]),
                     _vm._v(" "),

@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Model\Order\Order;
 use App\Model\Setting\ShippingArea;
 use Illuminate\Http\Request;
-use PDF;
+use PDF,Auth;
 
 // use App\Model\Setting\ShopSetting;
 
@@ -46,7 +46,12 @@ class OrderController extends Controller
     public function orderList(Request $request)
     {
 
-        $order = Order::with(['user:id,name','shipping_area:id,city'])->orderBy('id', 'desc');
+        $order = Order::with(['user:id,name','shipping_area:id,city'])
+            ->orderBy('id', 'desc');
+            
+        if (Auth::user()->admin_area_id != 0) {
+            $order->where('shipping_area_id',Auth::user()->admin_area_id);
+        }
 
         if ($request->status != '') {
             $order->where('status', '=', $request->status);
@@ -76,12 +81,7 @@ class OrderController extends Controller
 
     public function getCity()
     {
-        // return [
-        //     1 => 'mohammodpur',
-        //     2 => 'Kalabagam',
-        //     3 => 'new market'
-        // ];
-        return ShippingArea::where('status',1)->get();
+        return ShippingArea::whereIn('id',Order::distinct()->get(['shipping_area_id']))->get();
     }
 
     public function show($id)
@@ -115,16 +115,6 @@ class OrderController extends Controller
         }
         $data->update();
         return response()->json(['status' => 'success', 'message' => 'Delivary status is changed!']);
-    }
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
     }
 
     /**

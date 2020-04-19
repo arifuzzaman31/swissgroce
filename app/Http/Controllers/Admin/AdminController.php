@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Model\Setting\ShippingArea;
 use App\Admin;
 use \Hash;
-use Auth;
-use Image;
+use Auth,Image;
 
 class AdminController extends Controller
 {
@@ -34,6 +34,11 @@ class AdminController extends Controller
     return $admin;
    }
 
+   public function areaList()
+   {
+      return ShippingArea::where('status',1)->get();
+   }
+
    public function store(Request $request)
    {
 
@@ -53,6 +58,7 @@ class AdminController extends Controller
 
         $admin->name     = $request->name;
         $admin->email    = $request->email;
+        $admin->admin_area_id  = $request->area;
         $admin->role_id  = $request->role_id;
         $admin->status   = $request->status;
         $admin->password = Hash::make($request->password);
@@ -123,6 +129,7 @@ class AdminController extends Controller
       $update = Admin::find($id);
       $update->name = $request->name;
       $update->email = $request->email;
+      $update->admin_area_id  = $request->area;
       $update->role_id = $request->role_id;
       $update->status = $request->status;
 

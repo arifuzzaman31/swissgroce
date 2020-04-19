@@ -34,8 +34,6 @@ class PaypalController extends Controller
      * @return void
      */
 
-    // public $order_id;
-
     public function __construct()
 	{
         /** PayPal api context **/

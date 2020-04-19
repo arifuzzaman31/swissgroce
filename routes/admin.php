@@ -25,6 +25,7 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::post('admin/update/{id}','Admin\AdminController@update');
 
   Route::get('admin-list','Admin\AdminController@adminList');
+  Route::get('all-area','Admin\AdminController@areaList');
 
   Route::get('password',[
     'as' => 'change.password',
