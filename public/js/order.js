@@ -2099,7 +2099,8 @@ __webpack_require__.r(__webpack_exports__);
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/order-list?page=' + page + '&order_id=' + this.order_id + '&status=' + this.status + '&city=' + this.city + '&payment=' + this.payment_status + '&user_id=' + this.user.id).then(function (response) {
+      axios.get(base_url + 'admin/order-list?page=' + page + '&order_id=' + this.order_id + '&status=' + this.status + '&payment=' + this.payment_status + '&user_id=' + this.user.id + '&city=' + this.city.id).then(function (response) {
+        console.log(_this2.city);
         _this2.orders = response.data;
         _this2.isLoading = false;
       });
@@ -25840,7 +25841,7 @@ var render = function() {
                   },
                   on: {
                     input: function($event) {
-                      return _vm.getCity()
+                      return _vm.getOrder()
                     }
                   },
                   model: {
@@ -26252,7 +26253,9 @@ var render = function() {
                       _c("p", [
                         _c("span", [
                           _c("strong", [_vm._v("Order Date: ")]),
-                          _vm._v(_vm._s(_vm.order.order_date))
+                          _vm._v(
+                            _vm._s(_vm._f("dateToString")(_vm.order.order_date))
+                          )
                         ]),
                         _c("br")
                       ])

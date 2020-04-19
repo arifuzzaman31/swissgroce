@@ -49,7 +49,8 @@ Route::group(['middleware'=>'auth'],function(){
 			->name('status');
 
 	// route for the stripe
-	Route::get('stripe/{order_id}',[
+	// Route::get('stripe/{order_id}/{cvcnumber}/{card_no}/{ccExpiry}',[
+	Route::get('order/{order_id}/cvc/{cvc}/card/{card_no}/expiry/{ccexpiry}',[
 		'as' => 'addmoney.stripe',
 		'uses' => 'Payment\StripeController@postPaymentStripe'
 	]);

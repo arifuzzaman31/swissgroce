@@ -65,7 +65,7 @@
                             open-direction="bottom"
                             placeholder="Filter By City"
                             :options="cities"
-                            @input="getCity()"
+                            @input="getOrder()"
                             :disabled="false"
                             ></multiselect>
                     </div>
@@ -203,9 +203,9 @@
 
            this.isLoading = true;
          
-         axios.get(base_url+'admin/order-list?page='+page+'&order_id='+this.order_id+'&status='+this.status+'&city='+this.city+'&payment='+this.payment_status+'&user_id='+this.user.id)
+         axios.get(base_url+'admin/order-list?page='+page+'&order_id='+this.order_id+'&status='+this.status+'&payment='+this.payment_status+'&user_id='+this.user.id+'&city='+this.city.id)
               .then(response => {
-               
+               console.log(this.city)
                this.orders = response.data;
                this.isLoading = false;
 
@@ -224,6 +224,7 @@
            axios.get(base_url+'admin/all-cities')
            .then(response => {
               this.cities = response.data;
+
           });
 
        },
