@@ -134,7 +134,7 @@ class CartController extends Controller
     public function checkoutStore(Request $request)
     {
 
-      /*  $request->validate(
+    $request->validate(
         [
           'name'                 => 'required',
           'phone'                => 'required',
@@ -153,12 +153,12 @@ class CartController extends Controller
          'ccExpiry.required_if'   => 'Please Enter Expired Month/Year',
          'ccExpiry.date_format'   => 'Invalid format try mm/yyyy',
          'cart_total.*'           => 'Your Cart is Empty',
-        ]); */
+        ]); 
 
         try
         {
 
-         /*   $order_id = generate_order_no();
+          $order_id = generate_order_no();
 
             DB::beginTransaction();
 
@@ -227,7 +227,7 @@ class CartController extends Controller
 
             DB::commit(); 
 
-            Cart::destroy(); */
+            Cart::destroy(); 
             if ($request->payment_method == AllStatic::$cash) {
                 return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
             }
