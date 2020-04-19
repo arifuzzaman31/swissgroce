@@ -134,6 +134,8 @@ class CartController extends Controller
     public function checkoutStore(Request $request)
     {
 
+        // return date('m-Y');
+
     $request->validate(
         [
           'name'                 => 'required',

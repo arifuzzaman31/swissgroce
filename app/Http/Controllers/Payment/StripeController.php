@@ -21,23 +21,25 @@ use App\AllStatic;
 class StripeController extends Controller
 {
 
-public function postPaymentStripe($order_id,$cvc,$card_no,$ccexpiry)
+public function postPaymentStripe(Request $request,$order_id)
  {
+
+
  	// return $card_no.'-'.$cvc.'-'.$order_id.'-'.$ccexpiry;
      $cred = PaymentSetting::where(['provider' => 'stripe','status' => 1, 'live_status' => 1])->first();
      $currency = Currency::where('currency_status',1)->first();
      $order_data  = Order::find($order_id);
-     $expire = explode('-', $ccexpiry);
+     $expire = explode('-', $request->ccexpiry);
 
      $stripe = Stripe::setApiKey("$cred->client_secret");
 
 	 try {
 	 $token = $stripe->tokens()->create([
 		'card'  => [
-			'number'    => $card_no,
+			'number'    => $request->card_no,
 			'exp_month' => $expire[0],
 			'exp_year'  => $expire[1],
-			'cvc'       => $order_data->cvcnumber,
+			'cvc'       => $request->cvc,
 		],
 	 ]);
 
@@ -59,7 +61,7 @@ public function postPaymentStripe($order_id,$cvc,$card_no,$ccexpiry)
         $order->payment_method = AllStatic::$stripe;
         $order->update();
           \Session::flash('success','Payment Successfull by Stripe!!');
-          return Redirect::to('/');
+          return redirect()->route('user.order');
 	 	// return redirect()->route('checkout.get');
 	 } else {
 

@@ -31671,7 +31671,7 @@ var render = function() {
                                 attrs: {
                                   type: "text",
                                   placeholder:
-                                    "Expired Month/Year. ex-format :  04/2030"
+                                    "Expired Month/Year. ex-format :  04-2030"
                                 },
                                 domProps: { value: _vm.stripe.expire_month },
                                 on: {
@@ -46820,7 +46820,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })

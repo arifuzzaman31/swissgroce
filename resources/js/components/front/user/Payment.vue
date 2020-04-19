@@ -19,7 +19,7 @@
                                 <p class="text-left float-left">Fill the input if you wants to pay in stripe</p>
                                 <input type="text" class="form-control mt-2" v-model="stripe.card_no" placeholder="Card No">
                                 <input type="text" class="form-control mt-2" v-model="stripe.cvc" placeholder="CVC - Ex:123">
-                                <input type="text" class="form-control mt-2" v-model="stripe.expire_month" placeholder="Expired Month/Year. ex-format :  04/2030">
+                                <input type="text" class="form-control mt-2" v-model="stripe.expire_month" placeholder="Expired Month/Year. ex-format :  04-2030">
                             </div>
                           <a @click="validateStripe(value.id, $event)" :href="value.id == 3 ? url+value.provider+'/'+order.id+'?card_no='+stripe.card_no+'&cvc='+stripe.cvc+'&ccexpiry='+stripe.expire_month : url+value.provider+'/'+order.id" 
                           class="btn btn-primary btn-block mt-2 mb-2">
