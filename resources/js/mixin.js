@@ -66,8 +66,12 @@
             dateToString(datePassed){
            	
 			const newYears = new Date(datePassed);
-			const formattedDate = format(newYears, 'MMM dd, yyyy');
-			return formattedDate;
+			const formattedDate = newYears.toDateString().slice(3);
+			const valuedate = formattedDate.split(' ');
+			// console.log(valuedate);
+			return valuedate[1]+' '+valuedate[2]+', '+valuedate[3];
+			// const formattedDate = format(newYears.toDateString(), 'MMM dd, yyyy');
+			// return formattedDate;
 
            }
 		}

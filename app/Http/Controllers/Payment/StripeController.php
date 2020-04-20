@@ -65,7 +65,7 @@ public function postPaymentStripe(Request $request,$order_id)
 	 	// return redirect()->route('checkout.get');
 	 } else {
 
-	 	\Session::put('error','Money not add in wallet!!');
+	 	\Session::flash('error','Money not add in wallet!!');
 	 	// return redirect()->route('checkout.get');
 	 	return Redirect::to('/');
 	 }

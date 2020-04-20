@@ -15,4 +15,9 @@ class ShippingArea extends Model
         return $this->hasMany('App\Model\Order\Order');
  
     }
+
+    // public function admin()
+    // {
+    //     return $this->hasMany('App\Model\Admin');
+    // }
 }

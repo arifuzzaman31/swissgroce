@@ -21,7 +21,7 @@ class AdminController extends Controller
    public function adminList(Request $request)
    {
 
-    $admin = Admin::with('role')->orderBy('name','asc');
+    $admin = Admin::with(['area:id,city','role'])->orderBy('name','asc');
 
     if ($request->keyword != '')
     {
