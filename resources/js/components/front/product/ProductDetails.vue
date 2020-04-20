@@ -62,7 +62,7 @@
                                 </p>
                             </div>
 
-
+                            
                               <div class="cart-product-quantity" v-if="havingProduct">
                                 <div class="quantity">
                                   <input title="Remove one" @click="updateCart(havingProduct.rowId,'decrement')"  type="button" value="-" class="minus">

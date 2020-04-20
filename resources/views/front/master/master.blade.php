@@ -142,7 +142,7 @@
        $(document).ready(function($){
           @foreach (['warning', 'success', 'error'] as $msg)
             @if(Session::has($msg))
-              $('.message').slideDown("slow").delay(2500).slideUp("slow");
+              $('.message').slideDown("slow").delay(4500).slideUp("slow");
             @endif
         @endforeach
        })
