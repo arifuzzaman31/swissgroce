@@ -2280,7 +2280,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
   mounted: function mounted() {
     var _this = this;
 
-    this.fetchUsers().then(function (response) {
+    this.fetchProduct().then(function (response) {
       if (response.data.data.length > 0) {
         _this.categoryProducts = response.data.data;
         _this.page += 1;
@@ -2292,14 +2292,14 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
     });
   },
   methods: {
-    fetchUsers: function fetchUsers() {
+    fetchProduct: function fetchProduct() {
       return axios.get(base_url + 'category-product-list/' + this.category_id + '?page=' + this.page);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
         var _this2 = this;
 
-        this.fetchUsers().then(function (response) {
+        this.fetchProduct().then(function (response) {
           if (response.data.data.length > 0) {
             var _this2$categoryProduc;
 
@@ -2782,6 +2782,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _SingleProduct__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SingleProduct */ "./resources/js/components/front/product/SingleProduct.vue");
+/* harmony import */ var vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-infinite-loading */ "./node_modules/vue-infinite-loading/dist/vue-infinite-loading.js");
+/* harmony import */ var vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3__);
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance"); }
+
+function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.prototype.toString.call(iter) === "[object Arguments]") return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = new Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } }
+
 //
 //
 //
@@ -2808,6 +2818,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+
 
 
 
@@ -2815,27 +2830,66 @@ __webpack_require__.r(__webpack_exports__);
   props: ['currency'],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
-    'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
+    'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
+    'infinite-loading': vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
   },
   data: function data() {
     return {
       hotProducts: [],
-      isLoading: false,
-      url: base_url
+      url: base_url,
+      page: 1,
+      lastPage: 0
     };
   },
   mounted: function mounted() {
     this.getDeals();
   },
   methods: {
+    fetchProduct: function fetchProduct() {
+      return axios.get(base_url + 'hot-deal?page=' + this.page);
+    },
     getDeals: function getDeals() {
       var _this = this;
 
-      this.isLoading = true;
-      axios.get(base_url + 'hot-deal').then(function (response) {
-        _this.hotProducts = response.data.data;
-        _this.isLoading = false;
+      this.fetchProduct().then(function (response) {
+        if (response.data.data.length > 0) {
+          _this.hotProducts = response.data.data;
+          _this.page += 1;
+        } else {
+          console.log('Product not available');
+        }
+      })["catch"](function (e) {
+        return console.log(e);
       });
+    },
+    infiniteHandler: function infiniteHandler($state) {
+      setTimeout(function () {
+        var _this2 = this;
+
+        this.fetchProduct().then(function (response) {
+          if (response.data.data.length > 0) {
+            var _this2$hotProducts;
+
+            _this2.lastPage = response.data.meta.last_page;
+
+            (_this2$hotProducts = _this2.hotProducts).push.apply(_this2$hotProducts, _toConsumableArray(response.data.data));
+
+            if (_this2.page === _this2.lastPage) {
+              _this2.page = 1;
+              $state.complete();
+            } else {
+              _this2.page += 1;
+            }
+
+            $state.loaded();
+          } else {
+            _this2.page = 1;
+            $state.complete();
+          }
+        })["catch"](function (e) {
+          return console.log(e);
+        });
+      }.bind(this), 1000);
     }
   }
 });
@@ -29070,29 +29124,44 @@ var render = function() {
   return _c("div", { staticClass: "container" }, [
     _vm._m(0),
     _vm._v(" "),
-    !_vm.isLoading
-      ? _c(
-          "div",
-          { staticClass: "row offers" },
-          _vm._l(_vm.hotProducts, function(value) {
-            return _c(
-              "div",
-              { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
-              [
-                _c("single-product", {
-                  attrs: { currency: _vm.currency, product: value }
-                })
-              ],
-              1
-            )
-          }),
-          0
+    _c(
+      "div",
+      { staticClass: "row offers" },
+      [
+        _vm._l(_vm.hotProducts, function(value) {
+          return _c(
+            "div",
+            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+            [
+              _c("single-product", {
+                attrs: { currency: _vm.currency, product: value }
+              })
+            ],
+            1
+          )
+        }),
+        _vm._v(" "),
+        _c(
+          "infinite-loading",
+          {
+            attrs: { spinner: "bubbles" },
+            on: { infinite: _vm.infiniteHandler }
+          },
+          [
+            _c("div", { attrs: { slot: "spinner" }, slot: "spinner" }, [
+              _c("div", { staticClass: "col-md-12 text-center" }, [
+                _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
+              ])
+            ]),
+            _vm._v(" "),
+            _c("div", { attrs: { slot: "no-more" }, slot: "no-more" }),
+            _vm._v(" "),
+            _c("div", { attrs: { slot: "no-results" }, slot: "no-results" })
+          ]
         )
-      : _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-md-12 text-center" }, [
-            _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
-          ])
-        ])
+      ],
+      2
+    )
   ])
 }
 var staticRenderFns = [

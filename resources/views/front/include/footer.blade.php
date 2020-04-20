@@ -10,6 +10,7 @@
                     <div class="footer-menu">
                         <h4>Quick Links</h4>
                         <ul>
+                            <!-- it's coming from hlpers  in app/helpers/helpers -->
                             @if(count(allPages()) > 0)
                                 @foreach(allPages() as $value)
                                     <li><a href="{{ url('page',str_replace(' ','-',$value->title))}}"><i class='lni lni-chevron-right'></i> {{ $value->title }}</a></li>
@@ -22,16 +23,16 @@
                     <div class="footer-menu">
                         <h4>Individual user</h4>
                         <ul>
-                            <li><a href="#"><i class='lni lni-chevron-right'></i> Create account</a>
-                            <li>@if(Auth::user())
-                                <a href="{{ route('user.logout') }}"><i class='lni lni-chevron-right'></i> Logout</a>
-                                @else
-                                <a href="{{ url('login') }}"><i class='lni lni-chevron-right'></i> Login</a>
-                                @endif
-                            </li>
-                            <li><a href="#"><i class='lni lni-chevron-right'></i> FAQ</a></li>
-                            <li><a href="#"><i class='lni lni-chevron-right'></i> Help</a></li>
-                            <li><a href="#"><i class='lni lni-chevron-right'></i> Terms & Conditions</a></li>
+                            @auth
+                            <li><a href="{{ route('user.profile') }}"><i class='lni lni-chevron-right'></i> Profile</a></li>
+                            <li><a href="{{ route('user.order') }}"><i class='lni lni-chevron-right'></i> My Order</a></li>
+                            <li><a href="{{ route('user.logout') }}"><i class='lni lni-chevron-right'></i> Logout</a></li>
+                            @endauth
+                            @guest
+                            <li><a href="{{ route('login') }}"><i class='lni lni-chevron-right'></i> Sign in</a></li>
+                            <li><a href="{{ route('register') }}"><i class='lni lni-chevron-right'></i> Sign up</a></li>                            
+                            @endguest
+                            <li><a href="#"><i class='lni lni-chevron-right'></i> Track Your Order</a></li>
                         </ul>
                     </div>
                 </div>
@@ -53,11 +54,11 @@
             <div class="col-lg-6 col-sm-12 xs-mb30">
                 <div class="social-icons ">
                     <ul>
-                        <li><a href="#"><i class="lni-facebook-filled"></i></a></li>
-                        <li><a href="#"><i class="lni-twitter-filled"></i></a></li>
-                        <li><a href="#"><i class="lni-youtube"></i></a></li>
-                        <li><a href="#"><i class="lni-instagram-filled"></i></a></li>
-                        <li><a href="#"><i class="lni-pinterest"></i></a></li>
+                        <li><a href="{{ $shop_info->facebook }}"><i class="lni-facebook-filled"></i></a></li>
+                        <li><a href="{{ $shop_info->twitter }}"><i class="lni-twitter-filled"></i></a></li>
+                        <li><a href="{{ $shop_info->youtube }}"><i class="lni-youtube"></i></a></li>
+                        <!-- <li><a href="#"><i class="lni-instagram-filled"></i></a></li>
+                        <li><a href="#"><i class="lni-pinterest"></i></a></li> -->
                     </ul>
                 </div>
             </div>

@@ -19,15 +19,40 @@
 
 @endsection
 @section('content')
-<section class="signup-form">
-    <div class="bg-overlay pt50 pb50">
-        <div class="container">
-            <div class="container">
-                <div class="row">
+
+<section class="user-profile mt30 mb30">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-sm-12">
+                @include('front.user.user-menu')
+            </div>
+            <div class="col-lg-9 col-sm-12">
+                <div class="deshboard ">
+
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 ">
+                            <div class="breadcrumb clearfix">
+                                <div class="col-lg-6 col-sm-6">
+                                    <div class="float-l">
+                                        <a href="#"><span>Change Password</span></a>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-sm-6">
+                                    <div class="float-r">
+                                        <div class="breadcrumbs">
+                                            <a href="#">Home <i class="lni lni-chevron-right"></i></a>
+                                            <a href="#">Order History</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <h4 class="pt10 color-dark">Change Password</h4>
+                                <!-- <h4 class="pt10 color-dark">Change Password</h4> -->
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
 
@@ -66,10 +91,12 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
+
 @endsection
 
 @push('script')

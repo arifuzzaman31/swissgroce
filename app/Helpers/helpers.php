@@ -115,3 +115,13 @@ function date_convert($data)
 function allPages(){
   return App\Model\Setting\PageSetting::where('publish',1)->get();
 }
+
+function facebookChat()
+{
+    return   App\Model\Setting\Messenger::orderBy('id','desc')->first();
+}
+
+function googleAnalytics()
+{
+    return   App\Model\Setting\GoogleAnalytic::orderBy('id','desc')->first();
+}
