@@ -13,7 +13,7 @@
                 <div class="ibox">
                     <div class="ibox-content">
                         <div class="text-center" style="margin: 10px 0 40px 0px;">
-                            <span class="text-muted"><i class="fa fa-clock-o"></i>{{ page.created_at | moment("Do MMMM YYYY") }}</span>
+                            <span class="text-muted"><i class="fa fa-clock-o"></i>{{ page.created_at | dateToString }}</span>
                             <h1>
                                 {{ page.title }}
                             </h1>

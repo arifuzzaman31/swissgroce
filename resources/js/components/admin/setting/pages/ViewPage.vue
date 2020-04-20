@@ -9,7 +9,7 @@
                         <tr>
                             <th>SL</th>
                             <th>Page Name</th>
-                            <th>Publish</th>
+                            <th>Status</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -17,7 +17,17 @@
                         <tr v-for="value in pagesData.data" :key="value.id">
                             <td>{{ value.id }}</td>
                             <td>{{ value.title }}</td>
-                            <td>{{ value.publish }}</td>
+                            <td>
+                                <div class="switch">
+                                    <div class="onoffswitch">
+                                        <input type="checkbox" :checked="value.publish == 1 ? true : false" class="onoffswitch-checkbox" :id="value.id" @change="changeStatus(value.id)">
+                                        <label class="onoffswitch-label" :for="value.id">
+                                            <span class="onoffswitch-inner"></span>
+                                            <span class="onoffswitch-switch"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </td>
                             <td>
                                 <a @click.prevent="showData(value)" class="btn btn-success" href="#"><i class="fa fa-book" title="View"></i></a> 
                                 <a @click.prevent="edit(value)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a>
@@ -100,6 +110,16 @@
 
             edit(value){
                 EventBus.$emit('update-page',value);
+            },
+
+            changeStatus(id){
+                axios.get(base_url+'admin/setting/change/publishing/status/'+id)
+                  .then(response => {
+                    if(response.data.status == 'success'){
+                        this.successMessage(response.data);
+                        // this.form.status = response.data.status;
+                    }
+                });
             },
 
             showData(value){

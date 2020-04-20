@@ -65,12 +65,11 @@
                 <div class="col-sm-4">
                     <h4>Logo Header Preview</h4>
 
-
-                    <p class="text-center" v-if="form.header_logo">
+                    <p class="text-center" style="background: rgb(241, 24, 144) !important;" v-if="form.header_logo">     
                         <img class="img-responsive img-fluid" :src="form.header_logo">
                     </p>                                        
 
-                    <p class="text-center" v-else>
+                    <p class="text-center" v-else style="background: rgb(241, 24, 144) !important;">
                         <img class="img-responsive img-fluid" :src="url+'images/logo/'+form.header_logo_view">
                     </p>
 

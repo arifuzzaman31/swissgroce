@@ -47,20 +47,20 @@
             <td>{{ $value->product->product_name }}</td>
             <td><img src="{{asset('images/product/feature/'.$value->product->product_image)}}" height="40" width="50"></td>
             <td>{{ $value->quantity }}</td>
-            <td>{{ $current_currency->symbol }} {{ $value->total_selling_price }}</td>
+            <td>{{ $value->total_selling_price }}</td>
           </tr>
         @endforeach
         <tr>
             <td colspan="4" class="unit">SUBTOTAL</td>
-            <td class="total">${{ $order->total_amount }}</td>
+            <td class="total">{{ $order->total_amount }}</td>
           </tr>
           <tr>
             <td colspan="4" class="unit">SHIPPING</td>
-            <td class="total">${{ $order->shipping_amount }}</td>
+            <td class="total">{{ $order->shipping_amount }}</td>
           </tr>
           <tr>
             <td colspan="4" class="grand total unit">GRAND TOTAL</td>
-            <td class="grand total">${{ $order->total_amount + $order->shipping_amount }}</td>
+            <td class="grand total">{{ $order->total_amount + $order->shipping_amount }} {{ $current_currency->code }}</td>
           </tr>
         </tbody>
       </table>

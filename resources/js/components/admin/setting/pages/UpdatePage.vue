@@ -21,7 +21,7 @@
 							<div class="col-md-12">
 								<label for="title">Title</label>
 								<input type="text" name="title" id="title" v-model="page.title" class="form-control">
-								<div class="form-group"></br>
+								<div class="form-group">
 								<label>Page Description</label>
 									<vue-editor v-model="page.description"></vue-editor>
 								</div>

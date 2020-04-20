@@ -74,7 +74,6 @@ Route::group(['prefix'=>'admin/setting','middleware'=>['auth:admin','permission'
    Route::post('send/email','Email\EmailController@send');
    
    // page route 
-
   Route::get('pages',[
     'as' => 'pages.index',
     'uses' => 'Setting\PageSettingController@getPage',
@@ -94,6 +93,8 @@ Route::group(['prefix'=>'admin/setting','middleware'=>['auth:admin','permission'
     'as' => 'page/update',
     'uses' => 'Setting\PageSettingController@update',
   ]);
+
+  Route::get('change/publishing/status/{id}','Setting\PageSettingController@changePublish');
 
   Route::get('setting/page/{id}/delete',[
     'as' => 'page.delete',

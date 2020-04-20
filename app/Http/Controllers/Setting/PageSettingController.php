@@ -66,6 +66,16 @@ class PageSettingController extends Controller
         return $message;
     }
 
+    public function changePublish($id)
+    {
+       $result = PageSetting::find($id);
+       $setvalue = $result->publish == 1 ? 0 : 1;
+       $result->publish = $setvalue;
+       $result->update();
+       $message = ['status' => 'success', 'message' => 'Page Status Changed!'];
+       return $message;
+    }
+
     public function destroy($id)
     {
        $result = PageSetting::find($id);

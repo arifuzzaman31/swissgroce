@@ -120,12 +120,13 @@ class PaymentSettingController extends Controller
             $payment->client_id = $request->client_id;
             $payment->client_secret = $request->client_secret;
             $payment->status = $request->status;
+            $payment->live_status = $request->live_status;
             $payment->update();
             return response()->json(['status' => 'success', 'message' => 'Payment Credential Updated']);
 
         } catch (\Exception $e) {
-            return $e;
-            return response()->json(['status' => 'error', 'message' => 'Something went wrong !']);
+            // return $e;
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
     }
 

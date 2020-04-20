@@ -82,9 +82,9 @@ class UserController extends Controller
     {
         $orderdetails = OrderDetails::with('product:id,product_name,product_image')->where('order_id','=',$id)->get();
         $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
-        return view('front.user.pdf.orderdetailspdf',['orderdetails' => $orderdetails, 'order' => $order]);
+        // return view('front.user.pdf.orderdetailspdf',['orderdetails' => $orderdetails, 'order' => $order]);
 
-        $pdf = PDF::loadView('front.user.pdf.orderdetailspdf',['orderdetails' => $orderdetails, 'order_no' => $id]);
+        $pdf = PDF::loadView('front.user.pdf.orderdetailspdf',['orderdetails' => $orderdetails, 'order' => $order]);
 
         $pdf->setPaper('A4', 'landscape');
         // return $pdf->stream();
