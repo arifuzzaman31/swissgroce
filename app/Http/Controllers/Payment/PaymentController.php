@@ -10,6 +10,7 @@ use App\Model\Order\OrderDetails;
 use App\Model\Product;
 use App\Model\Setting\PaymentSetting;
 use Illuminate\Http\Request;
+use Auth;
 
 class PaymentController extends Controller
 {
@@ -67,7 +68,7 @@ class PaymentController extends Controller
         $post_data['ship_country'] = "Bangladesh";
 
 # OPTIONAL PARAMETERS
-        // $post_data['value_a'] = "ref001";
+        $post_data['value_a'] = Auth::user()->id;
         // $post_data['value_b '] = "ref002";
         // $post_data['value_c'] = "ref003";
         // $post_data['value_d'] = "ref004";
@@ -131,7 +132,7 @@ class PaymentController extends Controller
 
     public function sslCommerzSuccess(Request $request)
     {
-
+      
         if ($request->status == "VALID") {
 
             $order = Order::find($request->tran_id);
@@ -141,6 +142,11 @@ class PaymentController extends Controller
             $order->card_type = $request->card_type;
             $order->validation_id = $request->val_id;
             $order->update();
+
+            if(!Auth::check()){
+               
+                Auth::loginUsingId($request->value_a);
+            }
 
             $message = 'order no: ' . $request->tran_id . ' payment done';
 

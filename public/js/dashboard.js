@@ -1999,6 +1999,8 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.getCustomerData();
     this.setupStyle();
+    console.log(this.customer_data);
+    console.log(this.customer_name);
   },
   methods: {
     setupStyle: function setupStyle() {
