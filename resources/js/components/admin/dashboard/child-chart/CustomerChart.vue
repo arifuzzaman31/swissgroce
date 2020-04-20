@@ -12,7 +12,9 @@ export default {
   },
   mounted() {
     this.getCustomerData();
-    this.setupStyle(); 
+    this.setupStyle();
+    console.log(this.customer_data)
+              console.log(this.customer_name)
   },
 
   methods : {
