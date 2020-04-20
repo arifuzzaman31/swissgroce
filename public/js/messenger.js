@@ -36074,8 +36074,11 @@ __webpack_require__.r(__webpack_exports__);
     },
     dateToString: function dateToString(datePassed) {
       var newYears = new Date(datePassed);
-      var formattedDate = Object(date_fns__WEBPACK_IMPORTED_MODULE_0__["format"])(newYears, 'MMM dd, yyyy');
-      return formattedDate;
+      var formattedDate = newYears.toDateString().slice(3);
+      var valuedate = formattedDate.split(' '); // console.log(valuedate);
+
+      return valuedate[1] + ' ' + valuedate[2] + ', ' + valuedate[3]; // const formattedDate = format(newYears.toDateString(), 'MMM dd, yyyy');
+      // return formattedDate;
     }
   }
 });
@@ -36122,7 +36125,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\messenger.js */"./resources/js/messenger.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\messenger.js */"./resources/js/messenger.js");
 
 
 /***/ })

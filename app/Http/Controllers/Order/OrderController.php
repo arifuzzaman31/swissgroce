@@ -49,7 +49,7 @@ class OrderController extends Controller
         $order = Order::with(['user:id,name','shipping_area:id,city'])
             ->orderBy('id', 'desc');
             
-        if (Auth::user()->admin_area_id != 0) {
+        if (url()->previous() == request()->root().'/admin/self-area') {
             $order->where('shipping_area_id',Auth::user()->admin_area_id);
         }
 
@@ -77,6 +77,11 @@ class OrderController extends Controller
 
         return $order;
 
+    }
+
+    public function orderAreaWise(Request $request)
+    {
+        return url()->previous();
     }
 
     public function getCity()

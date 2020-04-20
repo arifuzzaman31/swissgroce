@@ -44,6 +44,7 @@
                             <th>Admin Name</th>
                             <th>Admin Email</th>
                             <th>Role Name</th>
+                            <th>Area</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -57,6 +58,7 @@
                             <td>{{ value.name }}</td>
                             <td>{{ value.email }}</td>
                             <td>{{ value.role.role_name }}</td>
+                            <td>{{ value.area.city }}</td>
                             <td>
                                 <div class="switch">
                                     <div class="onoffswitch">

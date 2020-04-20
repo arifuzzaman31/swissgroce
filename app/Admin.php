@@ -33,4 +33,11 @@ class Admin extends Authenticatable
     {
         return $this->belongsTo('App\Model\Admin\Role');
     }
+
+    public function area()
+    {
+        return $this->belongsTo('App\Model\Setting\ShippingArea','admin_area_id')->withDefault([
+              'id'          =>  0,
+              'city'        =>  'All Alowed']);
+    }
 }
