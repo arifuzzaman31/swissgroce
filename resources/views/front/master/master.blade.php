@@ -5,6 +5,24 @@
   @include('front.include.header_asset')
 
   @stack('style')
+
+  <!-- google analytics  -->
+<!-- coming from app/Helpers/helper -->
+@php 
+$google_analytics = googleAnalytics();
+@endphp
+
+@if($google_analytics && $google_analytics->status == 1)
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ $google_analytics->app_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '{{ $google_analytics->app_id }}');
+</script>
+@endif
+  <!-- google analytics  -->
 </head>
 
 <body id="app_body" >
@@ -147,10 +165,16 @@
         @endforeach
        })
 </script>
+<!-- coming from app/helpers/helper  -->
+@php 
+$facebook_chat = facebookChat();
+@endphp
+
+@if($facebook_chat && $facebook_chat->status == 1)
 <div class="fb-customerchat"
- page_id="147855768574821"
+ page_id="{{ $facebook_chat->app_id }}"
  minimized="true"
- theme_color=" #FF00FF"
+ theme_color="#E3106E"
  >
 </div>
 <script>
@@ -169,6 +193,7 @@
      fjs.parentNode.insertBefore(js, fjs);
    }(document, 'script', 'facebook-jssdk'));
 </script>
+@endif
 </body>
 
 </html>

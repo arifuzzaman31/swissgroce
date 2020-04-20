@@ -931,7 +931,7 @@ Product Details
 .product-details .pro-det-right .follow {
     font-size: 0;
     margin-bottom: -7px;
-    float: left;
+    /* float: left; */
     margin-top: 20px;
 }
 

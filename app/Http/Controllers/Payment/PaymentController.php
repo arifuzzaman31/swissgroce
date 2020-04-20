@@ -167,7 +167,10 @@ class PaymentController extends Controller
 
     public function sslCommerzFailed(Request $request)
     {
-
+        if(!Auth::check()){
+               
+            Auth::loginUsingId($request->value_a);
+        }
         if ($request->status == 'FAILED') {
 
             $message = 'payment failed due to ' . $request->error;
@@ -184,7 +187,10 @@ class PaymentController extends Controller
     {
 
         // return $request->all();
-
+        if(!Auth::check()){
+               
+            Auth::loginUsingId($request->value_a);
+        }
         return redirect()->route('user.order')->with('error', 'Payment Canceled');
 
     }
