@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 20, 2020 at 03:57 AM
+-- Generation Time: Apr 21, 2020 at 02:49 PM
 -- Server version: 10.4.8-MariaDB
 -- PHP Version: 7.2.23
 
@@ -676,7 +676,8 @@ CREATE TABLE `pages` (
 --
 
 INSERT INTO `pages` (`id`, `title`, `description`, `publish`, `created_at`, `updated_at`) VALUES
-(1, 'Privacy', '<p>this is a privacy page</p>', 1, '2020-02-10 23:36:32', '2020-02-10 23:36:32');
+(1, 'Privacy', '<p>When you use our Website, we collect and store your personal information which is provided by you from time to time. Our primary goal in doing so is to provide you a safe, efficient, smooth and customized experience. This allows us to provide services and features that most likely meet your needs, and to customize our website to make your experience safer and easier. More importantly, while doing so, we collect personal information from you that we consider necessary for achieving this purpose.</p><p>Below are some of the ways in which we collect and store your information:</p><ul><li>We receive and store any information you enter on our website or give us in any other way.&nbsp;We use the information that you provide for such purposes as responding to your requests, customizing future shopping for you, improving our stores, and communicating with you.</li><li>We also store certain types of information whenever you interact with us. For example, like many websites, we use \"cookies,\" and we obtain certain types of information when your web browser accesses chaldal.com or advertisements and other content served by or on behalf of chaldal.com on other websites.</li><li>To help us make e-mails more useful and interesting, we often receive a confirmation when you open e-mail from Chaldal if your computer supports such capabilities.</li></ul><p>Information about our customers is an important part of our business, and we are not in the business of selling it to others.&nbsp;</p><p>We release account and other personal information when we believe release is appropriate to comply with the law; enforce or apply our&nbsp;Terms of Use&nbsp;and other agreements; or protect the rights, property, or safety of Chaldal.com, our users, or others. This includes exchanging information with other companies and organizations for fraud protection.</p>', 1, '2020-02-10 23:36:32', '2020-04-20 14:47:17'),
+(2, 'FAQ', '<p><strong>Q. How does the site work?</strong>&nbsp;</p><p><br></p><p>A. You can browse the site or use our search engine to find your desired products. You can then add them to your shopping bag and click on place order. You let us know your address, select a delivery time – and voila, you are done.&nbsp;A Chaldal representative will then deliver your order right to your home or office.&nbsp;</p><p><br></p><p><strong>Q. How much do deliveries cost?</strong>&nbsp;</p><p><br></p><p>A. There is a BDT 29 delivery fee if the order value is BDT 300 or more. If the order value is less than BDT 300, we charge BDT 49 delivery fee.&nbsp;</p><p><br></p><p><strong>Q. How can I contact you?</strong>&nbsp;</p><p><br></p><p>A. You can always call&nbsp;<strong>+880-188-1234-567</strong>&nbsp;or mail us at support@chaldal.com.&nbsp;</p><p><br></p><p><strong>Q. How long do the deliveries take?</strong>&nbsp;</p><p><br></p><p>A. We are serving with 1 Hour Delivery Service to Azimpur, Badda, Banani, Banasree, Baridhara, Bashundhara RA, Cantonment, DOHS Banani, DOHS Baridhara, DOHS Mohakhali, Dhaka University, Dhanmondi, Eskaton, Farmgate, Gulshan, Kakrail, Kalabagan, Khilgaon, Mirpur, Mohakhali, Moghbazaar, Mohammadpur, Motijheel, Niketon, Nikunja, Pallabi, Paltan, Ramna, Rampura, Tejgaon, Uttara, DOHS Mirpur, Adabor, Shaymoli, Paikpara, Malibag, Gabtoli, Kallyanpur, Agargaon, Wari, Pink City, Uttar Khan, Dakshin Khan. For the rest of the Dhaka city, we are currently delivering within 4-7 hours timeframe.&nbsp;You can also specify a convenient time and we will send the products during that time.&nbsp;</p><p><br></p><p><strong>Q. What are your delivery hours?</strong>&nbsp;</p><p><br></p><p>A. We deliver from 8 am to 10 pm every day. You can choose from available slots to find something that is convenient to you.&nbsp;</p><p><br></p><p><strong>Q. How do I know when my order is here?</strong>&nbsp;</p><p><br></p><p>A. A Chaldal representative will call you as soon as they are at your house to let you know about your delivery.&nbsp;</p><p><br></p><p><strong>Q. How do I pay?</strong>&nbsp;</p><p><br></p><p>A. We accept cash on delivery and we also have Online Credit Card and Online Bkash service. Don’t worry, our Chaldal representatives should always carry enough change.&nbsp;</p>', 1, '2020-04-20 13:25:57', '2020-04-20 14:47:28');
 
 -- --------------------------------------------------------
 
@@ -713,8 +714,8 @@ CREATE TABLE `payment_settings` (
 
 INSERT INTO `payment_settings` (`id`, `provider`, `client_id`, `client_secret`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
 (2, 'paypal', 'AXhhMYItOyEdhEUJCF-wFASr9JGyPFd1f38jv32OtDzrxPiKUwBTLV9ewjgJJuZb8C_G7Nh-YXOil-vj', 'EF8JKcIf4YOMKtYTLBPiEx9VPenq6qiv5DNXlpJkDuPlIMUCYi16B08RDuLOY8r1VriMRNG563x_InvS', 1, 1, '2020-04-12 16:20:49', '2020-04-11 09:48:52'),
-(3, 'stripe', 'pk_test_76vAdtoXsSBtYoxrZNCQAFPm007T5F0FL6', 'sk_test_6mdHPx4HzdfgvHl03vQeeKB500lLcs7oAy', 1, 1, '2020-04-12 16:20:50', '2020-02-05 03:04:21'),
-(4, 'ssl-commerz', 'limme5e92958f76c27', 'limme5e92958f76c27@ssl ', 1, 1, '2020-04-12 16:20:45', '2020-04-12 16:20:47');
+(3, 'stripe', 'pk_test_76vAdtoXsSBtYoxrZNCQAFPm007T5F0FL6', 'sk_test_6mdHPx4HzdfgvHl03vQeeKB500lLcs7oAy', 1, 1, '2020-04-12 16:20:50', '2020-04-20 17:01:10'),
+(4, 'ssl-commerz', 'limme5e92958f76c27', 'limme5e92958f76c27@ssl', 1, 1, '2020-04-12 16:20:45', '2020-04-20 17:00:44');
 
 -- --------------------------------------------------------
 
@@ -1320,11 +1321,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `phone`, `address`, `avatar`, `email_verified_at`, `password`, `points`, `status`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Mokhlesur Rahman', 'mokhles@gmail.com', '018934394216', 'laskerhat feni', 'Mokhlesur-Rahman_5e8a3760607f7.jpeg', '2020-03-04 12:29:52', '$2y$10$P0k8g.CUq1wClpdRBlppe.HGFshLO5c7/tLRpJ.r4P/S/fo41AVqe', 20, 1, NULL, NULL, '2020-04-13 21:15:23'),
-(2, 'user', 'user@swissgroce.com', '04943434334', '219 muktobangla complex , Dhaka-1205', 'user_5e84c7231cd79.jpeg', NULL, '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 0, 1, 'YssYphjfUVoyfACNZ5VZP0ZJCvQGRDNnhMEbEfvBSUGjXQrg2Ywk5Kpt9iMS', NULL, '2020-04-01 11:13:29'),
+(1, 'Mokhlesur Rahman', 'mokhles@gmail.com', '018934394216', 'laskerhat feni', 'Mokhlesur-Rahman_5e8a3760607f7.jpeg', '2020-03-04 12:29:52', '$2y$10$P0k8g.CUq1wClpdRBlppe.HGFshLO5c7/tLRpJ.r4P/S/fo41AVqe', 20, 1, NULL, '2020-03-18 02:21:53', '2020-04-13 21:15:23'),
+(2, 'user', 'user@swissgroce.com', '04943434334', '219 muktobangla complex , Dhaka-1205', 'user_5e84c7231cd79.jpeg', NULL, '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 0, 1, 'YssYphjfUVoyfACNZ5VZP0ZJCvQGRDNnhMEbEfvBSUGjXQrg2Ywk5Kpt9iMS', '2020-03-20 02:21:51', '2020-04-01 11:13:29'),
 (3, 'shakhawat hossain', 'shakhawat@gmail.com', NULL, 'Lorem ispum dolor suit imor simply text', '', NULL, '$2y$10$YlYPBazbWlQOHPHaD8IB2ux3BxQ2l63xFGRo9srRHvrURocDkTpV6', 0, 1, 'Iqj959LsIVDcfziQBVVbfdrwPfh8pi5UftMTzv0W45FYV80FKzupklqrlZfM', '2020-03-31 11:59:52', '2020-03-31 11:59:52'),
-(4, 'sibly Rahman', 'sibly@mail.com', '01333000449', 'Kalabagan', 'sibly-Rahman_5e8a3202a35a3.jpeg', NULL, '$2y$10$GXtMpsGUHvWhjQDjVRU1XOr2u0apH08nI4aE19THLh//wj5y7jFyu', 0, 1, NULL, '2020-04-05 13:29:17', '2020-04-05 13:31:15'),
-(5, 'Md. Arifuzzaman', 'arifuzzaman.rb@gmail.com', '01933000449', 'Kalighat, kalabagan', 'Md.-Arifuzzaman_5e94d07e3283f.jpeg', NULL, NULL, 0, 1, NULL, '2020-04-12 18:45:37', '2020-04-18 15:05:57');
+(4, 'sibly Rahman', 'sibly@mail.com', '01333000449', 'Kalabagan', 'sibly-Rahman_5e8a3202a35a3.jpeg', NULL, '$2y$10$GXtMpsGUHvWhjQDjVRU1XOr2u0apH08nI4aE19THLh//wj5y7jFyu', 0, 1, NULL, '2020-03-31 13:29:17', '2020-04-05 13:31:15'),
+(5, 'Md. Arifuzzaman', 'arifuzzaman.rb@gmail.com', '01933000449', 'Kalighat, kalabagan', 'Md.-Arifuzzaman_5e94d07e3283f.jpeg', NULL, NULL, 0, 1, NULL, '2020-03-20 15:05:57', '2020-04-18 15:05:57');
 
 --
 -- Indexes for dumped tables
@@ -1624,7 +1625,7 @@ ALTER TABLE `order_details`
 -- AUTO_INCREMENT for table `pages`
 --
 ALTER TABLE `pages`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `payment_settings`

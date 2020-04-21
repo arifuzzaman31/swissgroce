@@ -8,6 +8,9 @@
     </style>
   </head>
   <body>
+  @php 
+  $currency = getCurrentCurrency();
+  @endphp
     <header class="clearfix">
       <div id="logo">
         <img src="{{asset('assets/image/logo.png')}}">
@@ -44,21 +47,21 @@
           <tr>
             <td class="service">{{ $detail->product->product_name }}</td>
             <td class="qty">{{ $detail->quantity }} pcs</td>
-            <td class="unit">${{ $detail->selling_price }}</td>
-            <td class="total">${{ $detail->quantity * $detail->selling_price }}</td>
+            <td class="unit">{{ $detail->selling_price }}</td>
+            <td class="total">{{ $detail->quantity * $detail->selling_price }}</td>
           </tr>
         @endforeach
           <tr>
             <td colspan="3">SUBTOTAL</td>
-            <td class="total">${{ $order->total_amount }}</td>
+            <td class="total">{{ $order->total_amount }}</td>
           </tr>
           <tr>
             <td colspan="3">SHIPPING</td>
-            <td class="total">${{ $order->shipping_amount }}</td>
+            <td class="total">{{ $order->shipping_amount }}</td>
           </tr>
           <tr>
             <td colspan="3" class="grand total">GRAND TOTAL</td>
-            <td class="grand total">${{ $order->total_amount + $order->shipping_amount }}</td>
+            <td class="grand total">{{ $currency->code }} {{ $order->total_amount + $order->shipping_amount }}</td>
           </tr>
         </tbody>
       </table>

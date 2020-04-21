@@ -125,3 +125,16 @@ function googleAnalytics()
 {
     return   App\Model\Setting\GoogleAnalytic::orderBy('id','desc')->first();
 }
+
+
+function frontCategory()
+{
+
+    return App\Model\Category::with('sub_category')->where('status','=',1)->get();
+
+}
+
+function getCurrentCurrency()
+{
+      return  App\Model\Currency::where('currency_status',1)->first();
+}

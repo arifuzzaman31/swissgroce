@@ -47,7 +47,11 @@
                             </div>
                         </div>
                     </div>
-            <order-history :currency="{{ $current_currency }}"></order-history>
+
+                    @php 
+            $currency = getCurrentCurrency();
+            @endphp 
+            <order-history :currency="{{ $currency }}"></order-history>
                 </div>
             </div>
         </div>
