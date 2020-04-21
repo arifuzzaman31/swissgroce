@@ -49,7 +49,10 @@
                         </div>
                     </div>
                     <!--  end breadcrumn-->
-               <user-dashboard :currency="{{ $current_currency }}"></user-dashboard>
+                    @php 
+            $currency = getCurrentCurrency();
+            @endphp 
+               <user-dashboard :currency="{{ $currency }}"></user-dashboard>
 
                     <div class="row">
                         <div class="col-lg-12 col-sm-12">

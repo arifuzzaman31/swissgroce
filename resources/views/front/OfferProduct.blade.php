@@ -14,8 +14,11 @@
 @endsection
 @section('content')
     <!--start banner-->
+           @php 
+            $currency = getCurrentCurrency();
+            @endphp 
     <div class="container">
-     	<offers-product :campaignid="{{ $campaign }}" :currency="{{ $current_currency }}"></offers-product>
+     	<offers-product :campaignid="{{ $campaign }}" :currency="{{ $currency }}"></offers-product>
     </div>
     <!--end banner-->
 @endsection

@@ -33,7 +33,10 @@
         <!--end banner-->
 
         <!--  start hot deal -->
-         <hot-deal :currency="{{ $current_currency }}"></hot-deal>
+        @php 
+            $currency = getCurrentCurrency();
+            @endphp 
+         <hot-deal :currency="{{ $currency }}"></hot-deal>
         <!--  end   hot deal -->
 @endsection
 

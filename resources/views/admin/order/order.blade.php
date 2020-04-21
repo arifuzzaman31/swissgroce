@@ -20,7 +20,7 @@
                     </div>
                 </div> -->
             </div>
-
+           
             <div class="wrapper wrapper-content">
                <view-order :currency="{{ $current_currency }}"></view-order>
             </div>

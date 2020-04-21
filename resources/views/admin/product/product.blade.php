@@ -24,9 +24,11 @@
             <create-product :categories="{{ $category }}"></create-product>
 
  
-
+            @php 
+  $currency = getCurrentCurrency();
+  @endphp
             <div class="wrapper wrapper-content">
-               <view-product :currency="{{ $current_currency }}"></view-product>
+               <view-product :currency="{{ $currency }}"></view-product>
             </div>
 
 @endsection

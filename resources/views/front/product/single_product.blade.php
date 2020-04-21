@@ -46,8 +46,8 @@
                             <div class="float-r">
                                 <div class="breadcrumbs">
                                     <a href="#">Home <i class="lni lni-chevron-right"></i></a>
-                                    <a href="#">Category <i class="lni lni-chevron-right"></i></a>
-                                    <a href="#">Details</a>
+                                    <a href="{{ route('category.product',['id' => $product->category_id, 'slug' => str_replace(' ','-',$product->category->category_name)]) }}">{{ $product->category->category_name }}<i class="lni lni-chevron-right"></i></a>
+                                    <a href="{{ route('subcategory.product',['id' => $product->sub_category_id, 'slug' => str_replace(' ','-',$product->sub_category->sub_category_name)]) }}">{{ $product->sub_category->sub_category_name }} </a>
                                 </div>
                             </div>
                         </div>
@@ -56,8 +56,10 @@
             </div>
         </div>
         <!--        end breadcrumbs-->
-
-      <product-details :product='@json($product)' :currency='@json($current_currency)' ></product-details>
+        @php 
+            $currency = getCurrentCurrency();
+            @endphp   
+      <product-details :product='@json($product)' :currency='@json($currency)' ></product-details>
    <!-- home category from js  -->
     <!-- <product-details :product='@json($product)'></product-details> -->
    <!-- home category from js  -->

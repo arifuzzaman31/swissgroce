@@ -164,8 +164,12 @@
 
                                     {{ $message }}
                                     <h5>
-                   @enderror                 
-                 <checkout-cart :currency="{{ $current_currency }}"></checkout-cart>
+                   @enderror
+                   
+                            @php 
+            $currency = getCurrentCurrency();
+            @endphp                 
+                 <checkout-cart :currency="{{ $currency }}"></checkout-cart>
                 </div>
                 <!--left-->
             </div>

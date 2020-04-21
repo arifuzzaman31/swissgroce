@@ -21,7 +21,12 @@
 
 @section('content')
         <!--  start category product  -->
-         <sub-category-product  :sub_category='@json($sub_category)' :brands='@json($brands)' :currency="{{ $current_currency }}"></sub-category-product>
+        @php 
+            $currency = getCurrentCurrency();
+            @endphp   
+         <sub-category-product  :sub_category='@json($sub_category)'
+          :brands='@json($brands)'
+         :currency="{{ $currency }}"></sub-category-product>
         <!--  end   category product -->
 @endsection
 
