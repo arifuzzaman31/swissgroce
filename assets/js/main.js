@@ -71,7 +71,8 @@ $(document).ready(function($){
     /* =================================
      === sidemenu           
      =================================== */
-    $('#sidebarCollapse').on('click', function () {
+    $('#sidebarCollapse , #menuOpen').on('click', function (e) {
+        e.preventDefault();
         $('nav').toggleClass('active');
     });
     $('.sidebar li').on('click', function (e) {

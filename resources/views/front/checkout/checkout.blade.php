@@ -15,7 +15,7 @@
     <meta property="og:type" content="Ecommerce Site" />
     <meta property="og:url" content="{{ route('checkout.get') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
-    <meta property="og:description" content="{{ $seo_info->description }}" />
+    <meta property="og:description" content="{!! $seo_info->description !!}" />
 
 @endsection
 
@@ -104,21 +104,21 @@
                                 <div class="payment-method">
                                     <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" class="input-radio" name="payment_method"  value="{{ $value->id }}" type="radio">
                                     <label for="payment-method-{{ str_replace(' ','-',$value->provider) }}">{{ ucwords(str_replace('-',' ',$value->provider)) }}</label>
-                                    @if($value->id == 2) 
+                                    @if($value->id == 2)
                                     <img  src="{{ url('assets/image/payment/paypal-payment-icon.png') }}" alt="Paypal Image">
                                     @endif
-                                    @if($value->id == 3) 
+                                    @if($value->id == 3)
                                     <img  src="{{ url('assets/image/payment/stripe-payment-icon.png') }}" alt="Stripe Image">
                                     @endif
-                                    @if($value->id == 4) 
-                                    <img  src="{{ url('assets/image/payment/stripe-payment-icon.png') }}" alt="SSL  Commerz">
+                                    @if($value->id == 4)
+                                    <img  src="{{ url('assets/image/payment/ssl.jpg') }}" class="img-fluid" alt="SSL  Commerz">
                                     @endif
-                               
+
                                <!-- card no option for stripe payment  -->
-                                    @if($value->id == 3) 
+                                    @if($value->id == 3)
                                     <div class="pay-box payment_method_stripe">
                                         <input type="text" name="card_no"
-                                        class="form-control stripe_input" 
+                                        class="form-control stripe_input"
                                         placeholder="Card No">
                                         @error('card_no')
                                         <span class="text-danger">
@@ -137,7 +137,7 @@
 
                                     </span>
                                     @enderror
-                                         <input type="text" name="ccExpiry" 
+                                         <input type="text" name="ccExpiry"
                                          class="form-control stripe_input"
                                           placeholder="Expired MM-YYYY">
                                          @error('ccExpiry')
@@ -150,7 +150,7 @@
                                     </div>
                                     @endif
                                 </div>
-                            @endforeach    
+                            @endforeach
 
                                 <button class="button button-md bg-custom color-white mb20 w-100" type="submit">Place Order</button>
                             </div>
@@ -160,15 +160,14 @@
                 <!--left-->
                 <div class="col-lg-6 col-sm-12">
                 @error('cart_total')
-                                         <h5 class="text-danger text-center">
+                    <h5 class="text-danger text-center">
+                   {{ $message }}
+                    <h5>
+                @enderror
 
-                                    {{ $message }}
-                                    <h5>
-                   @enderror
-                   
-                            @php 
+         @php
             $currency = getCurrentCurrency();
-            @endphp                 
+            @endphp
                  <checkout-cart :currency="{{ $currency }}"></checkout-cart>
                 </div>
                 <!--left-->

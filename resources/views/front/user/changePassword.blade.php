@@ -41,7 +41,7 @@
                                     <div class="float-r">
                                         <div class="breadcrumbs">
                                             <a href="#">Home <i class="lni lni-chevron-right"></i></a>
-                                            <a href="#">Order History</a>
+                                            <a href="#">Password Change</a>
                                         </div>
                                     </div>
                                 </div>
