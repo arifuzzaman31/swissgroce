@@ -24,6 +24,12 @@ class OrderController extends Controller
         return view('admin.order.order');
     }
 
+    public function viewAreaOrder()
+    {
+
+        return view('admin.order.areaOrder');
+    }
+
     public function pdfLoad($id)
     {
 
@@ -48,10 +54,6 @@ class OrderController extends Controller
 
         $order = Order::with(['user:id,name','shipping_area:id,city'])
             ->orderBy('id', 'desc');
-            
-        if (url()->previous() == request()->root().'/admin/self-area') {
-            $order->where('shipping_area_id',Auth::user()->admin_area_id);
-        }
 
         if ($request->status != '') {
             $order->where('status', '=', $request->status);
@@ -61,7 +63,7 @@ class OrderController extends Controller
             $order->where('id', 'LIKE', '%' . $request->order_id . '%');
         }
 
-        if ($request->city !='undefined') {
+        if ($request->city != 'undefined') {
             $order->where('shipping_area_id', '=', $request->city);
         }
 
@@ -73,15 +75,11 @@ class OrderController extends Controller
             $order->where('user_id', '=', $request->user_id);
         }
 
+        // $order = $order->toSql();
         $order = $order->paginate(10);
 
         return $order;
 
-    }
-
-    public function orderAreaWise(Request $request)
-    {
-        return url()->previous();
     }
 
     public function getCity()

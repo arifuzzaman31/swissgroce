@@ -10,10 +10,12 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::get('all-cities','Order\OrderController@getCity');
 	Route::get('order/payment-status/{id}','Order\OrderController@changePaymentStatus');
 	Route::get('order/{value}/process-status/{id}','Order\OrderController@changeProcessStatus');
-	Route::get('self-area',[
-		'as'   => 'self-area.order',
-		'uses' => 'Order\OrderController@index'
+
+	Route::get('area-wise-order',[
+		'as'   => 'areawiseorder.index',
+		'uses' => 'Order\OrderController@viewAreaOrder'
 	]);
+
 	Route::get('shop/address','Setting\ShopSettingController@getAddress');
 
 	// Shipping Area
