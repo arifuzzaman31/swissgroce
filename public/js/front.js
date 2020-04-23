@@ -3184,10 +3184,17 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
       _this.chnageType();
 
       var elmnt = document.getElementById("searchItem");
-      elmnt.scrollIntoView();
+
+      if (!_this.isInViewport(elmnt)) {
+        elmnt.scrollIntoView(true);
+      }
     });
   },
   methods: {
+    isInViewport: function isInViewport(elem) {
+      var bounding = elem.getBoundingClientRect();
+      return bounding.top >= 0 && bounding.left >= 0 && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) && bounding.right <= (window.innerWidth || document.documentElement.clientWidth);
+    },
     fetchProduct: function fetchProduct() {
       return axios.get(base_url + 'search-product?page=' + this.page + '&keyword=' + this.keyword);
     },
