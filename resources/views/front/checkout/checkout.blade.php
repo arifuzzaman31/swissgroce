@@ -116,7 +116,8 @@
 
                                <!-- card no option for stripe payment  -->
                                     @if($value->id == 3)
-                                    <div class="pay-box payment_method_stripe">
+                                    <div class="pay-box payment_method_stripe row">
+                                    <div class="col-md-12">
                                         <input type="text" name="card_no"
                                         class="form-control stripe_input"
                                         placeholder="Card No">
@@ -137,16 +138,29 @@
 
                                     </span>
                                     @enderror
-                                         <input type="text" name="ccExpiry"
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                    <input type="text" name="expire_month"
                                          class="form-control stripe_input"
-                                          placeholder="Expired MM-YYYY">
-                                         @error('ccExpiry')
-                                         <span class="text-danger">
+                                          placeholder="Expired Month EX:04">
+                                        @error('expire_month')
+                                      <span class="text-danger">
+                                        {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                    <input type="text" name="expire_year"
+                                         class="form-control stripe_input"
+                                          placeholder="Expired Year EX:2030">
+                                        @error('expire_year')
+                                      <span class="text-danger">
+                                        {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
 
-                                    {{ $message }}
 
-                                    </span>
-                                    @enderror
                                     </div>
                                     @endif
                                 </div>

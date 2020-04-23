@@ -99,7 +99,10 @@ $google_analytics = googleAnalytics();
 <!-- Page Content  -->
 <div id="content">
 <!-- search result apear  -->
-<search-product :currency="{{ $current_currency }}"></search-product>
+            @php
+            $currency = getCurrentCurrency();
+            @endphp
+<search-product :currency="{{ $currency  }}"></search-product>
 <!-- search result apear  -->
 <div class="message" style="width: 100%; height: 75px;background: #032c44; display: none;">
   @foreach (['warning', 'success', 'error'] as $msg)

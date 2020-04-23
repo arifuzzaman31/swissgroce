@@ -191,7 +191,7 @@ class PaymentController extends Controller
                
             Auth::loginUsingId($request->value_a);
         }
-        return redirect()->route('user.order')->with('error', 'Payment Canceled');
+        return redirect()->route('user.order')->with('error', 'Your Order Placed as Cash On Delivery due to  Payment Canceled');
 
     }
 

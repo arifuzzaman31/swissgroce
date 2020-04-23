@@ -23,13 +23,9 @@ class StripeController extends Controller
 
 public function postPaymentStripe(Request $request,$order_id)
  {
-
-
- 	// return $card_no.'-'.$cvc.'-'.$order_id.'-'.$ccexpiry;
-     $cred = PaymentSetting::where(['provider' => 'stripe','status' => 1, 'live_status' => 1])->first();
+     $cred = PaymentSetting::where(['provider' => 'stripe','status' => 1])->first();
      $currency = Currency::where('currency_status',1)->first();
      $order_data  = Order::find($order_id);
-     $expire = explode('-', $request->ccexpiry);
 
      $stripe = Stripe::setApiKey("$cred->client_secret");
 
@@ -37,8 +33,8 @@ public function postPaymentStripe(Request $request,$order_id)
 	 $token = $stripe->tokens()->create([
 		'card'  => [
 			'number'    => $request->card_no,
-			'exp_month' => $expire[0],
-			'exp_year'  => $expire[1],
+			'exp_month' => $request->expire_month,
+			'exp_year'  => $request->expire_year,
 			'cvc'       => $request->cvc,
 		],
 	 ]);

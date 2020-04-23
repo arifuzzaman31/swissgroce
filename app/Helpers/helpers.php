@@ -130,7 +130,9 @@ function googleAnalytics()
 function frontCategory()
 {
 
-    return App\Model\Category::with('sub_category')->where('status','=',1)->get();
+    return App\Model\Category::select('id','category_name','category_native_name','icon')
+                               ->with('sub_category')
+                               ->where('status','=',1)->get();
 
 }
 
