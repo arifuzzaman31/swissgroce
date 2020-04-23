@@ -24,28 +24,21 @@ class CredentialServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $fb = SocialCreadential::where(['provider' =>'facebook','status' =>1])->first();
-        $google = SocialCreadential::where(['provider' =>'google','status' =>1])->first();
-        $twitter = SocialCreadential::where(['provider' =>'twitter','status' =>1])->first();
+        $social_provider = SocialCreadential::where('status','1')->get();
 
-        $this->app['config']['services'] = [
-            'facebook' => [ 
-                'client_id' => $fb ? "$fb->app_id" : 'my_app_id',
-                'client_secret' => $fb ? "$fb->app_secret" : 'my_app_secret',
-                'redirect' => 'http://localhost/swissgroce/login/facebook/callback'
-            ],
+        $provider_array =  [];    
+     
+        foreach($social_provider as $value)
+        {
 
-            'google' => [ 
-                'client_id' => $google ? "$google->app_id" : 'my_app_id',
-                'client_secret' => $google ? "$google->app_secret" : 'my_app_secret',
-                'redirect' => 'http://localhost/swissgroce/login/google/callback'
-            ],
+          $provider_array[$value->provider]  =  [
+            'client_id' => $value->app_id,
+            'client_secret' => $value->app_secret,
+            'redirect' =>  url('/').'/'.'login/'.$value->provider.'/callback'
+          ];
 
-            'twitter' => [ 
-                'client_id' => $twitter ? "$twitter->app_id" : 'my_app_id',
-                'client_secret' => $twitter ? "$twitter->app_secret" : 'my_app_secret',
-                'redirect' => 'http://localhost/swissgroce/login/twitter/callback'
-            ],
-        ];
+        }
+
+        $this->app['config']['services'] = $provider_array;
     }
 }

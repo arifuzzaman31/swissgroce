@@ -50,9 +50,8 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         $social_provider = SocialCreadential::select('id', 'provider')
-                                       ->where('status', '=', 1)
+                                        ->where('status', '=', 1)
                                        ->get();
-
         return view('auth.login',['social_provider'=>$social_provider]);
     }
 
