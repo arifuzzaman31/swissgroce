@@ -30,20 +30,20 @@ class CredentialServiceProvider extends ServiceProvider
 
         $this->app['config']['services'] = [
             'facebook' => [ 
-                'client_id' => "$fb->app_id",
-                'client_secret' => "$fb->app_secret",
+                'client_id' => $fb ? "$fb->app_id" : 'my_app_id',
+                'client_secret' => $fb ? "$fb->app_secret" : 'my_app_secret',
                 'redirect' => 'http://localhost/swissgroce/login/facebook/callback'
             ],
 
             'google' => [ 
-                'client_id' => "$google->app_id",
-                'client_secret' => "$google->app_secret",
+                'client_id' => $google ? "$google->app_id" : 'my_app_id',
+                'client_secret' => $google ? "$google->app_secret" : 'my_app_secret',
                 'redirect' => 'http://localhost/swissgroce/login/google/callback'
             ],
 
             'twitter' => [ 
-                'client_id' => "$twitter->app_id",
-                'client_secret' => "$twitter->app_secret",
+                'client_id' => $twitter ? "$twitter->app_id" : 'my_app_id',
+                'client_secret' => $twitter ? "$twitter->app_secret" : 'my_app_secret',
                 'redirect' => 'http://localhost/swissgroce/login/twitter/callback'
             ],
         ];

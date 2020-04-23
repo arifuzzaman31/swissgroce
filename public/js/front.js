@@ -29424,7 +29424,7 @@ var render = function() {
                 _c(
                   "a",
                   {
-                    staticClass: "entry bg-primary",
+                    staticClass: "entry bg-primary text-white",
                     attrs: {
                       href:
                         "https://www.facebook.com/sharer/sharer.php?u=" +
@@ -29441,7 +29441,7 @@ var render = function() {
                 _c(
                   "a",
                   {
-                    staticClass: "entry bg-info",
+                    staticClass: "entry bg-info text-white",
                     attrs: {
                       href:
                         "https://twitter.com/intent/tweet?text=" +
@@ -29454,11 +29454,7 @@ var render = function() {
                     }
                   },
                   [_c("i", { staticClass: "lni lni-twitter-filled" })]
-                ),
-                _vm._v(" "),
-                _vm._m(0),
-                _vm._v(" "),
-                _vm._m(1)
+                )
               ])
             ])
           ])
@@ -29467,24 +29463,7 @@ var render = function() {
     ])
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-      _c("i", { staticClass: "lni lni-linkedin-original" })
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-      _c("i", { staticClass: "lni lni-pinterest" })
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
