@@ -63,7 +63,7 @@
                     <table class="table table-bordered">
                         <thead>
                         <tr>
-                            <th>Order ID</th>
+                            <th>OrderID</th>
                             <th>Date</th>
                             <th>Customer</th>
                             <th>City</th>
@@ -174,9 +174,9 @@
         var _this = this;
         _this.getAreaOrder();
 
-        // EventBus.$on('order-created',function(){
-        // _this.getAreaOrder();
-        // });
+        EventBus.$on('order-created',function(){
+        _this.getAreaOrder();
+        });
        },
 
        methods : {
@@ -202,11 +202,11 @@
 
         // edit order 
 
-        // getDetails(id){
+        getDetails(id){
             
-        //     EventBus.$emit('order-details',id);
+            EventBus.$emit('order-details',id);
 
-        // },
+        },
 
         clearFilter(){
            this.payment_status = '';

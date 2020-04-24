@@ -2277,6 +2277,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2510,10 +2516,11 @@ __webpack_require__.r(__webpack_exports__);
     // we are initializing with _this
     var _this = this;
 
-    _this.getAreaOrder(); // EventBus.$on('order-created',function(){
-    // _this.getAreaOrder();
-    // });
+    _this.getAreaOrder();
 
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('order-created', function () {
+      _this.getAreaOrder();
+    });
   },
   methods: {
     getAreaOrder: function getAreaOrder() {
@@ -2531,9 +2538,9 @@ __webpack_require__.r(__webpack_exports__);
       vm.getAreaOrder(pageNo);
     },
     // edit order 
-    // getDetails(id){
-    //     EventBus.$emit('order-details',id);
-    // },
+    getDetails: function getDetails(id) {
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-details', id);
+    },
     clearFilter: function clearFilter() {
       this.payment_status = '';
       this.status = '';
@@ -26266,7 +26273,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("Order ID")]),
+        _c("th", [_vm._v("OrderID")]),
         _vm._v(" "),
         _c("th", [_vm._v("Date")]),
         _vm._v(" "),
@@ -26470,10 +26477,11 @@ var render = function() {
                   _vm._v(" "),
                   _c("div", { staticClass: "col-sm-6" }, [
                     _c("div", { staticClass: "float-right" }, [
-                      _c("h4", [_vm._v("Order No.")]),
-                      _vm._v(" "),
-                      _c("h4", { staticClass: "text-navy" }, [
-                        _vm._v(_vm._s(_vm.order.id))
+                      _c("h4", [
+                        _vm._v("Order No. "),
+                        _c("span", { staticClass: "text-navy" }, [
+                          _vm._v(_vm._s(_vm.order.id))
+                        ])
                       ]),
                       _vm._v(" "),
                       _c("span", [_vm._v("To: ")]),
@@ -26502,7 +26510,21 @@ var render = function() {
                             _vm._s(_vm._f("dateToString")(_vm.order.order_date))
                           )
                         ]),
-                        _c("br")
+                        _c("br"),
+                        _vm._v(" "),
+                        _c("span", [
+                          _c("strong", [_vm._v("Paid By:")]),
+                          _vm._v(" "),
+                          _vm.order.payment_method == 0
+                            ? _c("span", [_vm._v("Non Paid")])
+                            : _vm.order.payment_method == 1
+                            ? _c("span", [_vm._v("Cash")])
+                            : _vm.order.payment_method == 2
+                            ? _c("span", [_vm._v("Paypal")])
+                            : _vm.order.payment_method == 3
+                            ? _c("span", [_vm._v("Stripe")])
+                            : _c("span", [_vm._v(_vm._s(_vm.order.card_type))])
+                        ])
                       ])
                     ])
                   ])
@@ -27010,7 +27032,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("Order ID")]),
+        _c("th", [_vm._v("OrderID")]),
         _vm._v(" "),
         _c("th", [_vm._v("Date")]),
         _vm._v(" "),

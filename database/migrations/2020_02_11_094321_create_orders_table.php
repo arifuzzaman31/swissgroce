@@ -36,6 +36,7 @@ class CreateOrdersTable extends Migration
             $table->string('card_type')->nullable();
             $table->string('validation_id')->nullable();
             $table->string('order_date');
+            $table->string('payment_date')->nullable();
             $table->string('delivery_date')->nullable();
             $table->integer('delivered_by')->default(0);
             $table->integer('confirmed_by')->default(0);

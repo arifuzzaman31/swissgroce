@@ -75,14 +75,31 @@
    </div>
 
 
-   <div class="cart-right">
+   <div class="cart-right d-none d-sm-block d-md-block d-lg-block d-xl-block">
        <a class="sidebar_right_cart" style="">
-           <i class='lni lni-shopping-basket'></i>
-           <div class="cart-count">
-               <span class="cart-text">Items</span>
-               <span class="cart_count" style="opacity: 1;">{{ cartCount }}</span>
+            <span><i class='lni lni-shopping-basket'></i> {{ cartCount }} Items</span>
+           <div class="cart-count custom-cart-total">
+               <span class="cart-text"></span>
+               <span class="cart_count" style="opacity: 1;">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span>
            </div>
        </a>
+   </div>
+
+   <div class="container-fluid cart-bottom d-sm-none d-md-none d-lg-none d-xl-none">
+     <div class="row">
+       <div class="col-3 no-padding text-center">
+        <a href="" class="price-bottom cart-open sidebar_right_cart">{{ currency.symbol }} {{ cartTotal | formatPrice }}</a>
+       </div>
+       <div class="col-6 no-padding">
+         <!-- <a v-if="cartCount > 0" :href="url+'checkout'"  class="button button-md bg-custom color-white btn-block ">Place Order</a> -->
+         <a href=""    class="button button-md bg-custom color-white btn-block sidebar_right_cart">View Cart</a>
+       </div>
+       <div class="col-3 no-padding text-center">
+         <a title="cart open" class="button button-md btn-block bg-white cart-open sidebar_right_cart" href="">
+           <i class='lni lni-shopping-basket'></i> <span class="badge bg-custom color-white" >{{ cartCount }}</span>
+           </a>
+       </div>
+     </div>
    </div>
    </div>
 </template>
@@ -140,7 +157,7 @@
            .then(response => {
             this.shipping = response.data;
            });
-    }
+    },
    },
 
    computed : 
@@ -164,7 +181,7 @@
 
       return this.$store.getters.cart_items;
 
-    },
+    }
 
 
 

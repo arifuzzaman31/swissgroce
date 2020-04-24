@@ -1999,6 +1999,23 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2907,186 +2924,6 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -28159,21 +27996,84 @@ var render = function() {
       ]
     ),
     _vm._v(" "),
-    _c("div", { staticClass: "cart-right" }, [
-      _c("a", { staticClass: "sidebar_right_cart" }, [
-        _c("i", { staticClass: "lni lni-shopping-basket" }),
-        _vm._v(" "),
-        _c("div", { staticClass: "cart-count" }, [
-          _c("span", { staticClass: "cart-text" }, [_vm._v("Items")]),
+    _c(
+      "div",
+      {
+        staticClass:
+          "cart-right d-none d-sm-block d-md-block d-lg-block d-xl-block"
+      },
+      [
+        _c("a", { staticClass: "sidebar_right_cart" }, [
+          _c("span", [
+            _c("i", { staticClass: "lni lni-shopping-basket" }),
+            _vm._v(" " + _vm._s(_vm.cartCount) + " Items")
+          ]),
           _vm._v(" "),
-          _c(
-            "span",
-            { staticClass: "cart_count", staticStyle: { opacity: "1" } },
-            [_vm._v(_vm._s(_vm.cartCount))]
-          )
+          _c("div", { staticClass: "cart-count custom-cart-total" }, [
+            _c("span", { staticClass: "cart-text" }),
+            _vm._v(" "),
+            _c(
+              "span",
+              { staticClass: "cart_count", staticStyle: { opacity: "1" } },
+              [
+                _vm._v(
+                  _vm._s(_vm.currency.symbol) +
+                    _vm._s(_vm._f("formatPrice")(_vm.cartTotal))
+                )
+              ]
+            )
+          ])
         ])
-      ])
-    ])
+      ]
+    ),
+    _vm._v(" "),
+    _c(
+      "div",
+      {
+        staticClass:
+          "container-fluid cart-bottom d-sm-none d-md-none d-lg-none d-xl-none"
+      },
+      [
+        _c("div", { staticClass: "row" }, [
+          _c("div", { staticClass: "col-3 no-padding text-center" }, [
+            _c(
+              "a",
+              {
+                staticClass: "price-bottom cart-open sidebar_right_cart",
+                attrs: { href: "" }
+              },
+              [
+                _vm._v(
+                  _vm._s(_vm.currency.symbol) +
+                    " " +
+                    _vm._s(_vm._f("formatPrice")(_vm.cartTotal))
+                )
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _vm._m(2),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-3 no-padding text-center" }, [
+            _c(
+              "a",
+              {
+                staticClass:
+                  "button button-md btn-block bg-white cart-open sidebar_right_cart",
+                attrs: { title: "cart open", href: "" }
+              },
+              [
+                _c("i", { staticClass: "lni lni-shopping-basket" }),
+                _vm._v(" "),
+                _c("span", { staticClass: "badge bg-custom color-white" }, [
+                  _vm._v(_vm._s(_vm.cartCount))
+                ])
+              ]
+            )
+          ])
+        ])
+      ]
+    )
   ])
 }
 var staticRenderFns = [
@@ -28193,6 +28093,22 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "icon" }, [
       _c("i", { staticClass: "lni lni-shopping-basket" })
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "col-6 no-padding" }, [
+      _c(
+        "a",
+        {
+          staticClass:
+            "button button-md bg-custom color-white btn-block sidebar_right_cart",
+          attrs: { href: "" }
+        },
+        [_vm._v("View Cart")]
+      )
     ])
   }
 ]
@@ -29266,6 +29182,7 @@ var render = function() {
                           return _c(
                             "a",
                             {
+                              key: index,
                               staticClass: "elevatezoom-gallery",
                               attrs: {
                                 href: "#",
@@ -29356,52 +29273,69 @@ var render = function() {
               ]),
               _vm._v(" "),
               _vm.product.product_description
-                ? _c("div", { staticClass: "short-des" }, [
-                    _c("p", [
+                ? _c(
+                    "div",
+                    {
+                      staticClass: "short-des",
+                      staticStyle: { "margin-bottom": "20px" }
+                    },
+                    [
                       !_vm.readMoreActive &&
                       _vm.product.product_description.length > 199
-                        ? _c("span", [
-                            _vm._v(
-                              _vm._s(
-                                _vm._f("strippedContent")(
+                        ? _c("div", [
+                            _c("div", {
+                              domProps: {
+                                innerHTML: _vm._s(
                                   _vm.product.product_description.slice(0, 200)
                                 )
-                              ) + "\n                                    "
-                            ),
+                              }
+                            }),
+                            _vm._v(" "),
                             !_vm.readMoreActive
                               ? _c(
                                   "a",
                                   {
-                                    staticClass: "text-info",
-                                    attrs: { href: "#" },
-                                    on: { click: _vm.activateReadMore }
+                                    staticClass: "more-less",
+                                    attrs: { href: "" },
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.activateReadMore($event)
+                                      }
+                                    }
                                   },
                                   [_vm._v("...Read more")]
                                 )
                               : _vm._e()
                           ])
-                        : _c("span", [
-                            _vm._v(
-                              _vm._s(
-                                _vm._f("strippedContent")(
+                        : _c("div", [
+                            _c("div", {
+                              domProps: {
+                                innerHTML: _vm._s(
                                   _vm.product.product_description
                                 )
-                              ) + "\n                                    "
-                            ),
+                              }
+                            }),
+                            _vm._v(" "),
                             _vm.readMoreActive
                               ? _c(
                                   "a",
                                   {
-                                    staticClass: "text-info",
-                                    attrs: { href: "#" },
-                                    on: { click: _vm.activateLessText }
+                                    staticClass: "more-less",
+                                    attrs: { href: "" },
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.activateLessText($event)
+                                      }
+                                    }
                                   },
                                   [_vm._v("---Less text")]
                                 )
                               : _vm._e()
                           ])
-                    ])
-                  ])
+                    ]
+                  )
                 : _vm._e(),
               _vm._v(" "),
               _vm.havingProduct
@@ -29484,14 +29418,53 @@ var render = function() {
                     )
                   ]),
               _vm._v(" "),
-              _vm._m(0)
+              _c("div", { staticClass: "follow mt10" }, [
+                _c("span", [_vm._v("share:")]),
+                _vm._v(" "),
+                _c(
+                  "a",
+                  {
+                    staticClass: "entry bg-primary",
+                    attrs: {
+                      href:
+                        "https://www.facebook.com/sharer/sharer.php?u=" +
+                        _vm.url +
+                        "product/" +
+                        _vm.product.id +
+                        "/" +
+                        _vm.product.product_slug
+                    }
+                  },
+                  [_c("i", { staticClass: "lni lni-facebook-filled" })]
+                ),
+                _vm._v(" "),
+                _c(
+                  "a",
+                  {
+                    staticClass: "entry bg-info",
+                    attrs: {
+                      href:
+                        "https://twitter.com/intent/tweet?text=" +
+                        _vm.url +
+                        "product/" +
+                        _vm.product.id +
+                        "/" +
+                        _vm.product.product_slug,
+                      "data-size": "large"
+                    }
+                  },
+                  [_c("i", { staticClass: "lni lni-twitter-filled" })]
+                ),
+                _vm._v(" "),
+                _vm._m(0),
+                _vm._v(" "),
+                _vm._m(1)
+              ])
             ])
           ])
         ])
       ])
-    ]),
-    _vm._v(" "),
-    _vm._m(1)
+    ])
   ])
 }
 var staticRenderFns = [
@@ -29499,500 +29472,16 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "follow mt10" }, [
-      _c("span", [_vm._v("share:")]),
-      _vm._v(" "),
-      _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-        _c("i", { staticClass: "lni lni-facebook-filled" })
-      ]),
-      _vm._v(" "),
-      _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-        _c("i", { staticClass: "lni lni-twitter-filled" })
-      ]),
-      _vm._v(" "),
-      _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-        _c("i", { staticClass: "lni lni-linkedin-original" })
-      ]),
-      _vm._v(" "),
-      _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-        _c("i", { staticClass: "lni lni-pinterest" })
-      ])
+    return _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
+      _c("i", { staticClass: "lni lni-linkedin-original" })
     ])
   },
   function() {
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("section", { staticClass: "tabs-details mt50 mb30 " }, [
-      _c("div", { staticClass: "container" }, [
-        _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-lg-12  col-sm-12" }, [
-            _c("div", { staticClass: "tabs bg-white bg-shadow" }, [
-              _c(
-                "ul",
-                { staticClass: "nav nav-tabs", attrs: { role: "tablist" } },
-                [
-                  _c("li", { staticClass: "nav-item" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass: "nav-link active",
-                        attrs: {
-                          id: "description-info-tab",
-                          "data-toggle": "tab",
-                          href: "#description-info",
-                          role: "tab",
-                          "aria-controls": "description-info",
-                          "aria-selected": "false"
-                        }
-                      },
-                      [_vm._v("Description")]
-                    )
-                  ]),
-                  _vm._v(" "),
-                  _c("li", { staticClass: "nav-item" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass: "nav-link",
-                        attrs: {
-                          id: "specification-tab",
-                          "data-toggle": "tab",
-                          href: "#specification",
-                          role: "tab",
-                          "aria-controls": "specification",
-                          "aria-selected": "false"
-                        }
-                      },
-                      [_vm._v("Specification")]
-                    )
-                  ]),
-                  _vm._v(" "),
-                  _c("li", { staticClass: "nav-item" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass: "nav-link",
-                        attrs: {
-                          id: "Reviews-tab",
-                          "data-toggle": "tab",
-                          href: "#Reviews",
-                          role: "tab",
-                          "aria-controls": "Reviews",
-                          "aria-selected": "false"
-                        }
-                      },
-                      [_vm._v("Reviews")]
-                    )
-                  ])
-                ]
-              ),
-              _vm._v(" "),
-              _c("div", { staticClass: "tab-content shop-info-tab" }, [
-                _c(
-                  "div",
-                  {
-                    staticClass: "tab-pane fade active show",
-                    attrs: {
-                      id: "description-info",
-                      role: "tabpanel",
-                      "aria-labelledby": "description-info-tab"
-                    }
-                  },
-                  [
-                    _c("div", { staticClass: "description-t p10" }, [
-                      _c("p", [
-                        _vm._v(
-                          "Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat.\n                                     Vivamus in tempor eros. Phasellus rhoncus in nunc sit amet mattis. Integer in ipsum vestibulum, molestie arcu ac, efficitur tellus. Phasellus id vulputate erat."
-                        )
-                      ]),
-                      _vm._v(" "),
-                      _c("br"),
-                      _vm._v(" "),
-                      _c("ul", [
-                        _c("li", [_vm._v("Size: 85mm×85×32mm")]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Weight: 0.3kg")]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v("Packing box size: 141mm×103×47mm")]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Panel: Tempered Crystal Glass")]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Bottom Materials: Retardant PC")]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(" Rated voltage: AC 100-250V 50/60Hz")
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(" Rated current/Max Current: 3A/10A")
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Rated Load: 200W")]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(
-                            " Load type: Incandescent lamp, energy saving lamp, fluorescent"
-                          )
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(" Wireless Wi-Fi standard: 802.11b/g/n")
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(
-                            " Wireless Wi-Fi Security: WEP/WPA/WPA2( AES-TKIP-Personal)"
-                          )
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(
-                            " Wi-Fi performance Transmission power: +20dBm,11Mbps(CCK)"
-                          )
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(
-                            " Wi-Fi performance Receiver sensitivity: -89dBm,11Mbps(CCK)W"
-                          )
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Standby Current: 0.001A")]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Standby power: 0.25W")]),
-                        _vm._v(" "),
-                        _c("li", [
-                          _vm._v(
-                            " Operating temperature: -25 degree to +60 degree"
-                          )
-                        ]),
-                        _vm._v(" "),
-                        _c("li", [_vm._v(" Relative humidity:95%")])
-                      ])
-                    ])
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "div",
-                  {
-                    staticClass: "tab-pane fade",
-                    attrs: {
-                      id: "specification",
-                      role: "tabpanel",
-                      "aria-labelledby": "specification-tab"
-                    }
-                  },
-                  [
-                    _c("div", { staticClass: "table-responsive p10" }, [
-                      _c("span", [
-                        _c("b", [_vm._v("specification :")]),
-                        _vm._v("specification")
-                      ]),
-                      _vm._v(" "),
-                      _c(
-                        "table",
-                        { staticClass: "table table-bordered mt10" },
-                        [
-                          _c("tbody", [
-                            _c("tr", [
-                              _c("td", [_vm._v("Size")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("85mm×85×32mm")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v(" Weight: ")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("0.3kg")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v("Packing box size:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("141mm×103×47mm")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v("Panel:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("Tempered Crystal Glass")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v(" Bottom Materials:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v(" Retardant PC")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v("Panel:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("Tempered Crystal Glass")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v("Rated voltage:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("AC 100-250V 50/60Hz")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v("Rated current/Max Current:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("3A/10A")])
-                            ]),
-                            _vm._v(" "),
-                            _c("tr", [
-                              _c("td", [_vm._v("Rated Load:")]),
-                              _vm._v(" "),
-                              _c("td", [_vm._v("200W")])
-                            ])
-                          ])
-                        ]
-                      )
-                    ])
-                  ]
-                ),
-                _vm._v(" "),
-                _c(
-                  "div",
-                  {
-                    staticClass: "tab-pane fade",
-                    attrs: {
-                      id: "Reviews",
-                      role: "tabpanel",
-                      "aria-labelledby": "Reviews-tab"
-                    }
-                  },
-                  [
-                    _c("div", { staticClass: "p10" }, [
-                      _c("div", { staticClass: "comments" }, [
-                        _c("h5", { staticClass: "product-tab-title" }, [
-                          _vm._v("2 Review "),
-                          _c("span")
-                        ]),
-                        _vm._v(" "),
-                        _c("ul", { staticClass: "comment-list mt-4" }, [
-                          _c("li", [
-                            _c("div", { staticClass: "comment-img" }, [
-                              _c("img", {
-                                staticClass: "img-fluid",
-                                attrs: {
-                                  src: "assets/image/user/user1.jpg",
-                                  alt: "user1"
-                                }
-                              })
-                            ]),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "comment-block" }, [
-                              _c("div", { staticClass: "rating-wrap" }, [
-                                _c("div", { staticClass: "rating" }, [
-                                  _c("span", { attrs: { "data-value": "1" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "2" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "3" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "4" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "5" } }, [
-                                    _c("i", { staticClass: "lni lni-star" })
-                                  ])
-                                ])
-                              ]),
-                              _vm._v(" "),
-                              _c("p", { staticClass: "customer-meta" }, [
-                                _c("span", { staticClass: "review-author" }, [
-                                  _vm._v("sayeed jony")
-                                ]),
-                                _vm._v(" "),
-                                _c("span", { staticClass: "comment-date" }, [
-                                  _vm._v("March 28, 2020")
-                                ])
-                              ]),
-                              _vm._v(" "),
-                              _c("div", { staticClass: "description" }, [
-                                _c("p", [
-                                  _vm._v(
-                                    "Lorem Ipsumin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vulputate"
-                                  )
-                                ])
-                              ])
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("li", [
-                            _c("div", { staticClass: "comment-img" }, [
-                              _c("img", {
-                                staticClass: "img-fluid",
-                                attrs: {
-                                  src: "assets/image/user/user2.jpg",
-                                  alt: "user1"
-                                }
-                              })
-                            ]),
-                            _vm._v(" "),
-                            _c("div", { staticClass: "comment-block" }, [
-                              _c("div", { staticClass: "rating-wrap" }, [
-                                _c("div", { staticClass: "rating" }, [
-                                  _c("span", { attrs: { "data-value": "1" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "2" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "3" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "4" } }, [
-                                    _c("i", {
-                                      staticClass: "lni lni-star-filled"
-                                    })
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("span", { attrs: { "data-value": "5" } }, [
-                                    _c("i", { staticClass: "lni lni-star" })
-                                  ])
-                                ])
-                              ]),
-                              _vm._v(" "),
-                              _c("p", { staticClass: "customer-meta" }, [
-                                _c("span", { staticClass: "review-author" }, [
-                                  _vm._v("sayeed jony")
-                                ]),
-                                _vm._v(" "),
-                                _c("span", { staticClass: "comment-date" }, [
-                                  _vm._v("June 17, 2018")
-                                ])
-                              ]),
-                              _vm._v(" "),
-                              _c("div", { staticClass: "description" }, [
-                                _c("p", [
-                                  _vm._v(
-                                    "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters"
-                                  )
-                                ])
-                              ])
-                            ])
-                          ])
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "review-form field-form p30" }, [
-                        _c("h5", [_vm._v("Add a review")]),
-                        _vm._v(" "),
-                        _c("form", { staticClass: "row mt-3" }, [
-                          _c("div", { staticClass: "form-group col-12" }, [
-                            _c("div", { staticClass: "star-rating" }, [
-                              _c("span", { attrs: { "data-value": "1" } }, [
-                                _c("i", { staticClass: "lni lni-star" })
-                              ]),
-                              _vm._v(" "),
-                              _c("span", { attrs: { "data-value": "2" } }, [
-                                _c("i", { staticClass: "lni lni-star" })
-                              ]),
-                              _vm._v(" "),
-                              _c("span", { attrs: { "data-value": "3" } }, [
-                                _c("i", { staticClass: "lni lni-star" })
-                              ]),
-                              _vm._v(" "),
-                              _c("span", { attrs: { "data-value": "4" } }, [
-                                _c("i", { staticClass: "lni lni-star" })
-                              ]),
-                              _vm._v(" "),
-                              _c("span", { attrs: { "data-value": "5" } }, [
-                                _c("i", { staticClass: "lni lni-star" })
-                              ])
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "form-group col-12" }, [
-                            _c("textarea", {
-                              staticClass: "form-control",
-                              attrs: {
-                                required: "required",
-                                placeholder: "Your review *",
-                                name: "message",
-                                rows: "4"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "form-group col-md-6" }, [
-                            _c("input", {
-                              staticClass: "form-control",
-                              attrs: {
-                                required: "required",
-                                placeholder: "Enter Name *",
-                                name: "name",
-                                type: "text"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "form-group col-md-6" }, [
-                            _c("input", {
-                              staticClass: "form-control",
-                              attrs: {
-                                required: "required",
-                                placeholder: "Enter Email *",
-                                name: "email",
-                                type: "email"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("div", { staticClass: "form-group col-12" }, [
-                            _c(
-                              "button",
-                              {
-                                staticClass: "btn commbtn ",
-                                attrs: {
-                                  type: "submit",
-                                  name: "submit",
-                                  value: "Submit"
-                                }
-                              },
-                              [_vm._v("Submit Review")]
-                            )
-                          ])
-                        ])
-                      ])
-                    ])
-                  ]
-                )
-              ])
-            ])
-          ])
-        ])
-      ])
+    return _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
+      _c("i", { staticClass: "lni lni-pinterest" })
     ])
   }
 ]

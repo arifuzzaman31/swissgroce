@@ -21,4 +21,8 @@ Route::get('product-invoice-report','Chart\ReportController@productInvoiceList')
 Route::get('product-invoice-report-pdf','Chart\ReportController@invoiceListPdf');
 Route::get('product-invoice-report-print','Chart\ReportController@invoiceListPrint');
 
+Route::get('transaction',['as' => 'transection.report','uses' => 'Chart\ReportController@showTransection']);
+Route::get('payment-method-wise-amount','Chart\ReportController@getMethodAmount');
+Route::get('get-payment-method','Chart\ReportController@getMethods');
+
 });

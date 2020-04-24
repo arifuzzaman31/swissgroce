@@ -304,7 +304,7 @@ sidebar Menu
     position: fixed;
     align-items: center;
     justify-content: center;
-    width: 86px;
+    width: 100px;
     right: 0px;
     bottom: 200px;
     color: #fff;
@@ -317,6 +317,7 @@ sidebar Menu
     padding: 10px;
     z-index: 999;
     line-height: 30px;
+    font-size: 15px;
 }
 
 .cart-right .sidebar_right_cart:hover {

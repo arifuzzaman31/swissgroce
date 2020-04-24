@@ -179,6 +179,7 @@ class PaypalController extends Controller
 
            $order->payment_status = AllStatic::$paid;
            $order->payment_method = AllStatic::$paypal;
+           $order->payment_date =  date('Y-m-d');
            $order->update();
 
             \Session::flash('success', 'Payment success with Paypal');

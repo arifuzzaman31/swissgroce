@@ -77,7 +77,7 @@
                     <table class="table table-bordered">
                         <thead>
                         <tr>
-                            <th>Order ID</th>
+                            <th>OrderID</th>
                             <th>Date</th>
                             <th>Customer</th>
                             <th>City</th>
