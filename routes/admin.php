@@ -51,6 +51,21 @@ Route::post('admin/login', [
 	'uses'=>'Auth\AdminLoginController@login'
 ]);
 
+Route::get('admin/password-change', [
+  'as'=>'password-change.request',
+  'uses'=>'Auth\AdminLoginController@showpage'
+]);
+
+Route::post('admin/mail-check', [
+  'as'=>'admin.chkmail.password',
+  'uses'=>'Auth\AdminLoginController@sendmail'
+]);
+
+Route::get('admin/reset/password','Auth\AdminLoginController@viewResetPage');
+Route::post('confirm-password',[
+  'as' => 'admin.confirm.password',
+  'uses' => 'Auth\AdminLoginController@storeNewPassword']);
+
 Route::get('admin/logout', [
 	'as'=>'admin.logout',
 	'uses'=>'Auth\AdminLoginController@logout'

@@ -305,7 +305,9 @@ class ReportController extends Controller
     public function getMethodAmount(Request $request)
     {
         // return "Hello";
-        $order = Order::with('provider:id,provider')->where('payment_method','!=',0)->select(DB::raw('payment_method,SUM(total_amount) as amount'));
+        $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,SUM(total_amount) as amount'))
+         ->where('payment_method','!=',0)
+         ->where('payment_status','=',1);
 
         if($request->methods != 'undefined') 
          {
@@ -326,7 +328,7 @@ class ReportController extends Controller
             $end = date_convert($data[1]);
             $order->whereBetween('payment_date', [$start, $end]);
          }
-         
+
          return $order->groupBy('payment_method')->get();
 
     }

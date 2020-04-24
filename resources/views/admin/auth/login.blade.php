@@ -38,7 +38,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary block full-width m-b">Login</button>
 
-                <a href="#"><small>Forgot password?</small></a>
+                <a href="{{ route('password-change.request') }}"><small>Forgot password?</small></a>
             </form>
 
                         @if(session()->has('error'))

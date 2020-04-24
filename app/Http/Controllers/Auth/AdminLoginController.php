@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-
-use Auth;
+use App\Admin;
+use Auth,Hash,Session;
 
 class AdminLoginController extends Controller
 {
@@ -38,6 +38,50 @@ class AdminLoginController extends Controller
       ->withInput($request->only('email', 'remember'));
     }
     
+    public function showpage()
+    {
+        return view('admin.auth.reset');
+    }
+
+    public function sendmail(Request $request)
+    {
+        $request->validate([
+          'email' => 'required|email|exists:admins,email'
+        ]);
+
+        $token = \Hash::make(substr(str_shuffle('abcdefghijklmnopqrstuvwxyz0123456789'),0,6));
+        $result = Admin::where('email',$request->email)->first();
+        $result->reset_token = $token;
+        $result->update();
+        \Session::flash('resent','A fresh verification link has been sent to your email address.');
+        \Mail::to($request->email)->send(new \App\Mail\resetmail($token));
+        return redirect()->back();
+    }
+
+    public function viewResetPage(Request $request)
+    { 
+      $result = Admin::where('reset_token',$request->token)->first();
+      if($result){
+        return view('admin.auth.confirm',['token' => $request->token]);
+      } else {
+        Session::flash('error','Please, try again!!');
+        return redirect()->back();
+      }
+    }
+
+    public function storeNewPassword(Request $request)
+    { 
+      $request->validate([
+        'password' => 'required|confirmed|min:6'
+      ]);
+      $admin = Admin::where('reset_token',$request->identity)->first();
+      $admin->password = Hash::make($request->password);
+      $admin->update();
+      Auth::logout();
+      Session::flash('success','Password is Changed Successfully!');
+      return redirect()->route('admin.login');
+    }
+
     public function logout()
     {
         Auth::guard('admin')->logout();
