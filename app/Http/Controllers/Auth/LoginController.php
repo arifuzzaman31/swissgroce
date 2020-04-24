@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Model\Setting\SocialCreadential;
 use App\Providers\RouteServiceProvider;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use Socialite;
 use App\User;
 use Auth;
+use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Socialite;
 
 class LoginController extends Controller
 {
@@ -20,7 +21,7 @@ class LoginController extends Controller
     | redirecting them to your home screen. The controller uses a trait
     | to conveniently provide its functionality to your applications.
     |
-    */
+     */
 
     use AuthenticatesUsers;
 
@@ -46,23 +47,31 @@ class LoginController extends Controller
         return Socialite::driver($provider)->redirect();
     }
 
+    public function showLoginForm()
+    {
+        $social_provider = SocialCreadential::select('id', 'provider')
+                                        ->where('status', '=', 1)
+                                       ->get();
+        return view('auth.login',['social_provider'=>$social_provider]);
+    }
+
     public function handleProviderCallback($provider)
     {
         $userSocial = Socialite::driver($provider)->stateless()->user();
-        $user = User::where('email',$userSocial->getEmail())->orWhere('phone',$userSocial->getId())->first();
-        if($user){
+        $user = User::where('email', $userSocial->getEmail())->orWhere('phone', $userSocial->getId())->first();
+        if ($user) {
             Auth::login($user);
             // return redirect($this->$redirectTo);
-            return redirect()->intended();
+            return redirect()->intended('profile');
         } else {
             $user = User::create([
-                'name'          => $userSocial->getName(),
-                'email'         => $userSocial->getEmail(),
-                'phone'         => $userSocial->getId()
+                'name' => $userSocial->getName(),
+                'email' => $userSocial->getEmail(),
+                'phone' => $userSocial->getId(),
             ]);
             Auth::login($user);
-         // return redirect($this->$redirectTo);
-         return redirect()->intended();
+            // return redirect($this->$redirectTo);
+            return redirect()->intended('profile');
         }
         // return $userSocial->getId();
     }

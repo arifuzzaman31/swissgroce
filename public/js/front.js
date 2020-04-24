@@ -3184,10 +3184,17 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
       _this.chnageType();
 
       var elmnt = document.getElementById("searchItem");
-      elmnt.scrollIntoView();
+
+      if (!_this.isInViewport(elmnt)) {
+        elmnt.scrollIntoView(true);
+      }
     });
   },
   methods: {
+    isInViewport: function isInViewport(elem) {
+      var bounding = elem.getBoundingClientRect();
+      return bounding.top >= 0 && bounding.left >= 0 && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) && bounding.right <= (window.innerWidth || document.documentElement.clientWidth);
+    },
     fetchProduct: function fetchProduct() {
       return axios.get(base_url + 'search-product?page=' + this.page + '&keyword=' + this.keyword);
     },
@@ -4193,6 +4200,22 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4205,7 +4228,8 @@ __webpack_require__.r(__webpack_exports__);
       stripe: {
         'card_no': '',
         'cvc': '',
-        'expire_month': ''
+        'expire_month': '',
+        'expire_year': ''
       },
       payment_methods: []
     };
@@ -4235,7 +4259,7 @@ __webpack_require__.r(__webpack_exports__);
       var stripe_id = 3;
 
       if (id == stripe_id) {
-        if (this.stripe.card_no == '' || this.stripe.cvc == '' || this.stripe.EventBus == '') {
+        if (this.stripe.card_no == '' || this.stripe.cvc == '' || this.stripe.expire_month == '' || this.stripe.expire_year == '') {
           event.preventDefault();
           Swal.fire({
             icon: 'error',
@@ -29424,7 +29448,7 @@ var render = function() {
                 _c(
                   "a",
                   {
-                    staticClass: "entry bg-primary",
+                    staticClass: "entry bg-primary text-white",
                     attrs: {
                       href:
                         "https://www.facebook.com/sharer/sharer.php?u=" +
@@ -29441,7 +29465,7 @@ var render = function() {
                 _c(
                   "a",
                   {
-                    staticClass: "entry bg-info",
+                    staticClass: "entry bg-info text-white",
                     attrs: {
                       href:
                         "https://twitter.com/intent/tweet?text=" +
@@ -29454,11 +29478,7 @@ var render = function() {
                     }
                   },
                   [_c("i", { staticClass: "lni lni-twitter-filled" })]
-                ),
-                _vm._v(" "),
-                _vm._m(0),
-                _vm._v(" "),
-                _vm._m(1)
+                )
               ])
             ])
           ])
@@ -29467,24 +29487,7 @@ var render = function() {
     ])
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-      _c("i", { staticClass: "lni lni-linkedin-original" })
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("a", { staticClass: "entry", attrs: { href: "#" } }, [
-      _c("i", { staticClass: "lni lni-pinterest" })
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -31024,97 +31027,141 @@ var render = function() {
                       { key: value.id, staticClass: "fomr-group" },
                       [
                         value.id == 3
-                          ? _c("div", [
-                              _c("p", { staticClass: "text-left float-left" }, [
-                                _vm._v(
-                                  "Fill the input if you wants to pay in stripe"
-                                )
+                          ? _c("div", { staticClass: "row" }, [
+                              _c("div", { staticClass: "col-md-12" }, [
+                                _c(
+                                  "p",
+                                  {
+                                    staticClass:
+                                      "text-left float-left login-with-social"
+                                  },
+                                  [
+                                    _vm._v(
+                                      "\r\n                                    Fill these field if you wants to pay in stripe\r\n                                    "
+                                    )
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.stripe.card_no,
+                                      expression: "stripe.card_no"
+                                    }
+                                  ],
+                                  staticClass: "form-control mt-2",
+                                  attrs: {
+                                    type: "text",
+                                    placeholder: "Card No"
+                                  },
+                                  domProps: { value: _vm.stripe.card_no },
+                                  on: {
+                                    input: function($event) {
+                                      if ($event.target.composing) {
+                                        return
+                                      }
+                                      _vm.$set(
+                                        _vm.stripe,
+                                        "card_no",
+                                        $event.target.value
+                                      )
+                                    }
+                                  }
+                                }),
+                                _vm._v(" "),
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.stripe.cvc,
+                                      expression: "stripe.cvc"
+                                    }
+                                  ],
+                                  staticClass: "form-control mt-2",
+                                  attrs: {
+                                    type: "text",
+                                    placeholder: "CVC - Ex:123"
+                                  },
+                                  domProps: { value: _vm.stripe.cvc },
+                                  on: {
+                                    input: function($event) {
+                                      if ($event.target.composing) {
+                                        return
+                                      }
+                                      _vm.$set(
+                                        _vm.stripe,
+                                        "cvc",
+                                        $event.target.value
+                                      )
+                                    }
+                                  }
+                                })
                               ]),
                               _vm._v(" "),
-                              _c("input", {
-                                directives: [
-                                  {
-                                    name: "model",
-                                    rawName: "v-model",
-                                    value: _vm.stripe.card_no,
-                                    expression: "stripe.card_no"
-                                  }
-                                ],
-                                staticClass: "form-control mt-2",
-                                attrs: { type: "text", placeholder: "Card No" },
-                                domProps: { value: _vm.stripe.card_no },
-                                on: {
-                                  input: function($event) {
-                                    if ($event.target.composing) {
-                                      return
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.stripe.expire_month,
+                                      expression: "stripe.expire_month"
                                     }
-                                    _vm.$set(
-                                      _vm.stripe,
-                                      "card_no",
-                                      $event.target.value
-                                    )
+                                  ],
+                                  staticClass: "form-control mt-2",
+                                  attrs: {
+                                    type: "text",
+                                    placeholder: "Expire Month EX:06"
+                                  },
+                                  domProps: { value: _vm.stripe.expire_month },
+                                  on: {
+                                    input: function($event) {
+                                      if ($event.target.composing) {
+                                        return
+                                      }
+                                      _vm.$set(
+                                        _vm.stripe,
+                                        "expire_month",
+                                        $event.target.value
+                                      )
+                                    }
                                   }
-                                }
-                              }),
+                                })
+                              ]),
                               _vm._v(" "),
-                              _c("input", {
-                                directives: [
-                                  {
-                                    name: "model",
-                                    rawName: "v-model",
-                                    value: _vm.stripe.cvc,
-                                    expression: "stripe.cvc"
-                                  }
-                                ],
-                                staticClass: "form-control mt-2",
-                                attrs: {
-                                  type: "text",
-                                  placeholder: "CVC - Ex:123"
-                                },
-                                domProps: { value: _vm.stripe.cvc },
-                                on: {
-                                  input: function($event) {
-                                    if ($event.target.composing) {
-                                      return
+                              _c("div", { staticClass: "col-md-6" }, [
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.stripe.expire_year,
+                                      expression: "stripe.expire_year"
                                     }
-                                    _vm.$set(
-                                      _vm.stripe,
-                                      "cvc",
-                                      $event.target.value
-                                    )
-                                  }
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                directives: [
-                                  {
-                                    name: "model",
-                                    rawName: "v-model",
-                                    value: _vm.stripe.expire_month,
-                                    expression: "stripe.expire_month"
-                                  }
-                                ],
-                                staticClass: "form-control mt-2",
-                                attrs: {
-                                  type: "text",
-                                  placeholder:
-                                    "Expired Month/Year. ex-format :  04-2030"
-                                },
-                                domProps: { value: _vm.stripe.expire_month },
-                                on: {
-                                  input: function($event) {
-                                    if ($event.target.composing) {
-                                      return
+                                  ],
+                                  staticClass: "form-control mt-2",
+                                  attrs: {
+                                    type: "text",
+                                    placeholder: "Expire Year EX:2030"
+                                  },
+                                  domProps: { value: _vm.stripe.expire_year },
+                                  on: {
+                                    input: function($event) {
+                                      if ($event.target.composing) {
+                                        return
+                                      }
+                                      _vm.$set(
+                                        _vm.stripe,
+                                        "expire_year",
+                                        $event.target.value
+                                      )
                                     }
-                                    _vm.$set(
-                                      _vm.stripe,
-                                      "expire_month",
-                                      $event.target.value
-                                    )
                                   }
-                                }
-                              })
+                                })
+                              ])
                             ])
                           : _vm._e(),
                         _vm._v(" "),
@@ -31133,8 +31180,10 @@ var render = function() {
                                     _vm.stripe.card_no +
                                     "&cvc=" +
                                     _vm.stripe.cvc +
-                                    "&ccexpiry=" +
-                                    _vm.stripe.expire_month
+                                    "&expire_month=" +
+                                    _vm.stripe.expire_month +
+                                    "&expire_year=" +
+                                    _vm.stripe.expire_year
                                   : _vm.url +
                                     value.provider +
                                     "/" +

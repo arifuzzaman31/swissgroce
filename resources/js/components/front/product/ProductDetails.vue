@@ -95,15 +95,15 @@
                             </span> -->
                             <div class="follow mt10">
                             	<span>share:</span>
-                            	<a class="entry bg-primary" :href="'https://www.facebook.com/sharer/sharer.php?u='+url+'product/'+product.id+'/'+product.product_slug">
+                            	<a class="entry bg-primary text-white" :href="'https://www.facebook.com/sharer/sharer.php?u='+url+'product/'+product.id+'/'+product.product_slug">
                               <i class='lni lni-facebook-filled'></i>
                               </a>
-                            	<a class="entry bg-info" :href="'https://twitter.com/intent/tweet?text='+url+'product/'+product.id+'/'+product.product_slug"
+                            	<a class="entry bg-info text-white" :href="'https://twitter.com/intent/tweet?text='+url+'product/'+product.id+'/'+product.product_slug"
                               data-size="large">
                               <i class='lni lni-twitter-filled'></i>
                             </a>
-                            	<a class="entry" href="#"><i class='lni lni-linkedin-original'></i></a>
-                            	<a class="entry" href="#"><i class='lni lni-pinterest'></i></a>
+                            	<!-- <a class="entry" href="#"><i class='lni lni-linkedin-original'></i></a>
+                            	<a class="entry" href="#"><i class='lni lni-pinterest'></i></a> -->
                             </div>
                         </div>
                     </div>

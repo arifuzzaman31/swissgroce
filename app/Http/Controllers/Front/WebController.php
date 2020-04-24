@@ -46,7 +46,8 @@ class WebController extends Controller
     public function homeOffers()
     {
 
-        $campaign = Campaign::orderBy('updated_at', 'desc')
+        $campaign = Campaign::select('id','title','image')
+            ->orderBy('updated_at', 'desc')
             ->where('status', '=', 1)
             ->take(3)
             ->get();

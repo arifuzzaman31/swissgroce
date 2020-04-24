@@ -133,6 +133,7 @@ class CartController extends Controller
 
     public function checkoutStore(Request $request)
     {
+        
 
         // return date('m-Y');
 
@@ -146,15 +147,18 @@ class CartController extends Controller
           'cart_total'           => 'required|numeric|gt:0',
           'card_no'              => 'required_if:payment_method,3',
           'cvvNumber'            => 'required_if:payment_method,3|max:4',
-          'ccExpiry'             => 'nullable|required_if:payment_method,3|date_format:m-Y'
+          'expire_month'         => 'nullable|required_if:payment_method,3|date_format:m|size:2',
+          'expire_year'         => 'nullable|required_if:payment_method,3|date_format:Y|size:4'
         ],
         [
-         'payment_method.required'    => 'please chose a payment method',
-         'card_no.required_if'    => 'Please Enter Card No',
-         'cvvNumber.required_if'  => 'Please Enter CVC',
-         'ccExpiry.required_if'   => 'Please Enter Expired Month/Year',
-         'ccExpiry.date_format'   => 'Invalid format try mm/yyyy',
-         'cart_total.*'           => 'Your Cart is Empty',
+         'payment_method.required' => 'please chose a payment method',
+         'card_no.required_if'     => 'Please Enter Card No',
+         'cvvNumber.required_if'   => 'Please Enter CVC',
+         'expire_month.required_if'    => 'Please Enter Month',
+         'expire_year.required_if'    => 'Please Enter Expired Year',
+         'expire_month.date_format'   => 'Invalid format try ex:04',
+         'expire_year.date_format'    => 'Invalid format try ex:2030',
+         'cart_total.*'            => 'Your Cart is Empty',
         ]); 
 
         try
@@ -232,7 +236,14 @@ class CartController extends Controller
             }
             elseif ($request->payment_method == AllStatic::$stripe) {
                 // return $request->payment_method;
-                return redirect()->route('addmoney.stripe',['order_id'=>$order_id,'cvc'=>$request->cvvNumber,'card_no'=>$request->card_no,'ccexpiry'=>$request->ccExpiry]);
+                return redirect()->route('addmoney.stripe',
+                [
+                'order_id'=>$order_id,
+                'cvc'=>$request->cvvNumber,
+                'card_no'=>$request->card_no,
+                'expire_month'=>$request->expire_month,
+                'expire_year'=>$request->expire_year
+                ]);
             }            
             elseif ($request->payment_method == AllStatic::$ssl) {
                 return redirect()->route('payment.ssl',$order_id);

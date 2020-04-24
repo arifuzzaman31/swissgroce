@@ -81,8 +81,17 @@
                                         </strong></h5>
                                 </div>
                                 <div class="register-social text-center mt20">
-                                    <a href="{{ url('login/facebook') }}" class="button button-md  bg-fb color-white mb10"> <i class="fa fa-facebook" aria-hidden="true"></i> Login With Facebook</a>
-                                    <a href="{{ url('login/google') }}" class="button button-md  bg-plus color-white ml10 "><i class="fa fa-google-plus" aria-hidden="true"></i> Login With Google</a>
+                                <p class="login-with-social" >Login with Social Media</p>
+                                        @foreach($social_provider as $value)
+                                            <a href="{{ url('login/'.$value->provider) }}"
+                                             class="button button-sm 
+                                             @if($value->provider == 'facebook') bg-fb @endif
+                                             @if($value->provider == 'google') bg-plus @endif
+                                             @if($value->provider == 'twitter') bg-info @endif
+                                              color-white mb10">
+                                             <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> {{ $value->provider }}
+                                             </a>
+                                @endforeach  
                                 </div>
                             </div>
                         </div>

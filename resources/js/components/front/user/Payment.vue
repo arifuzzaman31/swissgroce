@@ -15,13 +15,29 @@
                             <p><strong> Total  :</strong>  {{ currency.symbol }}{{ order.total_amount+order.shipping_amount | formatPrice }}</p>
                         </div>
                         <div class="fomr-group" v-for="value in payment_methods" :key="value.id">
-                            <div v-if="value.id == 3">
-                                <p class="text-left float-left">Fill the input if you wants to pay in stripe</p>
+                            <div class="row" v-if="value.id == 3">
+                                <div class="col-md-12">
+                                <p class="text-left float-left login-with-social">
+                                    Fill these field if you wants to pay in stripe
+                                    </p>
                                 <input type="text" class="form-control mt-2" v-model="stripe.card_no" placeholder="Card No">
                                 <input type="text" class="form-control mt-2" v-model="stripe.cvc" placeholder="CVC - Ex:123">
-                                <input type="text" class="form-control mt-2" v-model="stripe.expire_month" placeholder="Expired Month/Year. ex-format :  04-2030">
+                                </div>
+                                <div class="col-md-6">
+                                <input type="text"
+                                 class="form-control mt-2"
+                                  v-model="stripe.expire_month" 
+                                  placeholder="Expire Month EX:06">
+                                </div>
+                                <div class="col-md-6">
+                                <input type="text"
+                                 class="form-control mt-2"
+                                  v-model="stripe.expire_year" 
+                                  placeholder="Expire Year EX:2030">
+                                </div>
                             </div>
-                          <a @click="validateStripe(value.id, $event)" :href="value.id == 3 ? url+value.provider+'/'+order.id+'?card_no='+stripe.card_no+'&cvc='+stripe.cvc+'&ccexpiry='+stripe.expire_month : url+value.provider+'/'+order.id" 
+                          <a @click="validateStripe(value.id, $event)" 
+                          :href="value.id == 3 ? url+value.provider+'/'+order.id+'?card_no='+stripe.card_no+'&cvc='+stripe.cvc+'&expire_month='+stripe.expire_month+'&expire_year='+stripe.expire_year : url+value.provider+'/'+order.id" 
                           class="btn btn-primary btn-block mt-2 mb-2">
                           <i v-if="value.id == 2" class="lni lni-paypal"></i> 
                           <i v-if="value.id == 3" class="lni lni-stripe"></i> 
@@ -57,6 +73,7 @@
                     'card_no'          : '',
                     'cvc'              : '',
                     'expire_month'     : '',
+                    'expire_year'      : '',
                 },
                 payment_methods : [],
 			}
@@ -92,7 +109,7 @@
                 if(id == stripe_id)
                 {
 
-               if(this.stripe.card_no == '' || this.stripe.cvc == '' || this.stripe.EventBus == '')
+               if(this.stripe.card_no == '' || this.stripe.cvc == '' || this.stripe.expire_month == '' || this.stripe.expire_year == '')
                 {
                     
                     event.preventDefault();
