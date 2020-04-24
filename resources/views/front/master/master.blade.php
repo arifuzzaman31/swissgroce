@@ -6,6 +6,28 @@
 
   @stack('style')
 
+  <style>
+   .theme-background
+   {
+      background: {{ $shop_info->theme_color }} !important; 
+   }
+   .theme-color 
+   {
+     color : {{ $shop_info->theme_color }} !important;
+   }
+
+   .theme-hover-bg : hover {
+    
+    background: {{ $shop_info->theme_color }} !important; 
+
+   }
+
+   .theme-hover-color : hover {
+    color : {{ $shop_info->theme_color }} !important;
+   }
+
+  </style>
+
   <!-- google analytics  -->
 <!-- coming from app/Helpers/helper -->
 @php 
@@ -27,7 +49,7 @@ $google_analytics = googleAnalytics();
 
 <body id="app_body" >
   <div id="front-wrapper">
-    <header class="header" style="background: #E3106E;">
+    <header class="header theme-background">
         <div class="container-fluid">
             <div class="row">
                 <div class="col col-lg-1 col-sm-1">

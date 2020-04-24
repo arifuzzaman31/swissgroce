@@ -26,7 +26,7 @@
                             <span v-if="order.status == 3">Delivered</span></td>
 	                    <td>
 	                    	<span v-if="order.payment_status == 1"><i class='lni lni-shield color-green'></i> Paid</span>
-                            <a href="" @click.prevent="makePayment(order)" class="btn button-xs bg-custom text-white" v-else>Pay Now</a>
+                            <a href="" @click.prevent="makePayment(order)" class="btn button-xs theme-background text-white" v-else>Pay Now</a>
 	                    </td>
 	                    <td>
 	                    	<a href="#" @click.prevent="viewDetails(order)" class="button button-xs bg-dark2 color-white ">Details</a>

@@ -2208,6 +2208,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2230,7 +2237,8 @@ __webpack_require__.r(__webpack_exports__);
         favicon_view: '',
         facebook_link: '',
         twitter_link: '',
-        youtube_link: ''
+        youtube_link: '',
+        theme_color: ''
       },
       isLoading: false,
       button_name: 'update',
@@ -2311,6 +2319,7 @@ __webpack_require__.r(__webpack_exports__);
         _this2.form.facebook_link = response.data.facebook;
         _this2.form.twitter_link = response.data.twitter;
         _this2.form.youtube_link = response.data.youtube;
+        _this2.form.theme_color = response.data.theme_color;
       });
     },
     save: function save() {
@@ -2338,6 +2347,13 @@ __webpack_require__.r(__webpack_exports__);
           _this3.button_name = "Update";
         }
       });
+    }
+  },
+  computed: {
+    themBg: function themBg() {
+      return {
+        background: this.form.theme_color
+      };
     }
   }
 });
@@ -37209,6 +37225,35 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
+            _vm._m(0),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.form.theme_color,
+                  expression: "form.theme_color"
+                }
+              ],
+              staticClass: "form-control",
+              attrs: {
+                type: "text",
+                placeholder: "Theme Color Code EX : #e3106e"
+              },
+              domProps: { value: _vm.form.theme_color },
+              on: {
+                input: function($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.$set(_vm.form, "theme_color", $event.target.value)
+                }
+              }
+            })
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "form-group" }, [
             _c(
               "div",
               {
@@ -37220,7 +37265,7 @@ var render = function() {
                   "span",
                   { staticClass: "btn btn-block btn-primary btn-file" },
                   [
-                    _vm._m(0),
+                    _vm._m(1),
                     _vm._v(" "),
                     _c("span", { staticClass: "fileinput-exists" }, [
                       _vm._v("header logo")
@@ -37245,7 +37290,7 @@ var render = function() {
                   "span",
                   { staticClass: "btn btn-block btn-primary btn-file" },
                   [
-                    _vm._m(1),
+                    _vm._m(2),
                     _vm._v(" "),
                     _c("span", { staticClass: "fileinput-exists" }, [
                       _vm._v("footer logo")
@@ -37270,7 +37315,7 @@ var render = function() {
                   "span",
                   { staticClass: "btn btn-block btn-primary btn-file" },
                   [
-                    _vm._m(2),
+                    _vm._m(3),
                     _vm._v(" "),
                     _c("span", { staticClass: "fileinput-exists" }, [
                       _vm._v("Favicon")
@@ -37304,34 +37349,20 @@ var render = function() {
       _c("h4", [_vm._v("Logo Header Preview")]),
       _vm._v(" "),
       _vm.form.header_logo
-        ? _c(
-            "p",
-            {
-              staticClass: "text-center",
-              staticStyle: { background: "rgb(241, 24, 144) !important" }
-            },
-            [
-              _c("img", {
-                staticClass: "img-responsive img-fluid",
-                attrs: { src: _vm.form.header_logo }
-              })
-            ]
-          )
-        : _c(
-            "p",
-            {
-              staticClass: "text-center",
-              staticStyle: { background: "rgb(241, 24, 144) !important" }
-            },
-            [
-              _c("img", {
-                staticClass: "img-responsive img-fluid",
-                attrs: {
-                  src: _vm.url + "images/logo/" + _vm.form.header_logo_view
-                }
-              })
-            ]
-          ),
+        ? _c("p", { staticClass: "text-center", style: _vm.themBg }, [
+            _c("img", {
+              staticClass: "img-responsive img-fluid",
+              attrs: { src: _vm.form.header_logo }
+            })
+          ])
+        : _c("p", { staticClass: "text-center", style: _vm.themBg }, [
+            _c("img", {
+              staticClass: "img-responsive img-fluid",
+              attrs: {
+                src: _vm.url + "images/logo/" + _vm.form.header_logo_view
+              }
+            })
+          ]),
       _vm._v(" "),
       _c("h4", [_vm._v("Logo Footer Preview")]),
       _vm._v(" "),
@@ -37395,6 +37426,18 @@ var render = function() {
   ])
 }
 var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Theme Color ("),
+      _c("span", { staticClass: "text-danger" }, [
+        _vm._v("Remeber Your Color Will Combination with white text")
+      ]),
+      _vm._v(")")
+    ])
+  },
   function() {
     var _vm = this
     var _h = _vm.$createElement

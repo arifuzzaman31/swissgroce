@@ -35,7 +35,14 @@
                 <label>Footer Text</label> 
                 <textarea v-model="form.footer_text" class="form-control" placeholder="Footer Text"></textarea>
 
-            </div>                                   
+            </div>     
+
+            <div class="form-group">
+                <label>Theme Color (<span class="text-danger">Remeber Your Color Will Combination with white text</span>)</label> 
+                <input type="text" v-model="form.theme_color" class="form-control" placeholder="Theme Color Code EX : #e3106e">
+
+            </div>
+
             <div class="form-group">
 
                 <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -65,11 +72,11 @@
                 <div class="col-sm-4">
                     <h4>Logo Header Preview</h4>
 
-                    <p class="text-center" style="background: rgb(241, 24, 144) !important;" v-if="form.header_logo">     
+                    <p class="text-center" :style="themBg" v-if="form.header_logo">     
                         <img class="img-responsive img-fluid" :src="form.header_logo">
                     </p>                                        
 
-                    <p class="text-center" v-else style="background: rgb(241, 24, 144) !important;">
+                    <p class="text-center" v-else :style="themBg">
                         <img class="img-responsive img-fluid" :src="url+'images/logo/'+form.header_logo_view">
                     </p>
 
@@ -139,6 +146,7 @@
                 facebook_link    :   '',
                 twitter_link     :   '',
                 youtube_link     :   '',
+                theme_color      :   '',
 
             },
 
@@ -243,6 +251,7 @@
                 this.form.facebook_link    =  response.data.facebook;
                 this.form.twitter_link     =  response.data.twitter;
                 this.form.youtube_link     =  response.data.youtube;
+                this.form.theme_color      =  response.data.theme_color;
                
               });
 
@@ -282,6 +291,18 @@
              })
 
          },
+       },
+
+       computed : {
+           
+           themBg(){
+            
+            return {
+                background : this.form.theme_color,
+            }
+
+           }
+
        }
 
 	}

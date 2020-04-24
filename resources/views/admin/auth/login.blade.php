@@ -11,10 +11,10 @@
         <div>
             <div>
 
-                <h1 class="logo-name">SG+</h1>
+                <h1 class="logo-name">LX+</h1>
 
             </div>
-            <h3>Welcome to SwissGroce</h3>
+            <h3>Welcome to {{ $shop_info->shop_name }}</h3>
              <p>
 
             </p>
@@ -41,16 +41,12 @@
                 <a href="{{ route('password-change.request') }}"><small>Forgot password?</small></a>
             </form>
 
-                        @if(session()->has('error'))
+            @if(session()->has('error'))
             <h2 class="text-danger text-center">{!! session()->get('error') !!}</h2>
             @endif
   
         </div>
     </div>
-
-	
-
-
 	@include('admin.include.footer_asset')
 
 </body>

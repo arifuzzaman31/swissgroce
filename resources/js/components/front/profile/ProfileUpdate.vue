@@ -29,7 +29,7 @@
 
 					<div class="form-group col-lg-12 col-sm-12">
 						<label for="email-address" class="">Profile Picture &nbsp;<span class="text-danger" v-if="errors.hasOwnProperty('image')"> {{ errors.image[0] }} </span></label> <br>
-		            <label class="btn-bs-file btn btn-lg">
+		            <label class="btn-bs-file btn btn-lg theme-background">
 		                <i class='lni lni-image im-icon'></i>
 		                <input type="file" @change="onImageChange" />
 		            </label>
@@ -161,7 +161,7 @@
 <style>
 	.btn-bs-file{
       position:relative;
-     background-color: #E3106E;
+
 }
 .btn-bs-file input[type="file"]{
     position: absolute;

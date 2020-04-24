@@ -8,8 +8,10 @@
     <div class="table-responsive" v-if="cartCount > 0">
         <table class="table-condensed">
             <tbody>
-                <tr v-for="(value,index) in cartItems">
-                    <td><a href="" @click.prevent="removeItem(value.rowId)"><i class='lni lni-close remove_cart'></i></a></td>
+                <tr v-for="(value,index) in cartItems" :key="index">
+                    <td><a href="" @click.prevent="removeItem(value.rowId)">
+                      <i class='lni lni-close remove_cart theme-hover-color'></i></a>
+                      </td>
                     <td class="quantity-td">
                         <div class="quantity">
                             <input title="Remove one" @click.prevent="updateCart(value.rowId,'decrement')"  type="button" value="-" class="minus">
@@ -50,10 +52,10 @@
 <div class="text-center" v-else>
    <div class="cart-empty">
      <div class="cart-icon">
-         <i class='lni lni-shopping-basket'></i>
+         <i class='lni lni-shopping-basket theme-color'></i>
      </div>
      <span class="mt10">Your shopping bag is empty.</span>
-      <a href="" class="shopping-now">Start shopping now.</a>
+      <a href="" class="shopping-now theme-color">Start shopping now.</a>
  </div>
   </div>
 

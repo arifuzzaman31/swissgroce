@@ -166,7 +166,7 @@
                                 </div>
                             @endforeach
 
-                                <button class="button button-md bg-custom color-white mb20 w-100" type="submit">Place Order</button>
+                                <button class="button button-md theme-background color-white mb20 w-100" type="submit">Place Order</button>
                             </div>
                         </div>
                     </div>
