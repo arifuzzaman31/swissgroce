@@ -2016,6 +2016,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2088,6 +2092,8 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
 //
 //
 //
@@ -3193,7 +3199,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
   methods: {
     isInViewport: function isInViewport(elem) {
       var bounding = elem.getBoundingClientRect();
-      return bounding.top >= 0 && bounding.left >= 0 && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) && bounding.right <= (window.innerWidth || document.documentElement.clientWidth);
+      return bounding.top >= 20 && bounding.left >= 0 && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) && bounding.right <= (window.innerWidth || document.documentElement.clientWidth);
     },
     fetchProduct: function fetchProduct() {
       return axios.get(base_url + 'search-product?page=' + this.page + '&keyword=' + this.keyword);
@@ -4382,7 +4388,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.btn-bs-file{\n      position:relative;\n     background-color: #E3106E;\n}\n.btn-bs-file input[type=\"file\"]{\n    position: absolute;\n    top: -9999999;\n    filter: alpha(opacity=0);\n    opacity: 0;\n    width:0;\n    height:0;\n    outline: none;\n    cursor: inherit;\n}\n.im-icon {\n\t   color: #fff;\n}\n", ""]);
+exports.push([module.i, "\n.btn-bs-file{\n      position:relative;\n}\n.btn-bs-file input[type=\"file\"]{\n    position: absolute;\n    top: -9999999;\n    filter: alpha(opacity=0);\n    opacity: 0;\n    width:0;\n    height:0;\n    outline: none;\n    cursor: inherit;\n}\n.im-icon {\n\t   color: #fff;\n}\n", ""]);
 
 // exports
 
@@ -27810,20 +27816,28 @@ var render = function() {
                     ? _c("div", [
                         _vm.shipping.discount_status == 1 &&
                         _vm.cartTotal < _vm.shipping.order_amount
-                          ? _c("span", { staticClass: "shipping-discount" }, [
-                              _vm._v(
-                                "Shop " +
-                                  _vm._s(_vm.currency.symbol) +
-                                  _vm._s(
-                                    _vm._f("formatPrice")(
-                                      _vm.shipping.order_amount - _vm.cartTotal
-                                    )
-                                  ) +
-                                  " more and save " +
-                                  _vm._s(_vm.currency.symbol) +
-                                  _vm._s(_vm.shipping.discount_amount)
-                              )
-                            ])
+                          ? _c(
+                              "span",
+                              {
+                                staticClass:
+                                  "shipping-discount theme-background"
+                              },
+                              [
+                                _vm._v(
+                                  "Shop " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    _vm._s(
+                                      _vm._f("formatPrice")(
+                                        _vm.shipping.order_amount -
+                                          _vm.cartTotal
+                                      )
+                                    ) +
+                                    " more and save " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    _vm._s(_vm.shipping.discount_amount)
+                                )
+                              ]
+                            )
                           : _vm.shipping.discount_status == 1 &&
                             _vm.cartTotal > _vm.shipping.order_amount
                           ? _c(
@@ -27838,13 +27852,20 @@ var render = function() {
                                 )
                               ]
                             )
-                          : _c("span", { staticClass: "shipping-discount" }, [
-                              _vm._v(
-                                "Shipping Cost " +
-                                  _vm._s(_vm.currency.symbol) +
-                                  _vm._s(_vm.shipping.shipping_amount)
-                              )
-                            ])
+                          : _c(
+                              "span",
+                              {
+                                staticClass:
+                                  "shipping-discount theme-background"
+                              },
+                              [
+                                _vm._v(
+                                  "Shipping Cost " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    _vm._s(_vm.shipping.shipping_amount)
+                                )
+                              ]
+                            )
                       ])
                     : _c("div", [
                         _c(
@@ -27963,7 +27984,12 @@ var render = function() {
                                       }
                                     }
                                   },
-                                  [_c("i", { staticClass: "lni lni-close " })]
+                                  [
+                                    _c("i", {
+                                      staticClass:
+                                        "lni lni-close theme-hover-color"
+                                    })
+                                  ]
                                 )
                               ])
                             ])
@@ -28006,7 +28032,7 @@ var render = function() {
                       ? _c(
                           "a",
                           {
-                            staticClass: "slider_right_order",
+                            staticClass: "slider_right_order theme-background",
                             attrs: { href: _vm.url + "checkout" }
                           },
                           [_vm._v("Checkout")]
@@ -28027,7 +28053,7 @@ var render = function() {
           "cart-right d-none d-sm-block d-md-block d-lg-block d-xl-block"
       },
       [
-        _c("a", { staticClass: "sidebar_right_cart" }, [
+        _c("a", { staticClass: "sidebar_right_cart theme-background" }, [
           _c("span", [
             _c("i", { staticClass: "lni lni-shopping-basket" }),
             _vm._v(" " + _vm._s(_vm.cartCount) + " Items")
@@ -28038,7 +28064,10 @@ var render = function() {
             _vm._v(" "),
             _c(
               "span",
-              { staticClass: "cart_count", staticStyle: { opacity: "1" } },
+              {
+                staticClass: "cart_count theme-color",
+                staticStyle: { opacity: "1" }
+              },
               [
                 _vm._v(
                   _vm._s(_vm.currency.symbol) +
@@ -28063,7 +28092,8 @@ var render = function() {
             _c(
               "a",
               {
-                staticClass: "price-bottom cart-open sidebar_right_cart",
+                staticClass:
+                  "price-bottom theme-color cart-open sidebar_right_cart",
                 attrs: { href: "" }
               },
               [
@@ -28089,9 +28119,11 @@ var render = function() {
               [
                 _c("i", { staticClass: "lni lni-shopping-basket" }),
                 _vm._v(" "),
-                _c("span", { staticClass: "badge bg-custom color-white" }, [
-                  _vm._v(_vm._s(_vm.cartCount))
-                ])
+                _c(
+                  "span",
+                  { staticClass: "badge theme-background color-white" },
+                  [_vm._v(_vm._s(_vm.cartCount))]
+                )
               ]
             )
           ])
@@ -28106,7 +28138,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "sidebar_right_inner" }, [
-      _c("a", { staticClass: "sidebar_right_close" }, [
+      _c("a", { staticClass: "sidebar_right_close theme-hover-bg" }, [
         _c("i", { staticClass: "lni lni-close" })
       ])
     ])
@@ -28116,7 +28148,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "icon" }, [
-      _c("i", { staticClass: "lni lni-shopping-basket" })
+      _c("i", { staticClass: "lni lni-shopping-basket theme-color" })
     ])
   },
   function() {
@@ -28128,7 +28160,7 @@ var staticRenderFns = [
         "a",
         {
           staticClass:
-            "button button-md bg-custom color-white btn-block sidebar_right_cart",
+            "button button-md theme-background color-white btn-block sidebar_right_cart",
           attrs: { href: "" }
         },
         [_vm._v("View Cart")]
@@ -28172,7 +28204,7 @@ var render = function() {
               "tbody",
               [
                 _vm._l(_vm.cartItems, function(value, index) {
-                  return _c("tr", [
+                  return _c("tr", { key: index }, [
                     _c("td", [
                       _c(
                         "a",
@@ -28185,7 +28217,12 @@ var render = function() {
                             }
                           }
                         },
-                        [_c("i", { staticClass: "lni lni-close remove_cart" })]
+                        [
+                          _c("i", {
+                            staticClass:
+                              "lni lni-close remove_cart theme-hover-color"
+                          })
+                        ]
                       )
                     ]),
                     _vm._v(" "),
@@ -28390,16 +28427,18 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "cart-empty" }, [
       _c("div", { staticClass: "cart-icon" }, [
-        _c("i", { staticClass: "lni lni-shopping-basket" })
+        _c("i", { staticClass: "lni lni-shopping-basket theme-color" })
       ]),
       _vm._v(" "),
       _c("span", { staticClass: "mt10" }, [
         _vm._v("Your shopping bag is empty.")
       ]),
       _vm._v(" "),
-      _c("a", { staticClass: "shopping-now", attrs: { href: "" } }, [
-        _vm._v("Start shopping now.")
-      ])
+      _c(
+        "a",
+        { staticClass: "shopping-now theme-color", attrs: { href: "" } },
+        [_vm._v("Start shopping now.")]
+      )
     ])
   }
 ]
@@ -29659,11 +29698,11 @@ var render = function() {
         : _vm._e(),
       _vm._v(" "),
       _vm.havingProduct
-        ? _c("div", { staticClass: "quantity" }, [
+        ? _c("div", { staticClass: "quantity theme-background" }, [
             _c(
               "span",
               {
-                staticClass: "minus-h",
+                staticClass: "minus-h theme-background",
                 attrs: { title: "Remove On" },
                 on: {
                   click: function($event) {
@@ -29685,7 +29724,7 @@ var render = function() {
             _c(
               "span",
               {
-                staticClass: "plus-h",
+                staticClass: "plus-h theme-background",
                 attrs: { title: "Add One More" },
                 on: {
                   click: function($event) {
@@ -30095,14 +30134,18 @@ var render = function() {
               _vm._v(" "),
               _c("br"),
               _vm._v(" "),
-              _c("label", { staticClass: "btn-bs-file btn btn-lg" }, [
-                _c("i", { staticClass: "lni lni-image im-icon" }),
-                _vm._v(" "),
-                _c("input", {
-                  attrs: { type: "file" },
-                  on: { change: _vm.onImageChange }
-                })
-              ])
+              _c(
+                "label",
+                { staticClass: "btn-bs-file btn btn-lg theme-background" },
+                [
+                  _c("i", { staticClass: "lni lni-image im-icon" }),
+                  _vm._v(" "),
+                  _c("input", {
+                    attrs: { type: "file" },
+                    on: { change: _vm.onImageChange }
+                  })
+                ]
+              )
             ]),
             _vm._v(" "),
             _c("div", { staticClass: "col-lg-12 col-sm-12" }, [
@@ -30831,7 +30874,7 @@ var render = function() {
                                   "a",
                                   {
                                     staticClass:
-                                      "btn button-xs bg-custom text-white",
+                                      "btn button-xs theme-background text-white",
                                     attrs: { href: "" },
                                     on: {
                                       click: function($event) {

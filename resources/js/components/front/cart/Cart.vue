@@ -3,7 +3,7 @@
    <div data-hide="" class="sidebar_right " id="hidden_right">
       <div class="">
        <div class="sidebar_right_inner">
-           <a class="sidebar_right_close"><i class='lni lni-close'></i></a>
+           <a class="sidebar_right_close theme-hover-bg"><i class='lni lni-close'></i></a>
        </div>
        <div class="slider_right_content " style="opacity: 1;">
            <h2>My cart(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
@@ -15,11 +15,11 @@
            <ul class="slider_right_product">
                       
            <div v-if="shipping.shipping_status == 1">
-             <span class="shipping-discount" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal | formatPrice  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
+             <span class="shipping-discount theme-background" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal | formatPrice  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
 
              <span class="shipping-discount bg-success" v-else-if="shipping.discount_status == 1 && cartTotal > shipping.order_amount">You have saved {{ currency.symbol }}{{ shipping.discount_amount  }} fee</span>
 
-             <span class="shipping-discount" v-else>Shipping Cost {{ currency.symbol }}{{ shipping.shipping_amount  }}</span>
+             <span class="shipping-discount theme-background" v-else>Shipping Cost {{ currency.symbol }}{{ shipping.shipping_amount  }}</span>
            </div>          
 
             <div v-else>
@@ -46,7 +46,11 @@
                                <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
                            </td>
                            <td>{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</td>
-                           <td><a @click.prevent="removeItem(value.rowId)" href=""><i class='lni lni-close '></i></a></td>
+                           <td>
+                             <a @click.prevent="removeItem(value.rowId)" href="">
+                               <i class='lni lni-close theme-hover-color'></i>
+                               </a>
+                              </td>
                        </tr>
 
                    </tbody>
@@ -54,7 +58,7 @@
 
                 <div class="cart-empty" v-else>
                    <div class="icon">
-                       <i class='lni lni-shopping-basket'></i>
+                       <i class='lni lni-shopping-basket theme-color'></i>
                    </div>
                    <span>Your shopping bag is empty. Start shopping now.</span>
                </div>
@@ -66,7 +70,7 @@
                    <span class="woocommerce-Price-amount amount">
                        <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal | formatPrice }}</span>
                </strong>
-             <a v-if="cartCount > 0" class="slider_right_order" :href="url+'checkout'">Checkout</a>
+             <a v-if="cartCount > 0" class="slider_right_order theme-background" :href="url+'checkout'">Checkout</a>
            </div>
 
        </div>
@@ -76,11 +80,11 @@
 
 
    <div class="cart-right d-none d-sm-block d-md-block d-lg-block d-xl-block">
-       <a class="sidebar_right_cart" style="">
+       <a class="sidebar_right_cart theme-background" style="">
             <span><i class='lni lni-shopping-basket'></i> {{ cartCount }} Items</span>
            <div class="cart-count custom-cart-total">
                <span class="cart-text"></span>
-               <span class="cart_count" style="opacity: 1;">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span>
+               <span class="cart_count theme-color" style="opacity: 1;">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span>
            </div>
        </a>
    </div>
@@ -88,15 +92,15 @@
    <div class="container-fluid cart-bottom d-sm-none d-md-none d-lg-none d-xl-none">
      <div class="row">
        <div class="col-3 no-padding text-center">
-        <a href="" class="price-bottom cart-open sidebar_right_cart">{{ currency.symbol }} {{ cartTotal | formatPrice }}</a>
+        <a href="" class="price-bottom theme-color cart-open sidebar_right_cart">{{ currency.symbol }} {{ cartTotal | formatPrice }}</a>
        </div>
        <div class="col-6 no-padding">
          <!-- <a v-if="cartCount > 0" :href="url+'checkout'"  class="button button-md bg-custom color-white btn-block ">Place Order</a> -->
-         <a href=""    class="button button-md bg-custom color-white btn-block sidebar_right_cart">View Cart</a>
+         <a href=""    class="button button-md theme-background color-white btn-block sidebar_right_cart">View Cart</a>
        </div>
        <div class="col-3 no-padding text-center">
          <a title="cart open" class="button button-md btn-block bg-white cart-open sidebar_right_cart" href="">
-           <i class='lni lni-shopping-basket'></i> <span class="badge bg-custom color-white" >{{ cartCount }}</span>
+           <i class='lni lni-shopping-basket'></i> <span class="badge theme-background color-white" >{{ cartCount }}</span>
            </a>
        </div>
      </div>

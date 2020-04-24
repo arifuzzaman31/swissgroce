@@ -10,11 +10,11 @@
 
     <span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
 
-      <div class="quantity" v-if="havingProduct">
-        <span class="minus-h" title="Remove On" @click="updateCart(havingProduct.rowId,'decrement')" ><i class="lni lni-minus"></i></span>
+      <div class="quantity theme-background" v-if="havingProduct">
+        <span class="minus-h theme-background" title="Remove On" @click="updateCart(havingProduct.rowId,'decrement')" ><i class="lni lni-minus"></i></span>
         <input type="text" class="count" name="qty" :value="havingProduct.qty">
         <span> Item in bag</span>
-        <span class="plus-h" title="Add One More" @click="updateCart(havingProduct.rowId,'increment')"><i class="lni lni-plus"></i></span>
+        <span class="plus-h theme-background" title="Add One More" @click="updateCart(havingProduct.rowId,'increment')"><i class="lni lni-plus"></i></span>
       </div>
 
       <a v-else @click.prevent="addToCart(product.id,

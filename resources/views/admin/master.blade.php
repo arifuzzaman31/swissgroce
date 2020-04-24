@@ -16,7 +16,28 @@
 
     z-index: 1060;
 }
+
+   .theme-background
+   {
+      background: {{ $shop_info->theme_color }} !important; 
+   }
+   .theme-color 
+   {
+     color : {{ $shop_info->theme_color }} !important;
+   }
+
+   .theme-hover-bg:hover {
+    
+    background-color: {{ $shop_info->theme_color }} !important; 
+
+   }
+
+   .theme-hover-color:hover {
+    color : {{ $shop_info->theme_color }} !important;
+   }
+
     </style>
+    
 
 
 

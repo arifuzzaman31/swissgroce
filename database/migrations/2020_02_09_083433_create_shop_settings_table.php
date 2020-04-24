@@ -27,6 +27,7 @@ class CreateShopSettingsTable extends Migration
             $table->string('logo_header');
             $table->string('logo_footer')->nullable();
             $table->string('favicon');
+            $table->string('theme_color');
             $table->timestamps();
         });
     }

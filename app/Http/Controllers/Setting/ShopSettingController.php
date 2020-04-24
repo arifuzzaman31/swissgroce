@@ -44,6 +44,7 @@ class ShopSettingController extends Controller
                 'footer_text' => 'required',
                 'phone'       => 'required',
                 'email'       => 'required',
+                'theme_color' => 'required',
                 'header_logo' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
                 'favicon'     => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
                 'footer_logo' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
@@ -63,6 +64,7 @@ class ShopSettingController extends Controller
             $shop->facebook            =  $request->facebook_link;
             $shop->twitter             =  $request->twitter_link;
             $shop->youtube             =  $request->youtube_link;
+            $shop->theme_color         =  $request->theme_color;
             $header_logo               =  $request->get('header_logo');
             $footer_logo               =  $request->get('footer_logo');
             $favicon                   =  $request->get('favicon');

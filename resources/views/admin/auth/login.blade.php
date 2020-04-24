@@ -11,10 +11,10 @@
         <div>
             <div>
 
-                <h1 class="logo-name">SG+</h1>
+                <h1 class="logo-name">LX+</h1>
 
             </div>
-            <h3>Welcome to SwissGroce</h3>
+            <h3>Welcome to {{ $shop_info->shop_name }}</h3>
              <p>
 
             </p>
