@@ -199,7 +199,7 @@ $facebook_chat = facebookChat();
 <div class="fb-customerchat"
  page_id="{{ $facebook_chat->app_id }}"
  minimized="true"
- theme_color="#E3106E"
+ theme_color="{{ $shop_info->theme_color }}"
  >
 </div>
 <script>

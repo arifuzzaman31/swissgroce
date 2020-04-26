@@ -2340,6 +2340,27 @@ __webpack_require__.r(__webpack_exports__);
       axios.get(base_url + 'admin/order/' + datavalue + '/process-status/' + id).then(function (response) {
         _this5.successMessage(response.data);
       });
+    },
+    deleteOrder: function deleteOrder(id) {
+      var _this6 = this;
+
+      Swal.fire({
+        title: 'Are you sure ?',
+        text: "You won't be able to revert this!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!'
+      }, function () {}).then(function (result) {
+        if (result.value) {
+          axios.get(base_url + 'admin/order/delete/' + id).then(function (res) {
+            _this6.successMessage(res.data);
+
+            _this6.getOrder();
+          });
+        }
+      });
     }
   }
 });
@@ -26629,7 +26650,19 @@ var render = function() {
                 [_c("i", { staticClass: "fa fa-print" }), _vm._v(" Print")]
               ),
               _vm._v(" "),
-              _vm._m(4)
+              _c(
+                "button",
+                {
+                  staticClass: "btn btn-danger",
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.deleteOrder(_vm.order.id)
+                    }
+                  }
+                },
+                [_c("i", { staticClass: "fa fa-trash" }), _vm._v(" Delete")]
+              )
             ])
           ])
         ])
@@ -26671,15 +26704,6 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("td", [_c("strong", [_vm._v("TOTAL :")])])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("button", { staticClass: "btn btn-primary" }, [
-      _c("i", { staticClass: "fa fa-dollar" }),
-      _vm._v(" Make A Payment")
-    ])
   }
 ]
 render._withStripped = true

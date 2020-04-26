@@ -3,7 +3,7 @@
     <div class="row footer-primary clearfix   mb20 ">
                 <div class="col-lg-3 col-sm-6 xs-mb30">
                     <div class="logo">
-                        <a href="index.php"><img src="{{ asset('images/logo/'.$shop_info->logo_footer) }}" alt="logo" class="img-fluid"></a>
+                        <a href="{{ url('/') }}"><img src="{{ asset('images/logo/'.$shop_info->logo_footer) }}" alt="logo" class="img-fluid"></a>
                     </div>
                 </div>
                 <div class="col-lg-3 col-sm-6 xs-mb30">

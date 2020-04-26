@@ -18,6 +18,7 @@ class CreateSocialCreadentialsTable extends Migration
             $table->string('provider');
             $table->text('app_id');
             $table->text('app_secret');
+            $table->text('callback_uri');
             $table->tinyInteger('status')->default(1);
             $table->tinyInteger('live_status')->default(1);
             $table->timestamps();

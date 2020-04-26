@@ -14,7 +14,7 @@ use App\Http\Resources\Product\SubCategoryResource;
 use DB;
 use Image;
 
-class SubcategoryController extends Controller
+class SubCategoryController extends Controller
 {
     /**
      * Display a listing of the resource.

@@ -109,7 +109,7 @@
                     <div class="text-right">
                         <a :href="url+'admin/order/pdf/'+order.id" class="btn btn-primary"><i class="fa fa-file-pdf-o"></i> PDF</a>
                         <a :href="url+'admin/order/print/'+order.id" target="_blank" class="btn btn-primary"><i class="fa fa-print"></i> Print</a>
-                        <button class="btn btn-primary"><i class="fa fa-dollar"></i> Make A Payment</button>
+                        <button class="btn btn-danger" @click.prevent="deleteOrder(order.id)"><i class="fa fa-trash"></i> Delete</button>
                     </div>
 				</div>
 			</div>
@@ -184,6 +184,29 @@
                     this.successMessage(response.data);
                 })
             },
+
+            deleteOrder(id){
+                Swal.fire({
+                title: 'Are you sure ?',
+                text: "You won't be able to revert this!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
+
+                    axios.get(base_url+'admin/order/delete/'+id)
+                    .then(res => {
+                        this.successMessage(res.data);
+                        this.getOrder();
+                    })
+                }
+            })
+            }
         }
 
     }

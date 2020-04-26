@@ -1969,7 +1969,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2054,10 +2053,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _Updatesocial__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Updatesocial */ "./resources/js/components/admin/setting/social/Updatesocial.vue");
-//
-//
-//
-//
 //
 //
 //
@@ -23182,6 +23177,8 @@ var render = function() {
                           _vm._v(" "),
                           _c("td", [_vm._v(_vm._s(value.app_secret))]),
                           _vm._v(" "),
+                          _c("td", [_vm._v(_vm._s(value.callback_uri))]),
+                          _vm._v(" "),
                           _c("td", [
                             value.status == 0
                               ? _c("span", { staticClass: "text-danger" }, [
@@ -23283,6 +23280,8 @@ var staticRenderFns = [
         _c("th", [_vm._v("App ID/KEY")]),
         _vm._v(" "),
         _c("th", [_vm._v("App Secret")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Callback uri")]),
         _vm._v(" "),
         _c("th", [_vm._v("Status")]),
         _vm._v(" "),

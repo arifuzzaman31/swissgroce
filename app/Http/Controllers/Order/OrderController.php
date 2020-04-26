@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Order;
 use App\AllStatic;
 use App\Http\Controllers\Controller;
 use App\Model\Order\Order;
+use App\Model\Order\OrderDetails;
+use App\Model\Product;
 use App\Model\Setting\ShippingArea;
 use Illuminate\Http\Request;
-use PDF,Auth;
+use PDF,Auth, DB;
 
 // use App\Model\Setting\ShopSetting;
 
@@ -76,7 +78,7 @@ class OrderController extends Controller
         }
 
         // $order = $order->toSql();
-        $order = $order->paginate(10);
+        $order = $order->paginate(13);
 
         return $order;
 
@@ -140,6 +142,25 @@ class OrderController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try {
+            DB::beginTransaction();
+            $details = OrderDetails::where('order_id',$id)->get();
+           foreach($details as $value){
+              $product = Product::find($value->product_id);
+              $product->current_quantity += $value->quantity;
+              $product->update();
+           }
+           $data = Order::find($id)->delete();
+           if($data){
+                OrderDetails::where('order_id',$id)->delete();
+                DB::commit();
+           } else { 
+                DB::rollBack();
+           }
+           return response()->json(['status' => 'success', 'message' => 'Order Has been Deleted!']);
+            
+        } catch (Exception $e) {
+            DB::rollBack();
+        }
     }
 }
