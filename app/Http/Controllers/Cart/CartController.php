@@ -12,6 +12,7 @@ use App\Model\Product;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\AllStatic;
+use App\User;
 use DB;
 use Auth;
 
@@ -224,6 +225,18 @@ class CartController extends Controller
             $order->order_date             = date('Y-m-d');
             $order->status                 = 0;
             $order->save();
+
+            // if information checked to update for next time in profile 
+
+            if($request->profile_update == 1)
+            {
+                $user = User::find(Auth::user()->id);
+                $user->name    = $request->name;
+                $user->phone   = $request->phone;
+                $user->address = $request->address;
+                $user->update();
+
+            }
 
             DB::commit(); 
 
