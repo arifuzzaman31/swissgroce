@@ -141,7 +141,7 @@
                         <i class="fa fa-cc-visa fa-4x"></i>
                         <h1 class="m-xs">{{ counter.amount }}</h1>
                         <h3 class="font-bold no-margins">
-                            Amount
+                            Today's Balance
                         </h3>
                     </div>
                 </div>

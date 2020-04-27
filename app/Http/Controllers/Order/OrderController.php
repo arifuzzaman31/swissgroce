@@ -76,9 +76,8 @@ class OrderController extends Controller
         if ($request->user_id != '') {
             $order->where('user_id', '=', $request->user_id);
         }
-
         // $order = $order->toSql();
-        $order = $order->paginate(13);
+        $order = $order->paginate(10);
 
         return $order;
 
