@@ -112,7 +112,7 @@ $(document).ready(function($){
      ===  checkout payment radio filtering           
      =================================== */
     $("input[name='payment-method']").click(function (e) {
-        var _val = $(this).val();
+        // var _val = $(this).val();
         $(".payment-method .pay-box").hide();
         $(this).parent(".payment-method").find(".pay-box").slideDown("100");
     });

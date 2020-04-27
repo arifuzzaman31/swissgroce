@@ -92,8 +92,14 @@ class PaymentController extends Controller
         $post_data['vat'] = "5";
         $post_data['discount_amount'] = "5";
         $post_data['convenience_fee'] = "3";
-
+        if($payment_gateway->live_status == 1 )
+        {
+        $direct_api_url = "https://securepay.sslcommerz.com/gwprocess/v4/api.php";
+        }
+        else
+        {
         $direct_api_url = "https://sandbox.sslcommerz.com/gwprocess/v4/api.php";
+        }
 
         $handle = curl_init();
         curl_setopt($handle, CURLOPT_URL, $direct_api_url);

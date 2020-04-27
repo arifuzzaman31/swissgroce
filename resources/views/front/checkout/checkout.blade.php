@@ -84,6 +84,17 @@
                                     <p class="ptsan-regular"></p>
                                 </div>
 
+                               <div class="form-group">
+                                 <input id="info-update" type="checkbox"
+                                  value="1"
+                                  name="profile_update"
+                                   class="input-radio"
+                                   >
+                                    <label for="info-update">
+                                    Update my profile with this information
+                                     </label>
+                                </div>
+
                         </div>
                     </div>
                     <!--   end user info-->
@@ -98,7 +109,7 @@
                                     {{ $message }}
                         </span>
                         @enderror
-                            <div class="payment-form ">
+                            <div class="payment-form">
 
                             @foreach($payment_method as $value)
                                 <div class="payment-method">

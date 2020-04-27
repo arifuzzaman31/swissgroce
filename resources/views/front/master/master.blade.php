@@ -26,6 +26,12 @@
     color : {{ $shop_info->theme_color }} !important;
    }
 
+   .fb_dialog {
+       z-index : 899 !important;
+       bottom : 50px !important;
+     
+   }
+
   </style>
 
   <!-- google analytics  -->

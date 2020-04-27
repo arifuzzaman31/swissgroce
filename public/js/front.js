@@ -29358,7 +29358,7 @@ var render = function() {
                               ? _c(
                                   "a",
                                   {
-                                    staticClass: "more-less",
+                                    staticClass: "more-less theme-color",
                                     attrs: { href: "" },
                                     on: {
                                       click: function($event) {
@@ -29384,7 +29384,7 @@ var render = function() {
                               ? _c(
                                   "a",
                                   {
-                                    staticClass: "more-less",
+                                    staticClass: "more-less theme-color",
                                     attrs: { href: "" },
                                     on: {
                                       click: function($event) {
