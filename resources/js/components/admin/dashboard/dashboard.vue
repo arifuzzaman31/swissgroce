@@ -2,7 +2,6 @@
 <div class="wrapper wrapper-content">
     <div class="row" v-if="!isLoading">
         <div class="col-lg-3 tooltip-demo">
-
             <a :href="url+'admin/brand'" data-toggle="tooltip" data-placement="right" title="Show Brand">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
@@ -16,9 +15,7 @@
             </a>
         </div>
         <div class="col-lg-3 tooltip-demo">
-
             <a :href="url+'admin/category'" data-toggle="tooltip" data-placement="top" title="Manage Category">
-
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-gift fa-4x"></i>
@@ -79,9 +76,73 @@
                         <i class="fa fa-first-order fa-4x"></i>
                         <h1 class="m-xs">{{ counter.order}}</h1>
                         <h3 class="font-bold no-margins">
-                            Order
+                           Total Order
                         </h3>
-                        
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-pied-piper-alt fa-4x"></i>
+                        <h1 class="m-xs">{{ counter.ondelivery }}</h1>
+                        <h3 class="font-bold no-margins">
+                           On Delivery Order
+                        </h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-paw fa-4x"></i>
+                        <h1 class="m-xs">{{ counter.pendingorder }}</h1>
+                        <h3 class="font-bold no-margins">
+                           Pending Order
+                        </h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-life-ring fa-4x"></i>
+                        <h1 class="m-xs">{{ counter.paidorder }}</h1>
+                        <h3 class="font-bold no-margins">
+                            Paid Order
+                        </h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-circle-o-notch fa-4x"></i>
+                        <h1 class="m-xs">{{ counter.unpaidorder }}</h1>
+                        <h3 class="font-bold no-margins">
+                            Unpaid Order
+                        </h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-cc-visa fa-4x"></i>
+                        <h1 class="m-xs">{{ counter.amount }}</h1>
+                        <h3 class="font-bold no-margins">
+                            Amount
+                        </h3>
                     </div>
                 </div>
             </a>
@@ -136,7 +197,6 @@ export default {
 			axios.get(base_url+'admin/dashboard/summary')
         		.then(response => {
         			this.counter = response.data;
-        			// console.log(this.counter);
         			this.isLoading = false;
         	});
 		},

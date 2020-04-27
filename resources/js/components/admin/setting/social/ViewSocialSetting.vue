@@ -40,7 +40,7 @@
                             <td>{{ value.provider }}</td>
                             <td>{{ value.app_id }}</td>
                             <td>{{ value.app_secret }}</td>
-                            <td>{{ value.callback_uri }}</td>
+                            <td>{{ url+'/login/'+value.provider+'/callback' }}</td>
                             <td>
                               <span v-if="value.status == 0" class="text-danger">Inactive</span>
 

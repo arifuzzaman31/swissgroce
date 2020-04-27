@@ -2298,6 +2298,67 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2323,8 +2384,7 @@ __webpack_require__.r(__webpack_exports__);
 
       this.isLoading = true;
       axios.get(base_url + 'admin/dashboard/summary').then(function (response) {
-        _this.counter = response.data; // console.log(this.counter);
-
+        _this.counter = response.data;
         _this.isLoading = false;
       });
     }
@@ -59230,7 +59290,162 @@ var render = function() {
                     _vm._v(" "),
                     _c("h3", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                            Order\r\n                        "
+                        "\r\n                           Total Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-pied-piper-alt fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.ondelivery))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                           On Delivery Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-paw fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.pendingorder))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                           Pending Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-life-ring fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.paidorder))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Paid Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-circle-o-notch fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.unpaidorder))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Unpaid Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-cc-visa fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.amount))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Amount\r\n                        "
                       )
                     ])
                   ])

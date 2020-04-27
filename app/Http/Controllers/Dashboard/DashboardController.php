@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\User;
+use App\AllStatic;
 use App\Model\Brand;
 use App\Model\Category;
 use App\Model\SubCategory;
@@ -59,8 +60,14 @@ class DashboardController extends Controller
         $product = Product::count();
         $customer = User::count();
         $order = Order::count();
+        $paidorder = Order::where('payment_status', AllStatic::$paid)->count();
+        $unpaidorder = Order::where('payment_status', AllStatic::$not_paid)->count();
+        $ondelivery = Order::where('status', AllStatic::$on_delivery)->count();
+        $pendingorder = Order::where('status', AllStatic::$pending)->count();
+        $amount = \DB::table('orders')->where('payment_date',date('Y-m-d'))->sum('total_amount');
+        $amount += \DB::table('orders')->where('payment_date',date('Y-m-d'))->sum('shipping_amount');
         $campaign = Campaign::count();
-        return response()->json(['brand' => $brand,'category' => $category,'product' => $product,'order' => $order, 'subcategory' => $subcategory, 'customer' => $customer, 'campaign' => $campaign]);
+        return response()->json(['brand' => $brand,'category' => $category,'product' => $product,'order' => $order,'paidorder' => $paidorder,'unpaidorder' => $unpaidorder,'ondelivery' => $ondelivery,'pendingorder' => $pendingorder, 'amount' => $amount, 'subcategory' => $subcategory, 'customer' => $customer, 'campaign' => $campaign]);
     }
 
     /**

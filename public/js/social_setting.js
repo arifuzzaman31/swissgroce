@@ -23177,7 +23177,16 @@ var render = function() {
                           _vm._v(" "),
                           _c("td", [_vm._v(_vm._s(value.app_secret))]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.callback_uri))]),
+                          _c("td", [
+                            _vm._v(
+                              _vm._s(
+                                _vm.url +
+                                  "/login/" +
+                                  value.provider +
+                                  "/callback"
+                              )
+                            )
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             value.status == 0

@@ -89,7 +89,6 @@ class SocialCreadentialController extends Controller
             $social =  SocialCreadential::find($id);
             $social->app_id     = $request->app_id; 
             $social->app_secret = $request->app_secret; 
-            $social->callback_uri = url('/').'/login/'.$social->provider.'/callback'; 
             $social->status     = $request->status; 
             $social->update();
             return response()->json(['status'=>'success','message' => 'Social Credential Updated']);
