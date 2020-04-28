@@ -144,4 +144,20 @@ class OrderController extends Controller
     {
         //
     }
+
+        // order tracking 
+
+        public function orderTrack()
+        {
+            return view('front.order-track.order_tracking');
+        }
+    
+        public function orderTrackPost(Request $request)
+        {
+            $order = Order::with(['user:id,name,email','order_details.product'])
+                           ->whereId($request->order_id)
+                           ->first();
+
+            return $order;               
+        }
 }

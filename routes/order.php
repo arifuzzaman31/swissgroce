@@ -24,3 +24,9 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::post('area/store','Setting\ShippingAreaController@store');
 
 });
+
+// order tracking 
+
+Route::get('order-track',['as'=>'order.track','uses' => 'Order\OrderController@orderTrack']);
+
+Route::post('order-track','Order\OrderController@orderTrackPost');
