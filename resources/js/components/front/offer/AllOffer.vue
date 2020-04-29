@@ -1,13 +1,5 @@
 <template>
   <div class="container">
-    <div class="row category">
-      <div class="col-md-12">
-            <div class="title text-center">
-                <h4>Offers</h4>
-            </div>                
-      </div>
-
-    </div>
 	<div v-if="offers.length >= 1">
 	<div class="banner mt30 mb50 row">
 			<div  class="col-lg-6 mt20" v-for="(value,index) in offers" :key="value.id">

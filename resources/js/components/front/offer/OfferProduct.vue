@@ -1,12 +1,5 @@
 <template>
   <div class="container">
-    <div class="row category">
-      <div class="col-md-12">
-          <div class="title text-center">
-              <h4>Offers</h4>
-          </div>                
-      </div>
-  </div>
 	<div class="banner mt30 mb50 row">
 			<div  class="col-lg-12 mt20">
 				<div class="bn text-center">

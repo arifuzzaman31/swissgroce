@@ -253,15 +253,12 @@ class CampaignController extends Controller
             $metafile = 'meta_image'.uniqid().'.'.explode('/', explode(':', substr($metaImage, 0, strpos($metaImage, ';')))[1])[1];
             Image::make($request->get('meta_image'))->save('images/campaign/meta/'.$metafile);
 
-
             $camp->meta_image     =  $metafile;
 
-             }
+            }
 
              $request->start_date = date('Y-M-d');
              $request->end_date   = date('Y-M-d');
-
-
              $camp->update();
 
              Product::where('campaign_id','=',$id)
@@ -298,11 +295,9 @@ class CampaignController extends Controller
 
         catch(Exceptoin $e)
         {
-        
          // return $e;
             DB::rollBack();
             return response()->json(['status'=>'error','message'=>'Something Went Wrong']);
-
         }
     }
 
@@ -387,12 +382,12 @@ class CampaignController extends Controller
     {
         $campaign = Campaign::find($id);
         // return $campaign;
-        return view('front.OfferProduct',['campaign' => $campaign]);
+        return view('front.offers.OfferProduct',['campaign' => $campaign]);
     }
 
     public function allOffer()
     {
-        return view('front.offers');
+        return view('front.offers.offers');
     }
 
     public function getOfferProduct($id)
