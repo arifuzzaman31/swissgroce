@@ -4161,13 +4161,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4177,11 +4170,9 @@ __webpack_require__.r(__webpack_exports__);
     return {
       order: {},
       isLoading: false,
-      order_id: 1020
+      order_id: '',
+      url: base_url
     };
-  },
-  mounted: function mounted() {
-    this.getOrder();
   },
   methods: {
     getOrder: function getOrder() {
@@ -30981,7 +30972,72 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", [
-    _vm.order
+    _c("section", { staticClass: "order-track" }, [
+      _c("div", { staticClass: "bg-overlay pt50" }, [
+        _c("div", { staticClass: "container" }, [
+          _c("div", { staticClass: "row" }, [
+            _c("div", { staticClass: "col-lg-12 col-sm-12" }, [
+              _c(
+                "form",
+                {
+                  on: {
+                    submit: function($event) {
+                      $event.preventDefault()
+                      return _vm.getOrder()
+                    }
+                  }
+                },
+                [
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.order_id,
+                          expression: "order_id"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: {
+                        type: "text",
+                        required: "",
+                        placeholder: "Enter Order Number. EX:1020"
+                      },
+                      domProps: { value: _vm.order_id },
+                      on: {
+                        input: function($event) {
+                          if ($event.target.composing) {
+                            return
+                          }
+                          _vm.order_id = $event.target.value
+                        }
+                      }
+                    })
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "form-group text-right" }, [
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn button-md theme-background text-white"
+                      },
+                      [
+                        _vm.isLoading
+                          ? _c("span", [_vm._v("Tracking....")])
+                          : _c("span", [_vm._v("Track")])
+                      ]
+                    )
+                  ])
+                ]
+              )
+            ])
+          ])
+        ])
+      ])
+    ]),
+    _vm._v(" "),
+    _vm.order.hasOwnProperty("id")
       ? _c("section", { staticClass: "order-track" }, [
           _c("div", { staticClass: "bg-overlay pt50 pb50" }, [
             _c("div", { staticClass: "container" }, [
@@ -31000,7 +31056,7 @@ var render = function() {
                               ? "active"
                               : ""
                         },
-                        [_c("span", [_vm._v("Panding")])]
+                        [_c("span", [_vm._v("Pending")])]
                       ),
                       _vm._v(" "),
                       _c(
@@ -31041,7 +31097,195 @@ var render = function() {
         ])
       : _vm._e(),
     _vm._v(" "),
-    _vm._m(0)
+    _vm.order.hasOwnProperty("order_details")
+      ? _c("section", { staticClass: "checkout" }, [
+          _c("div", { staticClass: "bg-overlay pt50 pb50" }, [
+            _c("div", { staticClass: "container" }, [
+              _c("div", { staticClass: "row" }, [
+                _c("div", { staticClass: "col-lg-12 col-sm-12" }, [
+                  _c(
+                    "div",
+                    { staticClass: "form product-info bg-white bg-shadow" },
+                    [
+                      _vm._m(0),
+                      _vm._v(" "),
+                      _c("small", {
+                        staticClass:
+                          "heading heading-solid center-block heading-width-100 border-light"
+                      }),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "table-responsive" }, [
+                        _c("table", {}, [
+                          _c(
+                            "tbody",
+                            { staticClass: "text-center" },
+                            [
+                              _vm._m(1),
+                              _vm._v(" "),
+                              _vm._l(_vm.order.order_details, function(value) {
+                                return _c("tr", { key: value.id }, [
+                                  _c("td", [
+                                    _c("img", {
+                                      directives: [
+                                        {
+                                          name: "lazy",
+                                          rawName: "v-lazy",
+                                          value:
+                                            _vm.url +
+                                            "images/product/feature/" +
+                                            value.product.product_image,
+                                          expression:
+                                            "url+'images/product/feature/'+value.product.product_image"
+                                        }
+                                      ],
+                                      attrs: {
+                                        alt: ".webp not supported in safari",
+                                        height: "40",
+                                        width: "50"
+                                      }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      _vm._s(value.product.product_name) + " "
+                                    ),
+                                    _c("br"),
+                                    _vm._v(" "),
+                                    _c("small", [
+                                      _vm._v(
+                                        _vm._s(value.product.quantity_unit)
+                                      )
+                                    ])
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [_vm._v(_vm._s(value.quantity))]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      "\r\n\t\t\t\t\t                    \t" +
+                                        _vm._s(_vm.currency.symbol) +
+                                        " " +
+                                        _vm._s(
+                                          _vm._f("formatPrice")(
+                                            value.selling_price
+                                          )
+                                        ) +
+                                        "\r\n                                         "
+                                    ),
+                                    value.unit_discount > 0
+                                      ? _c(
+                                          "span",
+                                          { staticClass: "discount-price" },
+                                          [
+                                            _vm._v(
+                                              _vm._s(_vm.currency.symbol) +
+                                                " " +
+                                                _vm._s(
+                                                  _vm._f("formatPrice")(
+                                                    value.selling_price +
+                                                      value.unit_discount
+                                                  )
+                                                )
+                                            )
+                                          ]
+                                        )
+                                      : _vm._e()
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      _vm._s(_vm.currency.symbol) +
+                                        " " +
+                                        _vm._s(
+                                          _vm._f("formatPrice")(
+                                            value.total_selling_price
+                                          )
+                                        )
+                                    )
+                                  ])
+                                ])
+                              }),
+                              _vm._v(" "),
+                              _c("tr", { staticClass: "no-border" }, [
+                                _c("td", { staticClass: "thick-line" }),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "thick-line" }),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "thick-line" }),
+                                _vm._v(" "),
+                                _vm._m(2),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "thick-line" }, [
+                                  _vm._v(
+                                    _vm._s(_vm.currency.symbol) +
+                                      " " +
+                                      _vm._s(
+                                        _vm._f("formatPrice")(
+                                          _vm.order.total_amount
+                                        )
+                                      )
+                                  )
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("tr", { staticClass: "no-border" }, [
+                                _c("td", { staticClass: "no-line" }),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "no-line" }),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "no-line" }),
+                                _vm._v(" "),
+                                _vm._m(3),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "no-line" }, [
+                                  _vm._v(
+                                    _vm._s(_vm.currency.symbol) +
+                                      " " +
+                                      _vm._s(
+                                        _vm._f("formatPrice")(
+                                          _vm.order.shipping_amount
+                                        )
+                                      )
+                                  )
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("tr", { staticClass: "no-border" }, [
+                                _c("td", { staticClass: "no-line" }),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "no-line" }),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "no-line" }),
+                                _vm._v(" "),
+                                _vm._m(4),
+                                _vm._v(" "),
+                                _c("td", { staticClass: "no-line" }, [
+                                  _vm._v(
+                                    _vm._s(_vm.currency.symbol) +
+                                      " " +
+                                      _vm._s(
+                                        _vm._f("formatPrice")(
+                                          _vm.order.shipping_amount +
+                                            _vm.order.total_amount
+                                        )
+                                      )
+                                  )
+                                ])
+                              ])
+                            ],
+                            2
+                          )
+                        ])
+                      ])
+                    ]
+                  )
+                ])
+              ])
+            ])
+          ])
+        ])
+      : _vm._e()
   ])
 }
 var staticRenderFns = [
@@ -31049,259 +31293,48 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("section", { staticClass: "checkout" }, [
-      _c("div", { staticClass: "bg-overlay pt50 pb50" }, [
-        _c("div", { staticClass: "container" }, [
-          _c("div", { staticClass: "row" }, [
-            _c("div", { staticClass: "col-lg-12 col-sm-12" }, [
-              _c(
-                "div",
-                { staticClass: "form product-info bg-white bg-shadow" },
-                [
-                  _c("div", { staticClass: "heading  clearfix p10" }, [
-                    _c("h4", { staticClass: "color-black" }, [
-                      _vm._v("Cart Summary")
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("small", {
-                    staticClass:
-                      "heading heading-solid center-block heading-width-100 border-light"
-                  }),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "table-responsive" }, [
-                    _c("table", {}, [
-                      _c("tbody", [
-                        _c("tr", [
-                          _c("td", [
-                            _c("i", {
-                              staticClass: "lni lni-close remove_cart"
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", { staticClass: "quantity-td" }, [
-                            _c("div", { staticClass: "quantity" }, [
-                              _c("input", {
-                                staticClass: "minus",
-                                attrs: { type: "button", value: "-" }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                staticClass: "qty",
-                                attrs: {
-                                  type: "text",
-                                  name: "quantity",
-                                  value: "1",
-                                  title: "Qty",
-                                  size: "4"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                staticClass: "plus",
-                                attrs: { type: "button", value: "+" }
-                              })
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("img", {
-                              staticClass: "img-fluid",
-                              attrs: {
-                                src: "assets/image/product/15-1.png",
-                                alt: "product-image"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "title" }, [
-                              _vm._v(
-                                "Fruits and Vegetables Fruits and Vegetables Fruits and Vegetables"
-                              )
-                            ]),
-                            _vm._v(" "),
-                            _c("span", { staticClass: "price" }, [
-                              _vm._v("1x$10")
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "total" }, [
-                              _vm._v("$10")
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("tr", [
-                          _c("td", [
-                            _c("i", {
-                              staticClass: "lni lni-close remove_cart"
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", { staticClass: "quantity-td" }, [
-                            _c("div", { staticClass: "quantity" }, [
-                              _c("input", {
-                                staticClass: "minus",
-                                attrs: { type: "button", value: "-" }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                staticClass: "qty",
-                                attrs: {
-                                  type: "text",
-                                  name: "quantity",
-                                  value: "1",
-                                  title: "Qty",
-                                  size: "4"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                staticClass: "plus",
-                                attrs: { type: "button", value: "+" }
-                              })
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("img", {
-                              staticClass: "img-fluid",
-                              attrs: {
-                                width: "150",
-                                src: "assets/image/product/15-1.png",
-                                alt: "product-image"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "title" }, [
-                              _vm._v("Fruits and Vegetables")
-                            ]),
-                            _vm._v(" "),
-                            _c("span", { staticClass: "price" }, [
-                              _vm._v("3x$10")
-                            ])
-                          ]),
-                          _c("td", [
-                            _c("span", { staticClass: "total" }, [
-                              _vm._v("$30")
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("tr", [
-                          _c("td", [
-                            _c("i", {
-                              staticClass: "lni lni-close remove_cart"
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", { staticClass: "quantity-td" }, [
-                            _c("div", { staticClass: "quantity" }, [
-                              _c("input", {
-                                staticClass: "minus",
-                                attrs: { type: "button", value: "-" }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                staticClass: "qty",
-                                attrs: {
-                                  type: "text",
-                                  name: "quantity",
-                                  value: "1",
-                                  title: "Qty",
-                                  size: "4"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _c("input", {
-                                staticClass: "plus",
-                                attrs: { type: "button", value: "+" }
-                              })
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("img", {
-                              staticClass: "img-fluid",
-                              attrs: {
-                                width: "150",
-                                src: "assets/image/product/15-1.png",
-                                alt: "product-image"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "title" }, [
-                              _vm._v("Fruits and Vegetables")
-                            ]),
-                            _vm._v(" "),
-                            _c("span", { staticClass: "price" }, [
-                              _vm._v("10x$10")
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "total" }, [
-                              _vm._v("$100")
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("tr", [
-                          _c("td", { attrs: { colspan: "4" } }, [
-                            _c("span", { staticClass: "totitle" }, [
-                              _vm._v("SubTotal")
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "total" }, [
-                              _vm._v("$140")
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("tr", [
-                          _c("td", { attrs: { colspan: "4" } }, [
-                            _c("span", { staticClass: "totitle" }, [
-                              _vm._v(" Delivery Change")
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "total" }, [
-                              _vm._v("$100")
-                            ])
-                          ])
-                        ]),
-                        _vm._v(" "),
-                        _c("tr", [
-                          _c("td", { attrs: { colspan: "4" } }, [
-                            _c("span", { staticClass: "totitle" }, [
-                              _vm._v("Total")
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("span", { staticClass: "total" }, [
-                              _vm._v("$240")
-                            ])
-                          ])
-                        ])
-                      ])
-                    ])
-                  ])
-                ]
-              )
-            ])
-          ])
-        ])
-      ])
+    return _c("div", { staticClass: "heading  clearfix p10" }, [
+      _c("h4", { staticClass: "color-black" }, [_vm._v("Order  Summary")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("tr", [
+      _c("th", [_vm._v("Image")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Name")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Qty")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Unit Price")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Total Price")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "thick-line" }, [
+      _c("strong", [_vm._v("Subtotal")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "no-line" }, [
+      _c("strong", [_vm._v("Shipping")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "no-line" }, [
+      _c("strong", [_vm._v("Total")])
     ])
   }
 ]
@@ -46862,7 +46895,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })

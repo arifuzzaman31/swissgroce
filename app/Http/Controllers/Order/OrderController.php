@@ -150,16 +150,16 @@ class OrderController extends Controller
               $product->update();
            }
            $data = Order::find($id)->delete();
-           if($data){
-                OrderDetails::where('order_id',$id)->delete();
-                DB::commit();
-           } else { 
-                DB::rollBack();
-           }
+            OrderDetails::where('order_id',$id)->delete();
+
+
+             DB::commit();
+
            return response()->json(['status' => 'success', 'message' => 'Order Has been Deleted!']);
             
         } catch (Exception $e) {
             DB::rollBack();
+            return response()->json(['status' => 'error', 'message' => 'Something Went Wrong!']);
         }
     }
 

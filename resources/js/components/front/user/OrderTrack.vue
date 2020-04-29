@@ -1,6 +1,28 @@
 <template>
 <div>
-<section class="order-track" v-if="order">
+<section class="order-track">
+    <div class="bg-overlay pt50">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-sm-12">
+                    <form @submit.prevent="getOrder()">
+                    <div class="form-group">
+                        <input type="text" required v-model="order_id" class="form-control" placeholder="Enter Order Number. EX:1020">
+                    </div>
+
+                    <div class="form-group text-right">
+                      <button class="btn button-md theme-background text-white">
+                        <span v-if="isLoading">Tracking....</span>
+                        <span v-else>Track</span>
+                      </button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        </div>
+</section>
+<section class="order-track" v-if="order.hasOwnProperty('id')">
     <div class="bg-overlay pt50 pb50">
         <div class="container">
             <div class="row">
@@ -9,7 +31,7 @@
                         <ul class="progressbar progressbar-2">
                             <li 
                             :class="(order.status == 0 || order.status == 1 || order.status == 2 || order.status == 3 ) ?  'active' : ''">
-                                <span>Panding</span>
+                                <span>Pending</span>
                                 <!-- <p>Thursday, April 23, 2020</p> -->
                             </li>
                             <li 
@@ -34,88 +56,59 @@
 </section>
 
 
-<section class="checkout">
+<section class="checkout" v-if="order.hasOwnProperty('order_details')">
     <div class="bg-overlay pt50 pb50">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-sm-12">
                     <div class="form product-info bg-white bg-shadow">
                         <div class="heading  clearfix p10">
-                            <h4 class="color-black">Cart Summary</h4>
+                            <h4 class="color-black">Order  Summary</h4>
                         </div>
                         <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                         <div class="table-responsive">
                             <table class="">
-                                <tbody>
-                                    <tr>
-                                        <td><i class='lni lni-close remove_cart'></i></td>
-                                        <td class="quantity-td">
-                                            <div class="quantity">
-                                                <input type="button" value="-" class="minus">
-                                                <input type="text" name="quantity" value="1" title="Qty" class="qty" size="4">
-                                                <input type="button" value="+" class="plus">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <img src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
-                                        </td>
-                                        <td>
-                                            <span class="title">Fruits and Vegetables Fruits and Vegetables Fruits and Vegetables</span>
-                                            <span class="price">1x$10</span>
-                                        </td>
-                                        <td><span class="total">$10</span></td>
 
-                                    </tr>
-                                    <!-- product item-->
-                                    <tr>
-                                        <td><i class='lni lni-close remove_cart'></i></td>
-                                        <td class="quantity-td">
-                                            <div class="quantity">
-                                                <input type="button" value="-" class="minus">
-                                                <input type="text" name="quantity" value="1" title="Qty" class="qty" size="4">
-                                                <input type="button" value="+" class="plus">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
-                                        </td>
-                                        <td> <span class="title">Fruits and Vegetables</span>
-                                            <span class="price">3x$10</span>
-                                        <td><span class="total">$30</span></td>
+                                <tbody class="text-center">
+                                     <tr>
+					                    <th >Image</th>
+                                        <th >Name</th>
+					                    <th >Qty</th>
+					                    <th >Unit Price</th>
+					                    <th >Total Price</th>
+					                </tr>
+					                <tr v-for="value in order.order_details" :key="value.id">
+					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>					                	
+					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
+					                    <td>{{ value.quantity }}</td>
+					                    <td>
+					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
+                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ value.selling_price + value.unit_discount | formatPrice }}</span>
+					                    </td>
+					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
+					                </tr>
 
-                                    </tr>
-                                    <!-- product item-->
-                                    <tr>
-                                        <td><i class='lni lni-close remove_cart'></i></td>
-                                        <td class="quantity-td">
-                                            <div class="quantity">
-                                                <input type="button" value="-" class="minus">
-                                                <input type="text" name="quantity" value="1" title="Qty" class="qty" size="4">
-                                                <input type="button" value="+" class="plus">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <img width="150" src="assets/image/product/15-1.png" alt="product-image" class="img-fluid">
-                                        </td>
-                                        <td> <span class="title">Fruits and Vegetables</span>
-                                            <span class="price">10x$10</span>
-                                        </td>
-                                        <td><span class="total">$100</span></td>
-
-                                    </tr>
-                                    <!-- product item-->
-                                    <tr>
-                                        <td colspan="4"><span class="totitle">SubTotal</span></td>
-                                        <td><span class="total">$140</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="4"><span class="totitle"> Delivery Change</span></td>
-                                        <td><span class="total">$100</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="4"><span class="totitle">Total</span></td>
-                                        <td><span class="total">$240</span></td>
-                                    </tr>
+					             <tr class="no-border">
+    								<td class="thick-line"></td>
+    								<td class="thick-line"></td>
+    								<td class="thick-line"></td>
+    								<td class="thick-line"><strong>Subtotal</strong></td>
+    								<td class="thick-line">{{ currency.symbol }} {{ order.total_amount | formatPrice }}</td>
+    							</tr>
+    							<tr class="no-border">
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"><strong>Shipping</strong></td>
+    								<td class="no-line">{{ currency.symbol }} {{ order.shipping_amount | formatPrice }}</td>
+    							</tr>
+    							<tr class="no-border">
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"><strong>Total</strong></td>
+    								<td class="no-line">{{ currency.symbol }} {{ order.shipping_amount + order.total_amount | formatPrice }}</td>
+    							</tr>
                                 </tbody>
                             </table>
                         </div>
@@ -142,13 +135,10 @@
 
                 order : {},
                 isLoading : false,
-                order_id  : 1020,
+                order_id  : '',
+                url : base_url
 
 			}
-        },
-        
-        mounted(){
-         this.getOrder();
         },
 
 		methods : {
