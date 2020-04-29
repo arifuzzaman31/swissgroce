@@ -38,19 +38,15 @@
                 </div>
                 <button type="submit" class="btn btn-primary block full-width m-b">Login</button>
 
-                <a href="#"><small>Forgot password?</small></a>
+                <a href="{{ route('password-change.request') }}"><small>Forgot password?</small></a>
             </form>
 
-                        @if(session()->has('error'))
+            @if(session()->has('error'))
             <h2 class="text-danger text-center">{!! session()->get('error') !!}</h2>
             @endif
   
         </div>
     </div>
-
-	
-
-
 	@include('admin.include.footer_asset')
 
 </body>

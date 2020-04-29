@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Model\Product;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use App\Model\Setting\PaymentSetting;
 use App\User;
 use DB;
 use PDF;
@@ -270,7 +271,7 @@ class ReportController extends Controller
 
          if ($request->category != 'undefined') 
          {
-             $product->where('category_id','=',$request->category);
+            $product->where('category_id','=',$request->category);
          }
          if ($request->sub_category != 'undefined') 
          {
@@ -294,5 +295,47 @@ class ReportController extends Controller
          }
        $product = $product->get();
        return view('admin.report.print.salesreportprint',['product' => $product]);
+    }
+
+    public function showTransection()
+    {
+        return view('admin.report.transaction');
+    }
+
+    public function getMethodAmount(Request $request)
+    {
+        // return "Hello";
+        $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,SUM(total_amount) as amount'))
+         ->where('payment_method','!=',0)
+         ->where('payment_status','=',1);
+
+        if($request->methods != 'undefined') 
+         {
+             $order->where('payment_method','=',$request->methods);
+         }
+
+         if($request->singledate != '') 
+         {
+            $date = explode(' ', date_convert($request->singledate))[0];
+            $order->where('payment_date',$date);
+         }
+
+         if($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            $order->whereBetween('payment_date', [$start, $end]);
+         }
+
+         return $order->groupBy('payment_method')->get();
+
+    }
+
+    public function getMethods()
+    {
+        // return "Hello";
+        return PaymentSetting::get();
     }
 }

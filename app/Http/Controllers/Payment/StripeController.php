@@ -55,6 +55,7 @@ public function postPaymentStripe(Request $request,$order_id)
 
         $order->payment_status = AllStatic::$paid;
         $order->payment_method = AllStatic::$stripe;
+        $order->payment_date =  date('Y-m-d');
         $order->update();
           \Session::flash('success','Payment Successfull by Stripe!!');
           return redirect()->route('user.order');

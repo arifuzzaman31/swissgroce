@@ -37,11 +37,18 @@ class PaypalController extends Controller
     public function __construct()
 	{
         /** PayPal api context **/
-		$cred = PaymentSetting::where(['provider' => 'paypal','status' => 1, 'live_status' => 1])->first();
+		$cred = PaymentSetting::where(['provider' => 'paypal','status' => 1])->first();
+        $paymode = $cred->live_status == 1 ? 'live' : 'sandbox';
 	        /** PayPal api context **/
-	        $settings  = config('paypal.settings');
-	        // $client_id = config('paypal.client_id');
-	        // $secret    = config('paypal.secret');
+        $settings = [ 
+                array(
+                    'mode' => $paymode,
+                    'http.ConnectionTimeOut' => 60,
+                    'log.LogEnabled' => true,
+                    'log.FileName' => storage_path() . '/logs/paypal.log',
+                    'log.LogLevel' => 'ERROR'
+                ),
+            ];
 	        $client_id = $cred->client_id;
 	        $secret    = $cred->client_secret;
 	        $this->_api_context = new ApiContext(new OAuthTokenCredential(
@@ -179,6 +186,7 @@ class PaypalController extends Controller
 
            $order->payment_status = AllStatic::$paid;
            $order->payment_method = AllStatic::$paypal;
+           $order->payment_date =  date('Y-m-d');
            $order->update();
 
             \Session::flash('success', 'Payment success with Paypal');

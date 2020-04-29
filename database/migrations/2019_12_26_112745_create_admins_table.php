@@ -20,6 +20,7 @@ class CreateAdminsTable extends Migration
             $table->string('password');
             $table->integer('admin_area_id')->nullable()->default(0);
             $table->integer('role_id');
+            $table->string('reset_token')->nullable();
             $table->string('avatar');
             $table->tinyInteger('status')->default(1);
             $table->timestamps();

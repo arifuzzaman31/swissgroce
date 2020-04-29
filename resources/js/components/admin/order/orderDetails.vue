@@ -41,8 +41,8 @@
 
                         <div class="col-sm-6">
                             <div class="float-right">
-                                <h4>Order No.</h4>
-                                <h4 class="text-navy">{{ order.id }}</h4>
+                                <h4>Order No. <span class="text-navy">{{ order.id }}</span></h4>
+                                <!-- <h4 class="text-navy"></h4> -->
                                 <span>To: </span>
                                 <address>
                                 	<strong>{{ order.customer_name }}</strong><br>
@@ -53,7 +53,13 @@
                                 <p>
                                     <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
                                    
-<!--                                         <span><strong>Due Date:</strong> March 24, 2014</span> -->
+                                    <span><strong>Paid By:</strong> 
+                                        <span v-if="order.payment_method == 0">Non Paid</span>
+                                        <span v-else-if="order.payment_method == 1">Cash</span>
+                                        <span v-else-if="order.payment_method == 2">Paypal</span>
+                                        <span v-else-if="order.payment_method == 3">Stripe</span>
+                                        <span v-else="order.payment_method == 4">{{ order.card_type }}</span>
+                                    </span>
                                 </p>
                             </div>
                         </div>
@@ -103,7 +109,7 @@
                     <div class="text-right">
                         <a :href="url+'admin/order/pdf/'+order.id" class="btn btn-primary"><i class="fa fa-file-pdf-o"></i> PDF</a>
                         <a :href="url+'admin/order/print/'+order.id" target="_blank" class="btn btn-primary"><i class="fa fa-print"></i> Print</a>
-                        <button class="btn btn-primary"><i class="fa fa-dollar"></i> Make A Payment</button>
+                        <button class="btn btn-danger" @click.prevent="deleteOrder(order.id)"><i class="fa fa-trash"></i> Delete</button>
                     </div>
 				</div>
 			</div>
@@ -178,6 +184,29 @@
                     this.successMessage(response.data);
                 })
             },
+
+            deleteOrder(id){
+                Swal.fire({
+                title: 'Are you sure ?',
+                text: "You won't be able to revert this!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
+
+                    axios.get(base_url+'admin/order/delete/'+id)
+                    .then(res => {
+                        this.successMessage(res.data);
+                        this.getOrder();
+                    })
+                }
+            })
+            }
         }
 
     }

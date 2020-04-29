@@ -34,4 +34,10 @@ class Order extends Model
        return $this->belongsTo('App\Model\Setting\ShippingArea')->withDefault(['id' => 0,'city' => 'Unknown']);
 
     }
+
+    public function provider()
+    {
+      return $this->belongsTo('App\Model\Setting\PaymentSetting','payment_method')
+        ->withDefault(['id' => 1,'provider' => 'Cash']);
+    }
 }

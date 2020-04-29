@@ -77,7 +77,7 @@
                     <table class="table table-bordered">
                         <thead>
                         <tr>
-                            <th>Order ID</th>
+                            <th>OrderID</th>
                             <th>Date</th>
                             <th>Customer</th>
                             <th>City</th>
@@ -108,7 +108,7 @@
                             </td>
                             <td>
                                 <a @click.prevent="getDetails(value.id)" class="btn btn-primary" href="#"><i class="fa fa-eye" title="View Details"></i></a> 
-<!--                                 <a @click.prevent="deleteorder(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a> -->
+                                <a @click.prevent="deleteorder(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
                             </td>
                         </tr>
 
@@ -203,9 +203,8 @@
 
            this.isLoading = true;
          
-         axios.get(base_url+'admin/order-list?page='+page+'&order_id='+this.order_id+'&status='+this.status+'&payment='+this.payment_status+'&user_id='+this.user.id+'&city='+this.city.id)
+         axios.get(base_url+'admin/order-list?page='+page+'&order_id='+this.order_id+'&status='+this.status+'&payment='+this.payment_status+'&city='+this.city.id)
               .then(response => {
-               console.log(this.city)
                this.orders = response.data;
                this.isLoading = false;
 

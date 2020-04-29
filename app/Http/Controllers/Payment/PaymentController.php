@@ -147,6 +147,7 @@ class PaymentController extends Controller
             $order->payment_method = AllStatic::$ssl;
             $order->card_type = $request->card_type;
             $order->validation_id = $request->val_id;
+            $order->payment_date =  date('Y-m-d');
             $order->update();
 
             if(!Auth::check()){

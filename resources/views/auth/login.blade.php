@@ -19,76 +19,76 @@
 
 @endsection
 @section('content')
-        <section class="signin-form">
-            <div class="bg-overlay pt50 pb50">
-                <div class="container">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-12 col-sm-12">
-                                <div class="form bg-white bg-shadow">
-                                    <div class="heading text-center clearfix">
-                                        <h4 class="pt10 color-dark">{{ __('Login') }}</h4>
-                                        <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+<section class="signin-form">
+    <div class="bg-overlay pt50 pb50">
+        <div class="container">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <div class="form bg-white bg-shadow">
+                            <div class="heading text-center clearfix">
+                                <h4 class="pt10 color-dark">{{ __('Login') }}</h4>
+                                <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+                            </div>
+                            <div class="p30">
+                                <form method="POST" action="{{ route('login') }}">
+                                    @csrf
+                                    <div class="form-group">
+                                        <label for="email">{{ __('E-Mail Address') }}: <span class="text-danger">*</span></label>
+                                        <input value="" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                                        <p class="ptsan-regular text-danger">
+                                            @error('email')
+
+                                            {{ $message }}
+
+                                            @enderror
+                                        </p>
                                     </div>
-                                    <div class="p30">
-                                        <form method="POST" action="{{ route('login') }}">
-                                            @csrf
-                                            <div class="form-group">
-                                                <label for="email">{{ __('E-Mail Address') }}: <span class="text-danger">*</span></label>
-                                                <input value="" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                                                <p class="ptsan-regular text-danger">
-                                                    @error('email')
-
-                                                    {{ $message }}
-
-                                                    @enderror
-                                                </p>
-                                            </div>
-                                            <div class="form-group ">
-                                                <label for="password1">{{ __('Password') }}: <span class="text-danger">*</span></label>
-                                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-                                                <p class="ptsan-regular text-danger">
-                                                    @error('password')
-                                                    
-                                                    {{ $message }}
-                                                    
-                                                    @enderror
-                                                </p>
-                                            </div>
-                                            <div class="form-group">
-                                                <input class="starterPrice " type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="remember">{{ __('Remember Me') }}</label>
-                                            </div>
-
-                                            <button type="submit" class="button button-md bg-dark2 color-white mb20" style="width: 100%">{{ __('Login') }}</button>
-                                        </form>
-                                        <div class="account-info text-center clearfix width-res">
-                                            <h5 class="color-dark">
-                                                <a class="float-l te-und-ho" href="{{ route('password.request') }}">Forget Password?</a>
-                                                <a href="{{ url('register') }}" class="float-r te-und-ho">Create Account?</a>
-                                            </h5>
-                                        </div>
-                                        <div class="register-social text-center mt20">
-                                        <p class="login-with-social" >Login with Social Media</p>
-                                        @foreach($social_provider as $value)
-                                            <a href="{{ url('login/'.$value->provider) }}"
-                                             class="button button-sm 
-                                             @if($value->provider == 'facebook') bg-fb @endif
-                                             @if($value->provider == 'google') bg-plus @endif
-                                             @if($value->provider == 'twitter') bg-info @endif
-                                              color-white mb10">
-                                             <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> {{ $value->provider }}
-                                             </a>
-                                         @endforeach    
-
-                                        </div>
+                                    <div class="form-group ">
+                                        <label for="password1">{{ __('Password') }}: <span class="text-danger">*</span></label>
+                                        <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
+                                        <p class="ptsan-regular text-danger">
+                                            @error('password')
+                                            
+                                            {{ $message }}
+                                            
+                                            @enderror
+                                        </p>
                                     </div>
+                                    <div class="form-group">
+                                        <input class="starterPrice " type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="remember">{{ __('Remember Me') }}</label>
+                                    </div>
+
+                                    <button type="submit" class="button button-md bg-dark2 color-white mb20" style="width: 100%">{{ __('Login') }}</button>
+                                </form>
+                                <div class="account-info text-center clearfix width-res">
+                                    <h5 class="color-dark">
+                                        <a class="float-l te-und-ho" href="{{ route('password.request') }}">Forget Password?</a>
+                                        <a href="{{ url('register') }}" class="float-r te-und-ho">Create Account?</a>
+                                    </h5>
+                                </div>
+                                <div class="register-social text-center mt20">
+                                <p class="login-with-social" >Login with Social Media</p>
+                                @foreach($social_provider as $value)
+                                    <a href="{{ url('login/'.$value->provider) }}"
+                                     class="button button-sm 
+                                     @if($value->provider == 'facebook') bg-fb @endif
+                                     @if($value->provider == 'google') bg-plus @endif
+                                     @if($value->provider == 'twitter') bg-info @endif
+                                      color-white mb10">
+                                     <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> {{ $value->provider }}
+                                     </a>
+                                 @endforeach    
+
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>
 @endsection
 
 @push('script')
