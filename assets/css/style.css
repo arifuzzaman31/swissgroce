@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------------------
 * 
-* Template:     Ecommerce Website
-* Author:       abc
-* URL:          https://www.abc.com
+* Template:		Ecommerce Website
+* Author:		abc
+* URL:			https://www.abc.com
 *
 --------------------------------------------------------------------------------------- */
 
@@ -304,20 +304,19 @@ sidebar Menu
     position: fixed;
     align-items: center;
     justify-content: center;
-    width: 100px;
+    width: 115px;
     right: 0px;
-    bottom: 200px;
+    bottom: 40%;
     color: #fff;
     border-bottom-left-radius: 15px;
     border-top-left-radius: 15px;
-    box-shadow: rgba(227, 16, 110, 0.6) 1px 2px 7px;
+    box-shadow: rgba(88, 127, 147, 0.6) 1px 2px 7px;
     transition: 1s ease all;
     text-align: center;
     margin: 0 auto;
     padding: 10px;
     z-index: 999;
     line-height: 30px;
-    font-size: 15px;
 }
 
 .cart-right .sidebar_right_cart:hover {
@@ -340,10 +339,10 @@ sidebar Menu
 
 .sidebar_right {
     position: fixed;
-    right: -280px;
+    right: -320px;
     height: 100%;
     top: 70px;
-    width: 260px;
+    width: 320px;
     background: #fff;
     z-index: 1000;
     -webkit-transition: all 0.15s ease;
@@ -448,6 +447,7 @@ sidebar Menu
     border: none;
     width: 17px;
     background: none;
+    text-align: center;
 }
 
 .sidebar_right .slider_right_content .slider_right_product table tr td i,
@@ -778,7 +778,6 @@ Offer Product
     border: 1px solid rgba(37, 37, 37, .2);
     color: #252525;
     transition: 1s ease all;
-    margin-top: 15px;
     opacity: 0.2;
     width: 100%;
 }
@@ -870,6 +869,8 @@ Product Details
 .product-details .pro-det-right .button-wrapper,
 .product-details .pro-det-right .quantity-select,
 .product-details .pro-det-right .short-des p,
+.product-details .pro-det-right .quantity-ad,
+.product-details .pro-det-right .quantity,
 .product-details .pro-det-right .button-wrapper {
     margin-bottom: 20px;
 }
@@ -932,8 +933,6 @@ Product Details
 .product-details .pro-det-right .follow {
     font-size: 0;
     margin-bottom: -7px;
-    /* float: left; */
-    margin-top: 20px;
 }
 
 .product-details .pro-det-right .follow span {
@@ -1062,6 +1061,49 @@ Product Details
     margin: 0px;
     font-size: 15px;
 }
+
+.product-details .pro-det-right .quantity-ad {
+    background-color: #E3106E;
+    width: 45%;
+    text-align: center;
+}
+
+.product-details .pro-det-right .quantity-ad .minus-h {
+    float: left;
+    border-right: 1px solid #9a0547;
+}
+
+.product-details .pro-det-right .quantity-ad .plus-h {
+    float: right;
+    border-left: 1px solid #9a0547;
+}
+
+.product-details .pro-det-right .quantity-ad .minus-h,
+.product-details .pro-det-right .quantity-ad .plus-h {
+    padding: 8px 20px;
+    cursor: pointer;
+    background-color: #E3106E;
+    font-size: 16px;
+}
+
+.product-details .pro-det-right .quantity-ad span {
+    color: #fff;
+}
+
+.product-details .pro-det-right .quantity-ad .count {
+    width: 38px;
+    text-align: center;
+    border: none;
+    background: none;
+    padding: 8px 0px;
+    color: #fff;
+}
+
+.product-details .pro-det-right .quantity-ad .minus-h,
+.product-details .pro-det-right .quantity-ad .plus-h {
+    padding: 8px 8px;
+}
+
 
 .product-details-popup {
     width: 1170px;
@@ -1734,6 +1776,93 @@ checkout page
 }
 
 
+/*=====================
+order track
+===================*/
+.progressbar-track {
+    background: #fff;
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 5px;
+}
+
+.progressbar li {
+    list-style-type: none;
+    width: 25%;
+    float: left;
+    text-align: center;
+    color: #333;
+    font-size: 16px;
+    position: relative;
+}
+
+
+.progressbar li:before {
+    width: 60px;
+    height: 60px;
+    content: "";
+    line-height: 60px;
+    border: 2px solid #DFE3E4;
+    background-color: #DFE3E4;
+    display: block;
+    text-align: center;
+    margin: 0 auto 3px auto;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+}
+
+.progressbar li:after {
+    width: 100%;
+    height: 5px;
+    content: '';
+    position: absolute;
+    background-color: #DFE3E4;
+    top: 30px;
+    left: -50%;
+    z-index: 0;
+}
+
+.progressbar li:first-child:after {
+    content: none;
+}
+
+.progressbar li.active:before {
+    border-color: #55b776;
+    background: green;
+}
+
+.progressbar li.active + li:after {
+    background-color: #55b776;
+}
+
+
+.progressbar-2 li.active:before {
+    background: #55b776;
+    background-size: 100%;
+    background-image: url(../image/checkmark-white.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.progressbar-2 li::before {
+    background: #DFE3E4;
+    background-size: 100%;
+    content: "";
+    background-image: url(../image/checkmark-black.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+
+}
+
+.progressbar li span {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.progressbar li p {
+    font-size: 15px;
+}
 
 
 

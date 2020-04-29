@@ -154,6 +154,14 @@ p {
     text-align: center;
 }
 
+input[type="button"] {
+    outline: none;
+}
+
+input[type="button"]::-moz-focus-inner {
+    border: 0;
+}
+
 /*  --------------------------------------------------------
 BORDER TOP & BOTTOM STYLES
 -------------------------------------------------------- */
@@ -326,7 +334,7 @@ COLOR SETTING
 }
 
 .bg-purple {
-    background-color: #a85ad4 !important;
+    background-color: #e3106e !important;
 }
 
 .bg-blue {
@@ -1911,7 +1919,7 @@ table tr td {
 
 .button-sm {
     font-size: 14px;
-    padding: 8px 20px;
+    padding: 9px 20px;
 }
 
 .button-md {
@@ -2080,10 +2088,10 @@ form .form-group label {
     border-radius: 4px;
     padding-left: 20px;
     padding-right: 20px;
-    color: #666;
+    color: #000;
     font-size: 14px;
     font-weight: 300;
-    height: 42px;
+    height: 40px;
     border: 1px solid #d1d5db;
 }
 
@@ -2103,7 +2111,7 @@ form .form-group label {
 .select-box::before {
     display: block;
     position: absolute;
-    top: 0px;
+    top: 24px;
     right: -4px;
     content: "\EA45";
     font-family: lineicons !important;
@@ -2205,8 +2213,9 @@ input[type="checkbox"]:checked + label::after {
     /*                border-radius: 50%;*/
     height: 22px;
     width: 22px;
-    content: "✓";
-    font-family: IcoFont !important;
+    content: "";
+    content: "\eed6";
+    font-family: icofont !important;
     color: #fff;
     cursor: pointer;
     background-color: #252525;

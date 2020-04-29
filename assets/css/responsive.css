@@ -1,4 +1,23 @@
-@media only screen and (min-width: 992px) and (max-width: 1200px) {}
+@media only screen and (min-width: 992px) and (max-width: 1600px) {
+
+    .categories .offers .offer .quantity .minus-h,
+    .categories .offers .offer .quantity .plus-h,
+    .offers .offer .quantity .minus-h,
+    .offers .offer .quantity .plus-h {
+        padding: 8px 2px;
+        font-size: 15px;
+    }
+
+    .offers .offer .quantity .count {
+        width: 24px;
+        padding: 7px 0px;
+    }
+
+    .offers .offer .quantity span {
+        font-size: 14px;
+    }
+
+}
 
 @media (max-width: 768px) {
     .sidebar {
@@ -22,7 +41,22 @@
     }
 }
 
-@media only screen and (max-width: 767px) {}
+@media only screen and (min-width: 767px) and (max-width:992px) {
+
+    .categories .offers .offer .quantity .minus-h,
+    .categories .offers .offer .quantity .plus-h {
+        padding: 8px 2px;
+        font-size: 15px;
+    }
+
+    .offers .offer .quantity span {
+        font-size: 14px;
+    }
+
+    .offers .offer .quantity .count {
+        width: 22px;
+    }
+}
 
 @media only screen and (min-width: 320px) and (max-width: 767px) {
     .xs-mb30 {
@@ -105,6 +139,42 @@
     .sidebar_right .slider_right_content .slider_right_product {
         height: calc(100vh - 250px);
 
+    }
+
+    .sidebar_right .slider_right_content .slider_right_product .quantity {
+        width: 58px;
+    }
+
+    .sidebar_right .slider_right_content .slider_right_product table tr td:first-child {
+        width: 70px;
+    }
+
+    .categories .offers .offer .quantity .minus-h,
+    .categories .offers .offer .quantity .plus-h,
+    .offers .offer .quantity .minus-h,
+    .offers .offer .quantity .plus-h {
+        padding: 8px 2px;
+        font-size: 15px;
+    }
+
+    .offers .offer .quantity .count {
+        width: 21px;
+        padding: 7px 0px;
+    }
+
+    /*
+    .categories .offers .offer .quantity .minus-h,
+    .categories .offers .offer .quantity .plus-h {
+        padding: 8px 2px;
+
+    }*/
+
+    .offers .offer .quantity span {
+        font-size: 14px;
+    }
+
+    .progressbar li p {
+        font-size: 12px;
     }
 }
 

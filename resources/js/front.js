@@ -32,6 +32,7 @@ Vue.component('product-details', require('./components/front/product/ProductDeta
 
 // profile 
 Vue.component('order-history', require('./components/front/user/Orders.vue').default);
+Vue.component('order-tracking', require('./components/front/user/OrderTrack.vue').default);
 
 Vue.component('profile-update',require('./components/front/profile/ProfileUpdate.vue').default);
 Vue.component('user-dashboard',require('./components/front/profile/UserDashboard.vue').default);

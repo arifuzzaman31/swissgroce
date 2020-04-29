@@ -179,4 +179,6 @@ class WebController extends Controller
 
         return view('front.product.single_product', ['product' => new ProductResource($product)]);
     }
+
+
 }

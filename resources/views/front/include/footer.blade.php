@@ -32,7 +32,7 @@
                             <li><a href="{{ route('login') }}"><i class='lni lni-chevron-right'></i> Sign in</a></li>
                             <li><a href="{{ route('register') }}"><i class='lni lni-chevron-right'></i> Sign up</a></li>                            
                             @endguest
-                            <li><a href="#"><i class='lni lni-chevron-right'></i> Track Your Order</a></li>
+                            <li><a href="{{ route('order.track') }}"><i class='lni lni-chevron-right'></i> Track Your Order</a></li>
                         </ul>
                     </div>
                 </div>

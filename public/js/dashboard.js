@@ -59445,7 +59445,7 @@ var render = function() {
                     _vm._v(" "),
                     _c("h3", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                            Amount\r\n                        "
+                        "\r\n                            Today's Balance\r\n                        "
                       )
                     ])
                   ])
@@ -72078,7 +72078,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
+module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
 
 
 /***/ })

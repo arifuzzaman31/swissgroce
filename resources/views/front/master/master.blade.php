@@ -86,6 +86,7 @@ $google_analytics = googleAnalytics();
                             <li><a href="{{ route('login') }}"><span>Sign in</span></a></li>
                             <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                            
                             @endguest
+                            <li><a href="{{ route('order.track') }}">Track Order</a></li>
                         </ul>
                     </div>
             </div>
@@ -107,6 +108,7 @@ $google_analytics = googleAnalytics();
                             <li><a href="{{ route('login') }}"><span>Sign in</span></a></li>
                             <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                            
                             @endguest
+                            <li><a href="{{ route('order.track') }}">Track Order</a></li>
                         </ul>
                     </div>
             </div>
@@ -150,12 +152,7 @@ $google_analytics = googleAnalytics();
         @include('front.include.footer')
 </div>
 </div>
-<!-- Back To Top Button -->
-<!-- <div id="back-top">
-    <a href="#pageWrapper" class="scroll" data-scroll>
-        <i class="fa lni-chevron-up"></i>
-    </a>
-</div> -->
+
 </div>
 <!-- End Back To Top Button -->
     <script>

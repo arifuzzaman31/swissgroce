@@ -39,6 +39,8 @@ Route::get('product/{id}/{slug}','Front\WebController@productDetails')->name('pr
 
 
 
+
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
