@@ -54,8 +54,8 @@
             <td>{{ $i++ }}</td>
             <td>{{ $value->product->product_name }}</td>
             <td>{{ $value->quantity }}</td>
-            <td>{{ getCurrentCurrency()->symbol }} {{ $value->selling_price }}
-              @if($value->unit_discount > 0)<sub><del><small>{{ getCurrentCurrency()->symbol }} {{ $value->selling_price + $value->unit_discount }}</small></del></sub>@endif
+            <td>{{ $value->selling_price }}
+              @if($value->unit_discount > 0)<sub><del><small>{{ $value->selling_price + $value->unit_discount }}</small></del></sub>@endif
             </td>
             <td>{{ $value->total_selling_price }}</td>
           </tr>

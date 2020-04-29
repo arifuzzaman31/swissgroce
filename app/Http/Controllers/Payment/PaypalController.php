@@ -123,12 +123,12 @@ class PaypalController extends Controller
             if (\Config::get('app.debug')) {
 
                 \Session::flash('error', 'Connection timeout');
-                return Redirect::to('/');
+                return redirect()->route('user.order');
 
             } else {
 
                 \Session::flash('error', 'Some error occur, sorry for inconvenient');
-                return Redirect::to('/');
+                return redirect()->route('user.order');
 
             }
 
@@ -156,7 +156,7 @@ class PaypalController extends Controller
         }
 
         \Session::flash('error', 'Unknown error occurred');
-        return Redirect::to('/');
+        return redirect()->route('user.order');
 
     }
 
@@ -170,7 +170,7 @@ class PaypalController extends Controller
         if (empty(\Request::get('PayerID')) || empty(\Request::get('token'))) {
 
             \Session::flash('error', 'Payment failed');
-            return Redirect::to('/');
+            return redirect()->route('user.order');
 
         }
 
@@ -190,12 +190,12 @@ class PaypalController extends Controller
            $order->update();
 
             \Session::flash('success', 'Payment success with Paypal');
-            return Redirect::to('/');
+            return redirect()->route('user.order');
 
         }
 
         \Session::flash('error', 'Payment failed!');
-        return Redirect::to('/');
+        return redirect()->route('user.order');
 
     }
 
