@@ -172,6 +172,6 @@ class UserController extends Controller
     {
         Auth::logout();
         Session::flash('success','You are Logout!');
-        return redirect()->route('login');
+        return redirect()->to('/');
     }
 }
