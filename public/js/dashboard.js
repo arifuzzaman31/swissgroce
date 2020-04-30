@@ -59437,7 +59437,7 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-cc-visa fa-4x" }),
+                    _c("i", { staticClass: "fa fa-refresh fa-4x" }),
                     _vm._v(" "),
                     _c("h1", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.onprocess))
