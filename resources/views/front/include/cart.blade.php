@@ -1,3 +1,6 @@
 <!-- start cart  -->
-   <cart :currency="{{ $current_currency }}"></cart>
+          @php
+            $currency = getCurrentCurrency();
+            @endphp
+   <cart :currency="{{ $currency }}"></cart>
 <!-- end cart  -->

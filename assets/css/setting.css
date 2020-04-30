@@ -2214,7 +2214,7 @@ input[type="checkbox"]:checked + label::after {
     height: 22px;
     width: 22px;
     content: "";
-    content: "\eed6";
+    content: "✓";
     font-family: icofont !important;
     color: #fff;
     cursor: pointer;

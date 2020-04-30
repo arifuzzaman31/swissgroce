@@ -607,7 +607,7 @@ Category
 }
 
 .category .box .content h3 {
-    color: #7E879A;
+    color: #2D2E2F;
     font-size: 17px;
     line-height: 50px;
     display: flex;
@@ -707,13 +707,13 @@ Offer Product
 }
 
 .offers .offer {
-    background-color: #F8F9FB;
-    border: 2px solid #f8f8f8;
+    /* background-color: #F8F9FB; */
+    /* border: 2px solid #f8f8f8; */
     text-align: center;
-    background: -webkit-gradient(linear, left top, left bottom, from(#F8F9FB), color-stop(60%, #F8F9FB), color-stop(60%, #fff), to(#fff));
-    background: linear-gradient(to bottom, #F8F9FB 0, #F8F9FB 60%, #fff 60%, #fff 100%);
+    /* background: -webkit-gradient(linear, left top, left bottom, from(#F8F9FB), color-stop(60%, #F8F9FB), color-stop(60%, #fff), to(#fff));
+    background: linear-gradient(to bottom, #F8F9FB 0, #F8F9FB 60%, #fff 60%, #fff 100%); */
     border-radius: 4px;
-    /*    padding: 30px 30px 40px;*/
+
     position: relative;
     text-align: center;
     z-index: 1;
@@ -723,7 +723,7 @@ Offer Product
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     margin-bottom: 30px;
-    border: 1px solid #f5f5f5;
+    /* border: 1px solid #f5f5f5; */
 }
 
 .offers .offer::before {
@@ -747,7 +747,7 @@ Offer Product
 }
 
 .offers .offer:hover img {
-    transform: scale(1.1, 1.1);
+    /* transform: scale(1.1, 1.1); */
 }
 
 .offers .offer .content {
@@ -755,11 +755,11 @@ Offer Product
 }
 
 .offers .offer .content a.name {
-    font-size: 16px;
+    font-size: 15px;
     display: block;
     font-weight: 500;
     min-height: 50px;
-    width: 80%;
+    width: 90%;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -768,6 +768,7 @@ Offer Product
     color: #F81200;
     font-size: 17px;
     font-weight: 600;
+    margin-bottom: 5px;
 }
 
 .offers .offer .content span.discount-price {
@@ -778,7 +779,7 @@ Offer Product
     border: 1px solid rgba(37, 37, 37, .2);
     color: #252525;
     transition: 1s ease all;
-    opacity: 0.2;
+    opacity: 1;
     width: 100%;
 }
 
@@ -1041,12 +1042,12 @@ Product Details
     cursor: pointer;
     border: 0;
     padding: 0;
-    width: 25px;
-    height: 25px;
+    width: 40px;
+    height: 40px;
     line-height: 25px;
     text-align: center;
-    font-size: 17px;
-    color: #9E9E9E;
+    font-size: 2em;
+    color: #FFF;
 }
 
 
@@ -1385,15 +1386,15 @@ form
 }
 
 .signup-form {
-    background-image: url('../image/1.webp');
+    /* background-image: url('../image/1.webp'); */
 }
 
 .signin-form {
-    background-image: url('../image/2.webp');
+    /* background-image: url('../image/2.webp'); */
 }
 
 .forget-password {
-    background-image: url('../image/3.webp');
+    /* background-image: url('../image/3.webp'); */
 }
 
 .signin-form .bg-overlay,
@@ -2022,65 +2023,4 @@ Breadcrumb
     font-size: 10px;
 }
 
-/*=====================
-back to top button
-===================*/
 
-#back-top {
-    z-index: 9999;
-    position: fixed;
-    right: 2px;
-    bottom: 10px;
-    width: 54px;
-    height: 54px;
-}
-
-#back-top:before,
-#back-top:after {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 40px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    background-color: #83B735;
-    opacity: 0;
-    animation: animationWave cubic-bezier(0, .54, .53, 1) 2s;
-    transform-origin: 50% 50%;
-    animation-fill-mode: forwards;
-    animation-iteration-count: infinite;
-    cursor: pointer;
-}
-
-#back-top:before {
-    animation-delay: 0.5s;
-}
-
-#back-top:after {
-    animation-delay: 0.3s;
-}
-
-#back-top .fa {
-    position: absolute;
-    top: 0;
-    left: 0;
-    font-size: 20px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    line-height: 40px;
-    background-color: #83B735;
-    color: #fff;
-    text-align: center;
-    z-index: 2;
-}
-
-#back-top a {
-    opacity: 0.8;
-    -webkit-transition: all 0.3s;
-    -moz-transition: all 0.3s;
-    transition: all 0.3s;
-
-}

@@ -132,7 +132,7 @@
 
 							<div class="col-md-4">
 								<div class="form-group">
-									<label>Main/Feature Image (600X600) *</label> <br>
+									<label>Main/Feature Image <small>(600X600 or 350X350 make sure every image is same sizes)</small> *</label> <br>
 									<div class="fileinput fileinput-new" data-provides="fileinput">
 										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Chose Image</span>
 										<span class="fileinput-exists">Change Iimage</span><input type="file" name="..." @change="onImageChange"/></span>
@@ -144,7 +144,7 @@
 
 							<div class="col-md-4">
 								<div class="form-group">
-									<label>Multiple Image (600X600) *</label> <br>
+									<label>Multiple Image <small>(600X600 or 350X350 make sure every image is same sizes)</small></label> <br>
 									<div class="fileinput fileinput-new" data-provides="fileinput">
 										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Chose Image</span>
 										<span class="fileinput-exists">Change Iimage</span><input id="attachments" type="file" multiple="multiple" name="attachments" @change="uploadFieldChange"/></span>

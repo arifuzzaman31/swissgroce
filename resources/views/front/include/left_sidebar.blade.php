@@ -1,4 +1,7 @@
 <!-- start Sidebar  -->
+@if(Route::is('login') || Route::is('register'))
+
+@else
 <nav class="sidebar">
     <div class="sidebar-header">
         <h3>Category</h3>
@@ -28,4 +31,5 @@
         @endif
     </ul>
 </nav>
+@endif
 <!-- end Sidebar  -->

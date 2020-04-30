@@ -3046,6 +3046,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3271,6 +3278,28 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -4495,7 +4524,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 30px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 15px;\n}\r\n", ""]);
+exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 15px;\n}\r\n", ""]);
 
 // exports
 
@@ -4514,7 +4543,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.cart-btn\n  {\nborder: 1px solid rgba(37, 37, 37, .2);\ncolor: #252525;\ntransition: 1s ease all;\nmargin-top: 15px;\nwidth: 100%;\n}\n\n", ""]);
+exports.push([module.i, "\n.cart-btn\n  {\nborder: 1px solid rgba(37, 37, 37, .2);\ncolor: #252525;\ntransition: 1s ease all;\nmargin-top: 15px;\nwidth: 100%;\n}\n.item-cart\n  {\n    width : 100%;\n    height : 40px;\n    /* display: inline; */\n    border: 1px solid #e6e6e6;\n}\n.qty-minus {\n    width: 20%;\n    /* border-radius: 25px 0 0 25px; */\n    height: 100%;\n    line-height: inherit;\n    line-height: 45px;\n}\n.qty-minus i {\n   color :red;\n   font-weight: bolder;\n   font-size: 1.1em;\n   text-align: center;\n}\n.qty-plus {\n    width: 20%;\n    /* border-radius: 0 25px 25px 0; */\n    height: 100%;\n    line-height: 40px;\n}\n.qty-plus i {\n   color :red;\n   font-weight: bolder;\n   font-size: 1.1em;\n}\n.qty-text{\n    width: 60%;\n    line-height: 40px;\n    background-color: #e6e6e6;\n}\n\n", ""]);
 
 // exports
 
@@ -28059,11 +28088,9 @@ var render = function() {
                                   }
                                 }),
                                 _vm._v(" "),
-                                _c("input", {
-                                  staticClass: "field",
-                                  attrs: { type: "text", id: index },
-                                  domProps: { value: value.qty }
-                                }),
+                                _c("strong", [
+                                  _vm._v(" " + _vm._s(value.qty) + " ")
+                                ]),
                                 _vm._v(" "),
                                 _c("i", {
                                   staticClass: "lni lni-minus",
@@ -29569,7 +29596,7 @@ var render = function() {
                 ? _c("div", { staticClass: "cart-product-quantity" }, [
                     _c("div", { staticClass: "quantity" }, [
                       _c("input", {
-                        staticClass: "minus",
+                        staticClass: "minus theme-background",
                         attrs: {
                           title: "Remove one",
                           type: "button",
@@ -29585,12 +29612,12 @@ var render = function() {
                         }
                       }),
                       _vm._v(" "),
-                      _c("span", { staticClass: "qty_text" }, [
-                        _vm._v(_vm._s(_vm.havingProduct.qty) + " item in cart")
+                      _c("strong", { staticClass: "qty_text" }, [
+                        _vm._v(_vm._s(_vm.havingProduct.qty) + "  in bag")
                       ]),
                       _vm._v(" "),
                       _c("input", {
-                        staticClass: "plus",
+                        staticClass: "plus theme-background",
                         attrs: {
                           title: "Add one more",
                           type: "button",
@@ -29862,41 +29889,39 @@ var render = function() {
         : _vm._e(),
       _vm._v(" "),
       _vm.havingProduct
-        ? _c("div", { staticClass: "quantity theme-background" }, [
+        ? _c("div", { staticClass: "item-cart" }, [
             _c(
-              "span",
+              "a",
               {
-                staticClass: "minus-h theme-background",
+                staticClass: "float-left  qty-minus",
                 attrs: { title: "Remove On" },
                 on: {
                   click: function($event) {
+                    $event.preventDefault()
                     return _vm.updateCart(_vm.havingProduct.rowId, "decrement")
                   }
                 }
               },
-              [_c("i", { staticClass: "lni lni-minus" })]
+              [_vm._m(0)]
             ),
             _vm._v(" "),
-            _c("input", {
-              staticClass: "count",
-              attrs: { type: "text", name: "qty" },
-              domProps: { value: _vm.havingProduct.qty }
-            }),
-            _vm._v(" "),
-            _c("span", [_vm._v(" Item in bag")]),
+            _c("div", { staticClass: "qty-text float-left" }, [
+              _c("strong", [_vm._v(_vm._s(_vm.havingProduct.qty) + " in bag")])
+            ]),
             _vm._v(" "),
             _c(
-              "span",
+              "a",
               {
-                staticClass: "plus-h theme-background",
+                staticClass: "float-left  qty-plus",
                 attrs: { title: "Add One More" },
                 on: {
                   click: function($event) {
+                    $event.preventDefault()
                     return _vm.updateCart(_vm.havingProduct.rowId, "increment")
                   }
                 }
               },
-              [_c("i", { staticClass: "lni lni-plus" })]
+              [_vm._m(1)]
             )
           ])
         : _c(
@@ -29927,14 +29952,27 @@ var render = function() {
               }
             },
             [
-              _vm._v(" " + _vm._s(_vm.cart_button) + " "),
+              _vm._v("\n     " + _vm._s(_vm.cart_button) + " "),
               _c("i", { staticClass: "lni-shopping-basket" })
             ]
           )
     ])
   ])
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("strong", [_c("i", { staticClass: "lni lni-minus" })])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("strong", [_c("i", { staticClass: "lni lni-plus" })])
+  }
+]
 render._withStripped = true
 
 
@@ -29961,73 +29999,6 @@ var render = function() {
       _c("div", { staticClass: "col-md-12 offers" }, [
         _c("div", { staticClass: "title text-center" }, [
           _c("h4", [_vm._v(_vm._s(_vm.sub_category.sub_category_name))])
-        ])
-      ])
-    ]),
-    _vm._v(" "),
-    _c("div", { staticClass: "row category-brand" }, [
-      _c("div", { staticClass: "col-lg-12 col-sm-12 " }, [
-        _c("div", { staticClass: "brands clearfix " }, [
-          _c(
-            "ul",
-            { staticClass: "inline-links" },
-            [
-              _c("li", { class: _vm.brand_id == "" ? "brand_active" : "" }, [
-                _c(
-                  "a",
-                  {
-                    attrs: { href: "" },
-                    on: {
-                      click: function($event) {
-                        $event.preventDefault()
-                        return _vm.filterProduct()
-                      }
-                    }
-                  },
-                  [_vm._v("\n           ALL BRANDS\n         ")]
-                )
-              ]),
-              _vm._v(" "),
-              _vm._l(_vm.brands, function(brand, index) {
-                return _c(
-                  "li",
-                  {
-                    key: index,
-                    class: _vm.brand_id == brand.id ? "brand_active" : ""
-                  },
-                  [
-                    _c(
-                      "a",
-                      {
-                        attrs: { href: "", title: brand.brand_name },
-                        on: {
-                          click: function($event) {
-                            $event.preventDefault()
-                            return _vm.filterProduct(brand.id)
-                          }
-                        }
-                      },
-                      [
-                        _c("img", {
-                          directives: [
-                            {
-                              name: "lazy",
-                              rawName: "v-lazy",
-                              value: brand.image,
-                              expression: "brand.image"
-                            }
-                          ],
-                          staticClass: "img-fluid",
-                          attrs: { alt: "" }
-                        })
-                      ]
-                    )
-                  ]
-                )
-              })
-            ],
-            2
-          )
         ])
       ])
     ]),
@@ -30505,14 +30476,16 @@ var render = function() {
             "div",
             { staticClass: "col-md-12", staticStyle: { "margin-top": "20px" } },
             [
-              _c("div", { staticClass: "form-group" }, [
+              _c("div", { staticClass: "form-group text-center" }, [
                 _c("div", [
                   _c(
                     "ul",
-                    _vm._l(_vm.validation_error, function(error) {
-                      return _c("li", { staticClass: "text-danger" }, [
-                        _vm._v(_vm._s(error[0]))
-                      ])
+                    _vm._l(_vm.validation_error, function(error, index) {
+                      return _c(
+                        "li",
+                        { key: index, staticClass: "text-danger" },
+                        [_vm._v(_vm._s(error[0]))]
+                      )
                     }),
                     0
                   )
@@ -30585,7 +30558,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "col-lg-6 col-sm-12" }, [
       _c("div", { staticClass: "content" }, [
-        _c("h2", [_vm._v("Get Or Offer")])
+        _c("h2", [_vm._v("Get Our Offer")])
       ])
     ])
   }

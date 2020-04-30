@@ -20,9 +20,11 @@
                     </div>
                 </div> -->
             </div>
-           
+            @php 
+    $currency = getCurrentCurrency();
+   @endphp  
             <div class="wrapper wrapper-content">
-               <view-order :currency="{{ $current_currency }}"></view-order>
+               <view-order :currency="{{ $currency }}"></view-order>
             </div>
 
 @endsection

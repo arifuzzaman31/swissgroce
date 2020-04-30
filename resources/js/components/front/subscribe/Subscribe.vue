@@ -2,11 +2,11 @@
     <div class="container">
         <div class="row">
         	<div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
-				<div class="form-group">
+				<div class="form-group text-center">
 
 					<div>
 						<ul>
-							<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+							<li class="text-danger" v-for="(error,index) in validation_error" :key="index">{{ error[0] }}</li>
 						</ul>
 					</div>
 
@@ -14,7 +14,7 @@
 			</div>
             <div class="col-lg-6 col-sm-12">
                 <div class="content">
-                    <h2>Get Or Offer</h2>
+                    <h2>Get Our Offer</h2>
                 </div>
             </div>
             <div class="col-lg-6 col-sm-12">

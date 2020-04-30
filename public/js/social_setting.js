@@ -23181,7 +23181,7 @@ var render = function() {
                             _vm._v(
                               _vm._s(
                                 _vm.url +
-                                  "/login/" +
+                                  "login/" +
                                   value.provider +
                                   "/callback"
                               )
