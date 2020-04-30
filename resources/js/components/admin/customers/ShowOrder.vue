@@ -7,55 +7,51 @@
 					<button class="btn btn-default text-right" data-dismiss="modal">X</button>
 				</div>
 				<div class="modal-body">
-			            <div class="ibox animated fadeInRightBig">
-			                <!-- <div class="ibox-content"> -->
-			                    <div class="table-responsive" style="margin-top: 10px;" v-if="!isLoading">
-			                        <table class="table table-bordered">
-			                            <thead>
-			                            <tr>
-			                            	<th>OrderID</th>
-			                                <th>Date</th>
-			                                <th>Customer</th>
-			                                <th>Total Item</th>
-			                                <th>Total Amount</th>
-			                                <th>Payment Status</th>
-			                                <th>Payment Method</th>
-			                                <th>Status</th>
-			                            </tr>
-			                            </thead>
-			                            <tbody>
-			                            <tr v-for="(value,index) in customer_order" :key="index">
-			                            	<td>{{ value.id }}</td>
-			                                <td>{{ value.order_date | dateToString }}</td>
-			                                <td>{{ value.user.name }}</td>
-			                                <td>{{ value.total_item }}</td>
-			                                <td>{{ value.total_amount | formatPrice }}</td>
-			                                <td>{{ value.payment_status }}</td>
-			                                <td>{{ value.payment_method }}</td>
-			                                <td>
-			                                   	<span v-if="value.status == 0" style="background-color: yellow;">Pending</span>
-                                        		<span v-else style="background-color: #cee4ce;">Paid</span>
-			                          		</td>
-			                            </tr>
+		            <div class="ibox animated fadeInRightBig">
+	                    <div class="table-responsive" style="margin-top: 10px;" v-if="!isLoading">
+	                        <table class="table table-bordered">
+	                            <thead>
+	                            <tr>
+	                            	<th>OrderID</th>
+	                                <th>Date</th>
+	                                <th>Customer</th>
+	                                <th>Total Item</th>
+	                                <th>Total Amount</th>
+	                                <th>Payment Status</th>
+	                                <th>Payment Method</th>
+	                                <th>Status</th>
+	                            </tr>
+	                            </thead>
+	                            <tbody>
+	                            <tr v-for="(value,index) in customer_order" :key="index">
+	                            	<td>{{ value.id }}</td>
+	                                <td>{{ value.order_date | dateToString }}</td>
+	                                <td>{{ value.user.name }}</td>
+	                                <td>{{ value.total_item }}</td>
+	                                <td>{{ value.total_amount | formatPrice }}</td>
+	                                <td>
+	                                	<span v-if="value.payment_status == 1">Paid</span>
+                                		<span v-else>Unpaid</span>
+	                                </td>
+	                                <td>{{ value.provider.provider }}</td>
+	                                <td>
+	                                   	<span v-if="value.status == 0">Pending</span>
+	                                   	<span v-else-if="value.status == 1">On Process</span>
+	                                   	<span v-else-if="value.status == 2">On Delivery</span>
+                                		<span v-else>Delivered</span>
+	                          		</td>
+	                            </tr>
+	                            </tbody>
+	                        </table>
+	                    </div>
 
-			                            </tbody>
-			                        </table>
-			                    </div>
-
-			                    <div class="col-md-12 text-center" v-else>
-			                        <img :src="url+'images/loading.gif'">
-			                    </div>
-
-			                <!-- </div> -->
-			            </div>
-
-			            <div class="ibox animated fadeInRightBig">
-			               <pagination v-if="customer_order" :pageData="customer_order"></pagination> 
-			            </div>
-
-			            <!-- <div class="ibox">
-			                <show-orderdetails></show-orderdetails>
-			            </div> -->
+	                    <div class="col-md-12 text-center" v-else>
+	                        <img :src="url+'images/loading.gif'">
+	                    </div>
+		            </div>
+		            <div class="ibox animated fadeInRightBig">
+		               <pagination v-if="customer_order" :pageData="customer_order"></pagination> 
+		            </div>
 				</div>
 			</div>
 		</div>
@@ -111,6 +107,7 @@
                 .then(response => {
                 	this.isLoading = false
                 	this.customer_order = response.data;
+                	console.log(response.data)
                 });
             },
         }

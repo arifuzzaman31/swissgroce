@@ -24,7 +24,6 @@ class Order extends Model
     public function order_details()
     {
       return $this->hasMany('App\Model\Order\OrderDetails');
-      // return $this->hasMany('App\Model\Order\OrderDetails','user_id','user_id');
     }
 
     // relation with area 
@@ -38,6 +37,6 @@ class Order extends Model
     public function provider()
     {
       return $this->belongsTo('App\Model\Setting\PaymentSetting','payment_method')
-        ->withDefault(['id' => 1,'provider' => 'Cash']);
+        ->withDefault(['id' => 0,'provider' => 'Not Paid']);
     }
 }

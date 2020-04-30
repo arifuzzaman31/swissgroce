@@ -139,9 +139,9 @@
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-cc-visa fa-4x"></i>
-                        <h1 class="m-xs">{{ counter.amount }}</h1>
+                        <h1 class="m-xs">{{ counter.onprocess }}</h1>
                         <h3 class="font-bold no-margins">
-                            Today's Balance
+                            On Process Order
                         </h3>
                     </div>
                 </div>
