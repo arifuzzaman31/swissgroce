@@ -1,4 +1,7 @@
 @extends('front.master.master')
+   @php 
+    $currency = getCurrentCurrency();
+   @endphp  
 @section('title')
 {{ $product->product_name }}
 @endsection
@@ -27,7 +30,7 @@
      }
     @endphp
     <meta property="og:price:amount" content="{{ $price }}" />
-    <meta property="og:price:currency" content="{{ $current_currency->code }}"/>
+    <meta property="og:price:currency" content="{{ $currency->code }}"/>
 @endsection
 @push('style')
         <!--swiper css-->
@@ -60,9 +63,7 @@
             </div>
         </div>
         <!--        end breadcrumbs-->
-        @php 
-            $currency = getCurrentCurrency();
-            @endphp   
+ 
       <product-details :product='@json($product)' :currency='@json($currency)' ></product-details>
    <!-- home category from js  -->
     <!-- <product-details :product='@json($product)'></product-details> -->

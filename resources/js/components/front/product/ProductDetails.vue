@@ -69,9 +69,16 @@
 
                               <div class="cart-product-quantity" v-if="havingProduct">
                                 <div class="quantity">
-                                  <input title="Remove one" @click="updateCart(havingProduct.rowId,'decrement')"  type="button" value="-" class="minus">
-                                  <span class="qty_text">{{ havingProduct.qty }} item in cart</span>
-                                  <input title="Add one more" @click="updateCart(havingProduct.rowId,'increment')" type="button" value="+" class="plus">
+                                  <input
+                                   title="Remove one" @click="updateCart(havingProduct.rowId,'decrement')"
+                                    type="button"
+                                    value="-"
+                                    class="minus theme-background">
+                                  <strong class="qty_text">{{ havingProduct.qty }}  in bag</strong>
+                                  <input title="Add one more" @click="updateCart(havingProduct.rowId,'increment')"
+                                   type="button" 
+                                   value="+" 
+                                   class="plus theme-background">
                                 </div>
                               </div>
 
@@ -222,7 +229,8 @@
 
 float: left;
 /*width: 34px;*/
-height: 30px;
+height: 40px;
+line-height: 40px;
 border: none;
 background-color: transparent;
 text-align: center;

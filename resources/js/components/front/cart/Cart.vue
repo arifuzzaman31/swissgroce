@@ -33,7 +33,7 @@
                        <tr v-for="(value,index) in cartItems" :key="index">
                            <td>
                                <i title="Add one more" @click="updateCart(value.rowId,'increment')" class='lni lni-plus'></i>
-                               <input type="text" :id="index" :value="value.qty" class="field" />
+                               <strong> {{ value.qty }} </strong>
                                <i title="Remove one" @click="updateCart(value.rowId,'decrement')" class='lni lni-minus'></i>
                            </td>
                            <td>

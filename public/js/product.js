@@ -40789,7 +40789,7 @@ var render = function() {
                 _vm._v(" "),
                 _c("div", { staticClass: "col-md-4" }, [
                   _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Main/Feature Image (600X600) *")]),
+                    _vm._m(1),
                     _vm._v(" "),
                     _c("br"),
                     _vm._v(" "),
@@ -40804,7 +40804,7 @@ var render = function() {
                           "span",
                           { staticClass: "btn btn-block btn-primary btn-file" },
                           [
-                            _vm._m(1),
+                            _vm._m(2),
                             _vm._v(" "),
                             _c("span", { staticClass: "fileinput-exists" }, [
                               _vm._v("Change Iimage")
@@ -40832,7 +40832,7 @@ var render = function() {
                     "div",
                     { staticClass: "form-group" },
                     [
-                      _c("label", [_vm._v("Multiple Image (600X600) *")]),
+                      _vm._m(3),
                       _vm._v(" "),
                       _c("br"),
                       _vm._v(" "),
@@ -40849,7 +40849,7 @@ var render = function() {
                               staticClass: "btn btn-block btn-primary btn-file"
                             },
                             [
-                              _vm._m(2),
+                              _vm._m(4),
                               _vm._v(" "),
                               _c("span", { staticClass: "fileinput-exists" }, [
                                 _vm._v("Change Iimage")
@@ -40989,9 +40989,32 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Main/Feature Image "),
+      _c("small", [
+        _vm._v("(600X600 or 350X350 make sure every image is same sizes)")
+      ]),
+      _vm._v(" *")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
     return _c("span", { staticClass: "fileinput-new" }, [
       _c("i", { staticClass: "fa fa-camera" }),
       _vm._v(" Chose Image")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Multiple Image "),
+      _c("small", [
+        _vm._v("(600X600 or 350X350 make sure every image is same sizes)")
+      ])
     ])
   },
   function() {

@@ -22,7 +22,10 @@
 </div>
 
 <div class="wrapper wrapper-content">
-   <area-order :currency="{{ $current_currency }}" :cityid="{{ Auth::user()->admin_area_id }}"></area-order>
+@php 
+    $currency = getCurrentCurrency();
+   @endphp  
+   <area-order :currency="{{ $currency }}" :cityid="{{ Auth::user()->admin_area_id }}"></area-order>
 </div>
 
 @endsection
