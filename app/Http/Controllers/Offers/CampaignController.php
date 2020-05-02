@@ -237,8 +237,7 @@ class CampaignController extends Controller
             $fileName = 'banner_image_'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
             Image::make($request->get('banner'))->save('images/campaign/banner/'.$fileName);
 
-
-            $camp->image        =  $fileName;
+            $camp->image  =  $fileName;
 
              } 
 
@@ -357,8 +356,7 @@ class CampaignController extends Controller
 
             $camp->status = $camp->status == AllStatic::$active ? AllStatic::$inactive : AllStatic::$active;
         
-
-            $message = $camp->status == AllStatic::$active ? 'Campaign Activated!' : 'Campaign Deactivated';
+            $message = $camp->status == AllStatic::$active ? 'Campaign Activated!' : 'Campaign Deactivated!';
 
             $camp->update();
 
@@ -373,7 +371,7 @@ class CampaignController extends Controller
         {
             // return $e; 
             DB::rollBack();
-            return response()->json(['status'=>'error','message'=>'Something went wrong !']);
+            return response()->json(['status'=>'error','message'=>'Something went wrong!']);
 
         }
     }

@@ -14,10 +14,7 @@ use App\Model\ProductKeyword;
 use App\Model\Order\OrderDetails;
 use App\AllStatic;
 use App\Http\Resources\Product\ProductResource;
-use DB;
-use Image;
-use Auth;
-use PDF;
+use DB,Image,Auth,PDF;
 
 class ProductController extends Controller
 {
@@ -600,5 +597,25 @@ class ProductController extends Controller
             return response()->json(['status'=>'error','message'=>'somethin went wrong !']);
 
         }
+    }
+
+    public function getForDiscount($id)
+    {
+        return new ProductResource(Product::find($id));
+    }
+
+    public function setDiscount(Request $request)
+    {
+        $request->validate([
+            'discount' => 'required|numeric|gt:0'
+        ]);
+        Product::where('id','=',$request->id)
+              ->update([
+                      'discount'        => (float)$request->discount,
+                      'discount_amount' => (float)$request->discount_amount,
+                      'discount_type'   => $request->discount_type,
+                      'discount_status' => $request->discount_status,
+                  ]);
+        return response()->json(['status'=>'success','message' => 'Discount Added Successfull!']);
     }
 }

@@ -140,6 +140,7 @@
                                         <span v-else><i class="fa fa-check"></i> Activate</span>
                                     </a>                                                    
                                     <a @click.prevent="edit(value.id)" href="" class="btn btn-sm btn-outline btn-warning"><i class="fa fa-edit"></i> Edit</a>                              
+                                    <a @click.prevent="getdiscount(value.id)" href="" class="btn btn-sm btn-outline btn-info"><i class="fa fa-edit"></i> Discount</a>                              
                                     <a @click.prevent="deleteProduct(value.id)" href="#" class="btn btn-sm btn-outline btn-danger"><i class="fa fa-trash"></i> Delete</a>
                                 </div>
                             </div>
@@ -162,6 +163,9 @@
  <div class="ibox">
     <update-product :categories="categories"></update-product>
 </div>
+<div class="ibox">
+    <discount-product :categories="categories"></discount-product>
+</div>
 </div>
 
 
@@ -181,6 +185,7 @@
     import Multiselect from 'vue-multiselect'
 
     import UpdateProduct from './UpdateProduct';
+    import DiscountProduct from './DiscountProduct';
     
     export default {
 
@@ -192,7 +197,7 @@
 
            'pagination' : Pagination,
            'update-product' : UpdateProduct,
-           Multiselect,
+           Multiselect,DiscountProduct
 
        },
 
@@ -288,6 +293,10 @@
        edit(id){
 
         EventBus.$emit('update-product',id);
+    },
+
+    getdiscount(id){
+        EventBus.$emit('discount-product',id);
     },
 
         // delete category 
@@ -413,8 +422,6 @@
     });
 
   }
-
-
 
 }
 

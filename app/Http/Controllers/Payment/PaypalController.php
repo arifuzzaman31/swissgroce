@@ -49,8 +49,8 @@ class PaypalController extends Controller
                     'log.LogLevel' => 'ERROR'
                 ),
             ];
-	        $client_id = $cred->client_id;
-	        $secret    = $cred->client_secret;
+	        $client_id = "$cred->client_id";
+	        $secret    = "$cred->client_secret";
 	        $this->_api_context = new ApiContext(new OAuthTokenCredential(
 	           $client_id,
 	           $secret)
