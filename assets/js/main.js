@@ -53,19 +53,16 @@ $(document).ready(function($){
         event.preventDefault();
         $("body").toggleClass('sidebar_right_js_open');
     });
-    $(".add_to_cart_button").click(function (event) {
-        event.preventDefault();
-        $("body").addClass('sidebar_right_js_open');
-    });
+    // $(".add_to_cart_button").click(function (event) {
+    //     event.preventDefault();
+    //     $("body").addClass('sidebar_right_js_open');
+    // });
 
     $(".sidebar_right_cart").click(function (event) {
         event.preventDefault();
         $("body").toggleClass('sidebar_right_js_open');
     });
 
-    // $('.remove_cart').on('click', function () {
-    //     $(this).closest('tr').remove();
-    // });
 
 
     /* =================================
@@ -117,45 +114,6 @@ $(document).ready(function($){
         $(this).parent(".payment-method").find(".pay-box").slideDown("100");
     });
 
-    /* =================================
-     ===  Quantity Input             
-     =================================== */
-
-    // $('.plus').on('click', function () {
-    //     if ($(this).prev().val()) {
-    //         $(this).prev().val(+$(this).prev().val() + 1);
-    //     }
-    // });
-    // $('.minus').on('click', function () {
-    //     if ($(this).next().val() > 1) {
-    //         if ($(this).next().val() > 1) $(this).next().val(+$(this).next().val() - 1);
-    //     }
-    // });
-
-
-
-    /* =================================
-     === scroll top down          
-     =================================== */
-
-    $(window).scroll(function () {
-
-        if ($(this).scrollTop() > 50) {
-            $('#back-top').fadeIn();
-        } else {
-            $('#back-top').fadeOut();
-        }
-    });
-    // scroll body to 0px on click
-    $('#back-top').on('click', function () {
-        $('#back-top a').tooltip('hide');
-        $('body,html').animate({
-            scrollTop: 0
-        }, 800);
-        return false;
-    });
-
-    $('#back-top').tooltip('hide');
 
 
     /* =================================

@@ -27,7 +27,7 @@
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <h4 class="pt10 color-dark">{{ __('Register') }}</h4>
+                                <h4 class="pt10 color-dark login-headline">Sign Up</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
 
@@ -35,8 +35,14 @@
                                 <form method="post" action="{{ route('register') }}" id="#">
                                     @csrf
                                     <div class="form-group ">
-                                        <label for="name">{{ __('Name') }}: <span class="text-danger">*</span></label>
-                                        <input class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus type="text" id="name">
+                                        
+                                        <input 
+                                        class="sign-up-input form-control @error('name') is-invalid @enderror"
+                                         name="name"
+                                          value="{{ old('name') }}" 
+                                          required autocomplete="name"
+                                          placeholder="Name"
+                                           autofocus type="text" id="name">
                                         @error('name')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -45,8 +51,12 @@
                                         <p class="ptsan-regular"></p>
                                     </div>
                                     <div class="form-group">
-                                        <label for="email">{{ __('E-Mail Address') }}: <span class="text-danger">*</span></label>
-                                        <input class="form-control @error('email') is-invalid @enderror" name="email" type="text" id="email" value="{{ old('email') }}" required autocomplete="email">
+                                        <input class="sign-up-input form-control @error('email') is-invalid @enderror"
+                                         name="email"
+                                          type="text"
+                                           id="email"
+                                           placeholder="Email"
+                                            value="{{ old('email') }}" required autocomplete="email">
                                         @error('email')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -54,9 +64,13 @@
                                         @enderror
                                         <p class="ptsan-regular"></p>
                                     </div>
-                                    <div class="form-group col-md-6 grid-no float-l">
-                                        <label for="password">{{ __('Password') }}: <span class="text-danger">*</span></label>
-                                        <input class="form-control @error('password') is-invalid @enderror" name="password" type="password" id="password" required autocomplete="new-password">
+                                    <div class="form-group">
+                                        
+                                        <input 
+                                        class="sign-up-input form-control @error('password') is-invalid @enderror" 
+                                        name="password" type="password"
+                                        placeholder="Password"
+                                         id="password" required autocomplete="new-password">
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -64,24 +78,30 @@
                                         @enderror
                                         <p class="ptsan-regular"></p>
                                     </div>
-                                    <div class="form-group col-md-6 grid-r0 float-l">
-                                        <label for="password2">{{ __('Confirm Password') }}: <span class="text-danger">*</span></label>
-                                        <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                                    <div class="form-group">
+                            
+                                        <input id="password-confirm"
+                                         type="password" 
+                                         class="sign-up-input form-control"
+                                         placeholder="Confirm Password"
+                                          name="password_confirmation" required autocomplete="new-password">
                                         <p class="ptsan-regular"></p>
                                     </div>
-                                    <div class="form-group">
+                                    <!-- <div class="form-group">
                                         <input type="checkbox" name="starterPrice[]" class="starterPrice " value="" id="signup-agree"><label for="signup-agree">I Agree Terms & Conditions</label>
-                                    </div>
+                                    </div> -->
 
-                                    <button type="submit" class="button button-md bg-dark2 color-white" style="width: 100%">{{ __('Register') }}</button>
+                                    <button type="submit" 
+                                    class="button button-md bg-dark2 color-white theme-background" 
+                                    style="width: 100%">Sign Up</button>
                                 </form>
                                 <div class="mt20 clearfix  text-center">
                                     <h5 class="mt20">Already have a account? <strong>
-                                            <a href="{{ route('login') }}" class="te-und-ho">Sign In</a>
+                                            <a href="{{ route('login') }}" class="te-und-ho">Login</a>
                                         </strong></h5>
                                 </div>
                                 <div class="register-social text-center mt20">
-                                <p class="login-with-social" >Login with Social Media</p>
+                                <p class="ml-social login-with-social" >Login with Social Media</p>
                                         @foreach($social_provider as $value)
                                             <a href="{{ url('login/'.$value->provider) }}"
                                              class="button button-sm 
@@ -89,7 +109,7 @@
                                              @if($value->provider == 'google') bg-plus @endif
                                              @if($value->provider == 'twitter') bg-info @endif
                                               color-white mb10">
-                                             <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> {{ $value->provider }}
+                                             <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> 
                                              </a>
                                 @endforeach  
                                 </div>

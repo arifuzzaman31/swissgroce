@@ -63,7 +63,7 @@
      return {
 
       url : base_url,
-      cart_button : 'Add to Cart',
+      cart_button : 'Add to Bag',
 
     }
 
@@ -93,7 +93,7 @@
       .then(response => {
 
        if (response.data.status === 'success'){
-        this.successMessage(response.data);
+        // this.successMessage(response.data);
             // dispatch a store commit 
             this.$store.dispatch("getCart");
             this.cart_button = 'Add to Cart';
@@ -130,59 +130,7 @@
 
 <style>
   
-  .cart-btn
-  {
-border: 1px solid rgba(37, 37, 37, .2);
-color: #252525;
-transition: 1s ease all;
-margin-top: 15px;
-width: 100%;
-  }
 
-  .item-cart
-  {
-    width : 100%;
-    height : 40px;
-    /* display: inline; */
-    border: 1px solid #e6e6e6;
-    
-  }
-
-  .qty-minus {
-    width: 20%;
-    /* border-radius: 25px 0 0 25px; */
-    height: 100%;
-    line-height: inherit;
-    line-height: 45px;
-
- 
-  }
-
-  .qty-minus i {
-   color :red;
-   font-weight: bolder;
-   font-size: 1.1em;
-   text-align: center;
-
-  }
-  .qty-plus {
-    width: 20%;
-    /* border-radius: 0 25px 25px 0; */
-    height: 100%;
-    line-height: 40px;
-  }
-
-    .qty-plus i {
-   color :red;
-   font-weight: bolder;
-   font-size: 1.1em;
-  }
-
-  .qty-text{
-    width: 60%;
-    line-height: 40px;
-    background-color: #e6e6e6;
-  }
 
 </style>
 

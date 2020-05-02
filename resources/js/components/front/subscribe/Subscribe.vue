@@ -14,7 +14,7 @@
 			</div>
             <div class="col-lg-6 col-sm-12">
                 <div class="content">
-                    <h2>Get Our Offer</h2>
+                    <h3 class="mt15">Get our notification at email</h3>
                 </div>
             </div>
             <div class="col-lg-6 col-sm-12">

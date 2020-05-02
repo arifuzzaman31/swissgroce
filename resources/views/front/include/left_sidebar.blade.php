@@ -1,5 +1,5 @@
 <!-- start Sidebar  -->
-@if(Route::is('login') || Route::is('register'))
+@if(Route::is('login') || Route::is('register') || request()->is('password/reset'))
 
 @else
 <nav class="sidebar">
