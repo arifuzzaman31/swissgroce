@@ -636,7 +636,7 @@ subscribe
 ===================*/
 .subscribe {
     background-color: #F8F9FB;
-    padding: 100px;
+    padding: 50px;
 }
 
 .subscribe .search .subs-box {
@@ -1409,8 +1409,17 @@ form
     width: 530px;
     margin: 0 auto;
     border-radius: 4px;
+    border-top: 5px solid #5f6467;
 
 }
+
+@media only screen and (max-width: 600px) {
+    .signin-form .form,
+    .signup-form .form,
+    .forget-password .form {
+        border-top: none;
+    }
+  }
 
 .signin-form .account-info,
 .forget-password .account-info {
@@ -1871,7 +1880,9 @@ order track
 footer
 ===================*/
 footer {
-    background-color: #f8f8f8;
+background-color: #f2f0f2;
+padding-top: 30px;
+
 }
 
 footer ul {

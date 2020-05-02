@@ -27,14 +27,14 @@
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <h4 class="pt10 color-dark">Password Reset</h4>
+                                <h4 class="pt10 color-dark login-headline">Reset  Password</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
 
                             <div class="p30">
                                 <div class="forget-pass pb30 text-center">
-                                    <h4>Reset Your Password</h4>
-                                    <p>Please provide the email address which u used for creating the account.</p>
+                                  
+                                    <p>Provide that email  you used in sign up</p>
                                 </div>
                                 @if (session('status'))
                                     <div class="alert alert-success">
@@ -44,8 +44,8 @@
                                 <form method="POST" action="{{ route('password.email') }}">
                                     {{ csrf_field() }}
                                     <div class="form-group {{ $errors->has('email') ? ' has-error' : '' }}">
-                                        <label for="email">Type Your Account Email: <span class="text-danger">*</span></label>
-                                        <input class="form-control" name="email" placeholder="Email" type="email" id="email" value="{{ old('email') }}" required>
+                                       
+                                        <input class="sign-up-input form-control" name="email" placeholder="Email" type="email" id="email" value="{{ old('email') }}" required>
                                         <p class="ptsan-regular"></p>
                                     @if ($errors->has('email'))
                                         <span class="help-block text-danger">
@@ -54,12 +54,14 @@
                                     @endif
                                     </div>
 
-                                    <button type="submit" class="button button-md bg-dark2 color-white mb20" style="width: 100%">Send Password Reset Link</button>
+                                    <button type="submit"
+                                     class="button button-md bg-dark2 color-white mb20" 
+                                     style="width: 100%">Submit & check your  email inbox</button>
                                 </form>
                                 <div class="account-info clearfix width-res">
                                     <h5 class="color-dark">
                                         <a class="float-l te-und-ho" href="{{ route('login') }}">Login</a>
-                                        <a href="{{ route('register') }}" class=" float-r te-und-ho">Create Account?</a>
+                                        <a href="{{ route('register') }}" class=" float-r te-und-ho">Create Account</a>
                                     </h5>
                                 </div>
                             </div>

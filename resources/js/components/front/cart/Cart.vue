@@ -6,7 +6,7 @@
            <a class="sidebar_right_close theme-hover-bg"><i class='lni lni-close'></i></a>
        </div>
        <div class="slider_right_content " style="opacity: 1;">
-           <h2>My cart(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
+           <h2>My bag(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
 
            
 
