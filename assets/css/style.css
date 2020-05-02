@@ -758,8 +758,8 @@ Offer Product
     font-size: 15px;
     display: block;
     font-weight: 500;
-    min-height: 50px;
-    width: 90%;
+    min-height: 55px;
+    width: 100%;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -882,7 +882,7 @@ Product Details
     color: #343434;
     font-weight: 900;
     text-transform: uppercase;
-    font-size: 30px;
+    font-size: 25px;
     line-height: 34px;
     margin-top: 30px;
 }
@@ -901,7 +901,9 @@ Product Details
 }
 
 .product-details .pro-det-right .price .price-number {
-    color: #E3106E;
+color: #F81200;;
+font-weight: bolder;
+font-size: 1.5em;
 }
 
 .product-details .pro-det-right .rating {}
@@ -977,11 +979,14 @@ Product Details
 }
 
 .product-details .pro-det-right .button-wrapper .btn-cart {
-    color: #fff;
+    color: #000;
     transition: 1s ease all;
     margin-top: 15px;
-    background-color: #343434;
+    /* background-color: #343434; */
     transition: 500ms ease all;
+    border: 1px solid #999;
+    border-radius: 5px;
+    font-size: 1.4em;
 }
 
 .product-details .pro-det-right .button-wrapper .btn-fav {
@@ -994,7 +999,7 @@ Product Details
 
 .product-details .pro-det-right .button-wrapper .btn-cart:hover,
 .product-details .pro-det-right .button-wrapper .btn-fav:hover {
-    background-color: #E3106E;
+    background-color: #000;
     color: #fff;
 }
 
@@ -1413,13 +1418,7 @@ form
 
 }
 
-@media only screen and (max-width: 600px) {
-    .signin-form .form,
-    .signup-form .form,
-    .forget-password .form {
-        border-top: none;
-    }
-  }
+
 
 .signin-form .account-info,
 .forget-password .account-info {
@@ -2033,5 +2032,36 @@ Breadcrumb
 .breadcrumb .breadcrumbs a i {
     font-size: 10px;
 }
+
+/* responsive design  */
+@media only screen and (max-width: 600px) {
+    .signin-form .form,
+    .signup-form .form,
+    .forget-password .form {
+        border-top: none;
+    }
+    .category .box { 
+        margin: 0px 0px 15px 0px;
+    }
+    /* .home-category {
+        margin-top: 15px;
+    } */
+
+    .category .title h4{
+        font-size: 20px;
+        margin: 30px auto;
+    }
+
+    .offers .title h4 {
+        font-size: 20px;
+        margin: 30px auto;
+    }
+
+    .offers .offer .content a.name {
+        font-size: 14px;
+    }
+
+  }
+/* responsive design  */
 
 

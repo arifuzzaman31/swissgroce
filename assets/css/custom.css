@@ -81,6 +81,7 @@
 
 .more-less {
  color: #E3106E !important;
+ font-size: 14px;
 }
 
 .custom-cart-total {
@@ -200,6 +201,11 @@ width: 100%;
   width: 60%;
   line-height: 40px;
   background-color: #e6e6e6;
+}
+.qty_unit_details {
+
+  margin-top:-15px;
+  font-size:1.2em
 }
 
 /* custome input box stripe  */

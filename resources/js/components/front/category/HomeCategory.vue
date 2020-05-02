@@ -3,12 +3,12 @@
 	          <div class="row category">
 	          	<div class="col-md-12">
                     <div class="title text-center">
-                        <h4>Our Product Categories</h4>
+                        <h4>Product Categories</h4>
                     </div>	          		
 	          	</div>
 
                 </div>
-               <div class="row category" v-if="!isLoading">
+               <div class="row category home-category" v-if="!isLoading">
                     <!-- end service 1-->
                     <div class="col-lg-4 col-sm-6" v-for="(value,index) in categories" :key="index">
                     	<a :href="url+'product/category/'+value.id+'/'+value.category_slug">
