@@ -2,8 +2,8 @@
 	<div class="search" id="searchBox">
 		<form>
 			<div class="input-box">
-				<input v-model="keyword" name="key" class="single-input " placeholder="Search for product"  @keyup="searchProduct()" type="text">
-				<button type="submit" class="src-btn"><i class="lni-search"></i></button>
+				<input v-model="keyword" name="key" class="single-input " placeholder="Search for product..."  @keyup="searchProduct()" type="text">
+				<!-- <button type="submit" class="src-btn"><i class="lni-search"></i></button> -->
 			</div>
 		</form>
 	</div>

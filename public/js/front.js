@@ -3031,28 +3031,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4523,7 +4501,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 15px;\n}\r\n", ""]);
+exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 1.5em;\n}\r\n", ""]);
 
 // exports
 
@@ -28767,7 +28745,7 @@ var render = function() {
     !_vm.isLoading
       ? _c(
           "div",
-          { staticClass: "row category" },
+          { staticClass: "row category home-category" },
           _vm._l(_vm.categories, function(value, index) {
             return _c("div", { key: index, staticClass: "col-lg-4 col-sm-6" }, [
               _c(
@@ -28822,7 +28800,7 @@ var staticRenderFns = [
     return _c("div", { staticClass: "row category" }, [
       _c("div", { staticClass: "col-md-12" }, [
         _c("div", { staticClass: "title text-center" }, [
-          _c("h4", [_vm._v("Our Product Categories")])
+          _c("h4", [_vm._v("Product Categories")])
         ])
       ])
     ])
@@ -29423,15 +29401,13 @@ var render = function() {
             _c("div", { staticClass: "pro-det-right" }, [
               _c("h3", [_vm._v(_vm._s(_vm.product.product_name))]),
               _vm._v(" "),
-              _c("div", { staticClass: "pro-items" }, [
+              _c("div", { staticClass: "pro-items qty_unit_details" }, [
                 _c("span", { staticClass: "item-number" }, [
                   _vm._v(_vm._s(_vm.product.quantity_unit))
                 ])
               ]),
               _vm._v(" "),
               _c("div", { staticClass: "price" }, [
-                _c("span", { staticClass: "price-name" }, [_vm._v("PRICE:")]),
-                _vm._v(" "),
                 _vm.product.discount_status == 1
                   ? _c("span", { staticClass: "price-number" }, [
                       _vm._v(
@@ -29466,15 +29442,99 @@ var render = function() {
                   : _vm._e()
               ]),
               _vm._v(" "),
-              _c("div", { staticClass: "pro-avai" }, [
-                _c("span", { staticClass: "item-name" }, [
-                  _vm._v("AVAILABLE: ")
-                ]),
-                _vm._v(" "),
-                _vm.product.current_quantity > 0
-                  ? _c("span", { staticClass: "item-val" }, [_vm._v("YES")])
-                  : _c("span", { staticClass: "item-val" }, [_vm._v("NO")])
-              ]),
+              _vm.havingProduct
+                ? _c(
+                    "div",
+                    {
+                      staticClass: "cart-product-quantity",
+                      staticStyle: { "margin-top": "-15px" }
+                    },
+                    [
+                      _c("div", { staticClass: "quantity" }, [
+                        _c("input", {
+                          staticClass: "minus theme-background",
+                          attrs: {
+                            title: "Remove one",
+                            type: "button",
+                            value: "-"
+                          },
+                          on: {
+                            click: function($event) {
+                              return _vm.updateCart(
+                                _vm.havingProduct.rowId,
+                                "decrement"
+                              )
+                            }
+                          }
+                        }),
+                        _vm._v(" "),
+                        _c("strong", { staticClass: "qty_text" }, [
+                          _vm._v(_vm._s(_vm.havingProduct.qty) + "  in bag")
+                        ]),
+                        _vm._v(" "),
+                        _c("input", {
+                          staticClass: "plus theme-background",
+                          attrs: {
+                            title: "Add one more",
+                            type: "button",
+                            value: "+"
+                          },
+                          on: {
+                            click: function($event) {
+                              return _vm.updateCart(
+                                _vm.havingProduct.rowId,
+                                "increment"
+                              )
+                            }
+                          }
+                        })
+                      ])
+                    ]
+                  )
+                : _c(
+                    "span",
+                    {
+                      staticClass: "button-wrapper",
+                      staticStyle: { "margin-top": "-15px" }
+                    },
+                    [
+                      _c(
+                        "a",
+                        {
+                          staticClass: "button btn-cart",
+                          attrs: { href: "" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.addToCart(
+                                _vm.product.id,
+                                _vm.product.product_name,
+                                _vm.product.quantity_unit,
+                                _vm.cart.qty,
+                                _vm.product.current_quantity,
+                                _vm.product.discount_status == 1 &&
+                                  _vm.product.discount_amount > 0
+                                  ? _vm.product.selling_price -
+                                      _vm.product.discount_amount
+                                  : _vm.product.selling_price,
+                                _vm.product.feature_image,
+                                _vm.product.discount_status == 1 &&
+                                  _vm.product.discount_amount > 0
+                                  ? _vm.product.discount_amount
+                                  : 0
+                              )
+                            }
+                          }
+                        },
+                        [
+                          _vm._v(
+                            "\n                            \t\t\n                            \t\tAdd to Bag "
+                          ),
+                          _c("i", { staticClass: "lni lni-shopping-basket" })
+                        ]
+                      )
+                    ]
+                  ),
               _vm._v(" "),
               _vm.product.product_description
                 ? _c(
@@ -29542,89 +29602,7 @@ var render = function() {
                   )
                 : _vm._e(),
               _vm._v(" "),
-              _vm.havingProduct
-                ? _c("div", { staticClass: "cart-product-quantity" }, [
-                    _c("div", { staticClass: "quantity" }, [
-                      _c("input", {
-                        staticClass: "minus theme-background",
-                        attrs: {
-                          title: "Remove one",
-                          type: "button",
-                          value: "-"
-                        },
-                        on: {
-                          click: function($event) {
-                            return _vm.updateCart(
-                              _vm.havingProduct.rowId,
-                              "decrement"
-                            )
-                          }
-                        }
-                      }),
-                      _vm._v(" "),
-                      _c("strong", { staticClass: "qty_text" }, [
-                        _vm._v(_vm._s(_vm.havingProduct.qty) + "  in bag")
-                      ]),
-                      _vm._v(" "),
-                      _c("input", {
-                        staticClass: "plus theme-background",
-                        attrs: {
-                          title: "Add one more",
-                          type: "button",
-                          value: "+"
-                        },
-                        on: {
-                          click: function($event) {
-                            return _vm.updateCart(
-                              _vm.havingProduct.rowId,
-                              "increment"
-                            )
-                          }
-                        }
-                      })
-                    ])
-                  ])
-                : _c("span", { staticClass: "button-wrapper" }, [
-                    _c(
-                      "a",
-                      {
-                        staticClass: "button btn-cart",
-                        attrs: { href: "" },
-                        on: {
-                          click: function($event) {
-                            $event.preventDefault()
-                            return _vm.addToCart(
-                              _vm.product.id,
-                              _vm.product.product_name,
-                              _vm.product.quantity_unit,
-                              _vm.cart.qty,
-                              _vm.product.current_quantity,
-                              _vm.product.discount_status == 1 &&
-                                _vm.product.discount_amount > 0
-                                ? _vm.product.selling_price -
-                                    _vm.product.discount_amount
-                                : _vm.product.selling_price,
-                              _vm.product.feature_image,
-                              _vm.product.discount_status == 1 &&
-                                _vm.product.discount_amount > 0
-                                ? _vm.product.discount_amount
-                                : 0
-                            )
-                          }
-                        }
-                      },
-                      [
-                        _c("i", { staticClass: "lni lni-shopping-basket" }),
-                        _vm._v(
-                          "\n                            \t\tAdd to Cart\n                            \t"
-                        )
-                      ]
-                    )
-                  ]),
-              _vm._v(" "),
               _c("div", { staticClass: "follow mt10" }, [
-                _c("span", [_vm._v("share:")]),
-                _vm._v(" "),
                 _c(
                   "a",
                   {
@@ -30366,7 +30344,7 @@ var render = function() {
           staticClass: "single-input ",
           attrs: {
             name: "key",
-            placeholder: "Search for product",
+            placeholder: "Search for product...",
             type: "text"
           },
           domProps: { value: _vm.keyword },
@@ -30381,23 +30359,12 @@ var render = function() {
               _vm.keyword = $event.target.value
             }
           }
-        }),
-        _vm._v(" "),
-        _vm._m(0)
+        })
       ])
     ])
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("button", { staticClass: "src-btn", attrs: { type: "submit" } }, [
-      _c("i", { staticClass: "lni-search" })
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 

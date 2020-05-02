@@ -26,48 +26,18 @@
 					<div class="col-lg-6  col-sm-12">
 						<div class="pro-det-right">
 							<h3>{{ product.product_name }}</h3>
-							<div class="pro-items">
+							<div class="pro-items qty_unit_details">
 								<span class="item-number">{{ product.quantity_unit }}</span>
 							</div>
-							<div class="price">
-								<span class="price-name">PRICE:</span>
+							<div class="price" >
+								<!-- <span class="price-name">PRICE:</span> -->
 								<span class="price-number" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount | formatPrice }}</span>
 
 								<span class="price-number" v-else>{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
 
 								<span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
 							</div>
-<!--                             <div class="rating">
-                                <div class="icon">
-                                    <i class='lni lni-star-filled'></i>
-                                    <i class='lni lni-star-filled'></i>
-                                    <i class='lni lni-star-filled'></i>
-                                    <i class='lni lni-star-filled'></i>
-                                    <i class='lni lni-star'></i>
-                                    <span>128 Reviews</span>
-                                </div>
-                            </div> -->
-
-                            <div class="pro-avai">
-                            	<span class="item-name">AVAILABLE: </span>
-                            	<span class="item-val" v-if="product.current_quantity > 0">YES</span>                                
-                            	<span class="item-val" v-else>NO</span>
-                            </div>
-                            <div style="margin-bottom:20px" class="short-des" v-if="product.product_description">
-                                <div v-if="!readMoreActive && product.product_description.length > 199">
-                            	<div  v-html="product.product_description.slice(0, 200)">
-                                    </div>
-                                    <a class="more-less theme-color" v-if="!readMoreActive" @click.prevent="activateReadMore" href="">...Read more</a>
-                                </div>
-                                <div  v-else>
-                                    <div v-html="product.product_description">
-                                    </div>
-                                    <a class="more-less theme-color" v-if="readMoreActive" @click.prevent="activateLessText" href="">---Less text</a>
-                               </div>
-                             
-                            </div>
-
-                              <div class="cart-product-quantity" v-if="havingProduct">
+                              <div class="cart-product-quantity" v-if="havingProduct" style="margin-top:-15px">
                                 <div class="quantity">
                                   <input
                                    title="Remove one" @click="updateCart(havingProduct.rowId,'decrement')"
@@ -82,7 +52,7 @@
                                 </div>
                               </div>
 
-                            <span class="button-wrapper" v-else>
+                            <span class="button-wrapper" v-else style="margin-top:-15px">
                             	<a @click.prevent="addToCart(product.id,
                             		product.product_name,
                             		product.quantity_unit,
@@ -90,18 +60,26 @@
                             		product.current_quantity,
                             		product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
                             		product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)" class="button btn-cart" href="">
-                            		<i class="lni lni-shopping-basket"></i>
-                            		Add to Cart
+                            		
+                            		Add to Bag <i class="lni lni-shopping-basket"></i>
                             	</a>
                             </span>
-<!--                             <span class="button-wrapper">
-                                <a class="button btn-fav" href="#">
-                                    <i class='lni lni-heart'></i>
-                                    add to favourites
-                                </a>
-                            </span> -->
+                            <div style="margin-bottom:20px" class="short-des" v-if="product.product_description">
+                                <div v-if="!readMoreActive && product.product_description.length > 199">
+                            	<div  v-html="product.product_description.slice(0, 200)">
+                                    </div>
+                                    <a class="more-less theme-color" v-if="!readMoreActive" @click.prevent="activateReadMore" href="">...Read more</a>
+                                </div>
+                                <div  v-else>
+                                    <div v-html="product.product_description">
+                                    </div>
+                                    <a class="more-less theme-color" v-if="readMoreActive" @click.prevent="activateLessText" href="">---Less text</a>
+                               </div>
+                             
+                            </div>
+
                             <div class="follow mt10">
-                            	<span>share:</span>
+                            	<!-- <span>share:</span> -->
                             	<a class="entry bg-primary text-white" :href="'https://www.facebook.com/sharer/sharer.php?u='+url+'product/'+product.id+'/'+product.product_slug">
                               <i class='lni lni-facebook-filled'></i>
                               </a>
@@ -236,7 +214,7 @@ background-color: transparent;
 text-align: center;
 padding: 0px 10px 0px 10px;
 margin: 0px;
-font-size: 15px;
+font-size: 1.5em;
 
 }
 </style>

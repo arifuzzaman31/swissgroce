@@ -48,7 +48,7 @@
 
     </div>
 </div>
-<div class="footer-secondary  p50" style="background-color:#F8F8F8;">
+<div class="footer-secondary  p30" style="background-color:#F8F8F8;">
     <div class="container">
         <div class="row">
             <div class="col-lg-6 col-sm-12 xs-mb30">
