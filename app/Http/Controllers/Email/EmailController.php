@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Model\Setting\Email;
 use App\Model\Subscribe;
 use App\Admin;
+use App\User;
 use \Mail;
 
 class EmailController extends Controller
@@ -19,7 +20,7 @@ class EmailController extends Controller
     public function getEmails()
     {
         $data = [];
-        $data['user'] = Admin::select('id','email')->get();
+        $data['user'] = User::select('id','email')->get();
         $data['subscriber'] = Subscribe::select('id','email')->get();
         return $data;
     }
