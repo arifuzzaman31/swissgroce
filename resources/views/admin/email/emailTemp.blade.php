@@ -102,7 +102,7 @@
                 <!-- <img src="{{ url('images/logo_seo.png') }}" alt=""/> -->
                 <h3>Welcome</h3>
                 <p>You Have an email from {{ $shop_info->shop_name }}<br>
-                     Scroll to get the message.s
+                     Scroll to get the messages
                   </p>
                 <!-- <input type="submit" name="" value="Login"/><br/> -->
             </div>

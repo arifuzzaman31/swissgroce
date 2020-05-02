@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Model\Setting\Email;
 use App\Model\Subscribe;
-use App\Admin;
 use App\User;
 use \Mail;
 
@@ -27,7 +26,7 @@ class EmailController extends Controller
 
     public function getUserEmail()
     {
-        $data = Admin::select('id','email')->where('status',1)->get();
+        $data = User::select('id','email')->where('status',1)->get();
         return $data;
     }
 
@@ -39,6 +38,7 @@ class EmailController extends Controller
 
     public function send(Request $request)
     {
+      // return $request->all();
       // $mails = array_merge($request->selected_email,$request->selected_subscriber);
       // return response()->json($mails);
       $details = [

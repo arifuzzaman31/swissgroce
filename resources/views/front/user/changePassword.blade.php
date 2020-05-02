@@ -52,7 +52,7 @@
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <!-- <h4 class="pt10 color-dark">Change Password</h4> -->
+                                <h4 class="pt10 color-dark login-headline">Change Password</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
 
@@ -61,7 +61,10 @@
                                     @csrf
                                     <div class="form-group">
                                         <label for="oldpassword">Old Password: <span class="text-danger">*</span></label>
-                                        <input class="form-control @error('oldpassword') is-invalid @enderror" name="oldpassword" type="password" id="oldpassword" required autocomplete="old-password">
+                                        <input id="password" type="password" 
+                                        class="sign-up-input form-control @error('password') is-invalid @enderror"
+                                         name="oldpassword" required 
+                                         placeholder="Password">
                                         @error('oldpassword')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -71,7 +74,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="password">New Password: <span class="text-danger">*</span></label>
-                                        <input class="form-control @error('password') is-invalid @enderror" name="password" type="password" id="password" required autocomplete="new-password">
+                                        <input class="sign-up-input form-control @error('password') is-invalid @enderror" name="password" type="password" id="password" required autocomplete="new-password">
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -81,11 +84,10 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="password2">Confirm Password: <span class="text-danger">*</span></label>
-                                        <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                                        <input id="password-confirm" type="password" class="sign-up-input form-control" name="password_confirmation" required autocomplete="new-password">
                                         <p class="ptsan-regular"></p>
                                     </div>
-
-                                    <button type="submit" class="button button-md bg-dark2 color-white" style="width: 100%">Update</button>
+                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Update</button>
                                 </form>
                             </div>
                         </div>
@@ -96,7 +98,6 @@
         </div>
     </div>
 </section>
-
 @endsection
 
 @push('script')
