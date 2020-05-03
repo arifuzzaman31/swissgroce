@@ -237,8 +237,7 @@ class CampaignController extends Controller
             $fileName = 'banner_image_'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
             Image::make($request->get('banner'))->save('images/campaign/banner/'.$fileName);
 
-
-            $camp->image        =  $fileName;
+            $camp->image  =  $fileName;
 
              } 
 
@@ -253,15 +252,12 @@ class CampaignController extends Controller
             $metafile = 'meta_image'.uniqid().'.'.explode('/', explode(':', substr($metaImage, 0, strpos($metaImage, ';')))[1])[1];
             Image::make($request->get('meta_image'))->save('images/campaign/meta/'.$metafile);
 
-
             $camp->meta_image     =  $metafile;
 
-             }
+            }
 
              $request->start_date = date('Y-M-d');
              $request->end_date   = date('Y-M-d');
-
-
              $camp->update();
 
              Product::where('campaign_id','=',$id)
@@ -298,11 +294,9 @@ class CampaignController extends Controller
 
         catch(Exceptoin $e)
         {
-        
          // return $e;
             DB::rollBack();
             return response()->json(['status'=>'error','message'=>'Something Went Wrong']);
-
         }
     }
 
@@ -362,8 +356,7 @@ class CampaignController extends Controller
 
             $camp->status = $camp->status == AllStatic::$active ? AllStatic::$inactive : AllStatic::$active;
         
-
-            $message = $camp->status == AllStatic::$active ? 'Campaign Activated!' : 'Campaign Deactivated';
+            $message = $camp->status == AllStatic::$active ? 'Campaign Activated!' : 'Campaign Deactivated!';
 
             $camp->update();
 
@@ -378,7 +371,7 @@ class CampaignController extends Controller
         {
             // return $e; 
             DB::rollBack();
-            return response()->json(['status'=>'error','message'=>'Something went wrong !']);
+            return response()->json(['status'=>'error','message'=>'Something went wrong!']);
 
         }
     }
@@ -387,12 +380,12 @@ class CampaignController extends Controller
     {
         $campaign = Campaign::find($id);
         // return $campaign;
-        return view('front.OfferProduct',['campaign' => $campaign]);
+        return view('front.offers.OfferProduct',['campaign' => $campaign]);
     }
 
     public function allOffer()
     {
-        return view('front.offers');
+        return view('front.offers.offers');
     }
 
     public function getOfferProduct($id)

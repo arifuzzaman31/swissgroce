@@ -59437,15 +59437,15 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-cc-visa fa-4x" }),
+                    _c("i", { staticClass: "fa fa-refresh fa-4x" }),
                     _vm._v(" "),
                     _c("h1", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.amount))
+                      _vm._v(_vm._s(_vm.counter.onprocess))
                     ]),
                     _vm._v(" "),
                     _c("h3", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                            Today's Balance\r\n                        "
+                        "\r\n                            On Process Order\r\n                        "
                       )
                     ])
                   ])
@@ -72078,7 +72078,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
 
 
 /***/ })

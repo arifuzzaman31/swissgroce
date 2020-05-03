@@ -2512,14 +2512,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2619,13 +2611,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _product_SingleProduct__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../product/SingleProduct */ "./resources/js/components/front/product/SingleProduct.vue");
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -28841,8 +28826,6 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "container" }, [
-    _vm._m(0),
-    _vm._v(" "),
     _vm.offers.length >= 1
       ? _c("div", [
           _c(
@@ -28888,20 +28871,7 @@ var render = function() {
       : _vm._e()
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "row category" }, [
-      _c("div", { staticClass: "col-md-12" }, [
-        _c("div", { staticClass: "title text-center" }, [
-          _c("h4", [_vm._v("Offers")])
-        ])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -29004,8 +28974,6 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "container" }, [
-    _vm._m(0),
-    _vm._v(" "),
     _c("div", { staticClass: "banner mt30 mb50 row" }, [
       _c("div", { staticClass: "col-lg-12 mt20" }, [
         _c("div", { staticClass: "bn text-center" }, [
@@ -29061,20 +29029,7 @@ var render = function() {
     ])
   ])
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "row category" }, [
-      _c("div", { staticClass: "col-md-12" }, [
-        _c("div", { staticClass: "title text-center" }, [
-          _c("h4", [_vm._v("Offers")])
-        ])
-      ])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 
@@ -46807,7 +46762,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })

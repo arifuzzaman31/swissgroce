@@ -64,17 +64,20 @@ public function postPaymentStripe(Request $request,$order_id)
 
 	 	\Session::flash('error','Money not add in wallet!!');
 	 	// return redirect()->route('checkout.get');
-	 	return Redirect::to('/');
+	 	return redirect()->route('user.order');
 	 }
 	 } catch (Exception $e) {
+	 	
 	 	\Session::flash('error',$e->getMessage());
 	 	return redirect()->route('checkout.get');
 	 } catch(\Cartalyst\Stripe\Exception\CardErrorException $e) {
+
 	 	\Session::flash('error',$e->getMessage());
-	 	return Redirect::to('/');
+	 	return redirect()->route('user.order');
 	 } catch(\Cartalyst\Stripe\Exception\MissingParameterException $e) {
+
 	 	\Session::flash('error',$e->getMessage());
-	 	return Redirect::to('/');
+	 	return redirect()->route('user.order');
 	 }
      }
 }

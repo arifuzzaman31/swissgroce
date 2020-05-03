@@ -56,21 +56,6 @@ class UserController extends Controller
         return $orders;
     }
 
-    // public function userOrderPdf()
-    // {
-    //     $orders = Order::where('user_id',Auth::id())->get();
-    //     $pdf = PDF::loadView('front.user.pdf.orderpdf',['order' => $orders]);
-
-    //     $pdf->setPaper('A4', 'landscape');
-    //     return $pdf->download("order-Pdf.pdf");
-    // }
-
-    // public function userOrderPrint()
-    // {
-    //     $orders = Order::where('user_id',Auth::id())->get();
-    //     return view('front.user.print.orderprint',['order' => $orders]);
-    // }
-
     public function getUserOrderDetails($id)
     {
 
@@ -90,12 +75,6 @@ class UserController extends Controller
         // return $pdf->stream();
         return $pdf->download("orderdetails-Pdf-".$id.".pdf");
     }
-
-    // public function OrderDetailsPrint($id)
-    // {
-    //     $orderdetails = OrderDetails::with(['product:id,product_name,product_image'])->where('order_id','=',$id)->get();
-    //     return view('front.user.print.orderdetailsprint',['orderdetails' => $orderdetails, 'order_no' => $id]);
-    // }
 
     /**
      * Show the form for creating a new resource.
@@ -193,6 +172,6 @@ class UserController extends Controller
     {
         Auth::logout();
         Session::flash('success','You are Logout!');
-        return redirect()->route('login');
+        return redirect()->to('/');
     }
 }

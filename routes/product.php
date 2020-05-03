@@ -94,5 +94,9 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::get('product/image/{id}/delete','Product\ProductController@deleteImage');
   Route::get('product/hotdeal-status/{id}','Product\ProductController@hotDealStatus');
 
+// Route On product Discount
+  Route::get('product/{id}/discount','Product\ProductController@getForDiscount');
+  Route::post('set-discount','Product\ProductController@setDiscount');
+
 
 });

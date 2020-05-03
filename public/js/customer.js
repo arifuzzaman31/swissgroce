@@ -1979,10 +1979,6 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 //
 //
 //
-//
-//
-//
-//
 
 
  // import showOrderDetails from './ShowOrderDetails';
@@ -2023,6 +2019,7 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
       axios.get(base_url + 'admin/customer/' + id + '/show').then(function (response) {
         _this2.isLoading = false;
         _this2.customer_order = response.data;
+        console.log(response.data);
       });
     }
   }
@@ -25614,30 +25611,24 @@ var render = function() {
                                 )
                               ]),
                               _vm._v(" "),
-                              _c("td", [_vm._v(_vm._s(value.payment_status))]),
+                              _c("td", [
+                                value.payment_status == 1
+                                  ? _c("span", [_vm._v("Paid")])
+                                  : _c("span", [_vm._v("Unpaid")])
+                              ]),
                               _vm._v(" "),
-                              _c("td", [_vm._v(_vm._s(value.payment_method))]),
+                              _c("td", [
+                                _vm._v(_vm._s(value.provider.provider))
+                              ]),
                               _vm._v(" "),
                               _c("td", [
                                 value.status == 0
-                                  ? _c(
-                                      "span",
-                                      {
-                                        staticStyle: {
-                                          "background-color": "yellow"
-                                        }
-                                      },
-                                      [_vm._v("Pending")]
-                                    )
-                                  : _c(
-                                      "span",
-                                      {
-                                        staticStyle: {
-                                          "background-color": "#cee4ce"
-                                        }
-                                      },
-                                      [_vm._v("Paid")]
-                                    )
+                                  ? _c("span", [_vm._v("Pending")])
+                                  : value.status == 1
+                                  ? _c("span", [_vm._v("On Process")])
+                                  : value.status == 2
+                                  ? _c("span", [_vm._v("On Delivery")])
+                                  : _c("span", [_vm._v("Delivered")])
                               ])
                             ])
                           }),
@@ -38546,7 +38537,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\customer.js */"./resources/js/customer.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\customer.js */"./resources/js/customer.js");
 
 
 /***/ })

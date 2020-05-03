@@ -25,16 +25,12 @@ class CustomerController extends Controller
             $customer->where('name','LIKE','%'.$request->keyword.'%')
                      ->orWhere('email','LIKE','%'.$request->keyword.'%')
                      ->orWhere('phone','LIKE','%'.$request->keyword.'%');
-
-
         }
        
 
       $customer =  $customer->paginate(10);
 
       return $customer;
-
-
      }
 
     public function destroy($id)
@@ -44,7 +40,7 @@ class CustomerController extends Controller
 
     public function customerOrder($id)
     {
-    	return Order::with('user')->where('user_id',$id)->get();
+    	return Order::with(['user','provider:id,provider'])->where('user_id',$id)->get();
     }
 
     public function customerOrderDetails($id)
