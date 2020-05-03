@@ -44,6 +44,11 @@
 
  }
 
+ .error_status{
+
+     border-color : red !important;
+ }
+
  .order-footer {
      margin-top : 30px
  }
@@ -63,15 +68,15 @@
            <img src="{{ asset('images/static/success_red.png') }}" class="img-fluid">
            @endif
          </div>
-         <div class="order-body">
+         <div class="order-body @if($status == 'error') error_status @endif">
              <p>
               {{ $message }}
             </p>
          </div>
 
-         <div class="order-footer">
-          <a href="" class="btn theme-background color-white">Back to Home</a>
-          <a href="{{ route('user.order') }}" class="btn theme-background color-white">My Order</a>
+         <div class="order-footer ">
+          <a title="Go to Home Page" href="{{ url('/') }}" class="btn theme-background color-white">Back to Home</a>
+          <a title="Visit Your Order" href="{{ route('user.order') }}" class="btn theme-background color-white">My Order</a>
          </div>
        </div>
      </div>

@@ -191,6 +191,7 @@ class PaymentController extends Controller
 
         $status  = 'error';
         $message = '';
+        
         if(!Auth::check()){
                
             Auth::loginUsingId($request->value_a);
