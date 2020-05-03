@@ -138,7 +138,9 @@ class PaymentController extends Controller
 
     public function sslCommerzSuccess(Request $request)
     {
-      
+                $status   = '';
+                $message  = '';
+
         if ($request->status == "VALID") {
 
             $order = Order::find($request->tran_id);
@@ -154,39 +156,62 @@ class PaymentController extends Controller
                
                 Auth::loginUsingId($request->value_a);
             }
-
-            $message = 'order no: ' . $request->tran_id . ' payment done';
-
-            return redirect()->route('user.order')->with('success', $message);
-        } elseif ($request->status == 'FAILED') {
-            return "faild by hit";
-
-            return redirect()->route('user.order')->with('error', 'Transaction is declined by customer\'s Issuer Bank!');
-        } else {
-
-            return "payment canceld";
-
-            return redirect()->route('user.order')->with('error', 'you have canceled the payment!');
+            $status = 'success';
+            $message = 'your order no: ' . $request->tran_id . ' payment successfully
+             done if you want to check your  order click on My Order button';
 
         }
+         elseif ($request->status == 'FAILED') 
+         {
+
+            $status = 'error';
+            $message = 'your order no: ' . $request->tran_id . ' payment 
+             failed. but order  taken as cash on delivery if you want to pay now click on My Order button';
+           
+
+        } 
+        else 
+        {
+    
+            $status = 'error';
+            $message = 'your order no: ' . $request->tran_id . ' payment 
+            canceled. But order  taken as cash on delivery if you want to pay now click on My Order button';
+        }
+
+        return redirect()->route('order.completed',[
+            'flug'    => 1,
+            'status'  => $status,
+            'message' => $message,
+        ]);
 
     }
 
     public function sslCommerzFailed(Request $request)
     {
+
+        $status  = 'error';
+        $message = '';
         if(!Auth::check()){
                
             Auth::loginUsingId($request->value_a);
         }
         if ($request->status == 'FAILED') {
 
-            $message = 'payment failed due to ' . $request->error;
+            $message = 'payment failed for order #'.$request->tran_id.' due to ' . $request->error. ' but order taken as 
+            cash on delivery if u wants to pay click on My Order button';
 
-            return redirect()->route('user.order')->with('error', $message);
-        } else {
+        } 
+        else {
 
-            return redirect()->route('user.order')->with('error', 'Payment Failed');
+            $message = 'something went wrong and your payment failed  for order #'.$request->tran_id.' but order taken as 
+            cash on delivery if u wants to pay click on My Order button';
         }
+
+        return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => $status,
+            'message' => $message,
+        ]);
 
     }
 
@@ -198,7 +223,12 @@ class PaymentController extends Controller
                
             Auth::loginUsingId($request->value_a);
         }
-        return redirect()->route('user.order')->with('error', 'Your Order Placed as Cash On Delivery due to  Payment Canceled');
+        return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'the payment hasbeen canceled for order #'.$request->tran_id.'.but order taken as 
+            cash on delivery if u wants to pay click on My Order button',
+        ]);
 
     }
 

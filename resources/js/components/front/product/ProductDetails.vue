@@ -9,7 +9,7 @@
 								<div class="zoom-left">
 									<img class="img-fluid" style="" id="product_zoom" v-lazy="product.feature_image" :data-zoom-image="product.feature_image" />
 
-									<div id="product_small" class="mt10">
+									<div id="product_small" class="mt10" v-if="product.multiple_image.length > 0">
 										<a href="#" class="elevatezoom-gallery" :data-image="product.feature_image" :data-zoom-image="product.feature_image">
 											<img v-lazy="product.feature_image" width="100" class="img-fluid" />
 										</a>                                        
@@ -29,6 +29,17 @@
 							<div class="pro-items qty_unit_details">
 								<span class="item-number">{{ product.quantity_unit }}</span>
 							</div>
+
+                  <div class="pro-avai">
+                            	<span class="item-name">AVAILABILITY: </span>
+                            	<span class="item-val" v-if="product.current_quantity > 0">YES</span>                                
+                            	<span class="item-val" v-else>NO</span>
+                  </div>
+
+                      <div class="pro-items">
+                           <span class="item-name">ITEM NO.: </span>
+                           <span class="item-number">ITM-#{{ product.id }}</span>
+                       </div>
 							<div class="price" >
 								<!-- <span class="price-name">PRICE:</span> -->
 								<span class="price-number" v-if="product.discount_status == 1">{{ currency.symbol }}{{ product.selling_price - product.discount_amount | formatPrice }}</span>
@@ -37,6 +48,8 @@
 
 								<span class="discount-price" v-if="product.discount_status == 1 && product.discount_amount > 0">{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
 							</div>
+
+
                               <div class="cart-product-quantity" v-if="havingProduct" style="margin-top:-15px">
                                 <div class="quantity">
                                   <input

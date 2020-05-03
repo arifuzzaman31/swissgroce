@@ -178,4 +178,26 @@ class OrderController extends Controller
 
             return $order;               
         }
+
+        // order sucess return 
+
+        public function orderSuccess(Request $request)
+        {
+         // preventing visiting order page while not on checkout 
+           if($request->has('flug')){
+
+            return view('front.checkout.order_completed',
+               [
+                   'status'  => $request->status,
+                   'message' => $request->message
+               ]
+            );
+
+           }
+           else
+           {
+             return redirect('/');
+           }
+           
+        }
 }

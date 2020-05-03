@@ -3031,6 +3031,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -29327,70 +29340,75 @@ var render = function() {
                       }
                     }),
                     _vm._v(" "),
-                    _c(
-                      "div",
-                      { staticClass: "mt10", attrs: { id: "product_small" } },
-                      [
-                        _c(
-                          "a",
+                    _vm.product.multiple_image.length > 0
+                      ? _c(
+                          "div",
                           {
-                            staticClass: "elevatezoom-gallery",
-                            attrs: {
-                              href: "#",
-                              "data-image": _vm.product.feature_image,
-                              "data-zoom-image": _vm.product.feature_image
-                            }
+                            staticClass: "mt10",
+                            attrs: { id: "product_small" }
                           },
                           [
-                            _c("img", {
-                              directives: [
-                                {
-                                  name: "lazy",
-                                  rawName: "v-lazy",
-                                  value: _vm.product.feature_image,
-                                  expression: "product.feature_image"
+                            _c(
+                              "a",
+                              {
+                                staticClass: "elevatezoom-gallery",
+                                attrs: {
+                                  href: "#",
+                                  "data-image": _vm.product.feature_image,
+                                  "data-zoom-image": _vm.product.feature_image
                                 }
-                              ],
-                              staticClass: "img-fluid",
-                              attrs: { width: "100" }
-                            })
-                          ]
-                        ),
-                        _vm._v(" "),
-                        _vm._l(_vm.product.multiple_image, function(
-                          value,
-                          index
-                        ) {
-                          return _c(
-                            "a",
-                            {
-                              key: index,
-                              staticClass: "elevatezoom-gallery",
-                              attrs: {
-                                href: "#",
-                                "data-image": value.image,
-                                "data-zoom-image": value.image
-                              }
-                            },
-                            [
-                              _c("img", {
-                                directives: [
-                                  {
-                                    name: "lazy",
-                                    rawName: "v-lazy",
-                                    value: value.image,
-                                    expression: "value.image"
+                              },
+                              [
+                                _c("img", {
+                                  directives: [
+                                    {
+                                      name: "lazy",
+                                      rawName: "v-lazy",
+                                      value: _vm.product.feature_image,
+                                      expression: "product.feature_image"
+                                    }
+                                  ],
+                                  staticClass: "img-fluid",
+                                  attrs: { width: "100" }
+                                })
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _vm._l(_vm.product.multiple_image, function(
+                              value,
+                              index
+                            ) {
+                              return _c(
+                                "a",
+                                {
+                                  key: index,
+                                  staticClass: "elevatezoom-gallery",
+                                  attrs: {
+                                    href: "#",
+                                    "data-image": value.image,
+                                    "data-zoom-image": value.image
                                   }
-                                ],
-                                staticClass: "img-fluid",
-                                attrs: { width: "100" }
-                              })
-                            ]
-                          )
-                        })
-                      ],
-                      2
-                    )
+                                },
+                                [
+                                  _c("img", {
+                                    directives: [
+                                      {
+                                        name: "lazy",
+                                        rawName: "v-lazy",
+                                        value: value.image,
+                                        expression: "value.image"
+                                      }
+                                    ],
+                                    staticClass: "img-fluid",
+                                    attrs: { width: "100" }
+                                  })
+                                ]
+                              )
+                            })
+                          ],
+                          2
+                        )
+                      : _vm._e()
                   ])
                 ])
               ]
@@ -29404,6 +29422,26 @@ var render = function() {
               _c("div", { staticClass: "pro-items qty_unit_details" }, [
                 _c("span", { staticClass: "item-number" }, [
                   _vm._v(_vm._s(_vm.product.quantity_unit))
+                ])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "pro-avai" }, [
+                _c("span", { staticClass: "item-name" }, [
+                  _vm._v("AVAILABILITY: ")
+                ]),
+                _vm._v(" "),
+                _vm.product.current_quantity > 0
+                  ? _c("span", { staticClass: "item-val" }, [_vm._v("YES")])
+                  : _c("span", { staticClass: "item-val" }, [_vm._v("NO")])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "pro-items" }, [
+                _c("span", { staticClass: "item-name" }, [
+                  _vm._v("ITEM NO.: ")
+                ]),
+                _vm._v(" "),
+                _c("span", { staticClass: "item-number" }, [
+                  _vm._v("ITM-#" + _vm._s(_vm.product.id))
                 ])
               ]),
               _vm._v(" "),
