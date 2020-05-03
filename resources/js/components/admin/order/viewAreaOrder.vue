@@ -81,7 +81,7 @@
                             <td>{{ value.user.name }}</td>
                             <td>{{ value.shipping_area.city }}</td>
                             <td>{{ value.total_item }}</td>
-                            <td>{{ value.total_amount }}</td>
+                            <td>{{ currency.symbol }}{{ value.total_amount }}</td>
                             <td>
                                 <span v-if="value.payment_status==0">Unpaid</span>
                                 <span v-else>Paid</span>

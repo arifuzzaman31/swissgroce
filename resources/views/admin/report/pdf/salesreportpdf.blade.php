@@ -10,7 +10,7 @@
   <body>
     <header class="clearfix">
       <div id="logo">
-        <img src="{{asset('assets/image/logo.png')}}">
+        <img src="{{asset('images/logo/'.$shop_info->logo_header )}}">
       </div>
       <h1>Sales Report</h1>
     </header>

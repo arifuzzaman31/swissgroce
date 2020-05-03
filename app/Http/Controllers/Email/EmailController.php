@@ -53,7 +53,7 @@ class EmailController extends Controller
 
       // \Mail::to('mokhles@gmail.com')->send(new \App\Mail\email($details));
       $email = Email::first();
-      if ($email->status === 1) {
+      if ($email->status == 1) {
         $all_mail = array_merge($request->selected_email,$request->selected_subscriber);
         // return $all_mail;
         foreach ($all_mail as $value) {
