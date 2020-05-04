@@ -56,15 +56,19 @@
 @endsection
 
 @section('content')
+
 <div class="container">
   <div class="row order_box">
      <div class="col-md-6 ml-auto mr-auto text-center">
        <div class="box bg-shadow">
          <div class="order-heading">
+     
            <h2>Your order hasbeen taken</h2>
+
            @if($status == 'success')
            <img src="{{ asset('images/static/success_green.png') }}" class="img-fluid">
-           @else 
+
+           @else
            <img src="{{ asset('images/static/success_red.png') }}" class="img-fluid">
            @endif
          </div>

@@ -15,8 +15,14 @@ use Auth;
 class PaymentController extends Controller
 {
 
-    public function sslCommerz($order_id)
+    public function sslCommerz(Request $request,$order_id)
     {
+        $state = 'update';
+        if($request->has('state'))
+        {
+            $state = $request->state;
+        }
+        session(['order_state' => $state]);
 
         $order = Order::with('user', 'shipping_area')->find($order_id);
 
@@ -69,7 +75,7 @@ class PaymentController extends Controller
 
 # OPTIONAL PARAMETERS
         $post_data['value_a'] = Auth::user()->id;
-        // $post_data['value_b '] = "ref002";
+        $post_data['value_b '] = $state;
         // $post_data['value_c'] = "ref003";
         // $post_data['value_d'] = "ref004";
 
@@ -131,7 +137,12 @@ class PaymentController extends Controller
             exit;
         } else {
 
-            echo "JSON Data parsing error!";
+            return redirect()->route('order.completed',[
+                'flug'    => 1,
+                'status'  => 'error',
+                'message' => 'pyament failed for json parse error but your order currenty on  cash on delivery
+                if u want to pay click on My Order button',
+            ]);
         }
 
     }
@@ -166,7 +177,7 @@ class PaymentController extends Controller
 
             $status = 'error';
             $message = 'your order no: ' . $request->tran_id . ' payment 
-             failed. but order  taken as cash on delivery if you want to pay now click on My Order button';
+             failed. but your order  on  cash on delivery if you want to pay now click on My Order button';
            
 
         } 
@@ -191,7 +202,7 @@ class PaymentController extends Controller
 
         $status  = 'error';
         $message = '';
-        
+        return $request->value_b;
         if(!Auth::check()){
                
             Auth::loginUsingId($request->value_a);
@@ -209,6 +220,7 @@ class PaymentController extends Controller
         }
 
         return redirect()->route('order.completed',[
+
             'flug'   => 1,
             'status' => $status,
             'message' => $message,
@@ -225,6 +237,7 @@ class PaymentController extends Controller
             Auth::loginUsingId($request->value_a);
         }
         return redirect()->route('order.completed',[
+
             'flug'   => 1,
             'status' => 'error',
             'message' => 'the payment hasbeen canceled for order #'.$request->tran_id.'.but order taken as 
