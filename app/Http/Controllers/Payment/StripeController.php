@@ -57,27 +57,51 @@ public function postPaymentStripe(Request $request,$order_id)
         $order->payment_method = AllStatic::$stripe;
         $order->payment_date =  date('Y-m-d');
         $order->update();
-          \Session::flash('success','Payment Successfull by Stripe!!');
-          return redirect()->route('user.order');
-	 	// return redirect()->route('checkout.get');
+
+
+		  return redirect()->route('order.completed',[
+			'flug'   => 1,
+			'status' => 'success',
+			'message' => 'Payment sucess for  #'.$order_id.'.to see your order 
+			click on My Order button',
+		]);
+
 	 } else {
 
-	 	\Session::flash('error','Money not add in wallet!!');
-	 	// return redirect()->route('checkout.get');
-	 	return redirect()->route('user.order');
+        return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+            if u want to pay    
+            click on My Order button',
+		]);
+		
 	 }
 	 } catch (Exception $e) {
 	 	
-	 	\Session::flash('error',$e->getMessage());
-	 	return redirect()->route('checkout.get');
+		 return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'payment failed for order #'.$order_id.' due to ' . $e->getMessage(). ' but order taken as 
+            cash on delivery if u wants to pay click on My Order button',
+		]);
 	 } catch(\Cartalyst\Stripe\Exception\CardErrorException $e) {
 
-	 	\Session::flash('error',$e->getMessage());
-	 	return redirect()->route('user.order');
+		return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'payment failed for order #'.$order_id.' due to ' . $e->getMessage(). ' but order taken as 
+            cash on delivery if u wants to pay click on My Order button',
+		]);
+
 	 } catch(\Cartalyst\Stripe\Exception\MissingParameterException $e) {
 
-	 	\Session::flash('error',$e->getMessage());
-	 	return redirect()->route('user.order');
+		 return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'payment failed for order #'.$order_id.' due to ' . $e->getMessage(). ' but order taken as 
+            cash on delivery if u wants to pay click on My Order button',
+		]);
 	 }
      }
 }

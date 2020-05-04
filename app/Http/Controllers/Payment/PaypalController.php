@@ -122,13 +122,23 @@ class PaypalController extends Controller
 
             if (\Config::get('app.debug')) {
 
-                \Session::flash('error', 'Connection timeout');
-                return redirect()->route('user.order');
+                return redirect()->route('order.completed',[
+                    'flug'   => 1,
+                    'status' => 'error',
+                    'message' => 'Connection timeout Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+                    if u want to pay    
+                    click on My Order button',
+                ]);
 
             } else {
 
-                \Session::flash('error', 'Some error occur, sorry for inconvenient');
-                return redirect()->route('user.order');
+                return redirect()->route('order.completed',[
+                    'flug'   => 1,
+                    'status' => 'error',
+                    'message' => 'Some error occur, sorry for inconvenient Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+                    if u want to pay    
+                    click on My Order button',
+                ]);
 
             }
 
@@ -155,8 +165,14 @@ class PaypalController extends Controller
 
         }
 
-        \Session::flash('error', 'Unknown error occurred');
-        return redirect()->route('user.order');
+
+        return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+            if u want to pay    
+            click on My Order button',
+        ]);
 
     }
 
@@ -169,8 +185,14 @@ class PaypalController extends Controller
         Session::forget('paypal_payment_id');
         if (empty(\Request::get('PayerID')) || empty(\Request::get('token'))) {
 
-            \Session::flash('error', 'Payment failed');
-            return redirect()->route('user.order');
+
+            return redirect()->route('order.completed',[
+                'flug'   => 1,
+                'status' => 'error',
+                'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+                if u want to pay    
+                click on My Order button',
+            ]);
 
         }
 
@@ -189,13 +211,23 @@ class PaypalController extends Controller
            $order->payment_date =  date('Y-m-d');
            $order->update();
 
-            \Session::flash('success', 'Payment success with Paypal');
-            return redirect()->route('user.order');
+
+            return redirect()->route('order.completed',[
+                'flug'   => 1,
+                'status' => 'success',
+                'message' => 'Payment sucess for  #'.$order_id.'.to see your order 
+                click on My Order button',
+            ]);
 
         }
 
-        \Session::flash('error', 'Payment failed!');
-        return redirect()->route('user.order');
+        return redirect()->route('order.completed',[
+            'flug'   => 1,
+            'status' => 'error',
+            'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+            if u want to pay    
+            click on My Order button',
+        ]);
 
     }
 

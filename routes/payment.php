@@ -53,3 +53,11 @@ Route::group(['middleware'=>'auth'],function(){
 		'as' => 'addmoney.stripe',
 		'uses' => 'Payment\StripeController@postPaymentStripe'
 	]);
+
+	// route for order complete 
+
+	Route::get('order-completed',
+	 [
+	'as'   => 'order.completed',
+	'uses' =>  'Order\OrderController@orderSuccess'
+	 ]);
