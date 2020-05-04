@@ -29,7 +29,7 @@
 
             <div class="form-group">
                 <label>Description</label> 
-                <textarea v-model="form.description"></textarea>
+                <textarea class="form-control" v-model="form.description"></textarea>
             </div>        
 
 
