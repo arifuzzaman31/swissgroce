@@ -202,7 +202,7 @@ class PaymentController extends Controller
 
         $status  = 'error';
         $message = '';
-        return $request->value_b;
+
         if(!Auth::check()){
                
             Auth::loginUsingId($request->value_a);
