@@ -1,5 +1,5 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="description" content="{{ $seo_info->description }}">
+    <meta name="description" content="{!! $seo_info->description !!}">
     <meta name="keywords" content="{{ $seo_info->keyword }}">
     <meta name="author" content="{{ $seo_info->author }}">
     <meta name="sitemap_link" content="{{ $seo_info->sitemap_link }}">

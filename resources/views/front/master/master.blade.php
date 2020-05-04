@@ -73,7 +73,7 @@ $google_analytics = googleAnalytics();
               <!-- for mobile  -->
                 <div class="d-sm-none d-md-none d-lg-none col col-lg-3 col-sm-3 text-center">
                     <div class="user-menu">
-                        <a href="">
+                        <a href="#">
                             <i class="lni lni-user" style="font-size: 20px"></i>
                         </a>
                         <ul class="dropdown-menu1">
@@ -96,7 +96,7 @@ $google_analytics = googleAnalytics();
             </div>
             <div class="d-none d-sm-block col-3 col-lg-3 col-sm-3 text-center">
                     <div class="user-menu">
-                        <a href="">
+                        <a href="#">
                             <i class="lni lni-user" style="font-size: 20px"></i>
                         </a>
                         <ul class="dropdown-menu1">

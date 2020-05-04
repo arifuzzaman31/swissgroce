@@ -242,7 +242,13 @@ class CartController extends Controller
 
             Cart::destroy(); 
             if ($request->payment_method == AllStatic::$cash) {
-                return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
+                return redirect()->route('order.completed',[
+                    'flug'   => 1,
+                    'status' => 'success',
+                    'message' => 'Order no #'.$order_id.'. taken as  cash on delivery 
+                    if u want to pay now     
+                    click on My Order button ',
+                ]);
             }
             elseif ($request->payment_method == AllStatic::$paypal) {
                 return redirect()->route('paypal',$order_id);
@@ -255,7 +261,8 @@ class CartController extends Controller
                 'cvc'=>$request->cvvNumber,
                 'card_no'=>$request->card_no,
                 'expire_month'=>$request->expire_month,
-                'expire_year'=>$request->expire_year
+                'expire_year'=>$request->expire_year,
+                'state' => 'order'
                 ]);
             }            
             elseif ($request->payment_method == AllStatic::$ssl) {
@@ -265,7 +272,13 @@ class CartController extends Controller
 
                 // default order will save as cash on delivery 
 
-            return redirect()->route('user.order')->with('success','Order Confirm on Cash on Delivery!');
+                return redirect()->route('order.completed',[
+                    'flug'   => 1,
+                    'status' => 'success',
+                    'message' => 'Order no #'.$order_id.'. taken as  cash on delivery 
+                    if u want to pay now     
+                    click on My Order button',
+                ]);
             }
            
         }

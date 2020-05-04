@@ -58,11 +58,15 @@ class PaypalController extends Controller
 	        $this->_api_context->setConfig($settings);
 	}
 
-    public function payWithpaypal($order_id)
+    public function payWithpaypal(Request $request,$order_id)
     {
-    	$order_data  = Order::find($order_id);
-    	$details_data  = OrderDetails::with('product:id,product_name,selling_price')->where('order_id',$order_id)->get();
-    	$currency = Currency::where('currency_status',1)->first();
+
+
+    	$order_data    = Order::find($order_id);
+        $details_data  = OrderDetails::with('product:id,product_name,selling_price')
+                         ->where('order_id',$order_id)
+                         ->get();
+    	$currency      = Currency::where('currency_status',1)->first();
 
         $payer = new Payer();
         $payer->setPaymentMethod('paypal');
@@ -102,8 +106,8 @@ class PaypalController extends Controller
  
         // dd($transaction);
         $redirectUrls = new RedirectUrls();
-        $redirectUrls->setReturnUrl(URL::route('status',$order_id)) /** Specify return URL **/
-            ->setCancelUrl(URL::route('status',$order_id));
+        $redirectUrls->setReturnUrl(URL::route('paypal.status',$order_id)) /** Specify return URL **/
+            ->setCancelUrl(URL::route('paypal.status',$order_id));
 
 		// Create the full payment object
 		  $payment = new Payment();
@@ -123,6 +127,7 @@ class PaypalController extends Controller
             if (\Config::get('app.debug')) {
 
                 return redirect()->route('order.completed',[
+
                     'flug'   => 1,
                     'status' => 'error',
                     'message' => 'Connection timeout Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
@@ -133,6 +138,7 @@ class PaypalController extends Controller
             } else {
 
                 return redirect()->route('order.completed',[
+
                     'flug'   => 1,
                     'status' => 'error',
                     'message' => 'Some error occur, sorry for inconvenient Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
@@ -167,6 +173,7 @@ class PaypalController extends Controller
 
 
         return redirect()->route('order.completed',[
+			
             'flug'   => 1,
             'status' => 'error',
             'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
@@ -176,8 +183,10 @@ class PaypalController extends Controller
 
     }
 
-    public function getPaymentStatus($order_id)
+    public function getPaymentStatus(Request $request,$order_id)
     {
+
+
         /** Get the payment ID before session clear **/
         $payment_id = Session::get('paypal_payment_id');
 
@@ -187,6 +196,7 @@ class PaypalController extends Controller
 
 
             return redirect()->route('order.completed',[
+                
                 'flug'   => 1,
                 'status' => 'error',
                 'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
@@ -213,6 +223,7 @@ class PaypalController extends Controller
 
 
             return redirect()->route('order.completed',[
+                
                 'flug'   => 1,
                 'status' => 'success',
                 'message' => 'Payment sucess for  #'.$order_id.'.to see your order 
@@ -222,9 +233,10 @@ class PaypalController extends Controller
         }
 
         return redirect()->route('order.completed',[
+			
             'flug'   => 1,
             'status' => 'error',
-            'message' => 'Payment Failed   for  #'.$order_id.'.It\'s currently on cash on delivery 
+            'message' => 'Payment Failed   for  order #'.$order_id.'.It\'s currently on cash on delivery 
             if u want to pay    
             click on My Order button',
         ]);
