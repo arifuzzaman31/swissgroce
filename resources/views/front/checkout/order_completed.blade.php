@@ -63,7 +63,7 @@
        <div class="box bg-shadow">
          <div class="order-heading">
      
-           <h2>Your order hasbeen taken</h2>
+           <h2>Your Order  Completed</h2>
 
            @if($status == 'success')
            <img src="{{ asset('images/static/success_green.png') }}" class="img-fluid">
