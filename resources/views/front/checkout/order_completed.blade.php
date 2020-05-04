@@ -16,43 +16,6 @@
     <meta property="og:url" content="{{ route('checkout.get') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
     <meta property="og:description" content="{!! $seo_info->description !!}" />
-
- <style>
- .order_box{
-     margin-top : 30px;
- }
-
- .order_box .box {
-
-   padding-top    : 30px;
-   padding-bottom : 30px;
-
- }
-
- .order-heading h2{
-    color : #32BEA6;  
-    margin-bottom: 20px; 
- }
- .order-body {
-   
-   margin-top : 30px;
-   padding : 15px;
-   border-top: 1px solid #ccc;
-   border-bottom: 1px solid #ccc;
-
-   border-color : #32BEA6;
-
- }
-
- .error_status{
-
-     border-color : red !important;
- }
-
- .order-footer {
-     margin-top : 30px
- }
- </style>
 @endsection
 
 @section('content')

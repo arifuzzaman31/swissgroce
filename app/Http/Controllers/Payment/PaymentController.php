@@ -17,12 +17,7 @@ class PaymentController extends Controller
 
     public function sslCommerz(Request $request,$order_id)
     {
-        $state = 'update';
-        if($request->has('state'))
-        {
-            $state = $request->state;
-        }
-        session(['order_state' => $state]);
+
 
         $order = Order::with('user', 'shipping_area')->find($order_id);
 
@@ -75,7 +70,7 @@ class PaymentController extends Controller
 
 # OPTIONAL PARAMETERS
         $post_data['value_a'] = Auth::user()->id;
-        $post_data['value_b '] = $state;
+        // $post_data['value_b '] = "ref002";
         // $post_data['value_c'] = "ref003";
         // $post_data['value_d'] = "ref004";
 

@@ -51,20 +51,20 @@
                     <div class="row">
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
-                            <div class="heading text-center clearfix">
+                            <!-- <div class="heading text-center clearfix">
                                 <h4 class="pt10 color-dark login-headline">Change Password</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
-                            </div>
+                            </div> -->
 
                             <div class="p30">
                                 <form method="post" action="{{ route('change.password.post') }}">
                                     @csrf
                                     <div class="form-group">
-                                        <label for="oldpassword">Old Password: <span class="text-danger">*</span></label>
+                                        <!-- <label for="oldpassword">Old Password: <span class="text-danger">*</span></label> -->
                                         <input id="password" type="password" 
                                         class="sign-up-input form-control @error('password') is-invalid @enderror"
                                          name="oldpassword" required 
-                                         placeholder="Password">
+                                         placeholder="Old Password">
                                         @error('oldpassword')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -73,8 +73,15 @@
                                         <p class="ptsan-regular"></p>
                                     </div>
                                     <div class="form-group">
-                                        <label for="password">New Password: <span class="text-danger">*</span></label>
-                                        <input class="sign-up-input form-control @error('password') is-invalid @enderror" name="password" type="password" id="password" required autocomplete="new-password">
+                                        <!-- <label for="password">New Password: <span class="text-danger">*</span></label> -->
+                                        <input 
+                                        class="sign-up-input form-control @error('password') is-invalid @enderror"
+                                         name="password" 
+                                         type="password"
+                                          id="password"
+                                           required autocomplete="new-password"
+                                           placeholder="New Password"
+                                           >
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -83,8 +90,11 @@
                                         <p class="ptsan-regular"></p>
                                     </div>
                                     <div class="form-group">
-                                        <label for="password2">Confirm Password: <span class="text-danger">*</span></label>
-                                        <input id="password-confirm" type="password" class="sign-up-input form-control" name="password_confirmation" required autocomplete="new-password">
+                                        <!-- <label for="password2">Confirm Password: <span class="text-danger">*</span></label> -->
+                                        <input id="password-confirm" type="password"
+                                         class="sign-up-input form-control"
+                                          name="password_confirmation"
+                                          placeholder="Confirm Password" required autocomplete="new-password">
                                         <p class="ptsan-regular"></p>
                                     </div>
                                     <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Update</button>
