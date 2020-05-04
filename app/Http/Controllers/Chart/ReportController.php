@@ -305,7 +305,7 @@ class ReportController extends Controller
     public function getMethodAmount(Request $request)
     {
         // return "Hello";
-        $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,SUM(total_amount) as amount'))
+        $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,payment_date,SUM(total_amount) as amount'))
          ->where('payment_method','!=',0)
          ->where('payment_status','=',1);
 
@@ -329,13 +329,74 @@ class ReportController extends Controller
             $order->whereBetween('payment_date', [$start, $end]);
          }
 
-         return $order->groupBy('payment_method')->get();
+         return $order->groupBy('payment_method')->groupBy('payment_date')->paginate(10);
 
     }
 
     public function getMethods()
     {
-        // return "Hello";
         return PaymentSetting::get();
+    }
+
+    public function amountListPdf(Request $request)
+    {
+         $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,payment_date,SUM(total_amount) as amount'))
+         ->where('payment_method','!=',0)
+         ->where('payment_status','=',1);
+
+        if($request->methods != 'undefined') 
+         {
+             $order->where('payment_method','=',$request->methods);
+         }
+
+         if($request->singledate != '') 
+         {
+            $date = explode(' ', date_convert($request->singledate))[0];
+            $order->where('payment_date',$date);
+         }
+
+         if($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            $order->whereBetween('payment_date', [$start, $end]);
+         }
+         $order = $order->groupBy('payment_method')->groupBy('payment_date')->get();
+        // return view('admin.report.pdf.amountreportpdf',['payments' => $order]);
+       $pdf = PDF::loadView('admin.report.pdf.amountreportpdf',['payments' => $order]);
+
+        $pdf->setPaper('A4', 'landscape');
+        return $pdf->download("amount-report-Pdf.pdf");
+    }
+
+    public function amountListPrint(Request $request)
+    {
+         $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,payment_date,SUM(total_amount) as amount'))
+         ->where('payment_method','!=',0)
+         ->where('payment_status','=',1);
+
+        if($request->methods != 'undefined') 
+         {
+             $order->where('payment_method','=',$request->methods);
+         }
+
+         if($request->singledate != '') 
+         {
+            $date = explode(' ', date_convert($request->singledate))[0];
+            $order->where('payment_date',$date);
+         }
+
+         if($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            $order->whereBetween('payment_date', [$start, $end]);
+         }
+         $order = $order->groupBy('payment_method')->groupBy('payment_date')->get();
+        return view('admin.report.print.amountreportprint',['payments' => $order]);
     }
 }

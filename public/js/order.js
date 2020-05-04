@@ -26916,7 +26916,12 @@ var render = function() {
                           _vm._v(" "),
                           _c("td", [_vm._v(_vm._s(value.total_item))]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.total_amount))]),
+                          _c("td", [
+                            _vm._v(
+                              _vm._s(_vm.currency.symbol) +
+                                _vm._s(value.total_amount)
+                            )
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             value.payment_status == 0

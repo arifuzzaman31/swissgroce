@@ -7,11 +7,11 @@
 
 <body class="gray-bg">
 
-	    <div class="middle-box text-center loginscreen animated fadeInDown">
+	    <div class="middle-box text-center loginscreen animated fadeInDown" style="padding-top: 0 !important">
         <div>
             <div>
 
-                <h1 class="logo-name">LX+</h1>
+                <h1 class="logo-name"><img class="img-fluid" src="{{ asset('images/logo/admin-logo.jpg')}}"></h1>
 
             </div>
             <h3>Welcome to {{ $shop_info->shop_name }}</h3>
