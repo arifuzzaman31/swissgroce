@@ -12,7 +12,7 @@
                         <div class="form-group">
                             <p><strong> Sub Total : </strong> {{ currency.symbol }}{{ order.total_amount | formatPrice }}</p>
                             <p><strong> Shipping  : </strong> {{ currency.symbol }}{{ order.shipping_amount | formatPrice }}</p>
-                            <p><strong> Total  :</strong>  {{ currency.symbol }}{{ order.total_amount+order.shipping_amount | formatPrice }}</p>
+                            <p><strong> Total  :</strong>  {{ currency.symbol }}{{ (order.total_amount | formatPrice) + (order.shipping_amount | formatPrice) }}</p>
                         </div>
                         <div class="fomr-group" v-for="value in payment_methods" :key="value.id">
                             <div class="row" v-if="value.id == 3">

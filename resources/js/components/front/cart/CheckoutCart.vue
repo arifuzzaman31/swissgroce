@@ -40,7 +40,7 @@
                 </tr>
                 <tr>
                     <td colspan="4"><span class="totitle">Total</span></td>
-                    <td><span class="total">{{ currency.symbol }}{{ cartTotal+shippingCost | formatPrice }}</span></td>
+                    <td><span class="total">{{ currency.symbol }}{{ (cartTotal| formatPrice )+( shippingCost | formatPrice )  }}</span></td>
                     <input type="hidden" name="delivery_cost" :value="shippingCost">                    
 
                     <input type="hidden" name="cart_total" :value="cartTotal">
@@ -170,25 +170,6 @@
 
   }
 </script>
-
-<style scoped="">
-
-  .shipping-discount {
-    height: 30px;
-    line-height: 30px;
-    background: #E3106E;
-    display: block;
-    color: #fff;
-    padding-left: 5px;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .discount-price{
-  text-decoration: line-through;
-  color: red;
-}
-
-</style>
 
 
 

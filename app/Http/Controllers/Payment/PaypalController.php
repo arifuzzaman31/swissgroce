@@ -123,7 +123,7 @@ class PaypalController extends Controller
             $payment->create($this->_api_context);
 
         } catch (\PayPal\Exception\PPConnectionException $ex) {
-
+            
             if (\Config::get('app.debug')) {
 
                 return redirect()->route('order.completed',[
