@@ -29,7 +29,7 @@
 
             <div class="form-group">
                 <label>Description</label> 
-                <vue-editor v-model="form.description"></vue-editor>
+                <textarea class="form-control" v-model="form.description"></textarea>
             </div>        
 
 

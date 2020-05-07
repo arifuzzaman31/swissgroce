@@ -161,7 +161,7 @@
             .then(response => {
 
                if (response.data.status === 'success'){
-                  this.successMessage(response.data);
+                  // this.successMessage(response.data);
 		        // dispatch a store commit 
 		        this.$store.dispatch("getCart");
             }

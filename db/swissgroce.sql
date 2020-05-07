@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 03, 2020 at 12:26 AM
+-- Generation Time: May 04, 2020 at 05:16 PM
 -- Server version: 10.4.8-MariaDB
 -- PHP Version: 7.2.23
 
@@ -48,7 +48,7 @@ CREATE TABLE `admins` (
 
 INSERT INTO `admins` (`id`, `name`, `email`, `password`, `admin_area_id`, `role_id`, `reset_token`, `avatar`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'Shakhawat Vaia', 'admin@swissgroce.com', '$2y$10$4JDaeQdXxZx.AuEokD1qzupUjjQyQ3Ml338k7mAD68q22rUL59QnG', 3, 1, NULL, 'avatar5e5b929a67826.jpeg', 1, '2020-04-18 22:44:05', '2020-04-24 12:08:18'),
-(2, 'Arifuzzaman', 'arifuzzaman.rb@gmail.com', '$2y$10$X.dX8j73//xAK9a.DcmHvesMnliFXH0vO7qeNUuP8lKRkajbh2eu2', 1, 1, '$2y$10$B3nORxOL8YYE2ByFChOBG.zSSABfBmE7iYffldJWo2ZTGWKld0eiy', 'banner_image_5e56537be26c9.jpeg', 1, '2020-02-26 05:16:11', '2020-04-24 12:36:45');
+(2, 'Arifuzzaman', 'arifuzzaman.rb@gmail.com', '$2y$10$etXjfKcOLN.oEdJ9K5GFceQp./1dbiCLslqgUpjfvu2Jl7.Ia4Q5K', 1, 1, '$2y$10$auSOAnyhPaseuVzkXDXHwexFwV60UcHtmhYmT2CSxpyClx23gvXyO', 'banner_image_5e56537be26c9.jpeg', 1, '2020-02-26 05:16:11', '2020-05-03 10:10:33');
 
 -- --------------------------------------------------------
 
@@ -354,7 +354,7 @@ CREATE TABLE `emails` (
 --
 
 INSERT INTO `emails` (`id`, `driver`, `host`, `port`, `username`, `password`, `encryption`, `from_address`, `from_name`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'smtp', 'smtp.mailtrap.io', '2525', '8adc7961f8ca9c', '6ad5741d317a79', 'tls', 'no-reply@gmail.com', 'Swissgroce', 1, NULL, NULL);
+(1, 'smtp', 'smtp.mailtrap.io', '2525', '8adc7961f8ca9c', '6ad5741d317a79', 'tls', 'no-reply@gmail.com', 'Swissgroce', 1, '2020-05-03 09:20:50', '2020-05-03 09:20:51');
 
 -- --------------------------------------------------------
 
@@ -697,7 +697,7 @@ CREATE TABLE `password_resets` (
 
 INSERT INTO `password_resets` (`email`, `token`, `created_at`) VALUES
 ('arifuzzaman.rb@gmail.com', '$2y$10$liE2S.5BfqH6ggMWPNlXceoB5bqo0Eg5UC5lX93GVTH4J/lXE4WS6', '2020-04-24 02:03:53'),
-('mokhles@gmail.com', '$2y$10$Sotk0bwenp9eFKh2Tq25muw0nN3jEVFD.7S8NGc1Y.69oR/4Gr9b.', '2020-05-02 01:49:21');
+('mokhles@gmail.com', '$2y$10$SkgL1PCvLVFNuEF4VE/xTONFOuN2rAwf8S0Ji0GjamlRY.NzH58nm', '2020-05-03 09:53:30');
 
 -- --------------------------------------------------------
 
@@ -1099,7 +1099,7 @@ CREATE TABLE `shipping_areas` (
 
 INSERT INTO `shipping_areas` (`id`, `city`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'Sonagazi', 1, '2020-04-08 22:55:04', '2020-04-08 22:55:06'),
-(2, 'Porshuram', 1, '2020-04-08 22:55:59', '2020-04-08 22:56:00'),
+(2, 'Porshuram', 1, '2020-04-08 22:55:59', '2020-05-03 10:25:25'),
 (3, 'Fulgazi', 1, '2020-04-08 22:56:02', '2020-04-08 22:56:03'),
 (4, 'Feni', 1, '2020-04-08 22:56:04', '2020-04-08 22:56:05');
 
@@ -1183,7 +1183,7 @@ CREATE TABLE `social_creadentials` (
 INSERT INTO `social_creadentials` (`id`, `provider`, `app_id`, `app_secret`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
 (1, 'facebook', '1256802924708629', '793eeb9bc876ec94526243a212fd2f2e', 1, 1, '2020-04-11 16:09:55', '2020-04-24 23:09:28'),
 (2, 'google', '500564591191-vcvu4nodvnca5c7nq6tr21fq2hhb0e11.apps.googleusercontent.com', 'FTiJAbCehKbdVWRIcDHDsG0Z', 1, 1, '2020-04-11 16:09:57', '2020-04-24 23:09:32'),
-(3, 'twitter', 'your_twitter_app_id', 'your_twitter_app_secret', 1, 1, '2020-04-11 16:10:01', '2020-04-24 23:09:36');
+(3, 'twitter', 'your_twitter_app_id', 'your_twitter_app_secret', 0, 0, '2020-04-11 16:10:01', '2020-04-24 23:09:36');
 
 -- --------------------------------------------------------
 
@@ -1346,8 +1346,8 @@ INSERT INTO `users` (`id`, `name`, `email`, `phone`, `address`, `avatar`, `email
 (2, 'user', 'user@swissgroce.com', '04943434334', '219 muktobangla complex , Dhaka-1205', 'user_5e84c7231cd79.jpeg', NULL, '$2y$10$tuyWBV7iTTwCA1UTU7x9heX7jIo9ncz0DFLBI/Ejy1iLxW2e2WHzK', 0, 1, 'YssYphjfUVoyfACNZ5VZP0ZJCvQGRDNnhMEbEfvBSUGjXQrg2Ywk5Kpt9iMS', '2020-04-20 02:21:51', '2020-04-01 11:13:29'),
 (3, 'shakhawat hossain', 'shakhawat@gmail.com', NULL, 'Lorem ispum dolor suit imor simply text', '', NULL, '$2y$10$YlYPBazbWlQOHPHaD8IB2ux3BxQ2l63xFGRo9srRHvrURocDkTpV6', 0, 1, 'Iqj959LsIVDcfziQBVVbfdrwPfh8pi5UftMTzv0W45FYV80FKzupklqrlZfM', '2020-04-24 18:00:00', '2020-03-31 11:59:52'),
 (4, 'sibly Rahman', 'sibly@mail.com', '01333000449', 'Kalabagan', 'sibly-Rahman_5e8a3202a35a3.jpeg', NULL, '$2y$10$GXtMpsGUHvWhjQDjVRU1XOr2u0apH08nI4aE19THLh//wj5y7jFyu', 0, 1, NULL, '2020-04-20 18:00:00', '2020-04-05 13:31:15'),
-(5, 'Md. Arifuzzaman', 'arifuzzaman.rb@gmail.com', '01933000449', 'Kalighat, kalabagan', 'Md.-Arifuzzaman_5e94d07e3283f.jpeg', NULL, NULL, 0, 1, NULL, '2020-04-20 15:05:57', '2020-04-18 15:05:57'),
-(7, 'Kdz Pink', 'pinklips6128@gmail.com', '0935685433', 'Laknoun', 'avatar.png', NULL, NULL, 0, 1, NULL, '2020-04-24 22:39:00', '2020-04-24 22:48:09'),
+(5, 'Md. Arifuzzaman', 'arifuzzaman.rb@gmail.com', '01933000449', 'Kalighat, kalabagan', 'Md.-Arifuzzaman_5e94d07e3283f.jpeg', NULL, '$2y$10$bAwh75icMHBMlOCZGhPPt.wk2OdZcuapR.DCnCafMJDdZdXCqZ62K', 0, 1, NULL, '2020-04-20 15:05:57', '2020-04-18 15:05:57'),
+(7, 'Kdz Pink', 'pinklips6128@gmail.com', '0935685433', 'Laknoun', 'avatar.png', NULL, '$2y$10$bAwh75icMHBMlOCZGhPPt.wk2OdZcuapR.DCnCafMJDdZdXCqZ62K', 0, 1, NULL, '2020-04-24 22:39:00', '2020-04-24 22:48:09'),
 (8, 'alen', 'alen@mail.com', '88345643565', 'Khilgaon, Dhaka', 'avatar.png', NULL, '$2y$10$gk9vnifvkuKlSnPE1pmfxOX3Dqw/7f./Z3CyfFEl0yLLpOTOUvEzO', 0, 1, NULL, '2020-05-01 07:21:54', '2020-05-01 07:24:21');
 
 --

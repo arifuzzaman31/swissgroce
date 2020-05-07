@@ -2007,8 +2007,9 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
-/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
-/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_3__);
 //
 //
 //
@@ -2106,13 +2107,18 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
-    Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default.a
+    'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
+    Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
   },
   data: function data() {
     return {
@@ -2186,11 +2192,16 @@ __webpack_require__.r(__webpack_exports__);
     getMethodData: function getMethodData() {
       var _this2 = this;
 
+      var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/payment-method-wise-amount?methods=' + this.paymethod.id + '&range=' + this.rangeDate + '&singledate=' + this.singleDate).then(function (response) {
+      axios.get(base_url + 'admin/payment-method-wise-amount?page=' + page + '&methods=' + this.paymethod.id + '&range=' + this.rangeDate + '&singledate=' + this.singleDate).then(function (response) {
         _this2.pay_amount = response.data;
         _this2.isLoading = false;
       });
+    },
+    pageClicked: function pageClicked(pageNo) {
+      var vm = this;
+      vm.getMethodData(pageNo);
     },
     getMethod: function getMethod() {
       var _this3 = this;
@@ -30208,9 +30219,9 @@ var render = function() {
                         _vm._v(" "),
                         _c(
                           "tbody",
-                          _vm._l(_vm.pay_amount, function(value) {
+                          _vm._l(_vm.pay_amount.data, function(value) {
                             return _c("tr", { key: value.id }, [
-                              _c("td", [_vm._v(_vm._s(value.provider.id))]),
+                              _c("td", [_vm._v(_vm._s(value.payment_date))]),
                               _vm._v(" "),
                               _c("td", [
                                 _vm._v(_vm._s(value.provider.provider))
@@ -30234,6 +30245,17 @@ var render = function() {
       _vm._v(" "),
       _c("div", { staticClass: "ibox animated fadeInRightBig" }, [
         _c("div", { staticClass: "row" }, [
+          _c(
+            "div",
+            { staticClass: "col-md-10" },
+            [
+              _vm.pay_amount
+                ? _c("pagination", { attrs: { pageData: _vm.pay_amount } })
+                : _vm._e()
+            ],
+            1
+          ),
+          _vm._v(" "),
           _c("div", { staticClass: "col-md-2" }, [
             _c(
               "a",
@@ -30242,7 +30264,7 @@ var render = function() {
                 attrs: {
                   href:
                     _vm.url +
-                    "admin/product-sales-report-pdf?methods=" +
+                    "admin/product-amount-report-pdf?methods=" +
                     this.paymethod.id +
                     "&range=" +
                     this.rangeDate
@@ -30258,7 +30280,7 @@ var render = function() {
                 attrs: {
                   href:
                     _vm.url +
-                    "admin/product-sales-report-print?methods=" +
+                    "admin/product-amount-report-print?methods=" +
                     this.paymethod.id +
                     "&range=" +
                     this.rangeDate,
@@ -30321,7 +30343,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("SL")]),
+        _c("th", [_vm._v("Date")]),
         _vm._v(" "),
         _c("th", [_vm._v("Method ")]),
         _vm._v(" "),

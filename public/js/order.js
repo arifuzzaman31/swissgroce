@@ -2357,7 +2357,8 @@ __webpack_require__.r(__webpack_exports__);
           axios.get(base_url + 'admin/order/delete/' + id).then(function (res) {
             _this6.successMessage(res.data);
 
-            _this6.getOrder();
+            $('#order_details').modal('hide');
+            _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
           });
         }
       });
@@ -26536,15 +26537,15 @@ var render = function() {
                         _c("span", [
                           _c("strong", [_vm._v("Paid By:")]),
                           _vm._v(" "),
-                          _vm.order.payment_method == 0
-                            ? _c("span", [_vm._v("Non Paid")])
-                            : _vm.order.payment_method == 1
+                          _vm.order.payment_method == 1
                             ? _c("span", [_vm._v("Cash")])
                             : _vm.order.payment_method == 2
                             ? _c("span", [_vm._v("Paypal")])
                             : _vm.order.payment_method == 3
                             ? _c("span", [_vm._v("Stripe")])
-                            : _c("span", [_vm._v(_vm._s(_vm.order.card_type))])
+                            : _vm.order.payment_method == 4
+                            ? _c("span", [_vm._v(_vm._s(_vm.order.card_type))])
+                            : _c("span", [_vm._v("Not Paid")])
                         ])
                       ])
                     ])

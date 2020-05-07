@@ -3063,9 +3063,8 @@ __webpack_require__.r(__webpack_exports__);
         'discount': discount
       }).then(function (response) {
         if (response.data.status === 'success') {
-          _this.successMessage(response.data); // dispatch a store commit 
-
-
+          // this.successMessage(response.data);
+          // dispatch a store commit 
           _this.$store.dispatch("getCart");
         } else {
           _this.successMessage(response.data);

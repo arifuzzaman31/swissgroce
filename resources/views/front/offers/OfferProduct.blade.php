@@ -1,4 +1,7 @@
 @extends('front.master.master')
+@section('title')
+{{ $campaign->title }}
+@endsection
 @section('meta')
    <!-- Twitter Card  -->
     <meta name="twitter:card" content="summary">
@@ -6,11 +9,11 @@
     <meta name="twitter:creator" content="@my_twitter">
 
     <!-- Open Graph  -->
-    <meta property="og:title" content="{{ $seo_info->title }}" />
+    <meta property="og:title" content="{{ $campaign->title }}" />
     <meta property="og:type" content="Ecommerce Site" />
-    <meta property="og:url" content="{{ url('/') }}" />
-    <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
-    <meta property="og:description" content="{{ $seo_info->description }}" />
+    <meta property="og:url" content="{{  url('/').'offer/'.$campaign->id.'/'.str_replace('%','-percent',str_replace(' ', '-', $campaign->title)) }}" />
+    <meta property="og:image" content="{{ url('images/campaign/meta/'.$campaign->meta_image) }}" />
+    <meta property="og:description" content="{{ $campaign->campaign_title }}" />
 @endsection
 @section('content')
     <!--start banner-->

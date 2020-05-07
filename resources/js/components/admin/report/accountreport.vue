@@ -55,14 +55,14 @@
                 <table class="table table-striped">
                     <thead>
                     <tr>
-                        <th>SL</th>
+                        <th>Date</th>
                         <th>Method </th>
                         <th>Amount</th>
                     </tr>
                     </thead>
                     <tbody>
-                    <tr v-for="value in pay_amount" :key="value.id">
-                        <td>{{ value.provider.id }}</td>
+                    <tr v-for="value in pay_amount.data" :key="value.id">
+                        <td>{{ value.payment_date }}</td>
                         <td>{{ value.provider.provider }}</td>
                         <td>{{ value.amount }}</td>
                     </tr>
@@ -81,10 +81,13 @@
 
 <div class="ibox animated fadeInRightBig">
         <div class="row">
+            <div class="col-md-10">
+                <pagination v-if="pay_amount" :pageData="pay_amount"></pagination>
+            </div>
             <div class="col-md-2">
-                <a :href="url+'admin/product-sales-report-pdf?methods='+this.paymethod.id+'&range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
+                <a :href="url+'admin/product-amount-report-pdf?methods='+this.paymethod.id+'&range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
 
-                <a :href="url+'admin/product-sales-report-print?methods='+this.paymethod.id+'&range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+                <a :href="url+'admin/product-amount-report-print?methods='+this.paymethod.id+'&range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
             </div>
         </div>
      
@@ -100,6 +103,7 @@
     import { EventBus } from  '../../../vue-assets';
 
     import Mixin from  '../../../mixin';
+    import Pagination from  '../pagination/Pagination';
     import Multiselect from 'vue-multiselect'
     
     export default {
@@ -107,6 +111,7 @@
         mixins : [Mixin],
 
         components : {
+            'pagination' : Pagination,
            Multiselect,
        },
 
@@ -184,10 +189,10 @@
 
     methods : {
 
-        getMethodData(){
+        getMethodData(page = 1){
 
          this.isLoading = true;
-         axios.get(base_url+'admin/payment-method-wise-amount?methods='+this.paymethod.id+'&range='+this.rangeDate+'&singledate='+this.singleDate
+         axios.get(base_url+'admin/payment-method-wise-amount?page='+page+'&methods='+this.paymethod.id+'&range='+this.rangeDate+'&singledate='+this.singleDate
             )
          .then(response => {
              this.pay_amount = response.data;
@@ -196,6 +201,11 @@
          });
 
      },
+
+    pageClicked(pageNo){
+        var vm = this;
+        vm.getMethodData(pageNo);
+    },
 
     getMethod()
     {

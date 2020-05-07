@@ -54,11 +54,11 @@
                                     <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
                                    
                                     <span><strong>Paid By:</strong> 
-                                        <span v-if="order.payment_method == 0">Non Paid</span>
-                                        <span v-else-if="order.payment_method == 1">Cash</span>
+                                        <span v-if="order.payment_method == 1">Cash</span>
                                         <span v-else-if="order.payment_method == 2">Paypal</span>
                                         <span v-else-if="order.payment_method == 3">Stripe</span>
-                                        <span v-else="order.payment_method == 4">{{ order.card_type }}</span>
+                                        <span v-else-if="order.payment_method == 4">{{ order.card_type }}</span>
+                                        <span v-else>Not Paid</span>
                                     </span>
                                 </p>
                             </div>
@@ -202,7 +202,8 @@
                     axios.get(base_url+'admin/order/delete/'+id)
                     .then(res => {
                         this.successMessage(res.data);
-                        this.getOrder();
+                        $('#order_details').modal('hide');
+                        EventBus.$emit('order-created');
                     })
                 }
             })
