@@ -83,6 +83,10 @@ $(document).ready(function($){
     $(function () {
         $('.sidebar li.selected').find('>ul').slideToggle();
         $('.sidebar li.selected').siblings('li').children('ul').slideUp();
+        
+        $('.sub_category_active').parents('.sub_class').addClass('willDisplay');
+        $('.sub_category_active').parents('li').removeClass('selected');
+        $('.initially_selected').find('ul').addClass('willDisplay');
     });
 
     /*----------------------------

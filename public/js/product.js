@@ -42751,25 +42751,6 @@ var render = function() {
                             _c(
                               "a",
                               {
-                                staticClass:
-                                  "btn btn-sm btn-outline btn-warning",
-                                attrs: { href: "" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.edit(value.id)
-                                  }
-                                }
-                              },
-                              [
-                                _c("i", { staticClass: "fa fa-edit" }),
-                                _vm._v(" Edit")
-                              ]
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "a",
-                              {
                                 staticClass: "btn btn-sm btn-outline btn-info",
                                 attrs: { href: "" },
                                 on: {
@@ -42780,7 +42761,7 @@ var render = function() {
                                 }
                               },
                               [
-                                _c("i", { staticClass: "fa fa-edit" }),
+                                _c("i", { staticClass: "fa fa-fire" }),
                                 _vm._v(" Discount")
                               ]
                             ),
@@ -42789,8 +42770,24 @@ var render = function() {
                               "a",
                               {
                                 staticClass:
+                                  "btn btn-sm btn-outline btn-warning",
+                                attrs: { href: "", title: "Edit Product" },
+                                on: {
+                                  click: function($event) {
+                                    $event.preventDefault()
+                                    return _vm.edit(value.id)
+                                  }
+                                }
+                              },
+                              [_c("i", { staticClass: "fa fa-edit" })]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "a",
+                              {
+                                staticClass:
                                   "btn btn-sm btn-outline btn-danger",
-                                attrs: { href: "#" },
+                                attrs: { title: "Delete Product", href: "#" },
                                 on: {
                                   click: function($event) {
                                     $event.preventDefault()
@@ -42798,10 +42795,7 @@ var render = function() {
                                   }
                                 }
                               },
-                              [
-                                _c("i", { staticClass: "fa fa-trash" }),
-                                _vm._v(" Delete")
-                              ]
+                              [_c("i", { staticClass: "fa fa-trash" })]
                             )
                           ])
                         ])
@@ -56554,7 +56548,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! F:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })

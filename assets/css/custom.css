@@ -264,4 +264,16 @@ border-color : #32BEA6;
 }
 /* checkout cart  */
 
+/* sidebar left  */
+.fb_dialog {
+  z-index : 899 !important;
+  bottom : 50px !important;
+
+}
+
+.willDisplay{
+display : block !important;
+}
+/* sidebar left  */
+
 

@@ -7,6 +7,7 @@
   @stack('style')
 
   <style>
+    /* this style are dynamic with theme  */
    .theme-background
    {
       background: {{ $shop_info->theme_color }} !important; 
@@ -26,10 +27,15 @@
     color : {{ $shop_info->theme_color }} !important;
    }
 
-   .fb_dialog {
-       z-index : 899 !important;
-       bottom : 50px !important;
-     
+
+   .initially_selected .parent_a
+   {
+     color : {{ $shop_info->theme_color }} ;
+   }
+
+   .sub_category_active a 
+   {
+     color : {{ $shop_info->theme_color }} ;
    }
 
   </style>
@@ -48,6 +54,7 @@ $google_analytics = googleAnalytics();
   gtag('js', new Date());
 
   gtag('config', '{{ $google_analytics->app_id }}');
+
 </script>
 @endif
   <!-- google analytics  -->
@@ -179,12 +186,6 @@ $google_analytics = googleAnalytics();
 
 
 <script type="text/javascript">
-     function loaded(){
-      // var cl = document.getElementsByClassName('initially_selected');
-        // $('.sidebar li').removeClass('initially_selected');
-        
-       }
-
        $(document).ready(function($){
           @foreach (['warning', 'success', 'error'] as $msg)
             @if(Session::has($msg))

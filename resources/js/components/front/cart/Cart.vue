@@ -84,7 +84,12 @@
             <span><i class='lni lni-shopping-basket'></i> {{ cartCount }} Items</span>
            <div class="cart-count custom-cart-total">
                <span class="cart-text"></span>
-               <span class="cart_count theme-color" style="opacity: 1;">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span>
+               <span class="cart_count theme-color" style="opacity: 1;">{{ currency.symbol }}<animated-number
+          :value="cartTotal"
+          :formatValue="formatToPrice"
+          :duration="1000"
+        />
+  </span>
            </div>
        </a>
    </div>
@@ -92,7 +97,11 @@
    <div class="container-fluid cart-bottom d-sm-none d-md-none d-lg-none d-xl-none">
      <div class="row">
        <div class="col-3 no-padding text-center">
-        <a href="" class="price-bottom theme-color cart-open sidebar_right_cart">{{ currency.symbol }} {{ cartTotal | formatPrice }}</a>
+        <a href="" class="price-bottom theme-color cart-open sidebar_right_cart">{{ currency.symbol }}<animated-number
+          :value="cartTotal"
+          :formatValue="formatToPrice"
+          :duration="1000"
+        /></a>
        </div>
        <div class="col-6 no-padding">
          <!-- <a v-if="cartCount > 0" :href="url+'checkout'"  class="button button-md bg-custom color-white btn-block ">Place Order</a> -->
@@ -111,10 +120,14 @@
 <script>
   import {EventBus} from  '../../../vue-assets';
   import Mixin from  '../../../mixin';
+  import AnimatedNumber from "animated-number-vue";
 
   export default {
     mixins : [Mixin],
     props : ['currency'],
+    components: {
+    AnimatedNumber
+  },
    data(){
     return {
      // search_keyword : {}
@@ -162,6 +175,9 @@
             this.shipping = response.data;
            });
     },
+    formatToPrice(value) {
+      return value.toFixed(2);
+    }
    },
 
    computed : 

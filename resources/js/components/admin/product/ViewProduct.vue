@@ -138,10 +138,10 @@
 
                                         <span v-if="value.status == 1"><i class="fa fa-check"></i> Deactivate</span>
                                         <span v-else><i class="fa fa-check"></i> Activate</span>
-                                    </a>                                                    
-                                    <a @click.prevent="edit(value.id)" href="" class="btn btn-sm btn-outline btn-warning"><i class="fa fa-edit"></i> Edit</a>                              
-                                    <a @click.prevent="getdiscount(value.id)" href="" class="btn btn-sm btn-outline btn-info"><i class="fa fa-edit"></i> Discount</a>                              
-                                    <a @click.prevent="deleteProduct(value.id)" href="#" class="btn btn-sm btn-outline btn-danger"><i class="fa fa-trash"></i> Delete</a>
+                                    </a>                                                                                  
+                                    <a @click.prevent="getdiscount(value.id)" href="" class="btn btn-sm btn-outline btn-info"><i class="fa fa-fire"></i> Discount</a>  
+                                     <a @click.prevent="edit(value.id)" href="" title="Edit Product" class="btn btn-sm btn-outline btn-warning"><i class="fa fa-edit"></i></a>                            
+                                    <a @click.prevent="deleteProduct(value.id)" title="Delete Product" href="#" class="btn btn-sm btn-outline btn-danger"><i class="fa fa-trash"></i></a>
                                 </div>
                             </div>
                         </div>
