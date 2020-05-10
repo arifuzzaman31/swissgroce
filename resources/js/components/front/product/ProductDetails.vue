@@ -207,9 +207,9 @@
 
 
 <style scoped="">
-.discount-price{
+/* .discount-price{
 	text-decoration: line-through;
-}
+} */
 
 .num {
 

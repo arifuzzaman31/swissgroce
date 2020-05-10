@@ -8,6 +8,7 @@
 
 @section('meta')
     <!-- Twitter Card  -->
+    <meta name="keywords" content="{{ $product->product_keyword }}">
     <meta name="twitter:card" content="product">
     <meta name="twitter:title" content="{{ $product->product_name }}">
     <meta name="twitter:site" content="@shakhawat_fci">
