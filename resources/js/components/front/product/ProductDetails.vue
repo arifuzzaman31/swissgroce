@@ -36,6 +36,11 @@
                             	<span class="item-val" v-else>NO</span>
                   </div>
 
+                  <div class="pro-avai">
+                            	<span class="item-name">Brand: </span>
+                            	<span class="item-val">{{ product.brand.brand_name }}</span>                                
+                  </div>
+
                       <div class="pro-items">
                            <span class="item-name">ITEM NO.: </span>
                            <span class="item-number">ITM-#{{ product.id }}</span>

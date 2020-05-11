@@ -175,7 +175,7 @@ class WebController extends Controller
 
     public function productDetails($id, $slug)
     {
-        $product = Product::with(['category:id,category_name', 'sub_category:id,sub_category_name', 'multiple_image'])->find($id);
+        $product = Product::with(['category:id,category_name', 'sub_category:id,sub_category_name', 'brand:id,brand_name', 'multiple_image'])->find($id);
 
         return view('front.product.single_product', ['product' => new ProductResource($product)]);
     }
