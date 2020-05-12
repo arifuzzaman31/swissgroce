@@ -2315,7 +2315,6 @@ __webpack_require__.r(__webpack_exports__);
       this.isLoading = true;
       axios.get(base_url + 'admin/order/' + id).then(function (response) {
         _this2.order = response.data;
-        console.log(response.data);
         _this2.isLoading = false;
       });
     },
@@ -2331,6 +2330,8 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'admin/order/payment-status/' + id).then(function (response) {
         _this4.successMessage(response.data);
+
+        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
       });
     },
     changeProcessStatus: function changeProcessStatus(id, event) {
@@ -2339,6 +2340,8 @@ __webpack_require__.r(__webpack_exports__);
       var datavalue = event.target.value;
       axios.get(base_url + 'admin/order/' + datavalue + '/process-status/' + id).then(function (response) {
         _this5.successMessage(response.data);
+
+        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
       });
     },
     deleteOrder: function deleteOrder(id) {
@@ -26534,19 +26537,23 @@ var render = function() {
                         ]),
                         _c("br"),
                         _vm._v(" "),
-                        _c("span", [
-                          _c("strong", [_vm._v("Paid By:")]),
-                          _vm._v(" "),
-                          _vm.order.payment_method == 1
-                            ? _c("span", [_vm._v("Cash")])
-                            : _vm.order.payment_method == 2
-                            ? _c("span", [_vm._v("Paypal")])
-                            : _vm.order.payment_method == 3
-                            ? _c("span", [_vm._v("Stripe")])
-                            : _vm.order.payment_method == 4
-                            ? _c("span", [_vm._v(_vm._s(_vm.order.card_type))])
-                            : _c("span", [_vm._v("Not Paid")])
-                        ])
+                        _vm.order.payment_status == 1
+                          ? _c("span", [
+                              _c("strong", [_vm._v("Paid By:")]),
+                              _vm._v(" "),
+                              _vm.order.payment_method == 1
+                                ? _c("span", [_vm._v("Cash")])
+                                : _vm.order.payment_method == 2
+                                ? _c("span", [_vm._v("Paypal")])
+                                : _vm.order.payment_method == 3
+                                ? _c("span", [_vm._v("Stripe")])
+                                : _vm.order.payment_method == 4
+                                ? _c("span", [
+                                    _vm._v(_vm._s(_vm.order.card_type))
+                                  ])
+                                : _c("span", [_vm._v("Cash On Delivery")])
+                            ])
+                          : _vm._e()
                       ])
                     ])
                   ])
@@ -26569,14 +26576,20 @@ var render = function() {
                           _c("td", [
                             _vm._v(
                               _vm._s(_vm.currency.symbol) +
-                                _vm._s(value.selling_price)
+                                _vm._s(
+                                  _vm._f("formatPrice")(value.selling_price)
+                                )
                             )
                           ]),
                           _vm._v(" "),
                           _c("td", [
                             _vm._v(
                               _vm._s(_vm.currency.symbol) +
-                                _vm._s(value.quantity * value.selling_price)
+                                _vm._s(
+                                  _vm._f("formatPrice")(
+                                    value.quantity * value.selling_price
+                                  )
+                                )
                             )
                           ])
                         ])
@@ -26604,7 +26617,11 @@ var render = function() {
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
                               _vm._s(_vm.currency.symbol) +
-                                _vm._s(_vm.order.shipping_amount)
+                                _vm._s(
+                                  _vm._f("formatPrice")(
+                                    _vm.order.shipping_amount
+                                  )
+                                )
                             )
                           ])
                         ]),
@@ -26616,8 +26633,10 @@ var render = function() {
                             _vm._v(
                               _vm._s(_vm.currency.symbol) +
                                 _vm._s(
-                                  _vm.order.total_amount +
-                                    _vm.order.shipping_amount
+                                  _vm.order.total_amount |
+                                    (_vm.formatPrice +
+                                      _vm.order.shipping_amount) |
+                                    _vm.formatPrice
                                 )
                             )
                           ])
