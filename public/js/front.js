@@ -3059,6 +3059,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4509,7 +4514,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.discount-price[data-v-5f1758f8]{\r\n\ttext-decoration: line-through;\n}\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 1.5em;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 1.5em;\n}\r\n", ""]);
 
 // exports
 
@@ -29376,6 +29381,14 @@ var render = function() {
                 _vm.product.current_quantity > 0
                   ? _c("span", { staticClass: "item-val" }, [_vm._v("YES")])
                   : _c("span", { staticClass: "item-val" }, [_vm._v("NO")])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "pro-avai" }, [
+                _c("span", { staticClass: "item-name" }, [_vm._v("Brand: ")]),
+                _vm._v(" "),
+                _c("span", { staticClass: "item-val" }, [
+                  _vm._v(_vm._s(_vm.product.brand.brand_name))
+                ])
               ]),
               _vm._v(" "),
               _c("div", { staticClass: "pro-items" }, [

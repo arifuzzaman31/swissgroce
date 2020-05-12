@@ -32,7 +32,7 @@ class Product extends Model
       
        return $this->belongsTo('App\Model\Brand')->withDefault([
           'id'                =>  0,
-          'brand_name'        =>  'no brand',
+          'brand_name'        =>  'N/A',
           'brand_native_name' =>  'no brand',
           'brand_logo'        =>  'unknown',
        ]);

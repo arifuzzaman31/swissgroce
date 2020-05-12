@@ -53,12 +53,12 @@
                                 <p>
                                     <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
                                    
-                                    <span><strong>Paid By:</strong> 
+                                    <span v-if="order.payment_status == 1"><strong>Paid By:</strong> 
                                         <span v-if="order.payment_method == 1">Cash</span>
                                         <span v-else-if="order.payment_method == 2">Paypal</span>
                                         <span v-else-if="order.payment_method == 3">Stripe</span>
                                         <span v-else-if="order.payment_method == 4">{{ order.card_type }}</span>
-                                        <span v-else>Not Paid</span>
+                                        <span v-else>Cash On Delivery</span>
                                     </span>
                                 </p>
                             </div>
@@ -79,8 +79,8 @@
                             <tr v-for="value in order.order_details" :key="value.id">
                                 <td>{{ value.product.product_name }}</td>
                                 <td>{{ value.quantity }} pcs</td>
-                                <td>{{ currency.symbol }}{{ value.selling_price }}</td>
-                                <td>{{ currency.symbol }}{{ value.quantity*value.selling_price }}</td>
+                                <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}</td>
+                                <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -95,11 +95,11 @@
                                 </tr>
                                 <tr>
                                     <td><strong>Shipping :</strong></td>
-                                    <td class="text-right">{{ currency.symbol }}{{ order.shipping_amount }}</td>
+                                    <td class="text-right">{{ currency.symbol }}{{ order.shipping_amount | formatPrice }}</td>
                                 </tr>
                                 <tr>
                                     <td><strong>TOTAL :</strong></td>
-                                    <td class="text-right">{{ currency.symbol }}{{ order.total_amount+order.shipping_amount }}</td>
+                                    <td class="text-right">{{ currency.symbol }}{{ (order.total_amount | formatPrice + order.shipping_amount | formatPrice) }}</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -157,7 +157,6 @@
             axios.get(base_url+'admin/order/'+id)
                  .then(response => {
                  	this.order = response.data;
-                    console.log(response.data);
                  	this.isLoading = false;                 	
                  })
 
@@ -174,6 +173,7 @@
                 axios.get(base_url+'admin/order/payment-status/'+id)
                 .then(response => {
                     this.successMessage(response.data);
+                    EventBus.$emit('order-created');
                 })
             },
 
@@ -182,6 +182,7 @@
                 axios.get(base_url+'admin/order/'+datavalue+'/process-status/'+id)
                 .then(response => {
                     this.successMessage(response.data);
+                    EventBus.$emit('order-created');
                 })
             },
 

@@ -234,9 +234,9 @@ sidebar Menu
     color: #fff;
     transition: all ease 1s;
     position: relative;
-    height: auto;
+    min-height: 100%;
     top: 0px;
-    ;
+    overflow-y: auto;
     /*    z-index: 99;*/
 }
 

@@ -172,9 +172,6 @@ $google_analytics = googleAnalytics();
 <!--popper js-->
 <script src="{{ asset('assets/js/popper.js') }}"></script>
 <!--swiper js-->
-<!-- <script src="{{ asset('assets/js/swiper.js') }}"></script> -->
-
-<!--swiper js-->
 <script src="{{ asset('assets/js/jquery.elevatezoom.js') }}"></script>
 <!--magnific js-->
 <script src="{{ asset('assets/js/magnific.js') }}"></script>
