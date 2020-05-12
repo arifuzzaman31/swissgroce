@@ -11,7 +11,7 @@
         <div>
             <div>
 
-                <h1 class="logo-name"><img class="img-fluid" src="{{ asset('images/logo/admin-logo.jpg')}}"></h1>
+                <h1 class="logo-name"><img class="img-fluid" src="{{ asset('images/logo/'.$shop_info->logo_footer )}}"></h1>
 
             </div>
             <h3>Welcome to {{ $shop_info->shop_name }}</h3>
