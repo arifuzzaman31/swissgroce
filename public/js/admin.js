@@ -2073,6 +2073,10 @@ __webpack_require__.r(__webpack_exports__);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('admin-created');
           _this3.button_name = "Save";
+        } else {
+          _this3.successMessage(response.data);
+
+          _this3.button_name = "Save";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
@@ -2300,16 +2304,14 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Updating...";
       axios.post(base_url + 'admin/admin/update/' + this.admin.id, this.admin).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#update-admin').modal('hide');
+        $('#update-admin').modal('hide');
 
-          _this5.resetForm();
+        _this5.resetForm();
 
-          _this5.successMessage(response.data);
+        _this5.successMessage(response.data);
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('admin-created');
-          _this5.button_name = "Update";
-        }
+        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('admin-created');
+        _this5.button_name = "Update";
       })["catch"](function (err) {
         if (err.response.status == 422) {
           _this5.validation_error = err.response.data.errors;

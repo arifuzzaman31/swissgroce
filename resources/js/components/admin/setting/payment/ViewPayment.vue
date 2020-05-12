@@ -46,7 +46,7 @@
                             </td>
                             <td>
                               <span v-if="value.live_status == 1" class="text-info"> Live</span>
-                              <span v-else class="text-warning">SendBox</span>
+                              <span v-else class="text-warning">SandBox</span>
                             </td>
                             <td>
                                 <a @click.prevent="edit(value)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 

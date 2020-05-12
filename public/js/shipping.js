@@ -2078,8 +2078,6 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Saving...";
       axios.post(base_url + 'admin/area/store', this.area).then(function (response) {
-        console.log(response.data);
-
         if (response.data.status === 'success') {
           $('#modal-form').modal('hide');
 
@@ -2088,6 +2086,10 @@ __webpack_require__.r(__webpack_exports__);
           _this.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-area');
+          _this.button_name = "Save";
+        } else {
+          _this.successMessage(response.data);
+
           _this.button_name = "Save";
         }
       })["catch"](function (err) {
@@ -2214,8 +2216,6 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Updating...";
       axios.post(base_url + 'admin/area/store', this.area).then(function (response) {
-        console.log(response.data);
-
         if (response.data.status === 'success') {
           $('#update-modal').modal('hide');
 
@@ -2224,6 +2224,10 @@ __webpack_require__.r(__webpack_exports__);
           _this2.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-area');
+          _this2.button_name = "Update";
+        } else {
+          _this2.successMessage(response.data);
+
           _this2.button_name = "Update";
         }
       })["catch"](function (err) {
@@ -2580,6 +2584,10 @@ __webpack_require__.r(__webpack_exports__);
           _this3.button_name = "Update";
           _this3.validation_error = null;
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('shipping-created');
+        } else {
+          _this3.successMessage(response.data);
+
+          _this3.button_name = "Update";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {

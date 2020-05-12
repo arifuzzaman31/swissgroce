@@ -172,7 +172,8 @@
              axios.post(base_url+'admin/admin',this.admin)
                 .then(response => {
 
-                    if(response.data.status === 'success'){
+					if(response.data.status === 'success')
+					{
 
                     $('#modal-form').modal('hide');
                     this.resetForm();
@@ -182,7 +183,11 @@
                     this.button_name = "Save";
 
 
-                    }
+					}
+					else{
+					  this.successMessage(response.data);
+					  this.button_name = "Save";	
+					}
                     
                 })
                 .catch(err => {

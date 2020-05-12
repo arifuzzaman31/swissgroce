@@ -83,7 +83,7 @@
              axios.post(base_url+'admin/role/update/'+this.role.id,this.role)
                 .then(response => {
 
-                   if(response.data.status === 'success'){
+
                    $('#edit-role').modal('hide');
                     this.resetForm();
                     this.successMessage(response.data);
@@ -91,7 +91,6 @@
 
                     this.button_name = "Save";
 
-                    }
                     
                 })
                 .catch(err => {

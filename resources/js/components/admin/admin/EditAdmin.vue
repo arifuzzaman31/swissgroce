@@ -219,14 +219,13 @@
              axios.post(base_url+'admin/admin/update/'+this.admin.id,this.admin)
                 .then(response => {
 
-                    if(response.data.status === 'success'){
                     $('#update-admin').modal('hide');
 
                     this.resetForm();
                     this.successMessage(response.data);
                     EventBus.$emit('admin-created');
                     this.button_name = "Update";
-                    }
+
                     
                 })
                 .catch(err => {

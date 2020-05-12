@@ -186,6 +186,11 @@
                     this.button_name = "Update";
                     this.validation_error = null;
                     }
+                    else
+                    {
+                    this.successMessage(response.data);
+                    this.button_name = "Update";
+                    }
                     
                 })
                 .catch(err => {

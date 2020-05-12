@@ -133,12 +133,19 @@
                 
              axios.post(base_url+'admin/setting/shipping/discount',this.form)
                 .then(response => {
-                    if(response.data.status === 'success'){
+                    if(response.data.status === 'success')
+                    {
                         this.successMessage(response.data);
                         this.button_name = "Update";
                         this.validation_error = null;
                         EventBus.$emit('shipping-created');
                     }
+				   else
+				    {
+					  this.successMessage(response.data);	
+					  this.button_name = "Update";
+					}	
+
                     
                 })
                 .catch(err => {

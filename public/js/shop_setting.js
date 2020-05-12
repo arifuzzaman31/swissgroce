@@ -2065,6 +2065,10 @@ __webpack_require__.r(__webpack_exports__);
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('seo-created');
           _this3.button_name = "Update";
           _this3.validation_error = null;
+        } else {
+          _this3.successMessage(response.data);
+
+          _this3.button_name = "Update";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
@@ -2333,6 +2337,10 @@ __webpack_require__.r(__webpack_exports__);
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('shop-created');
           _this3.button_name = "Update";
           _this3.validation_error = null;
+        } else {
+          _this3.successMessage(response.data);
+
+          _this3.button_name = "Update";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {

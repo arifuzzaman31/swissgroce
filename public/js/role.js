@@ -2073,6 +2073,10 @@ __webpack_require__.r(__webpack_exports__);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('role-created');
           _this.button_name = "Save";
+        } else {
+          _this.successMessage(response.data);
+
+          _this.button_name = "Save";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
@@ -2177,16 +2181,14 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Saving...";
       axios.post(base_url + 'admin/role/update/' + this.role.id, this.role).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#edit-role').modal('hide');
+        $('#edit-role').modal('hide');
 
-          _this2.resetForm();
+        _this2.resetForm();
 
-          _this2.successMessage(response.data);
+        _this2.successMessage(response.data);
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('role-created');
-          _this2.button_name = "Save";
-        }
+        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('role-created');
+        _this2.button_name = "Save";
       })["catch"](function (err) {
         if (err.response.status == 422) {
           _this2.validation_error = err.response.data.errors;
@@ -2347,6 +2349,10 @@ __webpack_require__.r(__webpack_exports__);
           _this3.closeModal();
 
           $('#assign-role').modal('hide');
+        } else {
+          _this3.successMessage(res.data);
+
+          _this3.button_name = 'Update';
         }
       })["catch"](function (err) {
         if (err.response) {

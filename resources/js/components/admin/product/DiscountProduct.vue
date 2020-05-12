@@ -160,13 +160,14 @@
             	this.button_name = "Saving...";
             	axios.post(base_url+'admin/set-discount',this.discform)
             	.then(response => {
-            		if(response.data.status === 'success'){
+
             			$('#modal-discount').modal('hide');
             			this.successMessage(response.data);
             			this.button_name = "Save";
             			this.resetForm();
             			EventBus.$emit('product-created');
-            		}
+						
+
             	})
             	.catch(err => {
 

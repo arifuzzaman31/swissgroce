@@ -35,7 +35,7 @@
 							<div class="form-group">
 								<label>Platform	 *</label> 
 								<select class="form-control" v-model="payment.live_status">
-									<option value="0">SendBox</option>
+									<option value="0">SandBox</option>
 									<option value="1">Live</option>
 								</select>
 							</div>								
@@ -135,7 +135,13 @@
                     this.button_name = "Update";
 
 
-                    }
+					}
+				   else
+				    {
+					  this.successMessage(response.data);	
+					  this.button_name = "Update";
+					}						
+
                     
                 })
                 .catch(err => {

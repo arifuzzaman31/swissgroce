@@ -2018,6 +2018,10 @@ __webpack_require__.r(__webpack_exports__);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('payment-created');
           _this2.button_name = "Update";
+        } else {
+          _this2.successMessage(response.data);
+
+          _this2.button_name = "Update";
         }
       })["catch"](function (err) {
         if (err.response.status == 422) {
@@ -23117,7 +23121,7 @@ var render = function() {
                         },
                         [
                           _c("option", { attrs: { value: "0" } }, [
-                            _vm._v("SendBox")
+                            _vm._v("SandBox")
                           ]),
                           _vm._v(" "),
                           _c("option", { attrs: { value: "1" } }, [
@@ -23250,7 +23254,7 @@ var render = function() {
                                   _vm._v(" Live")
                                 ])
                               : _c("span", { staticClass: "text-warning" }, [
-                                  _vm._v("SendBox")
+                                  _vm._v("SandBox")
                                 ])
                           ]),
                           _vm._v(" "),

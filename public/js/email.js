@@ -2241,12 +2241,10 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Updating...";
       axios.post(base_url + 'admin/setting/update/mail', this.form).then(function (response) {
-        if (response.data.status === 'success') {
-          _this3.successMessage(response.data);
+        _this3.successMessage(response.data);
 
-          _this3.button_name = "Update";
-          _this3.validation_error = null;
-        }
+        _this3.button_name = "Update";
+        _this3.validation_error = null;
       })["catch"](function (err) {
         if (err.response.status == 422) {
           _this3.validation_error = err.response.data.errors;
@@ -2265,11 +2263,9 @@ __webpack_require__.r(__webpack_exports__);
       var _this4 = this;
 
       axios.post(base_url + 'admin/setting/mail/status').then(function (response) {
-        if (response.data.status === 'success') {
-          _this4.successMessage(response.data);
+        _this4.successMessage(response.data);
 
-          _this4.form.status = response.data.status;
-        }
+        _this4.form.status = response.data.status;
       });
     }
   }

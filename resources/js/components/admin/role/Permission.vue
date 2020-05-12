@@ -151,6 +151,10 @@
 						this.closeModal();
 						$('#assign-role').modal('hide');
 					}
+					else{
+					 this.successMessage(res.data);
+					 this.button_name = 'Update';
+					}
 
 					
 				})

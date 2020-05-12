@@ -160,11 +160,11 @@
                 
              axios.post(base_url+'admin/setting/update/mail',this.form)
                 .then(response => {
-                    if(response.data.status === 'success'){
+
                         this.successMessage(response.data);
                         this.button_name = "Update";
                         this.validation_error = null;
-                    }
+
                     
                 })
                 .catch(err => {
@@ -187,10 +187,10 @@
             mailStatus: function(){
                  axios.post(base_url+'admin/setting/mail/status')
                   .then(response => {
-                    if(response.data.status === 'success'){
+
                         this.successMessage(response.data);
                         this.form.status = response.data.status;
-                    }
+
                   });
             },
         }

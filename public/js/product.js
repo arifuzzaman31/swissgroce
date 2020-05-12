@@ -2332,6 +2332,10 @@ __webpack_require__.r(__webpack_exports__);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
           _this3.button_name = "Save";
+        } else {
+          _this3.successMessage(response.data);
+
+          _this3.button_name = "Save";
         }
 
         _this3.data = new FormData();
@@ -2577,17 +2581,15 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Saving...";
       axios.post(base_url + 'admin/set-discount', this.discform).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#modal-discount').modal('hide');
+        $('#modal-discount').modal('hide');
 
-          _this3.successMessage(response.data);
+        _this3.successMessage(response.data);
 
-          _this3.button_name = "Save";
+        _this3.button_name = "Save";
 
-          _this3.resetForm();
+        _this3.resetForm();
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
-        }
+        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
       })["catch"](function (err) {
         if (err.response.status == 422) {
           _this3.validation_error = err.response.data.errors;
@@ -3009,6 +3011,10 @@ __webpack_require__.r(__webpack_exports__);
           _this5.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
+          _this5.button_name = "Save";
+        } else {
+          _this5.successMessage(response.data);
+
           _this5.button_name = "Save";
         }
 
