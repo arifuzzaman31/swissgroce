@@ -1,11 +1,18 @@
 <template>
 	<div class="search" id="searchBox">
-		<form>
+		<!-- <form> -->
 			<div class="input-box">
-				<input v-model="keyword" name="key" class="single-input " placeholder="Search for product..."  @keyup="searchProduct()" type="text">
+				<input
+        
+         :value="keyword"
+         @input="evt=>keyword=evt.target.value"
+         name="key" 
+         class="single-input" 
+         placeholder="Search for product..."
+          @keyup="searchProduct()" type="text">
 				<!-- <button type="submit" class="src-btn"><i class="lni-search"></i></button> -->
 			</div>
-		</form>
+		<!-- </form> -->
 	</div>
 </template>
 

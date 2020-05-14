@@ -3790,6 +3790,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -30324,37 +30331,24 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "search", attrs: { id: "searchBox" } }, [
-    _c("form", [
-      _c("div", { staticClass: "input-box" }, [
-        _c("input", {
-          directives: [
-            {
-              name: "model",
-              rawName: "v-model",
-              value: _vm.keyword,
-              expression: "keyword"
-            }
-          ],
-          staticClass: "single-input ",
-          attrs: {
-            name: "key",
-            placeholder: "Search for product...",
-            type: "text"
+    _c("div", { staticClass: "input-box" }, [
+      _c("input", {
+        staticClass: "single-input",
+        attrs: {
+          name: "key",
+          placeholder: "Search for product...",
+          type: "text"
+        },
+        domProps: { value: _vm.keyword },
+        on: {
+          input: function(evt) {
+            return (_vm.keyword = evt.target.value)
           },
-          domProps: { value: _vm.keyword },
-          on: {
-            keyup: function($event) {
-              return _vm.searchProduct()
-            },
-            input: function($event) {
-              if ($event.target.composing) {
-                return
-              }
-              _vm.keyword = $event.target.value
-            }
+          keyup: function($event) {
+            return _vm.searchProduct()
           }
-        })
-      ])
+        }
+      })
     ])
   ])
 }
