@@ -85,7 +85,7 @@ class EmailController extends Controller
             'port' => 'required',
             'username' => 'required',
             'password' => 'required',
-            'encription' => 'required'
+            'encryption' => 'required'
         ]);
        $result = Email::find(1);
        $result->driver = $request->driver;

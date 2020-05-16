@@ -80,7 +80,7 @@
              this.button_name = "Saving...";    
              axios.post(base_url+'admin/area/store',this.area)
                 .then(response => {
-                	console.log(response.data)
+
                     if(response.data.status === 'success'){
 
 
@@ -93,7 +93,15 @@
                     this.button_name = "Save";
 
 
-                    }
+					}
+
+				   else
+				    {
+					  this.successMessage(response.data);	
+					  this.button_name = "Save";
+					}						
+					
+
                     
                 })
                 .catch(err => {

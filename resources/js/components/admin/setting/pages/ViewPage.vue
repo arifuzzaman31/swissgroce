@@ -115,10 +115,10 @@
             changeStatus(id){
                 axios.get(base_url+'admin/setting/change/publishing/status/'+id)
                   .then(response => {
-                    if(response.data.status == 'success'){
+
                         this.successMessage(response.data);
                         // this.form.status = response.data.status;
-                    }
+
                 });
             },
 

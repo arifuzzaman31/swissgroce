@@ -94,7 +94,7 @@
              this.button_name = "Updating...";    
              axios.post(base_url+'admin/area/store',this.area)
                 .then(response => {
-                	console.log(response.data)
+
                     if(response.data.status === 'success'){
 
 
@@ -107,7 +107,13 @@
                     this.button_name = "Update";
 
 
-                    }
+					}
+				   else
+				    {
+					  this.successMessage(response.data);	
+					  this.button_name = "Update";
+					}						
+
                     
                 })
                 .catch(err => {

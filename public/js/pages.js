@@ -2419,10 +2419,8 @@ __webpack_require__.r(__webpack_exports__);
       var _this3 = this;
 
       axios.get(base_url + 'admin/setting/change/publishing/status/' + id).then(function (response) {
-        if (response.data.status == 'success') {
-          _this3.successMessage(response.data); // this.form.status = response.data.status;
+        _this3.successMessage(response.data); // this.form.status = response.data.status;
 
-        }
       });
     },
     showData: function showData(value) {
