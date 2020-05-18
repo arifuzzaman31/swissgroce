@@ -35,7 +35,7 @@
                     <td><span class="total">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span></td>
                 </tr>
                 <tr>
-                    <td colspan="4"><span class="totitle"> Delivery Change</span></td>
+                    <td colspan="4"><span class="totitle"> Delivery Charge</span></td>
                     <td><span class="total">{{ currency.symbol }} {{ shippingCost }}</span></td>
                 </tr>
                 <tr>
