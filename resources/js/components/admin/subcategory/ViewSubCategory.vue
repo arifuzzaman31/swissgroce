@@ -70,7 +70,6 @@
                                     <th>Sub Category Name</th>
                                     <th>Native Name</th>
                                     <th>Category</th>
-                                    <th>Brand</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
@@ -82,7 +81,6 @@
                                     <td>{{ value.sub_category_name }}</td>
                                     <td>{{ value.sub_category_native_name }}</td>
                                     <td>{{ value.category.category_name }}</td>
-                                    <td><span v-for="br in value.sub_category_brand" :key="br.id" class="label label-primary" style="margin-right: 2px;">{{ br.brand.brand_name }}</span></td>
                                     <td>{{ value.status_text }}</td>
                                     <td>
                                         <a @click.prevent="edit(value.id)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 
@@ -157,8 +155,8 @@
             category : {
 
                 id : '',
-                category_name : '',
-                category_native_name : '',
+                category_name : 'Filter By Category',
+                category_native_name : 'Filter By Category',
             },
 
             url : base_url,
@@ -258,8 +256,8 @@
          this.category = {
 
                 id : '',
-                category_name : '',
-                category_native_name : '',
+                category_name : 'Filter By Category',
+                category_native_name : 'Filter By Category',
             }
 
          this.sub_category();   

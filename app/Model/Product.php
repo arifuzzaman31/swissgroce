@@ -28,6 +28,16 @@ class Product extends Model
     	]);
     }
 
+     public function sub_sub_category(){
+
+    	return $this->belongsTo('App\Model\SubSubCategory')->withDefault([
+          'id'                           =>  0,
+          'sub_sub_category_name'        =>  'N/A',
+          'sub_sub_category_native_name' =>  'N/A',
+          'icon'                         =>  'N/A',
+    	]);
+    }
+
     public function brand(){
       
        return $this->belongsTo('App\Model\Brand')->withDefault([

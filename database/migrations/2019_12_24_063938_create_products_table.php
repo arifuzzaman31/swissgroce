@@ -17,7 +17,8 @@ class CreateProductsTable extends Migration
             $table->increments('id');
             $table->integer('category_id');
             $table->integer('sub_category_id');
-            $table->integer('brand_id')->nullable();
+            $table->integer('sub_sub_category_id')->nullable()->default(0);
+            $table->integer('brand_id')->nullable()->default(0);
             $table->string('product_name');
             $table->string('product_native_name')->nullable();
             $table->string('product_image');

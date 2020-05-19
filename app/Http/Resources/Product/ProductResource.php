@@ -5,6 +5,7 @@ namespace App\Http\Resources\Product;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\Product\CategoryResource;
 use App\Http\Resources\Product\SubCategoryResource;
+use App\Http\Resources\Product\SubSubCategoryResource;
 use App\Http\Resources\Product\BrandResource;
 use App\Http\Resources\Product\ProductImageResource;
 
@@ -27,7 +28,8 @@ class ProductResource extends JsonResource
             'product_native_name' => $this->product_native_name,
             'category_id'         => $this->category_id,
             'sub_category_id'     => $this->sub_category_id,
-            'brand_id'            => $this->sub_category_id,
+            'sub_sub_category_id' => $this->sub_sub_category_id,
+            'brand_id'            => $this->brand_id,
             'stock_quantity'      => $this->stock_quantity,
             'current_quantity'    => $this->current_quantity,
             'quantity_unit'       => $this->quantity_unit,
@@ -48,6 +50,7 @@ class ProductResource extends JsonResource
             'status_text'         => $this->status == 1 ? 'active' : 'inactive',
             'category'            => new CategoryResource($this->whenLoaded('category')),
             'sub_category'        => new SubCategoryResource($this->whenLoaded('sub_category')),
+            'sub_sub_category'    => new SubSubCategoryResource($this->whenLoaded('sub_sub_category')),
             'brand'               => new BrandResource($this->whenLoaded('brand')),
             'product_keyword'     => $this->whenLoaded('productKeyword'),
             'multiple_image'      => ProductImageResource::collection($this->whenLoaded('multiple_image')),

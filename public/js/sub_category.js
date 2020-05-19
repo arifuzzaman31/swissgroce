@@ -2101,17 +2101,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -2120,7 +2109,7 @@ __webpack_require__.r(__webpack_exports__);
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_1___default.a
   },
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_2__["default"]],
-  props: ['categories', 'brands'],
+  props: ['categories'],
   data: function data() {
     return {
       subcategory: {
@@ -2128,8 +2117,7 @@ __webpack_require__.r(__webpack_exports__);
         'name': '',
         'native_name': '',
         'image': '',
-        'status': 1,
-        'selected_brand': []
+        'status': 1
       },
       button_name: "Save",
       validation_error: null
@@ -2191,8 +2179,7 @@ __webpack_require__.r(__webpack_exports__);
         'name': '',
         'native_name': '',
         'image': '',
-        'status': 1,
-        'selected_brand': []
+        'status': 1
       };
       this.validation_error = null;
     }
@@ -2310,16 +2297,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -2328,7 +2305,7 @@ __webpack_require__.r(__webpack_exports__);
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_1___default.a
   },
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_2__["default"]],
-  props: ['categories', 'brands'],
+  props: ['categories'],
   data: function data() {
     return {
       subcategory: {
@@ -2339,7 +2316,6 @@ __webpack_require__.r(__webpack_exports__);
         'image': '',
         'view_image': '',
         'status': 1,
-        'selected_brand': [],
         'image_status': 'unchanged'
       },
       button_name: "Update",
@@ -2379,12 +2355,11 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'admin/sub-category/' + id + '/edit').then(function (response) {
         // console.log(response.data.sub_category);
-        _this2.subcategory.name = response.data.sub_category.sub_category_name;
-        _this2.subcategory.native_name = response.data.sub_category.sub_category_native_name;
-        _this2.subcategory.view_image = response.data.sub_category.image;
-        _this2.subcategory.status = response.data.sub_category.status;
-        _this2.subcategory.category = response.data.sub_category.category_id;
-        _this2.subcategory.selected_brand = response.data.selected_brand;
+        _this2.subcategory.name = response.data.data.sub_category_name;
+        _this2.subcategory.native_name = response.data.data.sub_category_native_name;
+        _this2.subcategory.view_image = response.data.data.image;
+        _this2.subcategory.status = response.data.data.status;
+        _this2.subcategory.category = response.data.data.category_id;
       });
     },
     save: function save() {
@@ -2430,7 +2405,6 @@ __webpack_require__.r(__webpack_exports__);
         'image': '',
         'view_image': '',
         'status': 1,
-        'selected_brand': [],
         'image_status': 'unchanged'
       };
       this.validation_error = null;
@@ -2572,8 +2546,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 
 
@@ -2594,8 +2566,8 @@ __webpack_require__.r(__webpack_exports__);
       keyword: '',
       category: {
         id: '',
-        category_name: '',
-        category_native_name: ''
+        category_name: 'Filter By Category',
+        category_native_name: 'Filter By Category'
       },
       url: base_url
     };
@@ -2658,8 +2630,8 @@ __webpack_require__.r(__webpack_exports__);
       this.keyword = '';
       this.category = {
         id: '',
-        category_name: '',
-        category_native_name: ''
+        category_name: 'Filter By Category',
+        category_native_name: 'Filter By Category'
       };
       this.sub_category();
     }
@@ -26146,105 +26118,6 @@ var render = function() {
                       })
                     ]),
                     _vm._v(" "),
-                    _c(
-                      "div",
-                      { staticClass: "form-group" },
-                      [
-                        _c("label", [_vm._v("Chose Brand")]),
-                        _vm._v(" "),
-                        _c(
-                          "multiselect",
-                          {
-                            attrs: {
-                              id: "ajax",
-                              label: "brand_name",
-                              "track-by": "id",
-                              placeholder: "Type to search",
-                              "open-direction": "bottom",
-                              options: _vm.brands,
-                              multiple: true,
-                              searchable: true,
-                              "internal-search": true,
-                              "clear-on-select": false,
-                              "close-on-select": false,
-                              "options-limit": 300,
-                              limit: 6,
-                              "max-height": 600,
-                              "show-no-results": false,
-                              "hide-selected": true
-                            },
-                            scopedSlots: _vm._u([
-                              {
-                                key: "tag",
-                                fn: function(ref) {
-                                  var option = ref.option
-                                  var remove = ref.remove
-                                  return [
-                                    _c("span", { staticClass: "custom__tag" }, [
-                                      _c("span", [
-                                        _vm._v(_vm._s(option.brand_name))
-                                      ]),
-                                      _c(
-                                        "span",
-                                        {
-                                          staticClass: "custom__remove",
-                                          on: {
-                                            click: function($event) {
-                                              return remove(option)
-                                            }
-                                          }
-                                        },
-                                        [_vm._v(" ❌")]
-                                      )
-                                    ])
-                                  ]
-                                }
-                              },
-                              {
-                                key: "clear",
-                                fn: function(props) {
-                                  return [
-                                    _vm.subcategory.selected_brand.length
-                                      ? _c("div", {
-                                          staticClass: "multiselect__clear",
-                                          on: {
-                                            mousedown: function($event) {
-                                              $event.preventDefault()
-                                              $event.stopPropagation()
-                                              return _vm.clearAll(props.search)
-                                            }
-                                          }
-                                        })
-                                      : _vm._e()
-                                  ]
-                                }
-                              }
-                            ]),
-                            model: {
-                              value: _vm.subcategory.selected_brand,
-                              callback: function($$v) {
-                                _vm.$set(_vm.subcategory, "selected_brand", $$v)
-                              },
-                              expression: "subcategory.selected_brand"
-                            }
-                          },
-                          [
-                            _vm._v(" "),
-                            _c(
-                              "span",
-                              { attrs: { slot: "noResult" }, slot: "noResult" },
-                              [
-                                _vm._v(
-                                  "Oops! No elements found. Consider changing the search query."
-                                )
-                              ]
-                            )
-                          ]
-                        )
-                      ],
-                      1
-                    ),
-                    _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Sub Category Icon (128X128) *")]),
                       _vm._v(" "),
@@ -26443,7 +26316,7 @@ var render = function() {
             _c("div", { staticClass: "row" }, [
               _c("div", { staticClass: "col-sm-8 b-r" }, [
                 _c("h3", { staticClass: "m-t-none m-b" }, [
-                  _vm._v("Add Sub category")
+                  _vm._v("Update Sub category")
                 ]),
                 _vm._v(" "),
                 _c(
@@ -26575,105 +26448,6 @@ var render = function() {
                         }
                       })
                     ]),
-                    _vm._v(" "),
-                    _c(
-                      "div",
-                      { staticClass: "form-group" },
-                      [
-                        _c("label", [_vm._v("Chose Brand")]),
-                        _vm._v(" "),
-                        _c(
-                          "multiselect",
-                          {
-                            attrs: {
-                              id: "ajax",
-                              label: "brand_name",
-                              "track-by": "id",
-                              placeholder: "Type to search",
-                              "open-direction": "bottom",
-                              options: _vm.brands,
-                              multiple: true,
-                              searchable: true,
-                              "internal-search": true,
-                              "clear-on-select": false,
-                              "close-on-select": false,
-                              "options-limit": 300,
-                              limit: 6,
-                              "max-height": 600,
-                              "show-no-results": false,
-                              "hide-selected": true
-                            },
-                            scopedSlots: _vm._u([
-                              {
-                                key: "tag",
-                                fn: function(ref) {
-                                  var option = ref.option
-                                  var remove = ref.remove
-                                  return [
-                                    _c("span", { staticClass: "custom__tag" }, [
-                                      _c("span", [
-                                        _vm._v(_vm._s(option.brand_name))
-                                      ]),
-                                      _c(
-                                        "span",
-                                        {
-                                          staticClass: "custom__remove",
-                                          on: {
-                                            click: function($event) {
-                                              return remove(option)
-                                            }
-                                          }
-                                        },
-                                        [_vm._v(" ❌")]
-                                      )
-                                    ])
-                                  ]
-                                }
-                              },
-                              {
-                                key: "clear",
-                                fn: function(props) {
-                                  return [
-                                    _vm.subcategory.selected_brand.length
-                                      ? _c("div", {
-                                          staticClass: "multiselect__clear",
-                                          on: {
-                                            mousedown: function($event) {
-                                              $event.preventDefault()
-                                              $event.stopPropagation()
-                                              return _vm.clearAll(props.search)
-                                            }
-                                          }
-                                        })
-                                      : _vm._e()
-                                  ]
-                                }
-                              }
-                            ]),
-                            model: {
-                              value: _vm.subcategory.selected_brand,
-                              callback: function($$v) {
-                                _vm.$set(_vm.subcategory, "selected_brand", $$v)
-                              },
-                              expression: "subcategory.selected_brand"
-                            }
-                          },
-                          [
-                            _vm._v(" "),
-                            _c(
-                              "span",
-                              { attrs: { slot: "noResult" }, slot: "noResult" },
-                              [
-                                _vm._v(
-                                  "Oops! No elements found. Consider changing the search query."
-                                )
-                              ]
-                            )
-                          ]
-                        )
-                      ],
-                      1
-                    ),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Sub Category Icon (128X128) *")]),
@@ -27005,22 +26779,6 @@ var render = function() {
                               _vm._v(_vm._s(value.category.category_name))
                             ]),
                             _vm._v(" "),
-                            _c(
-                              "td",
-                              _vm._l(value.sub_category_brand, function(br) {
-                                return _c(
-                                  "span",
-                                  {
-                                    key: br.id,
-                                    staticClass: "label label-primary",
-                                    staticStyle: { "margin-right": "2px" }
-                                  },
-                                  [_vm._v(_vm._s(br.brand.brand_name))]
-                                )
-                              }),
-                              0
-                            ),
-                            _vm._v(" "),
                             _c("td", [_vm._v(_vm._s(value.status_text))]),
                             _vm._v(" "),
                             _c("td", [
@@ -27157,8 +26915,6 @@ var staticRenderFns = [
         _c("th", [_vm._v("Native Name")]),
         _vm._v(" "),
         _c("th", [_vm._v("Category")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Brand")]),
         _vm._v(" "),
         _c("th", [_vm._v("Status")]),
         _vm._v(" "),

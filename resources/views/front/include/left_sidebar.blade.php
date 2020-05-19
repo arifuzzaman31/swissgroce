@@ -25,6 +25,13 @@
                 <a href="{{url('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))}}">
                 {!! $sub_cat->sub_category_name !!}
                 </a>
+                <!-- third level  -->
+                <!-- <ul class="third_level" style="margin-left:10px;">
+                  <li><a href="">Hello</a></li>
+                  <li><a href="">Hello</a></li>
+                  <li><a href="">Hello</a></li>
+                </ul> -->
+                <!-- third level  -->
                 </li>
                 @endforeach
             </ul>

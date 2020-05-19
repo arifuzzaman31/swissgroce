@@ -24,7 +24,7 @@
                 </div>
                 <div class="ibox-content">
                     <div class="row">
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-2 m-b-xs">
                             <multiselect
                             v-model="category"
                             deselect-label
@@ -38,7 +38,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-2 m-b-xs">
                             <multiselect
                             v-model="sub_category"
                             deselect-label
@@ -47,19 +47,36 @@
                             :loading="isCategoryLoading"
                             :searchable="true" 
                             open-direction="bottom"
-                            placeholder="Filter By Sub Category"
+                            placeholder="By Sub Category"
                             :options="sub_categories"
+                            @input="getSubSubCategories()"
+                            :disabled="false"
+                            ></multiselect>
+                        </div>
+
+                        <div class="col-sm-2 m-b-xs">
+                            <multiselect
+                            v-model="sub_sub_category"
+                            deselect-label
+                            track-by="id"
+                            label="sub_sub_category_name"
+                            :loading="isSubCategoryLoading"
+                            :searchable="true" 
+                            open-direction="bottom"
+                            placeholder="By Sub Sub Category"
+                            :options="sub_sub_categories"
                             @input="getBrand()"
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+
+                        <div class="col-sm-2 m-b-xs">
                             <multiselect
                             v-model="brand"
                             deselect-label
                             track-by="id"
                             label="brand_name"
-                            :loading="isSubCategoryLoading"
+                            :loading="isBrandLoading"
                             :searchable="true" 
                             open-direction="bottom"
                             placeholder="Filter By Brand"
@@ -77,7 +94,7 @@
 
                         </div>
 
-                        <div class="col-sm-1">
+                        <div class="col-sm-2">
                             <button class="btn btn-primary" @click="clearFilter()">Clear Filter</button>
                         </div>
                     </div>
@@ -113,7 +130,7 @@
                                         </span>
                                         <small class="text-muted">{{ value.category.category_name }} -> </small> 
                                         <small class="text-muted">{{ value.sub_category.sub_category_name }} -></small>
-
+                                        <small class="text-muted">{{ value.sub_sub_category.sub_sub_category_name }} -></small>
                                         <small class="text-muted">{{ value.brand.brand_name }} </small>
                                         <a href="#" class="product-name"> {{ value.product_name }}</a>
 
@@ -208,15 +225,18 @@
             products : [],
             category : '',
             sub_category : '',
+            sub_sub_category : '',
             brand : '',
 
             categories : [],
             sub_categories : [],
+            sub_sub_categories : [],
             brands : [],
 
             isLoading : false,
             isCategoryLoading : false,
             isSubCategoryLoading : false,
+            isBrandLoading : false,
 
             keyword : '',
 
@@ -260,6 +280,7 @@
             '&keyword='+this.keyword+
             '&category='+this.category.id + 
             '&sub_category='+this.sub_category.id+ 
+            '&sub_sub_category='+this.sub_sub_category.id+ 
             '&brand='+this.brand.id
             )
          .then(response => {
@@ -328,6 +349,9 @@
 
         getSubCategory()
         {
+            // at first get product 
+            this.getProduct();
+
             this.sub_category   = ''; 
             this.brand          = '';    
             this.sub_categories = [];
@@ -343,42 +367,70 @@
                 .then(response => {
                     this.sub_categories = response.data;
                     this.isCategoryLoading = false;
-                    this.getProduct();
+
                 });
 
             }
 
         },
-        getBrand()
-        {
-            this.brand  = '';
-            this.brands = [];   
-            if(this.sub_category == ''){
+			getSubSubCategories(){
 
-                this.brands = [];
+            // at first get product 
+            this.getProduct();
 
-            }
-            else
+				this.sub_sub_category = '';
+				this.brand = '';
+				this.sub_sub_categories = [];
+				this.brands = [];
+				if(this.sub_category === '')
+				{
+					this.sub_sub_categories = [];
+				}
+				else
+				{
+					this.isSubCategoryLoading = true;
+					axios.get(base_url+'admin/get-sub-subcategory/'+this.sub_category.id)
+					     .then(response => {
+							 this.sub_sub_categories = response.data;
+							 this.isSubCategoryLoading = false;
+						 })
+				}
+
+			},
+            getBrand()
             {
-                this.isSubCategoryLoading = true;
-                axios.get(base_url+'admin/get-brand/'+this.sub_category.id)
-                .then(response => {
-                    this.brands = response.data;
-                    this.isSubCategoryLoading = false;
-                    this.getProduct();
-                });
 
-            }
+            // at first get product 
+            this.getProduct();
 
-        },
+                this.brand = '';
+            	this.brands = [];	
+            	if(this.sub_sub_category === ''){
+
+            		this.brands = [];
+
+            	}
+            	else
+            	{
+            		this.isBrandLoading = true;
+            		axios.get(base_url+'admin/get-brand/'+this.sub_sub_category.id)
+            		.then(response => {
+            			this.brands = response.data;
+            			this.isBrandLoading = false;
+            		});
+
+            	}
+
+            },
 
         clearFilter(){
 
            this.category       = '';
            this.sub_category   = '';
+           this.sub_sub_category   = '';
            this.brand          = '';
            this.keyword        = '';
-           this.sub_categories = [];
+           this.sub_sub_categories = [];
            this.brands         = [];
 
            this.getProduct();

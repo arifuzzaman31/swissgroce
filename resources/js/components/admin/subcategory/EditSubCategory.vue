@@ -8,7 +8,7 @@
 				</div>
 				<div class="modal-body">
 					<div class="row">
-						<div class="col-sm-8 b-r"><h3 class="m-t-none m-b">Add Sub category</h3>
+						<div class="col-sm-8 b-r"><h3 class="m-t-none m-b">Update Sub category</h3>
 
 
 
@@ -33,24 +33,14 @@
 								<div class="form-group">
 									<label>Native Name</label> 
 									<input v-model="subcategory.native_name" type="text" placeholder="Native Sub category Name" class="form-control">
-								</div>								
-
-								<div class="form-group">
-									<label>Chose Brand</label> 
-									<multiselect v-model="subcategory.selected_brand" id="ajax" label="brand_name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="brands" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
-
-										<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag"><span>{{ option.brand_name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
-										<template slot="clear" slot-scope="props">
-											<div class="multiselect__clear" v-if="subcategory.selected_brand.length" @mousedown.prevent.stop="clearAll(props.search)"></div>
-										</template><span slot="noResult">Oops! No elements found. Consider changing the search query.</span>
-									</multiselect>
-								</div>									
+								</div>																	
 
 
 								<div class="form-group">
 									<label>Sub Category Icon (128X128) *</label> <br>
 									<div class="fileinput fileinput-new" data-provides="fileinput">
-										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Change Icon</span>
+										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new">
+											<i class="fa fa-camera"></i> Change Icon</span>
 										<span class="fileinput-exists">Change Icon</span><input type="file" name="..." @change="onImageChange"/></span>
                                   </div> 
                                   </div>	
@@ -119,7 +109,7 @@
 
 		mixins : [Mixin],
 
-		props : ['categories','brands'],
+		props : ['categories'],
 
 		data(){
 
@@ -133,8 +123,7 @@
 					'native_name' : '',  
 					'image' : '', 
 					'view_image' : '', 
-					'status' : 1,
-					'selected_brand' : [], 
+					'status' : 1, 
 
 					'image_status' : 'unchanged',
 
@@ -188,12 +177,12 @@
               
              // console.log(response.data.sub_category);
 
-              this.subcategory.name = response.data.sub_category.sub_category_name;
-              this.subcategory.native_name = response.data.sub_category.sub_category_native_name;
-              this.subcategory.view_image = response.data.sub_category.image;
-              this.subcategory.status = response.data.sub_category.status;
-              this.subcategory.category = response.data.sub_category.category_id;
-              this.subcategory.selected_brand = response.data.selected_brand;
+              this.subcategory.name = response.data.data.sub_category_name;
+              this.subcategory.native_name = response.data.data.sub_category_native_name;
+              this.subcategory.view_image = response.data.data.image;
+              this.subcategory.status = response.data.data.status;
+			  this.subcategory.category = response.data.data.category_id;
+
 
              });
 
@@ -262,7 +251,6 @@
 					'image' : '',  
 					'view_image' : '',  
 					'status' : 1,
-					'selected_brand' : [], 
 					'image_status' : 'unchanged',   
 
 				}

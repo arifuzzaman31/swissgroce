@@ -18,14 +18,16 @@ class SubCategory extends Model
     }
 
 
+    // relation with sub sub category 
+
 
 
     // relation with subcategory brand 
 
-    public function sub_category_brand(){
+    // public function sub_category_brand(){
 
-    	return $this->hasMany('App\Model\SubCategoryBrand');
-    }
+    // 	return $this->hasMany('App\Model\SubCategoryBrand');
+    // }
 
       // relation with product
 

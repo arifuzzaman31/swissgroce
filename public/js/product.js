@@ -2192,6 +2192,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2210,6 +2230,7 @@ __webpack_require__.r(__webpack_exports__);
         product_native_name: '',
         category: '',
         sub_category: '',
+        sub_sub_category: '',
         brand: '',
         quantity: '',
         quantity_unit: '',
@@ -2223,10 +2244,12 @@ __webpack_require__.r(__webpack_exports__);
       },
       data: new FormData(),
       sub_categories: [],
+      sub_sub_categories: [],
       brands: [],
       tags: [],
       isCategoryLoading: false,
       isSubCategoryLoading: false,
+      isBrandLoading: false,
       button_name: "Save",
       validation_error: null
     };
@@ -2261,6 +2284,7 @@ __webpack_require__.r(__webpack_exports__);
       this.upload_size = Number(this.upload_size.toFixed(1));
       this.$forceUpdate();
     },
+    // for encytype and multiple image we have to bind our data this way 
     prepareFields: function prepareFields() {
       var _this2 = this;
 
@@ -2275,6 +2299,7 @@ __webpack_require__.r(__webpack_exports__);
       this.data.append('product_native_name', this.product.product_native_name);
       this.data.append('category', this.product.category.id ? this.product.category.id : '');
       this.data.append('sub_category', this.product.sub_category.id ? this.product.sub_category.id : '');
+      this.data.append('sub_sub_category', this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '');
       this.data.append('brand', this.product.brand.id ? this.product.brand.id : '');
       this.data.append('quantity', this.product.quantity);
       this.data.append('quantity_unit', this.product.quantity_unit);
@@ -2360,8 +2385,10 @@ __webpack_require__.r(__webpack_exports__);
       var _this4 = this;
 
       this.product.sub_category = '';
+      this.product.sub_sub_category = '';
       this.product.brand = '';
       this.sub_categories = [];
+      this.sub_sub_categories = [];
       this.brands = [];
 
       if (this.product.category === '') {
@@ -2374,19 +2401,37 @@ __webpack_require__.r(__webpack_exports__);
         });
       }
     },
-    getBrand: function getBrand() {
+    getSubSubCategories: function getSubSubCategories() {
       var _this5 = this;
+
+      this.product.sub_sub_category = '';
+      this.product.brand = '';
+      this.sub_sub_categories = [];
+      this.brands = [];
+
+      if (this.product.sub_category === '') {
+        this.sub_sub_categories = [];
+      } else {
+        this.isSubCategoryLoading = true;
+        axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
+          _this5.sub_sub_categories = response.data;
+          _this5.isSubCategoryLoading = false;
+        });
+      }
+    },
+    getBrand: function getBrand() {
+      var _this6 = this;
 
       this.product.brand = '';
       this.brands = [];
 
-      if (this.product.sub_category === '') {
+      if (this.product.sub_sub_category === '') {
         this.brands = [];
       } else {
-        this.isSubCategoryLoading = true;
-        axios.get(base_url + 'admin/get-brand/' + this.product.sub_category.id).then(function (response) {
-          _this5.brands = response.data;
-          _this5.isSubCategoryLoading = false;
+        this.isBrandLoading = true;
+        axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
+          _this6.brands = response.data;
+          _this6.isBrandLoading = false;
         });
       }
     },
@@ -2405,6 +2450,7 @@ __webpack_require__.r(__webpack_exports__);
         product_native_name: '',
         category: '',
         sub_category: '',
+        sub_sub_category: '',
         brand: '',
         quantity: '',
         quantity_unit: '',
@@ -2418,6 +2464,7 @@ __webpack_require__.r(__webpack_exports__);
       };
       this.validation_error = null;
       this.sub_categories = [];
+      this.sub_sub_categories = [];
       this.brands = [];
       this.tags = [];
     }
@@ -2832,6 +2879,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2850,6 +2917,7 @@ __webpack_require__.r(__webpack_exports__);
         product_native_name: '',
         category: '',
         sub_category: '',
+        sub_sub_category: '',
         brand: '',
         quantity: '',
         quantity_unit: '',
@@ -2865,11 +2933,13 @@ __webpack_require__.r(__webpack_exports__);
       data: new FormData(),
       categories: [],
       sub_categories: [],
+      sub_sub_categories: [],
       brands: [],
       tags: [],
       multiple_image: [],
       isCategoryLoading: false,
       isSubCategoryLoading: false,
+      isBrandLoading: false,
       button_name: "Update",
       validation_error: null
     };
@@ -2931,6 +3001,7 @@ __webpack_require__.r(__webpack_exports__);
       this.data.append('product_native_name', this.product.product_native_name);
       this.data.append('category', this.product.category.id ? this.product.category.id : '');
       this.data.append('sub_category', this.product.sub_category.id ? this.product.sub_category.id : '');
+      this.data.append('sub_sub_category', this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '');
       this.data.append('brand', this.product.brand.id ? this.product.brand.id : '');
       this.data.append('quantity', this.product.quantity);
       this.data.append('quantity_unit', this.product.quantity_unit);
@@ -2970,6 +3041,7 @@ __webpack_require__.r(__webpack_exports__);
       axios.get(base_url + 'admin/product/' + id + '/edit').then(function (response) {
         _this4.categories = response.data.categories;
         _this4.sub_categories = response.data.sub_categories;
+        _this4.sub_sub_categories = response.data.sub_sub_categories;
         _this4.brands = response.data.brands;
         _this4.tags = response.data.product.product_keyword; // returned from product resource 
 
@@ -2977,6 +3049,7 @@ __webpack_require__.r(__webpack_exports__);
         _this4.product.product_native_name = response.data.product.product_native_name;
         _this4.product.category = response.data.product.category;
         _this4.product.sub_category = response.data.product.sub_category;
+        _this4.product.sub_sub_category = response.data.product.sub_sub_category;
         _this4.product.brand = response.data.product.brand;
         _this4.product.description = response.data.product.product_description;
         _this4.product.product_tag = response.data.product.product_keyword;
@@ -3042,6 +3115,7 @@ __webpack_require__.r(__webpack_exports__);
       this.product.sub_category = '';
       this.product.brand = '';
       this.sub_categories = [];
+      this.sub_sub_categories = [];
       this.brands = [];
 
       if (this.product.category === '') {
@@ -3054,19 +3128,37 @@ __webpack_require__.r(__webpack_exports__);
         });
       }
     },
-    getBrand: function getBrand() {
+    getSubSubCategories: function getSubSubCategories() {
       var _this7 = this;
+
+      this.product.sub_sub_category = '';
+      this.product.brand = '';
+      this.sub_sub_categories = [];
+      this.brands = [];
+
+      if (this.product.sub_category === '') {
+        this.sub_sub_categories = [];
+      } else {
+        this.isSubCategoryLoading = true;
+        axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
+          _this7.sub_sub_categories = response.data;
+          _this7.isSubCategoryLoading = false;
+        });
+      }
+    },
+    getBrand: function getBrand() {
+      var _this8 = this;
 
       this.product.brand = '';
       this.brands = [];
 
-      if (this.product.sub_category === '') {
+      if (this.product.sub_sub_category === '') {
         this.brands = [];
       } else {
-        this.isSubCategoryLoading = true;
-        axios.get(base_url + 'admin/get-brand/' + this.product.sub_category.id).then(function (response) {
-          _this7.brands = response.data;
-          _this7.isSubCategoryLoading = false;
+        this.isBrandLoading = true;
+        axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
+          _this8.brands = response.data;
+          _this8.isBrandLoading = false;
         });
       }
     },
@@ -3086,6 +3178,7 @@ __webpack_require__.r(__webpack_exports__);
         product_native_name: '',
         category: '',
         sub_category: '',
+        sub_sub_category: '',
         brand: '',
         quantity: '',
         quantity_unit: '',
@@ -3101,11 +3194,12 @@ __webpack_require__.r(__webpack_exports__);
       this.validation_error = null;
       this.categories = [];
       this.sub_categories = [];
+      this.sub_sub_categories = [];
       this.brands = [];
       this.tags = [];
     },
     deleteImage: function deleteImage(image_id) {
-      var _this8 = this;
+      var _this9 = this;
 
       // 'product/image/{id}/delete'
       Swal.fire({
@@ -3119,9 +3213,9 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/product/image/' + image_id + '/delete').then(function (res) {
-            _this8.successMessage(res.data);
+            _this9.successMessage(res.data);
 
-            _this8.getProduct(_this8.product.id);
+            _this9.getProduct(_this9.product.id);
           });
         }
       });
@@ -3324,6 +3418,23 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3344,13 +3455,16 @@ __webpack_require__.r(__webpack_exports__);
       products: [],
       category: '',
       sub_category: '',
+      sub_sub_category: '',
       brand: '',
       categories: [],
       sub_categories: [],
+      sub_sub_categories: [],
       brands: [],
       isLoading: false,
       isCategoryLoading: false,
       isSubCategoryLoading: false,
+      isBrandLoading: false,
       keyword: '',
       url: base_url
     };
@@ -3375,7 +3489,7 @@ __webpack_require__.r(__webpack_exports__);
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id).then(function (response) {
+      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&sub_sub_category=' + this.sub_sub_category.id + '&brand=' + this.brand.id).then(function (response) {
         _this2.products = response.data;
         _this2.isLoading = false;
       });
@@ -3423,6 +3537,8 @@ __webpack_require__.r(__webpack_exports__);
     getSubCategory: function getSubCategory() {
       var _this5 = this;
 
+      // at first get product 
+      this.getProduct();
       this.sub_category = '';
       this.brand = '';
       this.sub_categories = [];
@@ -3435,40 +3551,59 @@ __webpack_require__.r(__webpack_exports__);
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
           _this5.sub_categories = response.data;
           _this5.isCategoryLoading = false;
+        });
+      }
+    },
+    getSubSubCategories: function getSubSubCategories() {
+      var _this6 = this;
 
-          _this5.getProduct();
+      // at first get product 
+      this.getProduct();
+      this.sub_sub_category = '';
+      this.brand = '';
+      this.sub_sub_categories = [];
+      this.brands = [];
+
+      if (this.sub_category === '') {
+        this.sub_sub_categories = [];
+      } else {
+        this.isSubCategoryLoading = true;
+        axios.get(base_url + 'admin/get-sub-subcategory/' + this.sub_category.id).then(function (response) {
+          _this6.sub_sub_categories = response.data;
+          _this6.isSubCategoryLoading = false;
         });
       }
     },
     getBrand: function getBrand() {
-      var _this6 = this;
+      var _this7 = this;
 
+      // at first get product 
+      this.getProduct();
       this.brand = '';
       this.brands = [];
 
-      if (this.sub_category == '') {
+      if (this.sub_sub_category === '') {
         this.brands = [];
       } else {
-        this.isSubCategoryLoading = true;
-        axios.get(base_url + 'admin/get-brand/' + this.sub_category.id).then(function (response) {
-          _this6.brands = response.data;
-          _this6.isSubCategoryLoading = false;
-
-          _this6.getProduct();
+        this.isBrandLoading = true;
+        axios.get(base_url + 'admin/get-brand/' + this.sub_sub_category.id).then(function (response) {
+          _this7.brands = response.data;
+          _this7.isBrandLoading = false;
         });
       }
     },
     clearFilter: function clearFilter() {
       this.category = '';
       this.sub_category = '';
+      this.sub_sub_category = '';
       this.brand = '';
       this.keyword = '';
-      this.sub_categories = [];
+      this.sub_sub_categories = [];
       this.brands = [];
       this.getProduct();
     },
     Deactive: function Deactive(id, status) {
-      var _this7 = this;
+      var _this8 = this;
 
       // 'product/image/{id}/delete'
       Swal.fire({
@@ -3482,18 +3617,18 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/product/deactive/' + id).then(function (res) {
-            _this7.successMessage(res.data);
+            _this8.successMessage(res.data);
 
-            _this7.getProduct();
+            _this8.getProduct();
           });
         }
       });
     },
     hotDeal: function hotDeal(id) {
-      var _this8 = this;
+      var _this9 = this;
 
       axios.get(base_url + 'admin/product/hotdeal-status/' + id).then(function (response) {
-        _this8.successMessage(response.data);
+        _this9.successMessage(response.data);
       });
     }
   }
@@ -40843,7 +40978,7 @@ var render = function() {
                         },
                         on: {
                           input: function($event) {
-                            return _vm.getBrand()
+                            return _vm.getSubSubCategories()
                           }
                         },
                         model: {
@@ -40864,6 +40999,43 @@ var render = function() {
                     "div",
                     { staticClass: "form-group" },
                     [
+                      _c("label", [_vm._v("Sub Sub Category")]),
+                      _vm._v(" "),
+                      _c("multiselect", {
+                        attrs: {
+                          "deselect-label": "",
+                          "track-by": "id",
+                          label: "sub_sub_category_name",
+                          loading: _vm.isSubCategoryLoading,
+                          searchable: true,
+                          "open-direction": "bottom",
+                          placeholder: "Chose Sub Sub Category",
+                          options: _vm.sub_sub_categories,
+                          disabled: false
+                        },
+                        on: {
+                          input: function($event) {
+                            return _vm.getBrand()
+                          }
+                        },
+                        model: {
+                          value: _vm.product.sub_sub_category,
+                          callback: function($$v) {
+                            _vm.$set(_vm.product, "sub_sub_category", $$v)
+                          },
+                          expression: "product.sub_sub_category"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-4" }, [
+                  _c(
+                    "div",
+                    { staticClass: "form-group" },
+                    [
                       _c("label", [_vm._v("Brand")]),
                       _vm._v(" "),
                       _c("multiselect", {
@@ -40871,10 +41043,10 @@ var render = function() {
                           "deselect-label": "",
                           "track-by": "id",
                           label: "brand_name",
-                          loading: _vm.isSubCategoryLoading,
+                          loading: _vm.isBrandLoading,
                           searchable: true,
                           "open-direction": "bottom",
-                          placeholder: "Chose Sub Category",
+                          placeholder: "Chose a Brand",
                           options: _vm.brands,
                           disabled: false
                         },
@@ -41879,7 +42051,7 @@ var render = function() {
                           },
                           on: {
                             input: function($event) {
-                              return _vm.getBrand()
+                              return _vm.getSubSubCategories()
                             }
                           },
                           model: {
@@ -41900,6 +42072,43 @@ var render = function() {
                       "div",
                       { staticClass: "form-group" },
                       [
+                        _c("label", [_vm._v("Sub Sub Category")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "sub_sub_category_name",
+                            loading: _vm.isSubCategoryLoading,
+                            searchable: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose Sub Sub Category",
+                            options: _vm.sub_sub_categories,
+                            disabled: false
+                          },
+                          on: {
+                            input: function($event) {
+                              return _vm.getBrand()
+                            }
+                          },
+                          model: {
+                            value: _vm.product.sub_sub_category,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "sub_sub_category", $$v)
+                            },
+                            expression: "product.sub_sub_category"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
                         _c("label", [_vm._v("Brand")]),
                         _vm._v(" "),
                         _c("multiselect", {
@@ -41907,10 +42116,10 @@ var render = function() {
                             "deselect-label": "",
                             "track-by": "id",
                             label: "brand_name",
-                            loading: _vm.isSubCategoryLoading,
+                            loading: _vm.isBrandLoading,
                             searchable: true,
                             "open-direction": "bottom",
-                            placeholder: "Chose Sub Category",
+                            placeholder: "Chose a Brand",
                             options: _vm.brands,
                             disabled: false
                           },
@@ -42418,7 +42627,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-2 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -42450,7 +42659,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-2 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -42460,13 +42669,13 @@ var render = function() {
                     loading: _vm.isCategoryLoading,
                     searchable: true,
                     "open-direction": "bottom",
-                    placeholder: "Filter By Sub Category",
+                    placeholder: "By Sub Category",
                     options: _vm.sub_categories,
                     disabled: false
                   },
                   on: {
                     input: function($event) {
-                      return _vm.getBrand()
+                      return _vm.getSubSubCategories()
                     }
                   },
                   model: {
@@ -42483,14 +42692,47 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-2 m-b-xs" },
+              [
+                _c("multiselect", {
+                  attrs: {
+                    "deselect-label": "",
+                    "track-by": "id",
+                    label: "sub_sub_category_name",
+                    loading: _vm.isSubCategoryLoading,
+                    searchable: true,
+                    "open-direction": "bottom",
+                    placeholder: "By Sub Sub Category",
+                    options: _vm.sub_sub_categories,
+                    disabled: false
+                  },
+                  on: {
+                    input: function($event) {
+                      return _vm.getBrand()
+                    }
+                  },
+                  model: {
+                    value: _vm.sub_sub_category,
+                    callback: function($$v) {
+                      _vm.sub_sub_category = $$v
+                    },
+                    expression: "sub_sub_category"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "col-sm-2 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
                     "deselect-label": "",
                     "track-by": "id",
                     label: "brand_name",
-                    loading: _vm.isSubCategoryLoading,
+                    loading: _vm.isBrandLoading,
                     searchable: true,
                     "open-direction": "bottom",
                     placeholder: "Filter By Brand",
@@ -42543,7 +42785,7 @@ var render = function() {
               ])
             ]),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-1" }, [
+            _c("div", { staticClass: "col-sm-2" }, [
               _c(
                 "button",
                 {
@@ -42658,6 +42900,14 @@ var render = function() {
                             _vm._v(
                               _vm._s(value.sub_category.sub_category_name) +
                                 " ->"
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("small", { staticClass: "text-muted" }, [
+                            _vm._v(
+                              _vm._s(
+                                value.sub_sub_category.sub_sub_category_name
+                              ) + " ->"
                             )
                           ]),
                           _vm._v(" "),
