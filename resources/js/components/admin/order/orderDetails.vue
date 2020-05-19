@@ -78,7 +78,9 @@
                             <tbody>
                             <tr v-for="value in order.order_details" :key="value.id">
                                 <td>{{ value.product.product_name }}</td>
-                                <td>{{ value.quantity }} pcs</td>
+                                <td>
+                                    {{ value.quantity }}
+                                </td>
                                 <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}</td>
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
@@ -91,7 +93,7 @@
                                 <tbody>
                                 <tr>
                                     <td><strong>Sub Total :</strong></td>
-                                    <td class="text-right">${{ order.total_amount }}</td>
+                                    <td class="text-right">{{ currency.symbol }}{{ order.total_amount }}</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Shipping :</strong></td>

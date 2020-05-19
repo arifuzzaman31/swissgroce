@@ -14,11 +14,6 @@
             </li>
         </ol>
     </div>
-<!--                 <div class="col-sm-8">
-        <div class="title-action">
-            <a data-toggle="modal" class="btn btn-primary" href="#modal-form">Create New</a>
-        </div>
-    </div> -->
 </div>
 
 <div class="wrapper wrapper-content">

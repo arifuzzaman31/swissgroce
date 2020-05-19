@@ -2283,6 +2283,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -26571,7 +26573,13 @@ var render = function() {
                             _vm._v(_vm._s(value.product.product_name))
                           ]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.quantity) + " pcs")]),
+                          _c("td", [
+                            _vm._v(
+                              "\n                                    " +
+                                _vm._s(value.quantity) +
+                                "\n                                "
+                            )
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             _vm._v(
@@ -26607,7 +26615,10 @@ var render = function() {
                           _vm._m(1),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
-                            _vm._v("$" + _vm._s(_vm.order.total_amount))
+                            _vm._v(
+                              _vm._s(_vm.currency.symbol) +
+                                _vm._s(_vm.order.total_amount)
+                            )
                           ])
                         ]),
                         _vm._v(" "),
