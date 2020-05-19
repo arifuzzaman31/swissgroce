@@ -1910,7 +1910,8 @@ module.exports = {
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _child_chart_Stockwise_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./child-chart/Stockwise.vue */ "./resources/js/components/admin/dashboard/child-chart/Stockwise.vue");
 /* harmony import */ var _child_chart_OrderChart_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./child-chart/OrderChart.vue */ "./resources/js/components/admin/dashboard/child-chart/OrderChart.vue");
-/* harmony import */ var _child_chart_CustomerChart_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./child-chart/CustomerChart.vue */ "./resources/js/components/admin/dashboard/child-chart/CustomerChart.vue");
+/* harmony import */ var _child_chart_SaleChart_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./child-chart/SaleChart.vue */ "./resources/js/components/admin/dashboard/child-chart/SaleChart.vue");
+/* harmony import */ var _child_chart_CustomerChart_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./child-chart/CustomerChart.vue */ "./resources/js/components/admin/dashboard/child-chart/CustomerChart.vue");
 //
 //
 //
@@ -1956,7 +1957,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
- // import SaleChart  from "./child-chart/SaleChart.vue";
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -1968,8 +1969,8 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     "line-chart": _child_chart_Stockwise_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
     "order-chart": _child_chart_OrderChart_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    // "sale-chart" : SaleChart,
-    "customer-chart": _child_chart_CustomerChart_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    "sale-chart": _child_chart_SaleChart_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "customer-chart": _child_chart_CustomerChart_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   }
 });
 
@@ -2111,6 +2112,73 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/dashboard/child-chart/SaleChart.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/dashboard/child-chart/SaleChart.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vue_chartjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue-chartjs */ "./node_modules/vue-chartjs/es/index.js");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  "extends": vue_chartjs__WEBPACK_IMPORTED_MODULE_0__["Line"],
+  data: function data() {
+    return {
+      // gradient: null,'dfg','try','er','hjh' 35,64,34,75
+      pay_date: [],
+      pay_amount: [],
+      gradient2: null
+    };
+  },
+  mounted: function mounted() {
+    this.getPaidData();
+    this.setupStyle();
+  },
+  methods: {
+    setupStyle: function setupStyle() {
+      this.gradient2 = this.$refs.canvas.getContext("2d").createLinearGradient(0, 0, 0, 450);
+      this.gradient2.addColorStop(0, "rgba(111, 66, 193, 0.9)");
+      this.gradient2.addColorStop(0.5, "rgba(111, 66, 193, 0.25)");
+      this.gradient2.addColorStop(1, "rgba(111, 66, 193, 0)");
+    },
+    generateChart: function generateChart() {
+      this.renderChart({
+        labels: this.pay_date,
+        datasets: [{
+          label: "Last Month Sales",
+          borderColor: "#05CBE1",
+          pointBackgroundColor: "white",
+          pointBorderColor: "black",
+          borderWidth: 1,
+          backgroundColor: this.gradient2,
+          data: this.pay_amount
+        }]
+      }, {
+        responsive: true,
+        maintainAspectRatio: false
+      });
+    },
+    getPaidData: function getPaidData() {
+      var _this = this;
+
+      axios.get(base_url + 'admin/sales-amount/chart').then(function (response) {
+        response.data.map(function (value, index) {
+          _this.pay_amount.push(Number(value.amount));
+
+          _this.pay_date.push(value.payment_date);
+        });
+
+        _this.generateChart();
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/dashboard/child-chart/Stockwise.vue?vue&type=script&lang=js&":
 /*!************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/dashboard/child-chart/Stockwise.vue?vue&type=script&lang=js& ***!
@@ -2139,9 +2207,9 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     setupStyle: function setupStyle() {
       this.gradient2 = this.$refs.canvas.getContext("2d").createLinearGradient(0, 0, 0, 450);
-      this.gradient2.addColorStop(0, "rgba(0, 231, 255, 0.9)");
-      this.gradient2.addColorStop(0.5, "rgba(0, 231, 255, 0.25)");
-      this.gradient2.addColorStop(1, "rgba(0, 231, 255, 0)");
+      this.gradient2.addColorStop(0, "rgba(128,0,0, 0.9)");
+      this.gradient2.addColorStop(0.5, "rgba(128,0,0, 0.25)");
+      this.gradient2.addColorStop(1, "rgba(128,0,0, 0)");
     },
     generateChart: function generateChart() {
       this.renderChart({
@@ -59041,6 +59109,10 @@ var render = function() {
                         _vm._v("Recent Order")
                       ]),
                       _vm._v(" "),
+                      _c("option", { domProps: { value: "sale" } }, [
+                        _vm._v("Last Month Sale")
+                      ]),
+                      _vm._v(" "),
                       _c("option", { domProps: { value: "customer" } }, [
                         _vm._v("Last Month Add Customer")
                       ])
@@ -59052,6 +59124,8 @@ var render = function() {
               _vm.status === "category" ? _c("line-chart") : _vm._e(),
               _vm._v(" "),
               _vm.status === "order" ? _c("order-chart") : _vm._e(),
+              _vm._v(" "),
+              _vm.status === "sale" ? _c("sale-chart") : _vm._e(),
               _vm._v(" "),
               _vm.status === "customer" ? _c("customer-chart") : _vm._e()
             ],
@@ -59130,12 +59204,12 @@ var render = function() {
                     _c("i", { staticClass: "fa fa-superpowers fa-4x" }),
                     _vm._v(" "),
                     _c("h1", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.brand))
+                      _vm._v(_vm._s(_vm.counter.stock))
                     ]),
                     _vm._v(" "),
                     _c("h3", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                            Brand\r\n                        "
+                        "\r\n                            Current Stock\r\n                        "
                       )
                     ])
                   ])
@@ -71822,6 +71896,56 @@ component.options.__file = "resources/js/components/admin/dashboard/child-chart/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderChart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderChart.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/dashboard/child-chart/OrderChart.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderChart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/dashboard/child-chart/SaleChart.vue":
+/*!***************************************************************************!*\
+  !*** ./resources/js/components/admin/dashboard/child-chart/SaleChart.vue ***!
+  \***************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _SaleChart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SaleChart.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/dashboard/child-chart/SaleChart.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _SaleChart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/admin/dashboard/child-chart/SaleChart.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/dashboard/child-chart/SaleChart.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************!*\
+  !*** ./resources/js/components/admin/dashboard/child-chart/SaleChart.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleChart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./SaleChart.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/dashboard/child-chart/SaleChart.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleChart_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 

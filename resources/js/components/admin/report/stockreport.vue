@@ -24,7 +24,7 @@
                 </div>
                 <div class="ibox-content">
                     <div class="row">
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-4 m-b-xs">
                             <multiselect
                             v-model="category"
                             deselect-label
@@ -38,7 +38,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-4 m-b-xs">
                             <multiselect
                             v-model="sub_category"
                             deselect-label
@@ -53,7 +53,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-2 m-b-xs">
+                        <div class="col-sm-4 m-b-xs">
                             <multiselect
                             v-model="brand"
                             deselect-label
@@ -68,7 +68,10 @@
                             @input="getProduct()"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-2 m-b-xs">
+                        <div class="col-sm-4 m-b-xs">
+                          <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
+                        </div>
+                        <div class="col-sm-4 m-b-xs">
                             <div class="input-group">
                                 <input placeholder="Search By Keyword" type="text" class="form-control" 
                                 v-model="keyword"
@@ -87,7 +90,8 @@
                     <table class="table table-striped">
                         <thead>
                         <tr>
-                            <th>Product </th>
+                            <th>P-Code</th>
+                            <th>Product</th>
                             <th>Brand </th>
                             <th>Category</th>
                             <th>Sub Category</th>
@@ -96,6 +100,7 @@
                         </thead>
                         <tbody>
                         <tr v-for="value in products.data" :key="value.id">
+                            <td>{{ value.id }}</td>
                             <td>{{ value.product_name }}</td>
                             <td>{{ value.brand.brand_name }}</td>
                             <td>{{ value.category.category_name }}</td>
@@ -117,13 +122,14 @@
 
     <div class="ibox animated fadeInRightBig">
         <div class="row">
-            <div class="col-md-10">
+            <div class="col-md-9">
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
-            <div class="col-md-2">
-                <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm">PDF</a>
+            <div class="col-md-3">
+                <a :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
+                <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
-                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
             </div>
         </div>
      
@@ -174,12 +180,37 @@
             isLoading : false,
             isCategoryLoading : false,
             isSubCategoryLoading : false,
-
             keyword : '',
-
             url : base_url,
 
-
+            rangeDate: '',
+                pickerOptions: {
+                    shortcuts: [{
+                        text: 'Last Week',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: 'Last Month',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: 'Last 3 Month',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }]
+                },
         }
 
     },
@@ -205,7 +236,7 @@
             '&keyword='+this.keyword+
             '&category='+this.category.id + 
             '&sub_category='+this.sub_category.id+ 
-            '&brand='+this.brand.id
+            '&brand='+this.brand.id+'&range='+this.rangeDate
             )
          .then(response => {
 
@@ -314,13 +345,13 @@
         },
 
         clearFilter(){
-
            this.category       = '';
            this.sub_category   = '';
            this.brand          = '';
            this.keyword        = '';
            this.sub_categories = [];
            this.brands         = [];
+           this.rangeDate      = '';
 
            this.getProduct();
 

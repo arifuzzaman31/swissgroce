@@ -57,6 +57,7 @@
   {
     var _this = this;
     EventBus.$on('scrol-to-result',function(keyword){
+      _this.searchProducts = [];
       _this.keyword = keyword;
       _this.chnageType();
       var elmnt = document.getElementById("searchItem");

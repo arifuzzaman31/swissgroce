@@ -112,6 +112,17 @@ class ProductController extends Controller
              $product->where('brand_id','=',$request->brand);
          }
 
+         if ( $request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            // $product->where(function ($query) use ($start,$end) {
+            $product->whereBetween('updated_at', [$start, $end]);
+            // });
+         }
+
          if ($search_keyword != '') 
          {
             // this three field  or combination doing a and comibination with all other combination in upper  

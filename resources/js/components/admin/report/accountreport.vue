@@ -81,13 +81,14 @@
 
 <div class="ibox animated fadeInRightBig">
         <div class="row">
-            <div class="col-md-10">
+            <div class="col-md-9">
                 <pagination v-if="pay_amount" :pageData="pay_amount"></pagination>
             </div>
-            <div class="col-md-2">
-                <a :href="url+'admin/product-amount-report-pdf?methods='+this.paymethod.id+'&range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
+            <div class="col-md-3">
+                <a :href="url+'admin/export?req=payment&methods='+this.paymethod.id+'&range='+this.rangeDate+'&singledate='+this.singleDate" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
+                <a :href="url+'admin/product-amount-report-pdf?methods='+this.paymethod.id+'&range='+this.rangeDate+'&singledate='+this.singleDate" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
-                <a :href="url+'admin/product-amount-report-print?methods='+this.paymethod.id+'&range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+                <a :href="url+'admin/product-amount-report-print?methods='+this.paymethod.id+'&range='+this.rangeDate+'&singledate='+this.singleDate" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
             </div>
         </div>
      

@@ -2110,6 +2110,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 
@@ -2340,6 +2341,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2382,6 +2397,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           }
         }]
       },
+      city: '',
+      cities: [],
       products: [],
       isLoading: false,
       isCategoryLoading: false,
@@ -2392,6 +2409,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _this = this;
 
     _this.getProduct();
+
+    _this.getCity();
   },
   methods: {
     getProduct: function getProduct() {
@@ -2400,9 +2419,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true; // console.log(this.range)
 
-      axios.get(base_url + 'admin/product-invoice-report?range=' + this.rangeDate).then(function (response) {
+      axios.get(base_url + 'admin/product-invoice-report?range=' + this.rangeDate + '&city=' + this.city.id).then(function (response) {
         console.log(response.data);
         _this2.products = response.data;
+        console.log(response.data);
         _this2.isLoading = false;
       });
     },
@@ -2412,7 +2432,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     clearFilter: function clearFilter() {
       this.rangeDate = '';
+      this.city = '';
       this.getProduct();
+    },
+    getCity: function getCity() {
+      var _this3 = this;
+
+      axios.get(base_url + 'admin/all-cities').then(function (response) {
+        _this3.cities = response.data;
+      });
     }
   }
 });
@@ -2435,6 +2463,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_3__);
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
 //
 //
 //
@@ -2637,8 +2668,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var _this2 = this;
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
-      this.isLoading = true; // console.log(this.range)
-
+      this.isLoading = true;
       axios.get(base_url + 'admin/product-sale-report?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id + '&range=' + this.rangeDate).then(function (response) {
         console.log(response.data);
         _this2.products = response.data;
@@ -2863,6 +2893,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2886,7 +2922,35 @@ __webpack_require__.r(__webpack_exports__);
       isCategoryLoading: false,
       isSubCategoryLoading: false,
       keyword: '',
-      url: base_url
+      url: base_url,
+      rangeDate: '',
+      pickerOptions: {
+        shortcuts: [{
+          text: 'Last Week',
+          onClick: function onClick(picker) {
+            var end = new Date();
+            var start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: 'Last Month',
+          onClick: function onClick(picker) {
+            var end = new Date();
+            var start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        }, {
+          text: 'Last 3 Month',
+          onClick: function onClick(picker) {
+            var end = new Date();
+            var start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+      }
     };
   },
   mounted: function mounted() {
@@ -2906,7 +2970,7 @@ __webpack_require__.r(__webpack_exports__);
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id).then(function (response) {
+      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id + '&range=' + this.rangeDate).then(function (response) {
         _this2.products = response.data;
         _this2.isLoading = false;
       });
@@ -2993,6 +3057,7 @@ __webpack_require__.r(__webpack_exports__);
       this.keyword = '';
       this.sub_categories = [];
       this.brands = [];
+      this.rangeDate = '';
       this.getProduct();
     },
     Deactive: function Deactive(id, status) {
@@ -30247,7 +30312,7 @@ var render = function() {
         _c("div", { staticClass: "row" }, [
           _c(
             "div",
-            { staticClass: "col-md-10" },
+            { staticClass: "col-md-9" },
             [
               _vm.pay_amount
                 ? _c("pagination", { attrs: { pageData: _vm.pay_amount } })
@@ -30256,7 +30321,31 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("div", { staticClass: "col-md-2" }, [
+          _c("div", { staticClass: "col-md-3" }, [
+            _c(
+              "a",
+              {
+                staticClass: "btn btn-success btn-sm",
+                attrs: {
+                  href:
+                    _vm.url +
+                    "admin/export?req=payment&methods=" +
+                    this.paymethod.id +
+                    "&range=" +
+                    this.rangeDate +
+                    "&singledate=" +
+                    this.singleDate
+                }
+              },
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-excel-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Excel")
+              ]
+            ),
+            _vm._v(" "),
             _c(
               "a",
               {
@@ -30267,27 +30356,43 @@ var render = function() {
                     "admin/product-amount-report-pdf?methods=" +
                     this.paymethod.id +
                     "&range=" +
-                    this.rangeDate
+                    this.rangeDate +
+                    "&singledate=" +
+                    this.singleDate
                 }
               },
-              [_vm._v("PDF")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-pdf-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" PDF")
+              ]
             ),
             _vm._v(" "),
             _c(
               "a",
               {
-                staticClass: "btn btn-primary btn-sm ml-1",
+                staticClass: "btn btn-primary btn-sm",
                 attrs: {
                   href:
                     _vm.url +
                     "admin/product-amount-report-print?methods=" +
                     this.paymethod.id +
                     "&range=" +
-                    this.rangeDate,
+                    this.rangeDate +
+                    "&singledate=" +
+                    this.singleDate,
                   target: "_blank"
                 }
               },
-              [_vm._v("Print")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-print",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Print")
+              ]
             )
           ])
         ])
@@ -30383,6 +30488,38 @@ var render = function() {
             _c(
               "div",
               { staticClass: "col-sm-4 m-b-xs" },
+              [
+                _c("multiselect", {
+                  attrs: {
+                    "deselect-label": "",
+                    "track-by": "id",
+                    label: "city",
+                    searchable: true,
+                    "open-direction": "bottom",
+                    placeholder: "Filter By City",
+                    options: _vm.cities,
+                    disabled: false
+                  },
+                  on: {
+                    input: function($event) {
+                      return _vm.getProduct()
+                    }
+                  },
+                  model: {
+                    value: _vm.city,
+                    callback: function($$v) {
+                      _vm.city = $$v
+                    },
+                    expression: "city"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "col-sm-3 m-b-xs" },
               [
                 _c("v2-datepicker-range", {
                   attrs: {
@@ -30491,7 +30628,7 @@ var render = function() {
         _c("div", { staticClass: "row" }, [
           _c(
             "div",
-            { staticClass: "col-md-10" },
+            { staticClass: "col-md-9" },
             [
               _vm.products.meta
                 ? _c("pagination", { attrs: { pageData: _vm.products.meta } })
@@ -30500,7 +30637,29 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("div", { staticClass: "col-md-2" }, [
+          _c("div", { staticClass: "col-md-3" }, [
+            _c(
+              "a",
+              {
+                staticClass: "btn btn-success btn-sm",
+                attrs: {
+                  href:
+                    _vm.url +
+                    "admin/export?req=invoice&range=" +
+                    this.rangeDate +
+                    "&city=" +
+                    this.city.id
+                }
+              },
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-excel-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Excel")
+              ]
+            ),
+            _vm._v(" "),
             _c(
               "a",
               {
@@ -30509,25 +30668,41 @@ var render = function() {
                   href:
                     _vm.url +
                     "admin/product-invoice-report-pdf?range=" +
-                    this.rangeDate
+                    this.rangeDate +
+                    "&city=" +
+                    this.city.id
                 }
               },
-              [_vm._v("PDF")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-pdf-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" PDF")
+              ]
             ),
             _vm._v(" "),
             _c(
               "a",
               {
-                staticClass: "btn btn-primary btn-sm ml-1",
+                staticClass: "btn btn-primary btn-sm",
                 attrs: {
                   href:
                     _vm.url +
                     "admin/product-invoice-report-print?range=" +
-                    this.rangeDate,
+                    this.rangeDate +
+                    "&city=" +
+                    this.city.id,
                   target: "_blank"
                 }
               },
-              [_vm._v("Print")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-print",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Print")
+              ]
             )
           ])
         ])
@@ -30785,6 +30960,8 @@ var render = function() {
                           "tbody",
                           _vm._l(_vm.products.data, function(value) {
                             return _c("tr", { key: value.id }, [
+                              _c("td", [_vm._v(_vm._s(value.product.id))]),
+                              _vm._v(" "),
                               _c("td", [
                                 _vm._v(_vm._s(value.product.product_name))
                               ]),
@@ -30823,7 +31000,7 @@ var render = function() {
         _c("div", { staticClass: "row" }, [
           _c(
             "div",
-            { staticClass: "col-md-10" },
+            { staticClass: "col-md-9" },
             [
               _vm.products.meta
                 ? _c("pagination", { attrs: { pageData: _vm.products.meta } })
@@ -30832,7 +31009,33 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("div", { staticClass: "col-md-2" }, [
+          _c("div", { staticClass: "col-md-3" }, [
+            _c(
+              "a",
+              {
+                staticClass: "btn btn-success btn-sm",
+                attrs: {
+                  href:
+                    _vm.url +
+                    "admin/export?req=sales&category=" +
+                    this.category.id +
+                    "&sub_category=" +
+                    this.sub_category.id +
+                    "&brand=" +
+                    this.brand.id +
+                    "&range=" +
+                    this.rangeDate
+                }
+              },
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-excel-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Excel")
+              ]
+            ),
+            _vm._v(" "),
             _c(
               "a",
               {
@@ -30850,7 +31053,13 @@ var render = function() {
                     this.rangeDate
                 }
               },
-              [_vm._v("PDF")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-pdf-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" PDF")
+              ]
             ),
             _vm._v(" "),
             _c(
@@ -30871,7 +31080,13 @@ var render = function() {
                   target: "_blank"
                 }
               },
-              [_vm._v("Print")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-print",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Print")
+              ]
             )
           ])
         ])
@@ -30927,6 +31142,8 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
+        _c("th", [_vm._v("P-Code ")]),
+        _vm._v(" "),
         _c("th", [_vm._v("Product ")]),
         _vm._v(" "),
         _c("th", [_vm._v("Category")]),
@@ -30970,7 +31187,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-4 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31002,7 +31219,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-4 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31035,7 +31252,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-2 m-b-xs" },
+              { staticClass: "col-sm-4 m-b-xs" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31066,7 +31283,34 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-2 m-b-xs" }, [
+            _c(
+              "div",
+              { staticClass: "col-sm-4 m-b-xs" },
+              [
+                _c("v2-datepicker-range", {
+                  attrs: {
+                    lang: "en",
+                    format: "yyyy-MM-DD",
+                    "picker-options": _vm.pickerOptions
+                  },
+                  on: {
+                    change: function($event) {
+                      return _vm.getProduct()
+                    }
+                  },
+                  model: {
+                    value: _vm.rangeDate,
+                    callback: function($$v) {
+                      _vm.rangeDate = $$v
+                    },
+                    expression: "rangeDate"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c("div", { staticClass: "col-sm-4 m-b-xs" }, [
               _c("div", { staticClass: "input-group" }, [
                 _c("input", {
                   directives: [
@@ -31125,6 +31369,8 @@ var render = function() {
                           "tbody",
                           _vm._l(_vm.products.data, function(value) {
                             return _c("tr", { key: value.id }, [
+                              _c("td", [_vm._v(_vm._s(value.id))]),
+                              _vm._v(" "),
                               _c("td", [_vm._v(_vm._s(value.product_name))]),
                               _vm._v(" "),
                               _c("td", [
@@ -31161,7 +31407,7 @@ var render = function() {
         _c("div", { staticClass: "row" }, [
           _c(
             "div",
-            { staticClass: "col-md-10" },
+            { staticClass: "col-md-9" },
             [
               _vm.products.meta
                 ? _c("pagination", { attrs: { pageData: _vm.products.meta } })
@@ -31170,7 +31416,33 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("div", { staticClass: "col-md-2" }, [
+          _c("div", { staticClass: "col-md-3" }, [
+            _c(
+              "a",
+              {
+                staticClass: "btn btn-success btn-sm",
+                attrs: {
+                  href:
+                    _vm.url +
+                    "admin/export?req=stock&keyword=" +
+                    this.keyword +
+                    "&category=" +
+                    this.category.id +
+                    "&sub_category=" +
+                    this.sub_category.id +
+                    "&brand=" +
+                    this.brand.id
+                }
+              },
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-excel-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Excel")
+              ]
+            ),
+            _vm._v(" "),
             _c(
               "a",
               {
@@ -31188,7 +31460,13 @@ var render = function() {
                     this.brand.id
                 }
               },
-              [_vm._v("PDF")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-file-pdf-o",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" PDF")
+              ]
             ),
             _vm._v(" "),
             _c(
@@ -31209,7 +31487,13 @@ var render = function() {
                   target: "_blank"
                 }
               },
-              [_vm._v("Print")]
+              [
+                _c("i", {
+                  staticClass: "fa fa-print",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Print")
+              ]
             )
           ])
         ])
@@ -31265,7 +31549,9 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("Product ")]),
+        _c("th", [_vm._v("P-Code")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Product")]),
         _vm._v(" "),
         _c("th", [_vm._v("Brand ")]),
         _vm._v(" "),

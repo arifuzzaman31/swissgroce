@@ -3202,6 +3202,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
     var _this = this;
 
     _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('scrol-to-result', function (keyword) {
+      _this.searchProducts = [];
       _this.keyword = keyword;
 
       _this.chnageType();

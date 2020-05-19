@@ -25,6 +25,19 @@
             <div class="ibox-content">
                 <div class="row">
                     <div class="col-sm-4 m-b-xs">
+                    <multiselect v-model='city'
+                        deselect-label
+                        track-by="id"
+                        label="city"
+                        :searchable="true" 
+                        open-direction="bottom"
+                        placeholder="Filter By City"
+                        :options="cities"
+                        @input="getProduct()"
+                        :disabled="false"
+                        ></multiselect>
+                    </div>
+                    <div class="col-sm-3 m-b-xs">
                       <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                     </div>
 
@@ -82,13 +95,14 @@
 
 <div class="ibox animated fadeInRightBig">
         <div class="row">
-            <div class="col-md-10">
+            <div class="col-md-9">
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
-            <div class="col-md-2">
-                <a :href="url+'admin/product-invoice-report-pdf?range='+this.rangeDate" class="btn btn-primary btn-sm">PDF</a>
+            <div class="col-md-3">
+                <a :href="url+'admin/export?req=invoice&range='+this.rangeDate+'&city='+this.city.id" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
+                <a :href="url+'admin/product-invoice-report-pdf?range='+this.rangeDate+'&city='+this.city.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
-                <a :href="url+'admin/product-invoice-report-print?range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm ml-1">Print</a>
+                <a :href="url+'admin/product-invoice-report-print?range='+this.rangeDate+'&city='+this.city.id" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
             </div>
         </div>
      
@@ -144,7 +158,8 @@
                         }
                     }]
                 },
-                
+                city : '',
+                cities : [],
                 products : [],            
                 isLoading : false,
                 isCategoryLoading : false,
@@ -157,16 +172,18 @@
     mounted(){
         var _this = this;
         _this.getProduct();
+        _this.getCity();
     },
     methods : {
         getProduct(page = 1){
          this.isLoading = true;
          // console.log(this.range)
-         axios.get(base_url+'admin/product-invoice-report?range='+this.rangeDate
+         axios.get(base_url+'admin/product-invoice-report?range='+this.rangeDate+'&city='+this.city.id
             )
          .then(response => {
             console.log(response.data)
              this.products = response.data;
+             console.log(response.data)
              this.isLoading = false;
          });
      },
@@ -178,7 +195,19 @@
    
         clearFilter(){
            this.rangeDate = '';
+           this.city = '';
            this.getProduct();
+       },
+
+    getCity()
+        {
+
+           axios.get(base_url+'admin/all-cities')
+           .then(response => {
+              this.cities = response.data;
+
+          });
+
        },
 }
 }

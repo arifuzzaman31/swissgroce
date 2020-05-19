@@ -5,6 +5,7 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 Route::get('category-stock/chart', 'Chart\ReportController@getCatStock');
 Route::get('last-month/order/chart', 'Chart\ReportController@getOrderData');
 Route::get('last-month/customer/chart', 'Chart\ReportController@getCustomerData');
+Route::get('sales-amount/chart', 'Chart\ReportController@getSaleAmount');
 
 Route::get('stock-report',['as' => 'stock.report','uses' => 'Chart\ReportController@stockReport']);
 Route::get('sales-report',['as' => 'sales.report','uses' => 'Chart\ReportController@salesReport']);
@@ -27,5 +28,7 @@ Route::get('get-payment-method','Chart\ReportController@getMethods');
 Route::get('payment-method-wise-amount','Chart\ReportController@getMethodAmount');
 Route::get('product-amount-report-pdf','Chart\ReportController@amountListPdf');
 Route::get('product-amount-report-print','Chart\ReportController@amountListPrint');
+
+Route::get('export', 'Chart\ReportController@export')->name('export');
 
 });

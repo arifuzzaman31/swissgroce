@@ -9,9 +9,8 @@ use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Setting\PaymentSetting;
 use App\User;
-use DB;
-use PDF;
-use Session;
+use App\AllStatic;
+use DB,PDF,Session,Excel;
 
 class ReportController extends Controller
 {
@@ -20,6 +19,17 @@ class ReportController extends Controller
         return Product::with('category:id,category_name')
                 ->select('category_id',DB::raw('sum(current_quantity) as quantity'))
                 ->groupBy('category_id')
+                ->get();
+    }
+
+    public function getSaleAmount()
+    {
+        $today = date("Y-m-d"); 
+        $last_month = date("Y-m-d", strtotime("$today -1 month"));
+        return Order::select(DB::raw("DATE_FORMAT(payment_date, '%D %M') as payment_date"),DB::raw('sum(total_amount) as amount'))
+                ->where('payment_status',AllStatic::$paid)
+                ->whereBetween('payment_date',[$last_month, $today])
+                ->groupBy('payment_date')
                 ->get();
     }
 
@@ -156,9 +166,7 @@ class ReportController extends Controller
             $data = explode(",", $date);
             $start = date_convert($data[0]);
             $end = date_convert($data[1]);
-            // $product->where(function ($query) use ($start,$end) {
-                $product->whereBetween('created_at', [$start, $end]);
-            // });
+            $product->whereBetween('created_at', [$start, $end]);
          }
 
         return $product = $product->paginate(10);
@@ -166,28 +174,29 @@ class ReportController extends Controller
 
     public function productInvoiceList(Request $request)
     {
-        $product = new Order;
+        $order = Order::orderBy('id');
 
-         if ($request->range != '') 
+        if ($request->range != '') 
          {
             $date = $request->range;
             $data = explode(",", $date);
             $start = date("Y-m-d",strtotime(date_convert($data[0])));
             $end = date("Y-m-d",strtotime(date_convert($data[1])));
-            // $product->where(function ($query) use ($start,$end) {
-                $product->whereBetween('order_date', [$start, $end]);
-            // });
-
+            $order->whereBetween('order_date', [$start, $end]);
          }
 
-        return $product = $product->paginate(10);
+        if($request->city != 'undefined') 
+        {
+            $order->where('shipping_area_id','=',$request->city);
+        }
+        return $order = $order->paginate(10);
 
     }
 
 
     public function invoiceListPdf(Request $request)
     {
-        $product = new Order;
+        $order = Order::orderBy('id');
 
          if ($request->range != '') 
          {
@@ -195,12 +204,15 @@ class ReportController extends Controller
             $data = explode(",", $date);
             $start = date("Y-m-d",strtotime(date_convert($data[0])));
             $end = date("Y-m-d",strtotime(date_convert($data[1])));
-            // $product->where(function ($query) use ($start,$end) {
-                $product->whereBetween('order_date', [$start, $end]);
-            // });
+            $order->whereBetween('order_date', [$start, $end]);
          }
-        $product = $product->get();
-        $pdf = PDF::loadView('admin.report.pdf.invoicereportpdf',['product' => $product]);
+        if($request->city != 'undefined') 
+        {
+            $order->where('shipping_area_id','=',$request->city);
+        }
+        $order = $order->get();
+        // return view('admin.report.pdf.invoicereportpdf',['product' => $order]);
+        $pdf = PDF::loadView('admin.report.pdf.invoicereportpdf',['product' => $order]);
 
         $pdf->setPaper('A4', 'landscape');
         return $pdf->download("invoice-report-Pdf.pdf");
@@ -208,7 +220,7 @@ class ReportController extends Controller
 
     public function invoiceListPrint(Request $request)
     {
-        $product = new Order;
+        $order = Order::orderBy('id');
 
          if ($request->range != '') 
          {
@@ -217,11 +229,14 @@ class ReportController extends Controller
             $start = date("Y-m-d",strtotime(date_convert($data[0])));
             $end = date("Y-m-d",strtotime(date_convert($data[1])));
 
-            $product->whereBetween('order_date', [$start, $end]);
-
+            $order->whereBetween('order_date', [$start, $end]);
          }
-        $product = $product->get();
-        return view('admin.report.print.invoicereportprint',['product' => $product]);
+        if($request->city != 'undefined') 
+        {
+            $order->where('shipping_area_id','=',$request->city);
+        }
+        $order = $order->get();
+        return view('admin.report.print.invoicereportprint',['product' => $order]);
     }
 
     public function salesListPdf(Request $request)
@@ -251,9 +266,7 @@ class ReportController extends Controller
             $data = explode(",", $date);
             $start = date_convert($data[0]);
             $end = date_convert($data[1]);
-            // $product->where(function ($query) use ($start,$end) {
-                $product->whereBetween('created_at', [$start, $end]);
-            // });
+            $product->whereBetween('created_at', [$start, $end]);
          }
        $product = $product->get();
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
@@ -340,7 +353,7 @@ class ReportController extends Controller
 
     public function amountListPdf(Request $request)
     {
-         $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,payment_date,SUM(total_amount) as amount'))
+        $order = Order::with('provider:id,provider')->select(DB::raw('payment_method,payment_date,SUM(total_amount) as amount'))
          ->where('payment_method','!=',0)
          ->where('payment_status','=',1);
 
@@ -398,5 +411,21 @@ class ReportController extends Controller
          }
          $order = $order->groupBy('payment_method')->groupBy('payment_date')->get();
         return view('admin.report.print.amountreportprint',['payments' => $order]);
+    }
+
+    public function export(Request $request)
+    {
+        if ($request->req == 'payment') {
+            return Excel::download(new \App\Exports\PaymentExportView($request->methods,$request->singledate,$request->range), 'payment-report.xlsx');
+        }
+        elseif ($request->req == 'stock') {
+           return Excel::download(new \App\Exports\StockReportExportView($request->keyword,$request->category,$request->sub_category,$request->brand), 'stock-report.xlsx');
+        }
+        elseif ($request->req == 'invoice') {
+            return Excel::download(new \App\Exports\InvoiceReportExportView($request->city,$request->range), 'invoice-report.xlsx');
+        }
+        else {
+            return Excel::download(new \App\Exports\SalesReportExportView($request->category,$request->sub_category,$request->brand,$request->range), 'sales-report.xlsx');
+        }
     }
 }

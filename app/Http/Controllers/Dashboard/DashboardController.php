@@ -54,7 +54,7 @@ class DashboardController extends Controller
      */
     public function show()
     {
-        $brand = Brand::count();
+        $stock = Product::sum('current_quantity');
         $category = Category::count();
         $subcategory = SubCategory::count();
         $product = Product::count();
@@ -66,7 +66,7 @@ class DashboardController extends Controller
         $pendingorder = Order::where('status', AllStatic::$pending)->count();
         $onprocess = Order::where('status', AllStatic::$prcessing)->count();
         $campaign = Campaign::count();
-        return response()->json(['brand' => $brand,'category' => $category,'product' => $product,'order' => $order,'paidorder' => $paidorder,'unpaidorder' => $unpaidorder,'ondelivery' => $ondelivery,'pendingorder' => $pendingorder, 'onprocess' => $onprocess, 'subcategory' => $subcategory, 'customer' => $customer, 'campaign' => $campaign]);
+        return response()->json(['stock' => $stock,'category' => $category,'product' => $product,'order' => $order,'paidorder' => $paidorder,'unpaidorder' => $unpaidorder,'ondelivery' => $ondelivery,'pendingorder' => $pendingorder, 'onprocess' => $onprocess, 'subcategory' => $subcategory, 'customer' => $customer, 'campaign' => $campaign]);
     }
 
     /**

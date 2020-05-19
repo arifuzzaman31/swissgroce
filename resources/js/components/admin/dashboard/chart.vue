@@ -22,7 +22,7 @@
                         <select class="form-control-sm form-control input-s-sm inline" v-model="status">
                             <option :value="'category'">Category wise Product Stock</option>
                             <option :value="'order'">Recent Order</option>
-                            <!-- <option :value="'sale'">Last Month Sale</option> -->
+                            <option :value="'sale'">Last Month Sale</option>
                             <option :value="'customer'">Last Month Add Customer</option>
                         </select>
                         </div>
@@ -33,7 +33,7 @@
                     </div> -->
                     <line-chart v-if="status === 'category'"></line-chart>
                     <order-chart v-if="status === 'order'"></order-chart>
-                    <!-- <sale-chart v-if="status === 'sale'"></sale-chart> -->
+                    <sale-chart v-if="status === 'sale'"></sale-chart>
                     <customer-chart v-if="status === 'customer'"></customer-chart>
                 </div>
             </div>
@@ -45,7 +45,7 @@
 <script>
     import LineChart  from "./child-chart/Stockwise.vue";
     import OrderChart  from "./child-chart/OrderChart.vue";
-    // import SaleChart  from "./child-chart/SaleChart.vue";
+    import SaleChart  from "./child-chart/SaleChart.vue";
     import CustomerChart  from "./child-chart/CustomerChart.vue";
     export default {
         data(){
@@ -56,7 +56,7 @@
         components: {
             "line-chart" : LineChart,
             "order-chart" : OrderChart,
-            // "sale-chart" : SaleChart,
+            "sale-chart" : SaleChart,
             "customer-chart" : CustomerChart,
         }
     }
