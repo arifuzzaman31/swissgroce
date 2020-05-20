@@ -29,16 +29,10 @@ class SubCategoryController extends Controller
                     ->where('status','=',AllStatic::$active)
                     ->get();
 
-        $brand    = Brand::
-                    select('id','brand_name','brand_native_name')
-                    ->where('status','=',AllStatic::$active)
-                    ->orderBy('brand_name','asc')
-                    ->get();
 
         return view('admin.subcategory.subcategory',[
           
           'category' => $category,
-          'brand' => $brand,
 
         ]);
     }
@@ -46,8 +40,8 @@ class SubCategoryController extends Controller
     public function subCategoryList(Request $request){
 
      $sub_category = SubCategory::
-                     with(['category:id,category_name,category_native_name','sub_category_brand.brand:id,brand_name'])
-                  ->orderBy('updated_at','desc');
+                     with(['category:id,category_name,category_native_name'])
+                     ->orderBy('updated_at','desc');
 
      if ($request->category != '' && $request->category != null)
      {
@@ -92,30 +86,6 @@ class SubCategoryController extends Controller
     }    
 
 
-    // get all brand under a sub_category 
-
-    public function getSubCategoryBrand(Request $request,$id){
-         
-         $brand_id = SubCategoryBrand::where('sub_category_id','=',$id)
-                                       ->where('status','=',AllStatic::$active)
-                                       ->pluck('brand_id');
-
-         $sub_category_brand = Brand::select('id','brand_name','brand_native_name')
-                                  ->orderBy('brand_name','asc')
-                                  ->whereIn('id',$brand_id);
-          if(!$request->has('edit_time')) 
-          {
-            
-            $sub_category_brand->where('status',AllStatic::$active);
-
-          }                        
-                                  
-          $sub_category_brand = $sub_category_brand->get();
-
-         return $sub_category_brand;                         
-                                  
-
-    }
 
     /**
      * Show the form for creating a new resource.
@@ -172,21 +142,6 @@ class SubCategoryController extends Controller
 
          $sub_category->save();
 
-         if (count($request->selected_brand) > 0) {
-            
-            foreach ($request->selected_brand as  $value) {
-                
-                $brand = new SubCategoryBrand;
-
-                $brand->sub_category_id = $sub_category->id;
-                $brand->brand_id = $value['id'];
-                $brand->save();
-
-            }
-
-
-         }
-
          DB::commit();
 
          return response()->json(['status' => 'success','message' => 'Sub Category Added Successfully !']);
@@ -225,22 +180,7 @@ class SubCategoryController extends Controller
      */
     public function edit($id)
     {
-           $sub_category = new  SubCategoryResource(SubCategory::find($id));
-
-         $brand_id = SubCategoryBrand::where('sub_category_id','=',$id)
-                                       ->where('status','=',AllStatic::$active)
-                                       ->pluck('brand_id');
-
-         $selected_brand = Brand::select('id','brand_name','brand_native_name')
-                                  ->orderBy('brand_name','asc')
-                                  ->whereIn('id',$brand_id)
-                                  ->get();
-
-
-
-         return json_encode(['sub_category'=> $sub_category,'selected_brand' => $selected_brand]);
-
-
+           return $sub_category = new  SubCategoryResource(SubCategory::find($id));
     }
 
     /**
@@ -294,26 +234,7 @@ class SubCategoryController extends Controller
 
          }
 
-         $sub_category->save();
-
-         // delete sub category brand 
-
-         SubCategoryBrand::where('sub_category_id','=',$sub_category->id)->delete();
-
-         if (count($request->selected_brand) > 0) {
-            
-            foreach ($request->selected_brand as  $value) {
-                
-                $brand = new SubCategoryBrand;
-
-                $brand->sub_category_id = $sub_category->id;
-                $brand->brand_id = $value['id'];
-                $brand->save();
-
-            }
-
-
-         }
+         $sub_category->update();
 
          DB::commit();
 
@@ -361,8 +282,6 @@ class SubCategoryController extends Controller
 
                     
                  }
-
-                 SubCategoryBrand::where('sub_category_id','=',$id)->delete();
 
                  $sub_category->delete();
 

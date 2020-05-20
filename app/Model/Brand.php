@@ -8,7 +8,7 @@ class Brand extends Model
 {
    // relation with brand selected 
 
-	public function sub_category_brand(){
+	public function sub_sub_category_brand(){
 
 		return $this->hasMany('App\Model\Brand');
 	}

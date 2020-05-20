@@ -55,18 +55,37 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::get('sub-category-list','Product\SubCategoryController@subCategoryList'); 
 
   // general thing 
+
+  // sub sub category in admin
+  //resource route will have edit method index post and create mehtod
+
+  Route::resource('sub-sub-category','Product\SubSubCategoryController');
+
+  Route::post('sub-sub-category/update/{id}',[
+    'as' => 'update.subcategory',
+    'uses' => 'Product\SubSubCategoryController@update',
+   ]);  
+ 
+   Route::get('sub-sub-category/delete/{id}',[
+    'as' => 'delete.subcategory',
+    'uses' => 'Product\SubSubCategoryController@destroy',
+   ]);
+ 
+   Route::get('sub-sub-category-list','Product\SubSubCategoryController@subSubCategoryList'); 
   
   // get sub category under a category in ajax call you may pass a additional ?edit_time peram
 
   Route::get('get-subcategory/{category_id}','Product\SubCategoryController@getSubCategory');
+  // get sub sub category under a subcategory 
+  Route::get('get-sub-subcategory/{sub_category_id}','Product\SubSubCategoryController@getSubSubCategory');
   
-  // get those brand which is assign to a specific sub_category   
-  Route::get('get-brand/{sub_category_id}','Product\SubCategoryController@getSubCategoryBrand');
+  // get those brand which is assign to a specific sub_sub_category   
+  Route::get('get-brand/{sub_sub_category_id}','Product\SubSubCategoryController@getSubSubCategoryBrand');
 
   // sub sub category in admin  
 
   Route::resource('sub-sub-category','Product\SubSubCategoryController');
-  Route::get('sub-sub-category-list','Product\SubSubCategoryController@categoryList');
+  Route::get('sub-sub-category-list','Product\SubSubCategoryController@subSubCategoryList');
  
 
   // product in admin

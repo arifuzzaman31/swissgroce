@@ -33,18 +33,7 @@
 								<div class="form-group">
 									<label>Native Name</label> 
 									<input v-model="subcategory.native_name" type="text" placeholder="Native Sub category Name" class="form-control">
-								</div>								
-
-								<div class="form-group">
-									<label>Chose Brand</label> 
-									<multiselect v-model="subcategory.selected_brand" id="ajax" label="brand_name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="brands" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
-
-										<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag"><span>{{ option.brand_name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
-										<template slot="clear" slot-scope="props">
-											<div class="multiselect__clear" v-if="subcategory.selected_brand.length" @mousedown.prevent.stop="clearAll(props.search)"></div>
-										</template><span slot="noResult">Oops! No elements found. Consider changing the search query.</span>
-									</multiselect>
-								</div>									
+								</div>																	
 
 
 								<div class="form-group">
@@ -116,7 +105,7 @@
 
 		mixins : [Mixin],
 
-		props : ['categories','brands'],
+		props : ['categories'],
 
 		data(){
 
@@ -128,8 +117,7 @@
 					'name' : '',  
 					'native_name' : '',  
 					'image' : '',  
-					'status' : 1,
-					'selected_brand' : [],  
+					'status' : 1, 
 
 				},
 
@@ -220,8 +208,7 @@
 					'name' : '',  
 					'native_name' : '',  
 					'image' : '',  
-					'status' : 1,
-					'selected_brand' : [],    
+					'status' : 1,   
 
 				}
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Model\Category;
 use App\Model\SubCategory;
+use App\Model\SubSubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Brand;
 use App\Model\Product;
@@ -50,9 +51,21 @@ class ProductController extends Controller
         
         $sub_category = SubCategory::select('id','sub_category_name','sub_category_native_name')
                                     ->where('category_id','=',$id)
+                                    ->orderBy('sub_category_name','ASC')
                                     ->get();
 
         return $sub_category;                            
+
+    }
+
+    public function getSubSubCategoryBySubCategory($id)
+    {
+        $sub_sub_category = SubSubCategory::select('id','sub_sub_category_name','sub_sub_category_native_name')
+        ->where('sub_category_id','=',$id)
+        ->orderBy('sub_sub_category_name','ASC')
+        ->get();
+
+        return $sub_sub_category; 
 
     }
 
@@ -60,7 +73,7 @@ class ProductController extends Controller
     public function brandBySubcategory($id)
     {
      
-         $brand_id = SubCategoryBrand::where('sub_category_id','=',$id)
+         $brand_id = SubCategoryBrand::where('sub_sub_category_id','=',$id)
                                        ->where('status','=',AllStatic::$active)
                                        ->pluck('brand_id');
 
@@ -93,18 +106,24 @@ class ProductController extends Controller
         $product = Product::with([
         'category:id,category_name,category_native_name',
         'sub_category:id,sub_category_name,sub_category_native_name',
+        'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
         'brand:id,brand_name,brand_native_name',
         'multiple_image:id,product_id,image_name'
          ])
          ->orderBy('updated_at','desc');
 
-         if ($request->category != 'undefined') 
+         if ($request->category != 'undefined' ) 
          {
              $product->where('category_id','=',$request->category);
          }
          if ($request->sub_category != 'undefined') 
          {
              $product->where('sub_category_id','=',$request->sub_category);
+         }  
+
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
          }         
 
          if ($request->brand != 'undefined') 
@@ -188,6 +207,7 @@ class ProductController extends Controller
             $product->product_native_name  =  $request->product_native_name;
             $product->category_id          =  $request->category;
             $product->sub_category_id      =  $request->sub_category;
+            $product->sub_sub_category_id  =  $request->sub_sub_category;
             $product->brand_id             =  $request->brand;
             $product->quantity_unit        =  $request->quantity_unit;
             $product->stock_quantity       =  $request->quantity;
@@ -297,6 +317,7 @@ class ProductController extends Controller
     {
         $product =  new ProductResource(Product::with('category:id,category_name,category_native_name',
         'sub_category:id,sub_category_name,sub_category_native_name',
+        'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
         'brand:id,brand_name,brand_native_name',
         'multiple_image:id,product_id,image_name',
         'productKeyword:id,product_id,keyword_name')->find($id));
@@ -307,7 +328,8 @@ class ProductController extends Controller
             'product' => $product,
             'categories' => $this->getAllCategory('yes'),
             'sub_categories' => $this->getSubCategoryByCategory($product->category->id),
-            'brands' => $this->brandBySubcategory($product->sub_category->id),
+            'sub_sub_categories' => $this->getSubSubCategoryBySubCategory($product->sub_category_id),
+            'brands' => $this->brandBySubcategory($product->sub_sub_category_id),
            ]);
     }
 
@@ -351,6 +373,7 @@ class ProductController extends Controller
             $product->product_native_name  =  $request->product_native_name;
             $product->category_id          =  $request->category;
             $product->sub_category_id      =  $request->sub_category;
+            $product->sub_sub_category_id  =  $request->sub_sub_category;
 
             if ($request->brand_id != 0) 
             {
@@ -442,28 +465,15 @@ class ProductController extends Controller
                 $product_image->save();
             }
 
-
             }            
-             
-
           DB::commit(); 
-          
-
-           return response()->json(['status'=>'success','message'=>'Product updated !']);  
-
-
-           
-
+           return response()->json(['status'=>'success','message'=>'Product updated !']);
         }
         catch(\Exception $e)
         {
-
             return $e;
-
             DB::rollBack();
-
             return response()->json(['status'=>'error','message'=>'oops! something went wrong']); 
-
         }
     }
 
@@ -518,13 +528,10 @@ class ProductController extends Controller
          DB::commit();
 
          return response()->json(['status' => 'success' , 'message' => 'Product Deleted']);
- 
-
 
         }
         catch(\Exception $e)
         {
-
             // return $e;
             DB::rollBack();
             return response()->json(['status' => 'error' , 'message' => 'Something Went Wrong !']);

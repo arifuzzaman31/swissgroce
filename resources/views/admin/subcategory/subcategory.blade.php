@@ -23,12 +23,12 @@
                 </div>
             </div>
 
-            <create-subcategory :categories="{{ $category }}" :brands="{{ $brand }}"></create-subcategory>
+            <create-subcategory :categories="{{ $category }}"></create-subcategory>
 
  
 
             <div class="wrapper wrapper-content">
-               <view-subcategory :categories="{{ $category }}" :brands="{{ $brand }}"></view-subcategory>
+               <view-subcategory :categories="{{ $category }}"></view-subcategory>
             </div>
 
 @endsection

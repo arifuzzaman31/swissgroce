@@ -15,7 +15,7 @@ class CreateSubCategoryBrandsTable extends Migration
     {
         Schema::create('sub_category_brands', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('sub_category_id');
+            $table->integer('sub_sub_category_id');
             $table->integer('brand_id');
             $table->tinyInteger('status')->default(1);
             $table->timestamps();

@@ -54,7 +54,7 @@
 								</div>
 							</div>						
 
-							<div class="col-md-4">
+<div class="col-md-4">
 								<div class="form-group">
 									<label>Sub Category*</label> 
 									<multiselect
@@ -67,6 +67,26 @@
 									open-direction="bottom"
 									placeholder="Chose Sub Category"
 									:options="sub_categories"
+									@input="getSubSubCategories()"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>		
+
+
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Sub Sub Category</label> 
+									<multiselect
+									v-model="product.sub_sub_category"
+									deselect-label
+									track-by="id"
+									label="sub_sub_category_name"
+									:loading="isSubCategoryLoading"
+									:searchable="true" 
+									open-direction="bottom"
+									placeholder="Chose Sub Sub Category"
+									:options="sub_sub_categories"
 									@input="getBrand()"
 									:disabled="false"
 									></multiselect>
@@ -81,15 +101,15 @@
 									deselect-label
 									track-by="id"
 									label="brand_name"
-									:loading="isSubCategoryLoading"
+									:loading="isBrandLoading"
 									:searchable="true" 
 									open-direction="bottom"
-									placeholder="Chose Sub Category"
+									placeholder="Chose a Brand"
 									:options="brands"
 									:disabled="false"
 									></multiselect>
 								</div>
-							</div>						
+							</div>									
 
 
 							<div class="col-md-4">
@@ -211,6 +231,7 @@
 					product_native_name : '',  
 					category : '',  
 					sub_category : '',  
+					sub_sub_category : '',  
 					brand : '', 
 					quantity : '', 
 					quantity_unit : '', 
@@ -230,6 +251,7 @@
 				categories : [],
 
 				sub_categories : [],
+				sub_sub_categories : [],
 
 				brands : [],
 				tags : [],
@@ -238,6 +260,7 @@
 
 				isCategoryLoading : false,
 				isSubCategoryLoading : false,
+				isBrandLoading : false,
 
 				button_name : "Update",
 				validation_error : null,
@@ -310,6 +333,7 @@
             	this.data.append('product_native_name',this.product.product_native_name);
             	this.data.append('category',this.product.category.id ? this.product.category.id : ''  );
             	this.data.append('sub_category',this.product.sub_category.id ? this.product.sub_category.id : '' );
+            	this.data.append('sub_sub_category',this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '' );
             	this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
             	this.data.append('quantity',this.product.quantity);
             	this.data.append('quantity_unit',this.product.quantity_unit);
@@ -352,15 +376,17 @@
                   .then(response => {
 
                     
-                  	this.categories     = response.data.categories;
-                  	this.sub_categories = response.data.sub_categories;
-                  	this.brands         = response.data.brands;
-                  	this.tags           = response.data.product.product_keyword;
+                  	this.categories         = response.data.categories;
+                  	this.sub_categories     = response.data.sub_categories;
+                  	this.sub_sub_categories = response.data.sub_sub_categories;
+                  	this.brands             = response.data.brands;
+                  	this.tags               = response.data.product.product_keyword;
                     // returned from product resource 
                     this.product.product_name        =  response.data.product.product_name;
                     this.product.product_native_name =  response.data.product.product_native_name;
                     this.product.category            =  response.data.product.category;
                     this.product.sub_category        =  response.data.product.sub_category;
+                    this.product.sub_sub_category    =  response.data.product.sub_sub_category;
                     this.product.brand               =  response.data.product.brand;
                     this.product.description         =  response.data.product.product_description;
                     this.product.product_tag         =  response.data.product.product_keyword;
@@ -448,6 +474,7 @@
             	this.product.sub_category = '';	
             	this.product.brand = '';	
             	this.sub_categories = [];
+            	this.sub_sub_categories = [];
             	this.brands = [];
             	if(this.product.category === ''){
 
@@ -465,22 +492,44 @@
             	}
 
             },
+
+			getSubSubCategories(){
+
+				this.product.sub_sub_category = '';
+				this.product.brand = '';
+				this.sub_sub_categories = [];
+				this.brands = [];
+				if(this.product.sub_category === '')
+				{
+					this.sub_sub_categories = [];
+				}
+				else
+				{
+					this.isSubCategoryLoading = true;
+					axios.get(base_url+'admin/get-sub-subcategory/'+this.product.sub_category.id)
+					     .then(response => {
+							 this.sub_sub_categories = response.data;
+							 this.isSubCategoryLoading = false;
+						 })
+				}
+
+			},
             getBrand()
             {
             	this.product.brand = '';
             	this.brands = [];	
-            	if(this.product.sub_category === ''){
+            	if(this.product.sub_sub_category === ''){
 
             		this.brands = [];
 
             	}
             	else
             	{
-            		this.isSubCategoryLoading = true;
-            		axios.get(base_url+'admin/get-brand/'+this.product.sub_category.id)
+            		this.isBrandLoading = true;
+            		axios.get(base_url+'admin/get-brand/'+this.product.sub_sub_category.id)
             		.then(response => {
             			this.brands = response.data;
-            			this.isSubCategoryLoading = false;
+            			this.isBrandLoading = false;
             		});
 
             	}
@@ -507,6 +556,7 @@
             		product_native_name : '',  
             		category            : '',  
             		sub_category        : '',  
+            		sub_sub_category    : '',  
             		brand               : '', 
             		quantity            : '', 
             		quantity_unit       : '', 
@@ -524,6 +574,7 @@
             	this.validation_error = null;
             	this.categories = [];		
             	this.sub_categories = [];		
+            	this.sub_sub_categories = [];		
             	this.brands = [];		
             	this.tags = [];		
 
