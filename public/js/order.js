@@ -2285,6 +2285,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2333,6 +2335,8 @@ __webpack_require__.r(__webpack_exports__);
       axios.get(base_url + 'admin/order/payment-status/' + id).then(function (response) {
         _this4.successMessage(response.data);
 
+        _this4.orderDetails(id);
+
         _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
       });
     },
@@ -2343,15 +2347,42 @@ __webpack_require__.r(__webpack_exports__);
       axios.get(base_url + 'admin/order/' + datavalue + '/process-status/' + id).then(function (response) {
         _this5.successMessage(response.data);
 
+        _this5.orderDetails(id);
+
         _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
       });
     },
-    deleteOrder: function deleteOrder(id) {
+    deleteSingleItem: function deleteSingleItem(id) {
       var _this6 = this;
 
       Swal.fire({
         title: 'Are you sure ?',
-        text: "You won't be able to revert this!",
+        text: "This item will be deleted from invoice!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!'
+      }, function () {}).then(function (result) {
+        if (result.value) {
+          axios.get(base_url + 'admin/order/delete/single-item/' + _this6.order.id + '/' + id).then(function (res) {
+            if (res.data.status === 'success') {
+              _this6.successMessage(res.data);
+
+              _this6.orderDetails(_this6.order.id);
+            } else {
+              _this6.successMessage(res.data);
+            }
+          });
+        }
+      });
+    },
+    deleteOrder: function deleteOrder(id) {
+      var _this7 = this;
+
+      Swal.fire({
+        title: 'Are you sure ?',
+        text: "The Whole Order Will Be Deleted!",
         type: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
@@ -2360,7 +2391,7 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/order/delete/' + id).then(function (res) {
-            _this6.successMessage(res.data);
+            _this7.successMessage(res.data);
 
             $('#order_details').modal('hide');
             _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
@@ -2709,7 +2740,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.modal-custom[data-v-28a2f7c0] {\r\n\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-28a2f7c0] {\r\n\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
+exports.push([module.i, "\n.modal-custom[data-v-28a2f7c0] {\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-28a2f7c0] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
 
 // exports
 
@@ -26563,21 +26594,82 @@ var render = function() {
                 _vm._v(" "),
                 _c("div", { staticClass: "table-responsive mt-5" }, [
                   _c("table", { staticClass: "table invoice-table" }, [
-                    _vm._m(0),
+                    _c("thead", [
+                      _c("tr", [
+                        _vm.order.status != 3 &&
+                        _vm.order.order_details.length > 1
+                          ? _c("th", { staticStyle: { width: "10%" } }, [
+                              _vm._v("Delete")
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _c("th", [_vm._v("Item List")]),
+                        _vm._v(" "),
+                        _c("th", [_vm._v("Quantity")]),
+                        _vm._v(" "),
+                        _c("th", [_vm._v("Unit Price")]),
+                        _vm._v(" "),
+                        _c("th", [_vm._v("Total Price")])
+                      ])
+                    ]),
                     _vm._v(" "),
                     _c(
                       "tbody",
                       _vm._l(_vm.order.order_details, function(value) {
                         return _c("tr", { key: value.id }, [
+                          _vm.order.status != 3 &&
+                          _vm.order.order_details.length > 1
+                            ? _c("td", [
+                                _c(
+                                  "a",
+                                  {
+                                    staticClass: "btn btn-sm btn-danger",
+                                    attrs: { href: "" },
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.deleteSingleItem(value.id)
+                                      }
+                                    }
+                                  },
+                                  [_c("i", { staticClass: "fa fa-trash" })]
+                                )
+                              ])
+                            : _vm._e(),
+                          _vm._v(" "),
                           _c("td", [
-                            _vm._v(_vm._s(value.product.product_name))
+                            _vm._v(_vm._s(value.product.product_name) + " "),
+                            _c("br"),
+                            _vm._v(" "),
+                            _c("small", [
+                              _vm._v(_vm._s(value.product.quantity_unit))
+                            ])
                           ]),
                           _vm._v(" "),
                           _c("td", [
-                            _vm._v(
-                              "\n                                    " +
-                                _vm._s(value.quantity) +
-                                "\n                                "
+                            _vm.order.status != 3 &&
+                            _vm.order.order_details.length > 1
+                              ? _c(
+                                  "button",
+                                  {
+                                    staticClass: "btn btn-sm btn-danger mr-2",
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.descrementOrder(
+                                          value.product.current_quantity
+                                        )
+                                      }
+                                    }
+                                  },
+                                  [_vm._v("-")]
+                                )
+                              : _vm._e(),
+                            _vm._v(_vm._s(value.quantity)),
+                            _c(
+                              "button",
+                              { staticClass: "btn btn-sm btn-success ml-2" },
+                              [_vm._v("+")]
                             )
                           ]),
                           _vm._v(" "),
@@ -26612,7 +26704,7 @@ var render = function() {
                     _c("table", { staticClass: "table invoice-total" }, [
                       _c("tbody", [
                         _c("tr", [
-                          _vm._m(1),
+                          _vm._m(0),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -26623,7 +26715,7 @@ var render = function() {
                         ]),
                         _vm._v(" "),
                         _c("tr", [
-                          _vm._m(2),
+                          _vm._m(1),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -26638,16 +26730,15 @@ var render = function() {
                         ]),
                         _vm._v(" "),
                         _c("tr", [
-                          _vm._m(3),
+                          _vm._m(2),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
                               _vm._s(_vm.currency.symbol) +
                                 _vm._s(
-                                  _vm.order.total_amount |
-                                    (_vm.formatPrice +
-                                      _vm.order.shipping_amount) |
-                                    _vm.formatPrice
+                                  (_vm.order.shipping_amount |
+                                    _vm.formatPrice) +
+                                    (_vm.order.total_amount | _vm.formatPrice)
                                 )
                             )
                           ])
@@ -26702,22 +26793,6 @@ var render = function() {
   )
 }
 var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", [_vm._v("Item List")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Quantity")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Unit Price")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Total Price")])
-      ])
-    ])
-  },
   function() {
     var _vm = this
     var _h = _vm.$createElement

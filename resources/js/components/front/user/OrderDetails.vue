@@ -79,7 +79,7 @@
     								<td class="no-line"></td>
     								<td class="no-line"></td>
     								<td class="no-line"><strong>Total</strong></td>
-    								<td class="no-line">{{ currency.symbol }} {{ order.shipping_amount + order.total_amount | formatPrice }}</td>
+    								<td class="no-line">{{ currency.symbol }} {{ (order.shipping_amount | formatPrice) + (order.total_amount | formatPrice) }}</td>
     							</tr>
 					            </tbody>
 					        </table>

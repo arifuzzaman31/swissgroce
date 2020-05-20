@@ -69,6 +69,7 @@
                         <table class="table invoice-table">
                             <thead>
                             <tr>
+                                <th v-if="order.status != 3 && order.order_details.length > 1" style="width:10%">Delete</th>
                                 <th>Item List</th>
                                 <th>Quantity</th>
                                 <th>Unit Price</th>
@@ -77,10 +78,11 @@
                             </thead>
                             <tbody>
                             <tr v-for="value in order.order_details" :key="value.id">
-                                <td>{{ value.product.product_name }}</td>
-                                <td>
-                                    {{ value.quantity }}
-                                </td>
+                                <td v-if="order.status != 3 && order.order_details.length > 1"><a class="btn btn-sm btn-danger" @click.prevent="deleteSingleItem(value.id)" href="">
+                                    <i class="fa fa-trash"></i>
+                                    </a></td>
+                                <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
+                                <td><button v-if="order.status != 3 && order.order_details.length > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="descrementOrder(value.id)">-</button>{{ value.quantity }}<button class="btn btn-sm btn-success ml-2">+</button></td>
                                 <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}</td>
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
@@ -101,7 +103,7 @@
                                 </tr>
                                 <tr>
                                     <td><strong>TOTAL :</strong></td>
-                                    <td class="text-right">{{ currency.symbol }}{{ (order.total_amount | formatPrice + order.shipping_amount | formatPrice) }}</td>
+                                    <td class="text-right">{{ currency.symbol }}{{ (order.shipping_amount | formatPrice) + (order.total_amount | formatPrice) }}</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -175,6 +177,7 @@
                 axios.get(base_url+'admin/order/payment-status/'+id)
                 .then(response => {
                     this.successMessage(response.data);
+                    this.orderDetails(id);
                     EventBus.$emit('order-created');
                 })
             },
@@ -184,14 +187,51 @@
                 axios.get(base_url+'admin/order/'+datavalue+'/process-status/'+id)
                 .then(response => {
                     this.successMessage(response.data);
+                    this.orderDetails(id);
                     EventBus.$emit('order-created');
                 })
+            },
+
+            deleteSingleItem(id)
+            {
+               Swal.fire({
+                title: 'Are you sure ?',
+                text: "This item will be deleted from invoice!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
+
+                    axios.get(base_url+'admin/order/delete/single-item/'+this.order.id+'/'+id)
+                    .then(res => {
+                        if(res.data.status === 'success'){
+                        this.successMessage(res.data);
+                        this.orderDetails(this.order.id);
+                        }
+                        else
+                        {
+                         this.successMessage(res.data);
+                        }
+
+                    })
+                }
+            })
+             
+            },
+
+            descrementOrder(id){
+
             },
 
             deleteOrder(id){
                 Swal.fire({
                 title: 'Are you sure ?',
-                text: "You won't be able to revert this!",
+                text: "The Whole Order Will Be Deleted!",
                 type: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
@@ -219,17 +259,12 @@
 
 <style scoped="">
 .modal-custom {
-
 	max-width: 90% !important;
-
 }
 
 @media screen and (max-width: 573px)
 {
-
-
 	.modal-custom {
-
 		max-width: 100% !important;
 		background-color: #000 !important;
 	}

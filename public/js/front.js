@@ -28528,7 +28528,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("td", { attrs: { colspan: "4" } }, [
-      _c("span", { staticClass: "totitle" }, [_vm._v(" Delivery Change")])
+      _c("span", { staticClass: "totitle" }, [_vm._v(" Delivery Charge")])
     ])
   },
   function() {
@@ -30742,10 +30742,10 @@ var render = function() {
                                   _vm._s(_vm.currency.symbol) +
                                     " " +
                                     _vm._s(
-                                      _vm._f("formatPrice")(
-                                        _vm.order.shipping_amount +
-                                          _vm.order.total_amount
-                                      )
+                                      (_vm.order.shipping_amount |
+                                        _vm.formatPrice) +
+                                        (_vm.order.total_amount |
+                                          _vm.formatPrice)
                                     )
                                 )
                               ])

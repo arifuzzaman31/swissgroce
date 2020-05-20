@@ -2530,6 +2530,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -24887,7 +24891,7 @@ var render = function() {
         },
         [
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Shipping Amount*")]),
+            _c("label", [_vm._v("Shipping Amount* (This is Flat Rate)")]),
             _vm._v(" "),
             _c("input", {
               directives: [
@@ -24913,7 +24917,7 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Order Amount")]),
+            _vm._m(0),
             _vm._v(" "),
             _c("input", {
               directives: [
@@ -24939,7 +24943,7 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Discount Amount")]),
+            _vm._m(1),
             _vm._v(" "),
             _c("input", {
               directives: [
@@ -24965,7 +24969,11 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Wanna Take Shipping Cost Or Free?")]),
+            _c("label", [
+              _vm._v(
+                "Wanna Take Shipping Cost Or Free? (if u off this switch \n                shipping cost will be free)"
+              )
+            ]),
             _vm._v(" "),
             _c("div", { staticClass: "switch" }, [
               _c("div", { staticClass: "onoffswitch" }, [
@@ -24982,7 +24990,7 @@ var render = function() {
                   }
                 }),
                 _vm._v(" "),
-                _vm._m(0)
+                _vm._m(2)
               ])
             ])
           ]),
@@ -24990,7 +24998,7 @@ var render = function() {
           _c("div", { staticClass: "form-group" }, [
             _c("label", [
               _vm._v(
-                "Wanna Apply Discount on Shipping Cost by Shipping Amount ?"
+                "Wanna Apply Discount on Shipping Cost by Shipping Amount ? (if u on this switch shipping cost will  discount will\n                 decrease followed by order amount and discount amount)"
               )
             ]),
             _vm._v(" "),
@@ -25007,7 +25015,7 @@ var render = function() {
                   }
                 }),
                 _vm._v(" "),
-                _vm._m(1)
+                _vm._m(3)
               ])
             ])
           ]),
@@ -25038,10 +25046,12 @@ var render = function() {
               _c("div", [
                 _c(
                   "ul",
-                  _vm._l(_vm.validation_error, function(error) {
-                    return _c("li", { staticClass: "text-danger" }, [
-                      _vm._v(_vm._s(error[0]))
-                    ])
+                  _vm._l(_vm.validation_error, function(error, index) {
+                    return _c(
+                      "li",
+                      { key: index, staticClass: "text-danger" },
+                      [_vm._v(_vm._s(error[0]))]
+                    )
                   }),
                   0
                 )
@@ -25053,6 +25063,30 @@ var render = function() {
   ])
 }
 var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v(
+        "Order Amount (customer shipping cost will\n                 decrease by discount amount if cusotomer buy "
+      ),
+      _c("i", { staticClass: "fa fa-arrow-down" }),
+      _vm._v(" bellow mentioned amount item)")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v(
+        "Discount Amount (enter how much discount will have in \n                shipping cost for "
+      ),
+      _c("i", { staticClass: "fa fa-arrow-up" }),
+      _vm._v(" avobe mentioned  order amount)")
+    ])
+  },
   function() {
     var _vm = this
     var _h = _vm.$createElement

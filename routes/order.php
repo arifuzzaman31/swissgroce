@@ -11,6 +11,7 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::get('all-cities','Order\OrderController@getCity');
 	Route::get('order/payment-status/{id}','Order\OrderController@changePaymentStatus');
 	Route::get('order/{value}/process-status/{id}','Order\OrderController@changeProcessStatus');
+	Route::get('order/delete/single-item/{order_id}/{id}','Order\OrderController@deleteSingleOrder');
 
 	Route::get('area-wise-order',[
 		'as'   => 'areawiseorder.index',

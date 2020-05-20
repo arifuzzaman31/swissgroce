@@ -3,20 +3,23 @@
     <div class="col-sm-10"><h3 class="m-t-none m-b">Update Setting</h3>
         <form @submit.prevent="save()" role="form">
             <div class="form-group">
-                <label>Shipping Amount*</label> 
+                <label>Shipping Amount* (This is Flat Rate)</label> 
                 <input v-model="form.shipping_amount" type="text" placeholder="Shipping Amount" class="form-control">
             </div>                                  
 
             <div class="form-group">
-                <label>Order Amount</label> 
+                <label>Order Amount (customer shipping cost will
+                     decrease by discount amount if cusotomer buy <i class="fa fa-arrow-down"></i> bellow mentioned amount item)</label> 
                 <input v-model="form.order_amount" type="text" placeholder="Order Amount" class="form-control">
             </div>                                
             <div class="form-group">
-                <label>Discount Amount</label> 
+                <label>Discount Amount (enter how much discount will have in 
+                    shipping cost for <i class="fa fa-arrow-up"></i> avobe mentioned  order amount)</label> 
                 <input v-model="form.discount_amount" type="text" placeholder="Discount Amount" class="form-control">
             </div>
             <div class="form-group">
-                <label>Wanna Take Shipping Cost Or Free?</label> 
+                <label>Wanna Take Shipping Cost Or Free? (if u off this switch 
+                    shipping cost will be free)</label> 
                 <div class="switch">
                     <div class="onoffswitch">
                         <input type="checkbox" :checked="form.shipping_status == 1 ? true : false" class="onoffswitch-checkbox" id="example1" @change="shippingStatus()">
@@ -28,7 +31,8 @@
                 </div>
             </div>
             <div class="form-group">
-                <label>Wanna Apply Discount on Shipping Cost by Shipping Amount ?</label> 
+                <label>Wanna Apply Discount on Shipping Cost by Shipping Amount ? (if u on this switch shipping cost will  discount will
+                     decrease followed by order amount and discount amount)</label> 
                 <div class="switch">
                     <div class="onoffswitch">
                         <input type="checkbox" :checked="form.discount_status === 1" class="onoffswitch-checkbox" id="example2" @change="discountStatus()">
@@ -51,7 +55,7 @@
 
                     <div >
                         <ul>
-                            <li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+                            <li class="text-danger" v-for="(error,index) in validation_error" :key="index">{{ error[0] }}</li>
                         </ul>
                     </div>
 

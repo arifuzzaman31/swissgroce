@@ -13,7 +13,7 @@
   @endphp
     <header class="clearfix">
       <div id="logo">
-        <img src="{{asset('images/logo/'.$shop_info->logo_header )}}">
+        <img src="{{ url('images/logo/'.$shop_info->logo_header) }}">
       </div>
       <h1>INVOICE #{{ $order->id }}</h1>
       <div id="company" class="clearfix">

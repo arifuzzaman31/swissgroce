@@ -8,8 +8,9 @@ use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Product;
 use App\Model\Setting\ShippingArea;
+use DB;
 use Illuminate\Http\Request;
-use PDF,Auth, DB;
+use PDF;
 
 // use App\Model\Setting\ShopSetting;
 
@@ -35,7 +36,7 @@ class OrderController extends Controller
     public function pdfLoad($id)
     {
 
-        $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email', 'order_details.product'])->find($id);
 
         // return view('admin.order.pdf.invoicepdf',['order' => $order]);
         $pdf = PDF::loadView('admin.order.pdf.invoicepdf', ['order' => $order]);
@@ -47,14 +48,14 @@ class OrderController extends Controller
     public function printLoad($id)
     {
 
-        $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
-        return view('admin.order.pdf.invoiceprint',['order' => $order]);
+        $order = Order::with(['user:id,name,email', 'order_details.product'])->find($id);
+        return view('admin.order.pdf.invoiceprint', ['order' => $order]);
     }
 
     public function orderList(Request $request)
     {
 
-        $order = Order::with(['user:id,name','shipping_area:id,city'])
+        $order = Order::with(['user:id,name', 'shipping_area:id,city'])
             ->orderBy('id', 'desc');
 
         if ($request->status != '') {
@@ -85,13 +86,12 @@ class OrderController extends Controller
 
     public function getCity()
     {
-        return ShippingArea::whereIn('id',Order::distinct()->get(['shipping_area_id']))->get();
+        return ShippingArea::whereIn('id', Order::distinct()->get(['shipping_area_id']))->get();
     }
 
     public function show($id)
-
-    { 
-        $order = Order::with(['user:id,name,email','order_details.product'])->find($id);
+    {
+        $order = Order::with(['user:id,name,email', 'order_details.product'])->find($id);
 
         return $order;
     }
@@ -143,61 +143,107 @@ class OrderController extends Controller
     {
         try {
             DB::beginTransaction();
-            $details = OrderDetails::where('order_id',$id)->get();
-           foreach($details as $value){
-              $product = Product::find($value->product_id);
-              $product->current_quantity += $value->quantity;
-              $product->update();
-           }
-           $data = Order::find($id)->delete();
-            OrderDetails::where('order_id',$id)->delete();
+            $details = OrderDetails::where('order_id', $id)->get();
+            foreach ($details as $value) {
+                $product = Product::find($value->product_id);
+                $product->current_quantity += $value->quantity;
+                $product->update();
+            }
+            $data = Order::find($id)->delete();
+            OrderDetails::where('order_id', $id)->delete();
 
+            DB::commit();
 
-             DB::commit();
+            return response()->json(['status' => 'success', 'message' => 'Order Has been Deleted!']);
 
-           return response()->json(['status' => 'success', 'message' => 'Order Has been Deleted!']);
-            
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json(['status' => 'error', 'message' => 'Something Went Wrong!']);
         }
     }
 
-        // order tracking 
+    // delete single product on order invoice
 
-        public function orderTrack()
+    public function deleteSingleOrder($order_id, $id)
+    {
+        try {
+            DB::beginTransaction();
+            // the single item which will be deleted
+            $order_item = OrderDetails::find($id);
+            
+            // stock in the deleted item 
+            $product = Product::find($order_item->product_id);
+            $product->current_quantity += $order_item->quantity;            
+            $product->update();
+
+            $order_item->delete();
+           
+            // calculate current order value and update order table 
+              $order_details = OrderDetails::select(DB::raw('sum(total_buying_price) as buying_amount,
+                             sum(quantity) as total_quantity,sum(total_selling_price) as total_amount,
+                             sum(total_discount) as discount'))
+                             ->groupBy('order_id')
+                             ->where('order_id','=',$order_id)
+                             ->first();
+
+                 if($order_details)
+                    {
+                       $order = Order::find($order_id);
+
+                       $order->total_item = $order_details->total_quantity;
+                       $order->total_amount = $order_details->total_amount;
+                       $order->total_buying_amount = $order_details->buying_amount;
+                       $order->discount = $order_details->discount;
+                       $order->update();
+
+                    }
+                    
+
+            DB::commit();
+            return response()->json(['status'=>'success','message' => 'One Item Removed']);
+        } 
+        catch (\Exception $e)
         {
-            return view('front.order-track.order_tracking');
+            DB::rollBack();
+            // return $e;
+            return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
         }
-    
-        public function orderTrackPost(Request $request)
-        {
-            $order = Order::with(['user:id,name,email','order_details.product'])
-                           ->whereId($request->order_id)
-                           ->first();
 
-            return $order;               
-        }
+    }
 
-        // order sucess return 
+    // order tracking
 
-        public function orderSuccess(Request $request)
-        {
-         // preventing visiting order page while not on checkout 
-           if($request->has('flug')){
+    public function orderTrack()
+    {
+        return view('front.order-track.order_tracking');
+    }
+
+    public function orderTrackPost(Request $request)
+    {
+        $order = Order::with(['user:id,name,email', 'order_details.product'])
+            ->whereId($request->order_id)
+            ->first();
+
+        return $order;
+    }
+
+    // order sucess return
+
+    public function orderSuccess(Request $request)
+    {
+        // preventing visiting order page while not on checkout
+        if ($request->has('flug')) {
 
             return view('front.checkout.order_completed',
-               [
-                   'status'  => $request->status,
-                   'message' => $request->message
-               ]
+                [
+                    'status' => $request->status,
+                    'message' => $request->message,
+                ]
             );
 
-           }
-           else
-           {
-             return redirect('/');
-           }
-           
+        } else {
+            return redirect('/');
         }
+
+    }
 }
