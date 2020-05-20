@@ -32,6 +32,12 @@ Route::get('product/sub-category/{id}/{slug?}','Front\WebController@subCategory'
 
 Route::get('sub-category-product-list/{id}','Front\WebController@subCategoryProductList');
 
+
+// sub category product 
+Route::get('product/sub-sub-category/{id}/{slug?}','Front\WebController@subSubCategory')->name('subsubcategory.product');
+
+Route::get('sub-sub-category-product-list/{id}','Front\WebController@subSubCategoryProductList');
+
 // product details 
 
 Route::get('product/{id}/{slug}','Front\WebController@productDetails')->name('product.details');

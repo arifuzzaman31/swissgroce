@@ -3,28 +3,11 @@
   <div class="row">
    <div class="col-md-12 offers">
     <div class="title text-center">
-     <h4>{{ sub_category.sub_category_name }}</h4>
+     <h4><span v-if="sub_category.sub_sub_category.length > 0">All</span> {{ sub_category.sub_category_name }}</h4>
    </div>
  </div>
 </div>
-<!-- <div class="row category-brand">
-  <div class="col-lg-12 col-sm-12 ">
-    <div class="brands clearfix ">
-      <ul class="inline-links">
-        <li :class="brand_id == '' ? 'brand_active' : ''">
-          <a href="" @click.prevent="filterProduct()">
-           ALL BRANDS
-         </a>
-       </li>
-       <li v-for="(brand,index) in brands" :class="brand_id == brand.id ? 'brand_active' : ''" :key="index">
-        <a href="" @click.prevent="filterProduct(brand.id)" :title="brand.brand_name">
-          <img v-lazy="brand.image" alt="" class="img-fluid">
-        </a>
-      </li>                  
-    </ul>
-  </div>
-</div>
-</div> -->
+
 <div class="row offers">
 
   <div class="col-6 col-lg-3 col-sm-6" v-for="(value,index) in subCategoryProducts" :key="index">
@@ -118,17 +101,6 @@
     .catch(e => console.log(e))
   },
 
-  filterProduct(brand_id = '')
-  {
-
-    this.page = 1;
-    this.brand_id = brand_id;
-    this.subCategoryProducts = [];
-    this.infiniteId += 1;
-    this.initialData();
-
-
-  }
 },
 
 

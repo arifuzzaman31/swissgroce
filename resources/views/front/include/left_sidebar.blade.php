@@ -19,21 +19,31 @@
                 style="max-width: 30px; max-height: 30px; " alt="icon" class="img-fluid">
                 {!! $value->category_name !!} <i class="lni-chevron-down"></i></a>
             <ul class="sub_class">
+
+                <!-- 2nd levelstart-->
                 @foreach($value->sub_category as $sub_cat)
                 <li 
-                class="{{ request()->is('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))? 'sub_category_active' : '' }}">
+                class="{{ request()->is('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))? 'sub_category_active active_color' : '' }}">
                 <a href="{{url('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))}}">
                 {!! $sub_cat->sub_category_name !!}
-                </a>
-                <!-- third level  -->
-                <!-- <ul class="third_level" style="margin-left:10px;">
-                  <li><a href="">Hello</a></li>
-                  <li><a href="">Hello</a></li>
-                  <li><a href="">Hello</a></li>
-                </ul> -->
-                <!-- third level  -->
+                @if(count($sub_cat->sub_sub_category) > 0) <i class="lni-chevron-right"> @endif</i></a>
+
+                <!-- third level start -->
+                @if($sub_cat->sub_sub_category)
+                <ul  class="third_level" style="display:none;margin-left:10px;">
+                @foreach($sub_cat->sub_sub_category as $level_three)
+                  <li class="{{ request()->is('product/sub-sub-category/'.$level_three->id.'/'.str_replace(' ','-',$level_three->sub_sub_category_name))? 'level_three_active active_color' : '' }}">
+                      <a href="{{ route('subsubcategory.product',['id' => $level_three->id, 'slug' => str_replace(' ','-',$level_three->sub_sub_category_name) ]) }}">
+                        {{ $level_three->sub_sub_category_name }}</a></li>
+                @endforeach
+                </ul>
+                @endif
+                <!-- third level end -->
+
                 </li>
                 @endforeach
+                <!-- 2nd level end  -->
+                
             </ul>
         </li>
         @endforeach

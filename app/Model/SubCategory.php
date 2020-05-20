@@ -17,6 +17,12 @@ class SubCategory extends Model
     	]);
     }
 
+    // relation with sub sub category 
+    public function sub_sub_category()
+    {
+      return $this->hasMany('App\Model\SubSubCategory');
+    }
+
 
     // relation with sub sub category 
 
