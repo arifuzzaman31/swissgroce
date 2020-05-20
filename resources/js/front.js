@@ -25,7 +25,9 @@ Vue.component('search-product', require('./components/front/product/SearchProduc
 Vue.component('user-subscribe', require('./components/front/subscribe/Subscribe.vue').default);
 Vue.component('all-offers', require('./components/front/offer/AllOffer.vue').default);
 Vue.component('offers-product', require('./components/front/offer/OfferProduct.vue').default);
+Vue.component('level-three-category', require('./components/front/category/LevelThreeCategory.vue').default);
 Vue.component('sub-category-product', require('./components/front/product/SubCategoryProduct.vue').default);
+Vue.component('sub-sub-category-product', require('./components/front/product/SubSubCategoryProduct.vue').default);
 Vue.component('product-details', require('./components/front/product/ProductDetails.vue').default);
 
 

@@ -20,12 +20,17 @@
 @endsection
 
 @section('content')
+      @if(count($sub_category->sub_sub_category) > 0)
+        <!--  leve three category   -->
+        <level-three-category :sub_category='@json($sub_category)'></level-three-category>
+        <!--  level three category  -->
+      @endif
+
         <!--  start category product  -->
         @php 
             $currency = getCurrentCurrency();
             @endphp   
          <sub-category-product  :sub_category='@json($sub_category)'
-          :brands='@json($brands)'
          :currency="{{ $currency }}"></sub-category-product>
         <!--  end   category product -->
 @endsection

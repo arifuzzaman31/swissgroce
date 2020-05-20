@@ -26,10 +26,10 @@
         <!--  end category-->
 
         <!--  start category product  -->
-           @php
+           <!-- @php
             $currency = getCurrentCurrency();
-            @endphp
-         <category-product :category_id="{{ $category->id }}" :category_name="{{ json_encode($category->category_name) }}" :currency="{{ $currency }}"></category-product>
+            @endphp -->
+         <!-- <category-product :category_id="{{ $category->id }}" :category_name="{{ json_encode($category->category_name) }}" :currency="{{ $currency }}"></category-product> -->
         <!--  end   category product -->
 @endsection
 

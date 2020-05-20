@@ -9,12 +9,14 @@ use App\Http\Resources\Product\BrandResource;
 use App\Http\Resources\Product\CategoryResource;
 use App\Http\Resources\Product\ProductResource;
 use App\Http\Resources\Product\SubCategoryResource;
+use App\Http\Resources\Product\SubSubCategoryResource;
 use App\Model\Brand;
 use App\Model\Campaign;
 use App\Model\Category;
 use App\Model\Product;
 use App\Model\Setting\PageSetting;
 use App\Model\SubCategory;
+use App\Model\SubSubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Subscribe;
 use Illuminate\Http\Request;
@@ -24,7 +26,7 @@ class WebController extends Controller
 
     public function index()
     {
-
+    //    return frontCategory();
         return view('front.index');
     }
 
@@ -138,21 +140,15 @@ class WebController extends Controller
     public function subCategory($id, $slug = null)
     {
 
-        $sub_category = SubCategory::with('category:id,category_name')
-            ->find($id);
-
-        $brand_id = SubCategoryBrand::where('sub_category_id', '=', $id)
-            ->where('status', '=', AllStatic::$active)
-            ->pluck('brand_id');
-
-        $sub_category_brand = Brand::select('id', 'brand_name', 'brand_native_name', 'brand_logo')
-            ->orderBy('brand_name', 'asc')
-            ->whereIn('id', $brand_id)->where('status', AllStatic::$active)->get();
+        $sub_category = SubCategory::with(['category:id,category_name',
+          'sub_sub_category' => function ($query) {
+            $query->where('status', '=', AllStatic::$active);
+        }])
+        ->find($id);
 
         return view('front.sub-category.sub_category',
             [
                 'sub_category' => new SubCategoryResource($sub_category),
-                'brands' => BrandResource::collection($sub_category_brand),
             ]);
 
     }
@@ -162,6 +158,46 @@ class WebController extends Controller
 
         $product = Product::where('status', '=', AllStatic::$active)
             ->where('sub_category_id', '=', $id);
+
+        if ($request->brand_id != '') {
+            $product->where('brand_id', '=', $request->brand_id);
+        }
+
+        $product = $product->paginate(8);
+
+        return ProductResource::collection($product);
+
+    }
+
+    // sub sub category or level three 
+
+    public function subSubCategory($id, $slug = null)
+    {
+
+        $sub_sub_category = SubSubCategory::with('sub_category')
+            ->find($id);
+
+        $brand_id = SubCategoryBrand::where('sub_sub_category_id', '=', $id)
+            ->where('status', '=', AllStatic::$active)
+            ->pluck('brand_id');
+
+        $sub_sub_category_brand = Brand::select('id', 'brand_name', 'brand_native_name', 'brand_logo')
+            ->orderBy('brand_name', 'asc')
+            ->whereIn('id', $brand_id)->where('status', AllStatic::$active)->get();
+
+        return view('front.sub-sub-category.sub_sub_category',
+            [
+                'sub_sub_category' => new SubSubCategoryResource($sub_sub_category),
+                'brands' => BrandResource::collection($sub_sub_category_brand) ,
+            ]);
+
+    }
+
+    public function subSubCategoryProductList(Request $request, $id)
+    {
+
+        $product = Product::where('status', '=', AllStatic::$active)
+            ->where('sub_sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {
             $product->where('brand_id', '=', $request->brand_id);

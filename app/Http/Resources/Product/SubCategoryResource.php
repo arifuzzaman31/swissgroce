@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Product;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Product\SubSubCategoryResource;
 
 class SubCategoryResource extends JsonResource
 {
@@ -26,6 +27,7 @@ class SubCategoryResource extends JsonResource
          'status'                   => $this->status,
          'home_view'                => $this->home_view,
          'category'                 => $this->whenLoaded('category'),
+         'sub_sub_category'         => SubSubCategoryResource::collection($this->whenLoaded('sub_sub_category')),
         ];
     }
 }

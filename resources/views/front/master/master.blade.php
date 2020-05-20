@@ -33,7 +33,7 @@
      color : {{ $shop_info->theme_color }} ;
    }
 
-   .sub_category_active a 
+   .active_color  > a 
    {
      color : {{ $shop_info->theme_color }} ;
    }
