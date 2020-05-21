@@ -8,12 +8,13 @@ use DB;
 
 class StockReportExportView implements FromView
 {
-   protected $keyword,$category,$sub_category,$brand;
+   protected $keyword,$category,$sub_category,$sub_sub_category,$brand;
 
-	public function __construct($keyword,$category,$sub_category,$brand) {
+	public function __construct($keyword,$category,$sub_category,$sub_sub_category,$brand) {
 	        $this->keyword = $keyword;
 	        $this->category = $category;
             $this->sub_category = $sub_category;
+            $this->sub_sub_category = $sub_sub_category;
 	        $this->brand = $brand;
 	 }
   
@@ -23,6 +24,7 @@ class StockReportExportView implements FromView
         $product = Product::with([
         'category:id,category_name,category_native_name',
         'sub_category:id,sub_category_name,sub_category_native_name',
+        'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
         'brand:id,brand_name,brand_native_name',
         'multiple_image:id,product_id,image_name'
          ])
@@ -36,7 +38,10 @@ class StockReportExportView implements FromView
          {
              $product->where('sub_category_id','=',$this->sub_category);
          }         
-
+         if ($this->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$this->sub_sub_category);
+         }
          if ($this->brand != 'undefined') 
          {
              $product->where('brand_id','=',$this->brand);

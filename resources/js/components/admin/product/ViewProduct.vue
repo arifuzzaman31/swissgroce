@@ -373,7 +373,7 @@
             }
 
         },
-			getSubSubCategories(){
+		getSubSubCategories(){
 
             // at first get product 
             this.getProduct();

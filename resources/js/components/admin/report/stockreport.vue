@@ -24,7 +24,7 @@
                 </div>
                 <div class="ibox-content">
                     <div class="row">
-                        <div class="col-sm-4 m-b-xs">
+                        <div class="col-sm-3 m-b-xs">
                             <multiselect
                             v-model="category"
                             deselect-label
@@ -38,7 +38,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-4 m-b-xs">
+                        <div class="col-sm-3 m-b-xs">
                             <multiselect
                             v-model="sub_category"
                             deselect-label
@@ -47,19 +47,36 @@
                             :loading="isCategoryLoading"
                             :searchable="true" 
                             open-direction="bottom"
-                            placeholder="Filter By Sub Category"
+                            placeholder="By Sub Category"
                             :options="sub_categories"
+                            @input="getSubSubCategories()"
+                            :disabled="false"
+                            ></multiselect>
+                        </div>
+
+                        <div class="col-sm-3 m-b-xs">
+                            <multiselect
+                            v-model="sub_sub_category"
+                            deselect-label
+                            track-by="id"
+                            label="sub_sub_category_name"
+                            :loading="isSubCategoryLoading"
+                            :searchable="true" 
+                            open-direction="bottom"
+                            placeholder="By Sub Sub Category"
+                            :options="sub_sub_categories"
                             @input="getBrand()"
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-4 m-b-xs">
+
+                        <div class="col-sm-3 m-b-xs">
                             <multiselect
                             v-model="brand"
                             deselect-label
                             track-by="id"
                             label="brand_name"
-                            :loading="isSubCategoryLoading"
+                            :loading="isBrandLoading"
                             :searchable="true" 
                             open-direction="bottom"
                             placeholder="Filter By Brand"
@@ -68,10 +85,10 @@
                             @input="getProduct()"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-4 m-b-xs">
+                        <div class="col-sm-3 m-b-xs">
                           <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                         </div>
-                        <div class="col-sm-4 m-b-xs">
+                        <div class="col-sm-3 m-b-xs">
                             <div class="input-group">
                                 <input placeholder="Search By Keyword" type="text" class="form-control" 
                                 v-model="keyword"
@@ -80,7 +97,7 @@
 
                         </div>
 
-                        <div class="col-sm-1">
+                        <div class="col-sm-2">
                             <button class="btn btn-primary" @click="clearFilter()">Clear Filter</button>
                         </div>
                     </div>
@@ -95,6 +112,7 @@
                             <th>Brand </th>
                             <th>Category</th>
                             <th>Sub Category</th>
+                            <th>SubSubCategory</th>
                             <th>Current Stock</th>
                         </tr>
                         </thead>
@@ -105,6 +123,7 @@
                             <td>{{ value.brand.brand_name }}</td>
                             <td>{{ value.category.category_name }}</td>
                             <td>{{ value.sub_category.sub_category_name }}</td>
+                            <td>{{ value.sub_sub_category.sub_sub_category_name }}</td>
                             <td>{{ value.current_quantity }}</td>
                         </tr>
                         </tbody>
@@ -126,21 +145,14 @@
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
             <div class="col-md-3">
-                <a :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
-                <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
+                <a :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
+                <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
-                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
+                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
             </div>
-        </div>
-     
+        </div>  
     </div>
-
 </div>
-
-
-
-
-
 </div>
 </template>
 
@@ -172,10 +184,12 @@
             category : '',
             sub_category : '',
             brand : '',
+            sub_sub_category : '',
 
             categories : [],
             sub_categories : [],
             brands : [],
+            sub_sub_categories : [],
 
             isLoading : false,
             isCategoryLoading : false,
@@ -218,11 +232,8 @@
     mounted(){
 
         var _this = this;
-
         _this.getProduct();
         _this.getCategories();
-        _this.getSubCategory();
-        _this.getBrand();
     },
 
     methods : {
@@ -231,10 +242,11 @@
         getProduct(page = 1){
 
          this.isLoading = true;
-         
+         //this route is in the product.php
          axios.get(base_url+'admin/product-list?page='+page+
             '&keyword='+this.keyword+
             '&category='+this.category.id + 
+            '&sub_sub_category='+this.sub_sub_category.id+
             '&sub_category='+this.sub_category.id+ 
             '&brand='+this.brand.id+'&range='+this.rangeDate
             )
@@ -256,50 +268,15 @@
 
         getCategories()
         {
-
            axios.get(base_url+'admin/all-categories/'+'yes')
            .then(response => {
-
               this.categories = response.data;
-
           });
-
        },
-
-       edit(id){
-
-        EventBus.$emit('update-product',id);
-    },
-
-        // delete category 
-
-        deleteProduct(id){
-            Swal.fire({
-                title: 'Are you sure ?',
-                text: "You won't be able to revert this!",
-                type: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            },() => {
-
-            }).then((result) => {
-                if (result.value) {
-
-                    axios.get(base_url+'admin/product/delete/'+id)
-                    .then(res => {
-
-                        this.successMessage(res.data);
-                        this.getProduct();
-                    })
-                }
-            }) 
-
-        },
 
         getSubCategory()
         {
+            this.getProduct();
             this.sub_category   = ''; 
             this.brand          = '';    
             this.sub_categories = [];
@@ -315,14 +292,39 @@
                 .then(response => {
                     this.sub_categories = response.data;
                     this.isCategoryLoading = false;
-                    this.getProduct();
                 });
 
             }
 
         },
+
+        getSubSubCategories(){
+
+            // at first get product 
+            this.getProduct();
+
+                this.sub_sub_category = '';
+                this.brand = '';
+                this.sub_sub_categories = [];
+                this.brands = [];
+                if(this.sub_category === '')
+                {
+                    this.sub_sub_categories = [];
+                }
+                else
+                {
+                    this.isSubCategoryLoading = true;
+                    axios.get(base_url+'admin/get-sub-subcategory/'+this.sub_category.id)
+                         .then(response => {
+                             this.sub_sub_categories = response.data;
+                             this.isSubCategoryLoading = false;
+                         })
+                }
+
+            },
         getBrand()
         {
+            this.getProduct();
             this.brand  = '';
             this.brands = [];   
             if(this.sub_category === ''){
@@ -333,11 +335,11 @@
             else
             {
                 this.isSubCategoryLoading = true;
-                axios.get(base_url+'admin/get-brand/'+this.sub_category.id)
+                axios.get(base_url+'admin/get-brand/'+this.sub_sub_category.id)
                 .then(response => {
                     this.brands = response.data;
                     this.isSubCategoryLoading = false;
-                    this.getProduct();
+                    
                 });
 
             }
@@ -347,56 +349,17 @@
         clearFilter(){
            this.category       = '';
            this.sub_category   = '';
+           this.sub_sub_category = '';
            this.brand          = '';
            this.keyword        = '';
            this.sub_categories = [];
+           this.sub_sub_categories = [];
            this.brands         = [];
            this.rangeDate      = '';
 
            this.getProduct();
 
        },
-
-       Deactive(id,status)
-       {
-
-         // 'product/image/{id}/delete'
-
-         Swal.fire({
-            title: 'Are you sure ?',
-            text: status === 1 ? "The Product Will Be Deactiveted" : "The Product Will Be Activeted",
-            type: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes!'
-        },() => {
-
-        }).then((result) => {
-            if (result.value) {
-
-                axios.get(base_url+'admin/product/deactive/'+id)
-                .then(res => {
-
-                    this.successMessage(res.data);
-                    this.getProduct();
-                })
-            }
-        })
-
-    },
-
-    hotDeal(id){
-
-      axios.get(base_url+'admin/product/hotdeal-status/'+id)
-      .then(response => {
-        this.successMessage(response.data);
-    });
-
-  }
-
-
-
 }
 
 }

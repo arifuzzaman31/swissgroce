@@ -2377,6 +2377,7 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
+    descrementOrder: function descrementOrder(id) {},
     deleteOrder: function deleteOrder(id) {
       var _this7 = this;
 
@@ -26656,9 +26657,7 @@ var render = function() {
                                     on: {
                                       click: function($event) {
                                         $event.preventDefault()
-                                        return _vm.descrementOrder(
-                                          value.product.current_quantity
-                                        )
+                                        return _vm.descrementOrder(value.id)
                                       }
                                     }
                                   },

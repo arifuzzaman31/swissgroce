@@ -137,9 +137,7 @@ class ProductController extends Controller
             $data = explode(",", $date);
             $start = date_convert($data[0]);
             $end = date_convert($data[1]);
-            // $product->where(function ($query) use ($start,$end) {
             $product->whereBetween('updated_at', [$start, $end]);
-            // });
          }
 
          if ($search_keyword != '') 

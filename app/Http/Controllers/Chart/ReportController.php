@@ -68,23 +68,38 @@ class ReportController extends Controller
         $product = Product::with([
         'category:id,category_name,category_native_name',
         'sub_category:id,sub_category_name,sub_category_native_name',
+        'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
         'brand:id,brand_name,brand_native_name',
         'multiple_image:id,product_id,image_name'
          ])
          ->orderBy('updated_at','desc');
 
-         if ($request->category != 'undefined') 
+         if ($request->category != 'undefined' ) 
          {
              $product->where('category_id','=',$request->category);
          }
          if ($request->sub_category != 'undefined') 
          {
              $product->where('sub_category_id','=',$request->sub_category);
+         }  
+
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
          }         
 
          if ($request->brand != 'undefined') 
          {
              $product->where('brand_id','=',$request->brand);
+         }
+
+         if ( $request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            $product->whereBetween('updated_at', [$start, $end]);
          }
 
          if ($search_keyword != '') 
@@ -108,21 +123,41 @@ class ReportController extends Controller
     public function productListPrint(Request $request)
     {
         $search_keyword = $request->keyword;
-        $product = Order::with('order_details')->select('order_details:category_id,sub_category_id,brand_id,product_id')
+        $product = Product::with([
+        'category:id,category_name,category_native_name',
+        'sub_category:id,sub_category_name,sub_category_native_name',
+        'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
+        'brand:id,brand_name,brand_native_name',
+        'multiple_image:id,product_id,image_name'
+         ])
          ->orderBy('updated_at','desc');
 
-         if ($request->category != 'undefined') 
+         if ($request->category != 'undefined' ) 
          {
              $product->where('category_id','=',$request->category);
          }
          if ($request->sub_category != 'undefined') 
          {
              $product->where('sub_category_id','=',$request->sub_category);
+         }  
+
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
          }         
 
          if ($request->brand != 'undefined') 
          {
              $product->where('brand_id','=',$request->brand);
+         }
+
+         if ( $request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            $product->whereBetween('updated_at', [$start, $end]);
          }
 
          if ($search_keyword != '') 
@@ -142,7 +177,7 @@ class ReportController extends Controller
     public function productSaleList(Request $request)
     {
         $product = OrderDetails::with(['product:id,product_name',
-            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
         ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
          ->orderBy('updated_at','desc');
 
@@ -153,6 +188,10 @@ class ReportController extends Controller
          if ($request->sub_category != 'undefined') 
          {
              $product->where('sub_category_id','=',$request->sub_category);
+         }
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
          }         
 
          if ($request->brand != 'undefined') 
@@ -242,7 +281,7 @@ class ReportController extends Controller
     public function salesListPdf(Request $request)
     {
         $product = OrderDetails::with(['product:id,product_name',
-            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
         ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
          ->orderBy('updated_at','desc');
 
@@ -254,7 +293,10 @@ class ReportController extends Controller
          {
              $product->where('sub_category_id','=',$request->sub_category);
          }         
-
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
+         } 
          if ($request->brand != 'undefined') 
          {
              $product->where('brand_id','=',$request->brand);
@@ -269,6 +311,7 @@ class ReportController extends Controller
             $product->whereBetween('created_at', [$start, $end]);
          }
        $product = $product->get();
+       // return view('admin.report.pdf.salesreportpdf',['product' => $product]);
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');
@@ -278,7 +321,7 @@ class ReportController extends Controller
     public function salesListPrint(Request $request)
     {
         $product = OrderDetails::with(['product:id,product_name',
-            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name'])
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
         ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
          ->orderBy('updated_at','desc');
 
@@ -290,7 +333,10 @@ class ReportController extends Controller
          {
              $product->where('sub_category_id','=',$request->sub_category);
          }         
-
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
+         }
          if ($request->brand != 'undefined') 
          {
              $product->where('brand_id','=',$request->brand);
@@ -302,9 +348,7 @@ class ReportController extends Controller
             $data = explode(",", $date);
             $start = date_convert($data[0]);
             $end = date_convert($data[1]);
-            // $product->where(function ($query) use ($start,$end) {
             $product->whereBetween('created_at', [$start, $end]);
-            // });
          }
        $product = $product->get();
        return view('admin.report.print.salesreportprint',['product' => $product]);
@@ -419,13 +463,13 @@ class ReportController extends Controller
             return Excel::download(new \App\Exports\PaymentExportView($request->methods,$request->singledate,$request->range), 'payment-report.xlsx');
         }
         elseif ($request->req == 'stock') {
-           return Excel::download(new \App\Exports\StockReportExportView($request->keyword,$request->category,$request->sub_category,$request->brand), 'stock-report.xlsx');
+           return Excel::download(new \App\Exports\StockReportExportView($request->keyword,$request->category,$request->sub_category,$request->sub_sub_category,$request->brand), 'stock-report.xlsx');
         }
         elseif ($request->req == 'invoice') {
             return Excel::download(new \App\Exports\InvoiceReportExportView($request->city,$request->range), 'invoice-report.xlsx');
         }
         else {
-            return Excel::download(new \App\Exports\SalesReportExportView($request->category,$request->sub_category,$request->brand,$request->range), 'sales-report.xlsx');
+            return Excel::download(new \App\Exports\SalesReportExportView($request->category,$request->sub_category,$request->sub_sub_category,$request->brand,$request->range), 'sales-report.xlsx');
         }
     }
 }
