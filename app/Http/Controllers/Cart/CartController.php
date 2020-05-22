@@ -181,6 +181,7 @@ class CartController extends Controller
                 $details->order_id             = $order_id; 
                 $details->category_id          = $product->category_id; 
                 $details->sub_category_id      = $product->sub_category_id; 
+                $details->sub_sub_category_id  = $product->sub_sub_category_id; 
                 $details->brand_id             = $product->brand_id ? $product->brand_id : 0; 
                 $details->product_id           = $value->id; 
                 $details->user_id              = Auth::user()->id; 

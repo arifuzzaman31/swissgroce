@@ -209,6 +209,96 @@ class OrderController extends Controller
             return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
         }
 
+    }    
+
+
+    // increment or decrement single product on order invoice
+
+    public function increamentSingleItem(Request $request,$id)
+    {
+        try {
+            DB::beginTransaction();
+            // the single item which will be deleted
+            $order_item = OrderDetails::find($id);
+            
+            // stock in the deleted item 
+            $product = Product::find($order_item->product_id);
+            if($request->type == 'increment')
+            {
+
+              // if not in stock
+
+              if($product->current_quantity <= 0)
+              { 
+
+                return response()->json(['status'=>'error','message'=>'Stock Not Available !']);
+                
+              }  
+
+              $product->current_quantity -= 1;
+            }
+            else
+            {
+              $product->current_quantity += 1;
+            }
+            
+            $product->update();
+             
+           // updating order details table 
+             if ($request->type == 'increment') 
+             {
+                 
+            $order_item->quantity += 1; 
+                      
+             }
+             else
+             {
+              $order_item->quantity -= 1;
+
+             }
+
+              $order_item->total_selling_price = ($order_item->selling_price * ($order_item->quantity));             
+              $order_item->total_buying_price = ($order_item->buying_price * ($order_item->quantity));           
+
+              $order_item->total_discount = ($order_item->unit_discount * ($order_item->quantity));
+
+
+
+
+
+            $order_item->update();
+           
+            // calculate current order value and update order table 
+              $order_details = OrderDetails::select(DB::raw('sum(total_buying_price) as buying_amount,
+                             sum(quantity) as total_quantity,sum(total_selling_price) as total_amount,
+                             sum(total_discount) as discount'))
+                             ->groupBy('order_id')
+                             ->where('order_id','=',$order_item->order_id)
+                             ->first();
+
+                 if($order_details)
+                    {
+                       $order = Order::find($order_item->order_id);
+
+                       $order->total_item = $order_details->total_quantity;
+                       $order->total_amount = $order_details->total_amount;
+                       $order->total_buying_amount = $order_details->buying_amount;
+                       $order->discount = $order_details->discount;
+                       $order->update();
+
+                    }
+                    
+
+            DB::commit();
+            return response()->json(['status'=>'success','message' => 'Qty Updated']);
+        } 
+        catch (\Exception $e)
+        {
+            DB::rollBack();
+            return $e;
+            return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
+        }
+
     }
 
     // order tracking
