@@ -24,7 +24,7 @@
                 </div>
                 <div class="ibox-content">
                     <div class="row">
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-3 m-b-xs pb-1">
                             <multiselect
                             v-model="category"
                             deselect-label
@@ -38,7 +38,7 @@
                             :disabled="false"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-3 m-b-xs pb-1">
                             <multiselect
                             v-model="sub_category"
                             deselect-label
@@ -54,7 +54,7 @@
                             ></multiselect>
                         </div>
 
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-3 m-b-xs pb-1">
                             <multiselect
                             v-model="sub_sub_category"
                             deselect-label
@@ -70,7 +70,7 @@
                             ></multiselect>
                         </div>
 
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-3 m-b-xs pb-1">
                             <multiselect
                             v-model="brand"
                             deselect-label
@@ -85,10 +85,10 @@
                             @input="getProduct()"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-3 m-b-xs pb-1">
                           <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
                         </div>
-                        <div class="col-sm-3 m-b-xs">
+                        <div class="col-sm-3 m-b-xs pb-1">
                             <div class="input-group">
                                 <input placeholder="Search By Keyword" type="text" class="form-control" 
                                 v-model="keyword"
@@ -97,7 +97,7 @@
 
                         </div>
 
-                        <div class="col-sm-2">
+                        <div class="col-sm-2 pb-1">
                             <button class="btn btn-primary" @click="clearFilter()">Clear Filter</button>
                         </div>
                     </div>

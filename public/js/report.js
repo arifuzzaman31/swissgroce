@@ -30830,7 +30830,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30862,7 +30862,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30895,7 +30895,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30928,7 +30928,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30961,7 +30961,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("v2-datepicker-range", {
                   attrs: {
@@ -30986,7 +30986,7 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-3 m-b-xs" }, [
+            _c("div", { staticClass: "col-sm-3 m-b-xs pb-1" }, [
               _c("div", { staticClass: "input-group" }, [
                 _c("input", {
                   directives: [
@@ -31015,7 +31015,7 @@ var render = function() {
               ])
             ]),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-2" }, [
+            _c("div", { staticClass: "col-sm-2 pb-1" }, [
               _c(
                 "button",
                 {
@@ -31288,7 +31288,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31320,7 +31320,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31353,7 +31353,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31386,7 +31386,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31419,7 +31419,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("v2-datepicker-range", {
                   attrs: {
@@ -31444,7 +31444,7 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-3 m-b-xs" }, [
+            _c("div", { staticClass: "col-sm-3 m-b-xs pb-1" }, [
               _c("div", { staticClass: "input-group" }, [
                 _c("input", {
                   directives: [
@@ -31473,7 +31473,7 @@ var render = function() {
               ])
             ]),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-2" }, [
+            _c("div", { staticClass: "col-sm-2 pb-1" }, [
               _c(
                 "button",
                 {
