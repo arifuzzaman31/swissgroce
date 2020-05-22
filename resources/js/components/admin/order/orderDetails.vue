@@ -69,7 +69,9 @@
                         <table class="table invoice-table">
                             <thead>
                             <tr>
+
                                 <th v-if="order.status != 3 && order.order_details.length > 1" style="width:10%">Delete</th>
+                                <th>Item Id</th>
                                 <th>Item List</th>
                                 <th>Quantity</th>
                                 <th>Unit Price</th>
@@ -81,8 +83,15 @@
                                 <td v-if="order.status != 3 && order.order_details.length > 1"><a class="btn btn-sm btn-danger" @click.prevent="deleteSingleItem(value.id)" href="">
                                     <i class="fa fa-trash"></i>
                                     </a></td>
+                                <td>#{{ value.product_id }}</td>    
                                 <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
-                                <td><button v-if="order.status != 3 && order.order_details.length > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="descrementOrder(value.id)">-</button>{{ value.quantity }}<button class="btn btn-sm btn-success ml-2">+</button></td>
+                                <td>
+                                    <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
+
+                                    {{ value.quantity }}
+
+                                    <button v-if="order.status != 3" class="btn btn-sm btn-success ml-2" @click.prevent="updateQty('increment',value.id)">+</button>
+                                </td>
                                 <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}</td>
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
@@ -134,7 +143,7 @@
 		data(){
 
 			return {
-				order : {},
+				order : { order_details : [] },
                 address : {},
 				isLoading : false,
                 output: null,
@@ -150,6 +159,7 @@
 			EventBus.$on('order-details',function(id){
                 _this.orderDetails(id);
 				$('#order_details').modal('show');
+
 			})
 
 		},
@@ -224,9 +234,39 @@
              
             },
 
-            descrementOrder(id){
 
+            updateQty(action_type,id)
+            {
+               Swal.fire({
+                title: 'Are you sure ?',
+                text: action_type == 'increment' ? "The Item Will Incremented by 1!" : "The Item Will decremented by 1!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: action_type == 'increment' ? 'Yes, increment ' : 'Yes decrement ' + 'it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
+                    
+                    axios.post(base_url+'admin/order/item-increment/'+id,{type : action_type })
+                    .then(res => {
+                        if(res.data.status === 'success'){
+                        this.successMessage(res.data);
+                        this.orderDetails(this.order.id);
+                        }
+                        else
+                        {
+                         this.successMessage(res.data);
+                        }
+
+                    })
+                }
+            })
+             
             },
+
 
             deleteOrder(id){
                 Swal.fire({

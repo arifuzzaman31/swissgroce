@@ -2287,6 +2287,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2294,7 +2303,9 @@ __webpack_require__.r(__webpack_exports__);
   props: ['currency'],
   data: function data() {
     return {
-      order: {},
+      order: {
+        order_details: []
+      },
       address: {},
       isLoading: false,
       output: null,
@@ -2377,9 +2388,35 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
-    descrementOrder: function descrementOrder(id) {},
-    deleteOrder: function deleteOrder(id) {
+    updateQty: function updateQty(action_type, id) {
       var _this7 = this;
+
+      Swal.fire({
+        title: 'Are you sure ?',
+        text: action_type == 'increment' ? "The Item Will Incremented by 1!" : "The Item Will decremented by 1!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: action_type == 'increment' ? 'Yes, increment ' : 'Yes decrement ' + 'it!'
+      }, function () {}).then(function (result) {
+        if (result.value) {
+          axios.post(base_url + 'admin/order/item-increment/' + id, {
+            type: action_type
+          }).then(function (res) {
+            if (res.data.status === 'success') {
+              _this7.successMessage(res.data);
+
+              _this7.orderDetails(_this7.order.id);
+            } else {
+              _this7.successMessage(res.data);
+            }
+          });
+        }
+      });
+    },
+    deleteOrder: function deleteOrder(id) {
+      var _this8 = this;
 
       Swal.fire({
         title: 'Are you sure ?',
@@ -2392,7 +2429,7 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/order/delete/' + id).then(function (res) {
-            _this7.successMessage(res.data);
+            _this8.successMessage(res.data);
 
             $('#order_details').modal('hide');
             _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
@@ -26215,7 +26252,7 @@ var render = function() {
                               "a",
                               {
                                 staticClass: "btn btn-primary",
-                                attrs: { href: "#" },
+                                attrs: { href: "" },
                                 on: {
                                   click: function($event) {
                                     $event.preventDefault()
@@ -26235,7 +26272,7 @@ var render = function() {
                               "a",
                               {
                                 staticClass: "btn btn-danger",
-                                attrs: { href: "#" },
+                                attrs: { href: "" },
                                 on: {
                                   click: function($event) {
                                     $event.preventDefault()
@@ -26604,6 +26641,8 @@ var render = function() {
                             ])
                           : _vm._e(),
                         _vm._v(" "),
+                        _c("th", [_vm._v("Item Id")]),
+                        _vm._v(" "),
                         _c("th", [_vm._v("Item List")]),
                         _vm._v(" "),
                         _c("th", [_vm._v("Quantity")]),
@@ -26638,6 +26677,8 @@ var render = function() {
                               ])
                             : _vm._e(),
                           _vm._v(" "),
+                          _c("td", [_vm._v("#" + _vm._s(value.product_id))]),
+                          _vm._v(" "),
                           _c("td", [
                             _vm._v(_vm._s(value.product.product_name) + " "),
                             _c("br"),
@@ -26648,8 +26689,7 @@ var render = function() {
                           ]),
                           _vm._v(" "),
                           _c("td", [
-                            _vm.order.status != 3 &&
-                            _vm.order.order_details.length > 1
+                            _vm.order.status != 3 && value.quantity > 1
                               ? _c(
                                   "button",
                                   {
@@ -26657,19 +26697,39 @@ var render = function() {
                                     on: {
                                       click: function($event) {
                                         $event.preventDefault()
-                                        return _vm.descrementOrder(value.id)
+                                        return _vm.updateQty(
+                                          "decrement",
+                                          value.id
+                                        )
                                       }
                                     }
                                   },
                                   [_vm._v("-")]
                                 )
                               : _vm._e(),
-                            _vm._v(_vm._s(value.quantity)),
-                            _c(
-                              "button",
-                              { staticClass: "btn btn-sm btn-success ml-2" },
-                              [_vm._v("+")]
-                            )
+                            _vm._v(
+                              "\n\n                                    " +
+                                _vm._s(value.quantity) +
+                                "\n\n                                    "
+                            ),
+                            _vm.order.status != 3
+                              ? _c(
+                                  "button",
+                                  {
+                                    staticClass: "btn btn-sm btn-success ml-2",
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.updateQty(
+                                          "increment",
+                                          value.id
+                                        )
+                                      }
+                                    }
+                                  },
+                                  [_vm._v("+")]
+                                )
+                              : _vm._e()
                           ]),
                           _vm._v(" "),
                           _c("td", [
@@ -39911,7 +39971,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
 
 
 /***/ })

@@ -13,6 +13,8 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::get('order/{value}/process-status/{id}','Order\OrderController@changeProcessStatus');
 	Route::get('order/delete/single-item/{order_id}/{id}','Order\OrderController@deleteSingleOrder');
 
+	Route::post('order/item-increment/{id}','Order\OrderController@increamentSingleItem');
+
 	Route::get('area-wise-order',[
 		'as'   => 'areawiseorder.index',
 		'uses' => 'Order\OrderController@viewAreaOrder'

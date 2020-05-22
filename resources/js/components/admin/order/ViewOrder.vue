@@ -107,8 +107,8 @@
                                 <span v-else>Delivered</span>
                             </td>
                             <td>
-                                <a @click.prevent="getDetails(value.id)" class="btn btn-primary" href="#"><i class="fa fa-eye" title="View Details"></i></a> 
-                                <a @click.prevent="deleteorder(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
+                                <a @click.prevent="getDetails(value.id)" class="btn btn-primary" href=""><i class="fa fa-eye" title="View Details"></i></a> 
+                                <a @click.prevent="deleteorder(value.id)" class="btn btn-danger" href=""><i class="fa fa-trash" title="Delete"></i></a>
                             </td>
                         </tr>
 
