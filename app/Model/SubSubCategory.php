@@ -8,7 +8,7 @@ class SubSubCategory extends Model
 {
 
     protected $table = 'sub_sub_categories';
-
+    // protected $primaryKey = 'id';
     // relation with category 
 
     public function category()
@@ -40,5 +40,10 @@ class SubSubCategory extends Model
     public function product()
     {
         return $this->hasMany('App\Model\Product');
+    }
+
+    public function order_details()
+    {
+        return $this->hasMany('App\Model\Order\OrderDetails');
     }
 }

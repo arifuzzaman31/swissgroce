@@ -174,43 +174,6 @@ class ReportController extends Controller
 
     }
 
-    public function productSaleList(Request $request)
-    {
-        $product = OrderDetails::with(['product:id,product_name',
-            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
-        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
-         ->orderBy('updated_at','desc');
-
-         if ($request->category != 'undefined') 
-         {
-             $product->where('category_id','=',$request->category);
-         }
-         if ($request->sub_category != 'undefined') 
-         {
-             $product->where('sub_category_id','=',$request->sub_category);
-         }
-         if ($request->sub_sub_category != 'undefined') 
-         {
-             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
-         }         
-
-         if ($request->brand != 'undefined') 
-         {
-             $product->where('brand_id','=',$request->brand);
-         }
-
-         if ($request->range != '') 
-         {
-            $date = $request->range;
-            $data = explode(",", $date);
-            $start = date_convert($data[0]);
-            $end = date_convert($data[1]);
-            $product->whereBetween('created_at', [$start, $end]);
-         }
-
-        return $product = $product->paginate(10);
-    }
-
     public function productInvoiceList(Request $request)
     {
         $order = Order::orderBy('id');
@@ -277,7 +240,43 @@ class ReportController extends Controller
         $order = $order->get();
         return view('admin.report.print.invoicereportprint',['product' => $order]);
     }
+    
+    public function saleList(Request $request)
+    {
+        $product = OrderDetails::with(['product:id,product_name',
+            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
+         ->orderBy('updated_at','desc');
 
+         // if ($request->category != 'undefined') 
+         // {
+         //     $product->where('category_id','=',$request->category);
+         // }
+         // if ($request->sub_category != 'undefined') 
+         // {
+         //     $product->where('sub_category_id','=',$request->sub_category);
+         // }
+         // if ($request->sub_sub_category != 'undefined') 
+         // {
+         //     $product->where('sub_sub_category_id','=',$request->sub_sub_category);
+         // }         
+
+         // if ($request->brand != 'undefined') 
+         // {
+         //     $product->where('brand_id','=',$request->brand);
+         // }
+
+         // if ($request->range != '') 
+         // {
+         //    $date = $request->range;
+         //    $data = explode(",", $date);
+         //    $start = date_convert($data[0]);
+         //    $end = date_convert($data[1]);
+         //    $product->whereBetween('created_at', [$start, $end]);
+         // }
+
+        return $product = $product->paginate(10);
+    }
     public function salesListPdf(Request $request)
     {
         $product = OrderDetails::with(['product:id,product_name',
@@ -311,7 +310,7 @@ class ReportController extends Controller
             $product->whereBetween('created_at', [$start, $end]);
          }
        $product = $product->get();
-       // return view('admin.report.pdf.salesreportpdf',['product' => $product]);
+       return view('admin.report.pdf.salesreportpdf',['product' => $product]);
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');

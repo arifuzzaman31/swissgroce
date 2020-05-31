@@ -59192,10 +59192,10 @@ var render = function() {
               "a",
               {
                 attrs: {
-                  href: _vm.url + "admin/brand",
+                  href: _vm.url + "admin/stock-report",
                   "data-toggle": "tooltip",
                   "data-placement": "right",
-                  title: "Show Brand"
+                  title: "Show Stock"
                 }
               },
               [

@@ -76,7 +76,6 @@
                             deselect-label
                             track-by="id"
                             label="brand_name"
-                            :loading="isBrandLoading"
                             :searchable="true" 
                             open-direction="bottom"
                             placeholder="Filter By Brand"

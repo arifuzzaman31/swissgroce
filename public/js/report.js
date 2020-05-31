@@ -2623,7 +2623,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -2799,7 +2798,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_3__);
-//
 //
 //
 //
@@ -30935,7 +30933,6 @@ var render = function() {
                     "deselect-label": "",
                     "track-by": "id",
                     label: "brand_name",
-                    loading: _vm.isBrandLoading,
                     searchable: true,
                     "open-direction": "bottom",
                     placeholder: "Filter By Brand",
@@ -31393,7 +31390,6 @@ var render = function() {
                     "deselect-label": "",
                     "track-by": "id",
                     label: "brand_name",
-                    loading: _vm.isBrandLoading,
                     searchable: true,
                     "open-direction": "bottom",
                     placeholder: "Filter By Brand",
