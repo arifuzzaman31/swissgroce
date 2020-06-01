@@ -401,7 +401,7 @@ class ProductController extends Controller
             $product->updated_by            =  Auth::guard('admin')->user()->id;
 
             // if product have tag then make it string and save it to product keyword 
-            if (count($request->product_tag) > 0) 
+            if ($request->product_tag) 
             {
 
                $keywords                   =  implode(', ',$request->product_tag);
@@ -432,7 +432,7 @@ class ProductController extends Controller
 
 
             // prduct tag 
-             if (count($request->product_tag) > 0) 
+             if ($request->product_tag) 
              {
 
                 // delete old tag 
