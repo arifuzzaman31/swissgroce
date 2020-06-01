@@ -22,8 +22,8 @@
                         <select class="form-control-sm form-control input-s-sm inline" v-model="status">
                             <option :value="'category'">Category wise Product Stock</option>
                             <option :value="'order'">Recent Order</option>
-                            <option :value="'sale'">Last Month Sale</option>
-                            <option :value="'customer'">Last Month Add Customer</option>
+                            <option :value="'sale'">Current Month Sale</option>
+                            <option :value="'customer'">Current Month Add Customer</option>
                         </select>
                         </div>
                     </div>

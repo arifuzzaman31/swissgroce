@@ -1,7 +1,7 @@
 @extends('front.master.master')
 
 @section('title')
- {{ $shop_info->shop_name }} | Login
+ {{ $shop_info->shop_name }} | Not Found!
 @endsection
 
 @section('meta')

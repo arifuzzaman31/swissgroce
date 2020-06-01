@@ -62,11 +62,12 @@ class DashboardController extends Controller
         $order = Order::count();
         $paidorder = Order::where('payment_status', AllStatic::$paid)->count();
         $unpaidorder = Order::where('payment_status', AllStatic::$not_paid)->count();
+        $delivered = Order::where('status', AllStatic::$delivered)->count();
         $ondelivery = Order::where('status', AllStatic::$on_delivery)->count();
         $pendingorder = Order::where('status', AllStatic::$pending)->count();
         $onprocess = Order::where('status', AllStatic::$prcessing)->count();
         $campaign = Campaign::count();
-        return response()->json(['stock' => $stock,'category' => $category,'product' => $product,'order' => $order,'paidorder' => $paidorder,'unpaidorder' => $unpaidorder,'ondelivery' => $ondelivery,'pendingorder' => $pendingorder, 'onprocess' => $onprocess, 'subcategory' => $subcategory, 'customer' => $customer, 'campaign' => $campaign]);
+        return response()->json(['stock' => $stock,'category' => $category,'product' => $product,'order' => $order,'paidorder' => $paidorder,'unpaidorder' => $unpaidorder,'delivered' => $delivered,'ondelivery' => $ondelivery,'pendingorder' => $pendingorder, 'onprocess' => $onprocess, 'subcategory' => $subcategory, 'customer' => $customer, 'campaign' => $campaign]);
     }
 
     /**

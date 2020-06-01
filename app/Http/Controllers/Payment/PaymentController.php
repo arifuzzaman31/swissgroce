@@ -14,20 +14,14 @@ use Auth;
 
 class PaymentController extends Controller
 {
-
     public function sslCommerz(Request $request,$order_id)
     {
-
-
         $order = Order::with('user', 'shipping_area')->find($order_id);
 
         $order_details = OrderDetails::with('product:id,product_name,selling_price')->where('order_id', $order_id)->get();
-
 // payment gateway data
-
         $payment_gateway = PaymentSetting::where('provider', '=', 'ssl-commerz')->first();
 // getting current currency
-
         $currency = Currency::where('currency_status', 1)->first();
 
         $post_data = array();
@@ -173,8 +167,6 @@ class PaymentController extends Controller
             $status = 'error';
             $message = 'your order no: ' . $request->tran_id . ' payment 
              failed. but your order  on  cash on delivery if you want to pay now click on My Order button';
-           
-
         } 
         else 
         {

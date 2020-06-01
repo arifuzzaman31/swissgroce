@@ -25,7 +25,7 @@ class ReportController extends Controller
     public function getSaleAmount()
     {
         $today = date("Y-m-d"); 
-        $last_month = date("Y-m-d", strtotime("$today -1 month"));
+        $last_month = date("Y-m-d", strtotime("first day of this month"));
         return Order::select(DB::raw("DATE_FORMAT(payment_date, '%D %M') as payment_date"),DB::raw('sum(total_amount) as amount'))
                 ->where('payment_status',AllStatic::$paid)
                 ->whereBetween('payment_date',[$last_month, $today])
@@ -36,14 +36,14 @@ class ReportController extends Controller
     public function getOrderData()
     {
         $today = date("Y-m-d"); 
-        $last_month = date("Y-m-d", strtotime("$today -1 month"));
+        $last_month = date("Y-m-d", strtotime("first day of this month"));
         return Order::select(DB::raw("DATE_FORMAT(order_date, '%D %M %y') as date"), DB::raw("count(*) as total"))->whereBetween('order_date',[$last_month, $today])->groupBy('order_date')->get();
     }
 
     public function getCustomerData()
     {
         $today = date("Y-m-d H:i:s");
-        $last_month = date("Y-m-d H:i:s", strtotime("$today -1 month"));
+        $last_month = date("Y-m-d H:i:s", strtotime("first day of this month"));
         return User::select(DB::raw("DATE_FORMAT(created_at, '%D %M %Y') as date"), DB::raw("count(*) as total"))->whereBetween('created_at',[$last_month, $today])->groupBy(DB::raw("DATE_FORMAT(created_at, '%D %M %Y')"))->get();
     }
 
@@ -245,35 +245,33 @@ class ReportController extends Controller
     {
         $product = OrderDetails::with(['product:id,product_name',
             'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
-        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sub_sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id','sub_sub_category_id'])
          ->orderBy('updated_at','desc');
 
-         // if ($request->category != 'undefined') 
-         // {
-         //     $product->where('category_id','=',$request->category);
-         // }
-         // if ($request->sub_category != 'undefined') 
-         // {
-         //     $product->where('sub_category_id','=',$request->sub_category);
-         // }
-         // if ($request->sub_sub_category != 'undefined') 
-         // {
-         //     $product->where('sub_sub_category_id','=',$request->sub_sub_category);
-         // }         
-
-         // if ($request->brand != 'undefined') 
-         // {
-         //     $product->where('brand_id','=',$request->brand);
-         // }
-
-         // if ($request->range != '') 
-         // {
-         //    $date = $request->range;
-         //    $data = explode(",", $date);
-         //    $start = date_convert($data[0]);
-         //    $end = date_convert($data[1]);
-         //    $product->whereBetween('created_at', [$start, $end]);
-         // }
+         if ($request->category != 'undefined') 
+         {
+             $product->where('category_id','=',$request->category);
+         }
+         if ($request->sub_category != 'undefined') 
+         {
+             $product->where('sub_category_id','=',$request->sub_category);
+         }
+         if ($request->sub_sub_category != 'undefined') 
+         {
+             $product->where('sub_sub_category_id','=',$request->sub_sub_category);
+         }         
+         if ($request->brand != 'undefined') 
+         {
+             $product->where('brand_id','=',$request->brand);
+         }
+         if ($request->range != '') 
+         {
+            $date = $request->range;
+            $data = explode(",", $date);
+            $start = date_convert($data[0]);
+            $end = date_convert($data[1]);
+            $product->whereBetween('created_at', [$start, $end]);
+         }
 
         return $product = $product->paginate(10);
     }
@@ -281,7 +279,7 @@ class ReportController extends Controller
     {
         $product = OrderDetails::with(['product:id,product_name',
             'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
-        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sub_sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id','sub_sub_category_id'])
          ->orderBy('updated_at','desc');
 
          if ($request->category != 'undefined') 
@@ -310,7 +308,7 @@ class ReportController extends Controller
             $product->whereBetween('created_at', [$start, $end]);
          }
        $product = $product->get();
-       return view('admin.report.pdf.salesreportpdf',['product' => $product]);
+       // return view('admin.report.pdf.salesreportpdf',['product' => $product]);
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');
@@ -321,7 +319,7 @@ class ReportController extends Controller
     {
         $product = OrderDetails::with(['product:id,product_name',
             'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
-        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id'])
+        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sub_sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id','sub_sub_category_id'])
          ->orderBy('updated_at','desc');
 
          if ($request->category != 'undefined') 

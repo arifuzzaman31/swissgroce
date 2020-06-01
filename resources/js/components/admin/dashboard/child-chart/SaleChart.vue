@@ -34,7 +34,7 @@ export default {
           labels: this.pay_date,
           datasets: [
             {
-              label: "Last Month Sales",
+              label: "Current Month Sales",
               borderColor: "#05CBE1",
               pointBackgroundColor: "white",
               pointBorderColor: "black",

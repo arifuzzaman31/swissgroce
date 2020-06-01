@@ -83,7 +83,7 @@
                                 <td v-if="order.status != 3 && order.order_details.length > 1"><a class="btn btn-sm btn-danger" @click.prevent="deleteSingleItem(value.id)" href="">
                                     <i class="fa fa-trash"></i>
                                     </a></td>
-                                <td>#{{ value.product_id }}</td>    
+                                <td>{{ value.product_id }}</td>    
                                 <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
                                 <td>
                                     <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
@@ -184,12 +184,27 @@
             },
 
             changePaymentStatus(id){
-                axios.get(base_url+'admin/order/payment-status/'+id)
-                .then(response => {
-                    this.successMessage(response.data);
-                    this.orderDetails(id);
-                    EventBus.$emit('order-created');
-                })
+
+                Swal.fire({
+                title: 'Are you sure ?',
+                text: "Change the Payment Status!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, Change it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
+                    axios.get(base_url+'admin/order/payment-status/'+id)
+                    .then(response => {
+                        this.successMessage(response.data);
+                        this.orderDetails(id);
+                        EventBus.$emit('order-created');
+                    })
+                }
+            })
             },
 
             changeProcessStatus(id,event){
