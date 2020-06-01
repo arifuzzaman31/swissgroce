@@ -266,10 +266,6 @@ class OrderController extends Controller
 
               $order_item->total_discount = ($order_item->unit_discount * ($order_item->quantity));
 
-
-
-
-
             $order_item->update();
            
             // calculate current order value and update order table 
@@ -291,8 +287,7 @@ class OrderController extends Controller
                        $order->update();
 
                     }
-                    
-
+                  
             DB::commit();
             return response()->json(['status'=>'success','message' => 'Qty Updated']);
         } 
@@ -339,5 +334,11 @@ class OrderController extends Controller
             return redirect('/');
         }
 
+    }
+
+    public function orderDetails($id)
+    {
+      $orderdetails = OrderDetails::with('product:id,product_name,product_image')->where('order_id','=',$id)->get();
+        return $orderdetails;
     }
 }

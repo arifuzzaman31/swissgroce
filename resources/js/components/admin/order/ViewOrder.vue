@@ -32,28 +32,28 @@
                             <span class="input-group-append">
                     </span>
                      </div>
-                    </div>                	
+                    </div>                  
                     <div class="col-md-2 m-b-xs">
-                    	<div class="input-group">
+                        <div class="input-group">
                      <select class="form-control" @change="getOrder()"  v-model="status" >
-                     	<option value="">All Order</option>
-                     	<option value="0">Pending</option>
-                     	<option value="1">On Process</option>
-                     	<option value="2">On Delivery</option>
-                     	<option value="3">Delivered</option>
-                     </select>                    		
-                    	</div>
+                        <option value="">All Order</option>
+                        <option value="0">Pending</option>
+                        <option value="1">On Process</option>
+                        <option value="2">On Delivery</option>
+                        <option value="3">Delivered</option>
+                     </select>                          
+                        </div>
 
                     </div>
                     <div class="col-sm-2 m-b-xs">
-	                <div class="input-group">
-	                        <select class="form-control" @change="getOrder()" v-model="payment_status" >
-	                     	<option value="">Payment</option>
-	                     	<option value="1">Paid</option>
-	                     	<option value="0">Unpaid</option>
-	                     	
-	                     </select>
-	                 </div>
+                    <div class="input-group">
+                            <select class="form-control" @change="getOrder()" v-model="payment_status" >
+                            <option value="">Payment</option>
+                            <option value="1">Paid</option>
+                            <option value="0">Unpaid</option>
+                            
+                         </select>
+                     </div>
                     </div>
                     <div class="col-sm-3 m-b-xs">
                     <multiselect
@@ -95,7 +95,7 @@
                             <td>{{ value.user.name }}</td>
                             <td>{{ value.shipping_area.city }}</td>
                             <td>{{ value.total_item }}</td>
-                            <td>{{ value.total_amount }}</td>
+                            <td>{{ currency.symbol }}{{ value.total_amount }}</td>
                             <td>
                                 <span v-if="value.payment_status==0">Unpaid</span>
                                 <span v-else>Paid</span>
@@ -109,6 +109,7 @@
                             <td>
                                 <a @click.prevent="getDetails(value.id)" class="btn btn-primary" href=""><i class="fa fa-eye" title="View Details"></i></a> 
                                 <a @click.prevent="deleteorder(value.id)" class="btn btn-danger" href=""><i class="fa fa-trash" title="Delete"></i></a>
+                                <a @click.prevent="getOrderInvoice(value.id)" class="btn btn-success" href=""><i class="fa fa-paper-plane" title="Send Mail"></i></a>
                             </td>
                         </tr>
 
@@ -129,6 +130,9 @@
 
         <div class="ibox">
             <order-details :currency="this.currency"></order-details>
+        </div>
+        <div class="ibox">
+            <order-invoice :currency="this.currency" :shop_info="this.shop_info"></order-invoice>
         </div> 
     </div>
 
@@ -144,15 +148,17 @@
     import Pagination from  '../pagination/Pagination';
     import Multiselect from 'vue-multiselect';
     import OrderDetails from './orderDetails';
-	
-	export default {
+    import OrderInvoice from './OrderInvoice';
+    
+    export default {
 
         mixins : [Mixin],
-        props : ['currency'],
+        props : ['currency','shop_info'],
         components : {
          
          'pagination'    : Pagination,
          'order-details' : OrderDetails,
+         'order-invoice' : OrderInvoice,
          Multiselect
 
         },
@@ -172,8 +178,8 @@
             order_id : '',
 
             user : {
-            	'id' : '',
-            	'name' : '',
+                'id' : '',
+                'name' : '',
             },
 
 
@@ -230,10 +236,12 @@
 
         // edit order 
 
-        getDetails(id){
-            
+        getDetails(id){       
             EventBus.$emit('order-details',id);
+        },
 
+        getOrderInvoice(id){       
+            EventBus.$emit('order-invoice',id);
         },
 
         clearFilter(){
@@ -275,6 +283,6 @@
 
        }
 
-	}
+    }
 
 </script>

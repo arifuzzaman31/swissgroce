@@ -20,9 +20,24 @@ class SalesReportExportView implements FromView
   
     public function view(): View
     {
-    	$product = OrderDetails::with(['product:id,product_name',
-            'brand:id,brand_name','category:id,category_name','sub_category:id,sub_category_name','sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',])
-        ->selectRaw('product_id,category_id,brand_id,sub_category_id,sub_sub_category_id,sum(quantity) as sold_qty')->groupBy(['product_id','category_id','brand_id','sub_category_id','sub_sub_category_id'])
+        $product = OrderDetails::with(['product:id,product_name',
+                  'brand:id,brand_name','category:id,category_name',
+                   'sub_category:id,sub_category_name',
+                   'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name'])
+        ->selectRaw('product_id,
+            category_id,
+            sub_category_id,
+            sub_sub_category_id,
+            brand_id,
+            sum(quantity) as sold_qty'
+         )
+        ->groupBy([
+            'product_id',
+            'category_id',
+            'brand_id',
+            'sub_category_id',
+            'sub_sub_category_id'
+          ])
          ->orderBy('updated_at','desc');
 
          if ($this->category != 'undefined') 
