@@ -2,7 +2,7 @@
 <div class="wrapper wrapper-content">
     <div class="row" v-if="!isLoading">
         <div class="col-lg-3 tooltip-demo">
-            <a :href="url+'admin/brand'" data-toggle="tooltip" data-placement="right" title="Show Brand">
+            <a :href="url+'admin/stock-report'" data-toggle="tooltip" data-placement="right" title="Show Stock">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-superpowers fa-4x"></i>

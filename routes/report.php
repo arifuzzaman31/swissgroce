@@ -14,7 +14,7 @@ Route::get('invoice-report',['as' => 'invoice.report','uses' => 'Chart\ReportCon
 Route::get('product-report-pdf','Chart\ReportController@productListPdf');
 Route::get('product-report-print','Chart\ReportController@productListPrint');
 
-Route::get('product-sale-report','Chart\ReportController@productSaleList');
+Route::get('product-sale-report','Chart\ReportController@saleList');
 Route::get('product-sales-report-pdf','Chart\ReportController@salesListPdf');
 Route::get('product-sales-report-print','Chart\ReportController@salesListPrint');
 

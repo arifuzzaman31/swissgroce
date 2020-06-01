@@ -2623,7 +2623,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
 
 
 
@@ -2799,7 +2798,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_3__);
-//
 //
 //
 //
@@ -30830,7 +30828,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30862,7 +30860,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30895,7 +30893,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -30928,14 +30926,13 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
                     "deselect-label": "",
                     "track-by": "id",
                     label: "brand_name",
-                    loading: _vm.isBrandLoading,
                     searchable: true,
                     "open-direction": "bottom",
                     placeholder: "Filter By Brand",
@@ -30961,7 +30958,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("v2-datepicker-range", {
                   attrs: {
@@ -30986,7 +30983,7 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-3 m-b-xs" }, [
+            _c("div", { staticClass: "col-sm-3 m-b-xs pb-1" }, [
               _c("div", { staticClass: "input-group" }, [
                 _c("input", {
                   directives: [
@@ -31015,7 +31012,7 @@ var render = function() {
               ])
             ]),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-2" }, [
+            _c("div", { staticClass: "col-sm-2 pb-1" }, [
               _c(
                 "button",
                 {
@@ -31288,7 +31285,7 @@ var render = function() {
           _c("div", { staticClass: "row" }, [
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31320,7 +31317,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31353,7 +31350,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
@@ -31386,14 +31383,13 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("multiselect", {
                   attrs: {
                     "deselect-label": "",
                     "track-by": "id",
                     label: "brand_name",
-                    loading: _vm.isBrandLoading,
                     searchable: true,
                     "open-direction": "bottom",
                     placeholder: "Filter By Brand",
@@ -31419,7 +31415,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "col-sm-3 m-b-xs" },
+              { staticClass: "col-sm-3 m-b-xs pb-1" },
               [
                 _c("v2-datepicker-range", {
                   attrs: {
@@ -31444,7 +31440,7 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-3 m-b-xs" }, [
+            _c("div", { staticClass: "col-sm-3 m-b-xs pb-1" }, [
               _c("div", { staticClass: "input-group" }, [
                 _c("input", {
                   directives: [
@@ -31473,7 +31469,7 @@ var render = function() {
               ])
             ]),
             _vm._v(" "),
-            _c("div", { staticClass: "col-sm-2" }, [
+            _c("div", { staticClass: "col-sm-2 pb-1" }, [
               _c(
                 "button",
                 {
@@ -44435,7 +44431,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
 
 
 /***/ })

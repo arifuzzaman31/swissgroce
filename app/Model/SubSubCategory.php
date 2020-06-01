@@ -8,7 +8,7 @@ class SubSubCategory extends Model
 {
 
     protected $table = 'sub_sub_categories';
-
+    // protected $primaryKey = 'id';
     // relation with category 
 
     public function category()

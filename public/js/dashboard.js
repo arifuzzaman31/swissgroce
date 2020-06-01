@@ -59192,10 +59192,10 @@ var render = function() {
               "a",
               {
                 attrs: {
-                  href: _vm.url + "admin/brand",
+                  href: _vm.url + "admin/stock-report",
                   "data-toggle": "tooltip",
                   "data-placement": "right",
-                  title: "Show Brand"
+                  title: "Show Stock"
                 }
               },
               [
@@ -72202,7 +72202,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
 
 
 /***/ })

@@ -44,12 +44,11 @@ class OrderDetails extends Model
     }
 
     public function sub_sub_category(){
-
         return $this->belongsTo('App\Model\SubSubCategory')->withDefault([
           'id'                           =>  0,
           'sub_sub_category_name'        =>  'N/A',
           'sub_sub_category_native_name' =>  'N/A',
-          'icon'                         =>  'N/A',
+          'icon'                         =>  'N/A'
         ]);
     }
 }
