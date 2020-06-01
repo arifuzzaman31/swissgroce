@@ -83,6 +83,19 @@
             </a>
         </div>
         <div class="col-lg-3 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Delivered Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-shield fa-4x"></i>
+                        <h1 class="m-xs">{{ counter.delivered }}</h1>
+                        <h3 class="font-bold no-margins">
+                           Delivered Order
+                        </h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 tooltip-demo">
             <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">

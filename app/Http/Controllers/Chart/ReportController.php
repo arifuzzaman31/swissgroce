@@ -25,7 +25,7 @@ class ReportController extends Controller
     public function getSaleAmount()
     {
         $today = date("Y-m-d"); 
-        $last_month = date("Y-m-d", strtotime("$today -1 month"));
+        $last_month = date("Y-m-d", strtotime("first day of this month"));
         return Order::select(DB::raw("DATE_FORMAT(payment_date, '%D %M') as payment_date"),DB::raw('sum(total_amount) as amount'))
                 ->where('payment_status',AllStatic::$paid)
                 ->whereBetween('payment_date',[$last_month, $today])
@@ -36,14 +36,14 @@ class ReportController extends Controller
     public function getOrderData()
     {
         $today = date("Y-m-d"); 
-        $last_month = date("Y-m-d", strtotime("$today -1 month"));
+        $last_month = date("Y-m-d", strtotime("first day of this month"));
         return Order::select(DB::raw("DATE_FORMAT(order_date, '%D %M %y') as date"), DB::raw("count(*) as total"))->whereBetween('order_date',[$last_month, $today])->groupBy('order_date')->get();
     }
 
     public function getCustomerData()
     {
         $today = date("Y-m-d H:i:s");
-        $last_month = date("Y-m-d H:i:s", strtotime("$today -1 month"));
+        $last_month = date("Y-m-d H:i:s", strtotime("first day of this month"));
         return User::select(DB::raw("DATE_FORMAT(created_at, '%D %M %Y') as date"), DB::raw("count(*) as total"))->whereBetween('created_at',[$last_month, $today])->groupBy(DB::raw("DATE_FORMAT(created_at, '%D %M %Y')"))->get();
     }
 
@@ -394,7 +394,7 @@ class ReportController extends Controller
             $product->whereBetween('created_at', [$start, $end]);
          }
        $product = $product->get();
-       return view('admin.report.pdf.salesreportpdf',['product' => $product]);
+       // return view('admin.report.pdf.salesreportpdf',['product' => $product]);
        $pdf = PDF::loadView('admin.report.pdf.salesreportpdf',['product' => $product]);
 
         $pdf->setPaper('A4', 'landscape');

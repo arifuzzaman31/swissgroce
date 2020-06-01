@@ -101,9 +101,13 @@ class OrderController extends Controller
         $data = Order::find($id);
         if ($data->payment_status == 1) {
             $data->payment_status = AllStatic::$inactive;
+            $data->payment_date = NULL;
+            $data->payment_method = AllStatic::$not_paid;
             $message = 'Order Change as  Unpaid';
         } else {
             $data->payment_status = AllStatic::$active;
+            $data->payment_method = AllStatic::$cash;
+            $data->payment_date = date('Y-m-d');
             $message = 'Order Change as Paid';
         }
         $data->update();

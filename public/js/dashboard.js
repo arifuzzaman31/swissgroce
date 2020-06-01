@@ -2148,7 +2148,7 @@ __webpack_require__.r(__webpack_exports__);
       this.renderChart({
         labels: this.pay_date,
         datasets: [{
-          label: "Last Month Sales",
+          label: "Current Month Sales",
           borderColor: "#05CBE1",
           pointBackgroundColor: "white",
           pointBorderColor: "black",
@@ -2257,6 +2257,19 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -59110,11 +59123,11 @@ var render = function() {
                       ]),
                       _vm._v(" "),
                       _c("option", { domProps: { value: "sale" } }, [
-                        _vm._v("Last Month Sale")
+                        _vm._v("Current Month Sale")
                       ]),
                       _vm._v(" "),
                       _c("option", { domProps: { value: "customer" } }, [
-                        _vm._v("Last Month Add Customer")
+                        _vm._v("Current Month Add Customer")
                       ])
                     ]
                   )
@@ -59365,6 +59378,37 @@ var render = function() {
                     _c("h3", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                           Total Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Delivered Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-shield fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.delivered))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                           Delivered Order\r\n                        "
                       )
                     ])
                   ])
@@ -72202,7 +72246,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
 
 
 /***/ })

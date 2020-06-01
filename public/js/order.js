@@ -2343,12 +2343,24 @@ __webpack_require__.r(__webpack_exports__);
     changePaymentStatus: function changePaymentStatus(id) {
       var _this4 = this;
 
-      axios.get(base_url + 'admin/order/payment-status/' + id).then(function (response) {
-        _this4.successMessage(response.data);
+      Swal.fire({
+        title: 'Are you sure ?',
+        text: "Change the Payment Status!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, Change it!'
+      }, function () {}).then(function (result) {
+        if (result.value) {
+          axios.get(base_url + 'admin/order/payment-status/' + id).then(function (response) {
+            _this4.successMessage(response.data);
 
-        _this4.orderDetails(id);
+            _this4.orderDetails(id);
 
-        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
+            _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
+          });
+        }
       });
     },
     changeProcessStatus: function changeProcessStatus(id, event) {
@@ -26677,7 +26689,7 @@ var render = function() {
                               ])
                             : _vm._e(),
                           _vm._v(" "),
-                          _c("td", [_vm._v("#" + _vm._s(value.product_id))]),
+                          _c("td", [_vm._v(_vm._s(value.product_id))]),
                           _vm._v(" "),
                           _c("td", [
                             _vm._v(_vm._s(value.product.product_name) + " "),
@@ -39971,7 +39983,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
 
 
 /***/ })

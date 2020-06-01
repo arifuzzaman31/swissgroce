@@ -2648,7 +2648,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['categories'],
+  props: ['categories', 'brands'],
   components: {
     'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
     'update-sub-category': _EditSubSubCategory__WEBPACK_IMPORTED_MODULE_3__["default"],
@@ -27339,7 +27339,11 @@ var render = function() {
       _c(
         "div",
         { staticClass: "ibox" },
-        [_c("update-sub-category", { attrs: { categories: _vm.categories } })],
+        [
+          _c("update-sub-category", {
+            attrs: { categories: _vm.categories, brands: _vm.brands }
+          })
+        ],
         1
       )
     ])
@@ -39979,7 +39983,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\swissgroce\resources\js\sub_sub_category.js */"./resources/js/sub_sub_category.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\sub_sub_category.js */"./resources/js/sub_sub_category.js");
 
 
 /***/ })

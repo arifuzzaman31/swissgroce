@@ -37,6 +37,6 @@ class Order extends Model
     public function provider()
     {
       return $this->belongsTo('App\Model\Setting\PaymentSetting','payment_method')
-        ->withDefault(['id' => 0,'provider' => 'Not Paid']);
+        ->withDefault(['id' => 0,'provider' => 'N/A']);
     }
 }

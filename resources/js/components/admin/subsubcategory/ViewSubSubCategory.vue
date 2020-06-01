@@ -135,7 +135,7 @@
          </div>
 
          <div class="ibox">
-            <update-sub-category :categories="categories" ></update-sub-category>
+            <update-sub-category :categories="categories" :brands="brands"></update-sub-category>
         </div>
     </div>
 
@@ -162,7 +162,7 @@
     export default {
 
         mixins : [Mixin],
-        props : ['categories'],
+        props : ['categories','brands'],
 
         components : {
 
