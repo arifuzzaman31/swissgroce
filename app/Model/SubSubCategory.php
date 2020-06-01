@@ -41,4 +41,11 @@ class SubSubCategory extends Model
     {
         return $this->hasMany('App\Model\Product');
     }
+
+    // relation with order details 
+
+    public function order_details()
+    {
+        return $this->hasMany('App\Model\Order\OrderDetails');
+    }
 }
