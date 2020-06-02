@@ -5,38 +5,56 @@
 				<div class="modal-header ">
 					<button class="btn btn-default text-right" data-dismiss="modal">X</button>
 				</div>
-				<div class="modal-body">
-               
-                <header class="clearfix">
-                  <div id="logo">
-                    <img :src="url+'images/logo/'+shop_info.logo_header">
-                  </div>
-                </header>
-                <main>
-                  <table>
+				<div class="modal-body">          
+            <div class="row">
+            <div class="col-sm-8 b-r"><h3 class="m-t-none">Order Items</h3>
+              <div style="margin: 0px 10px;">
+        <div class="row" style="margin-top: 10px;" v-if="!isLoading">
+            <div class="table-responsive">
+                <table class="table table-striped">
                     <thead>
-                      <tr>
-                        <th>Name</th>
+                    <tr>
+                        <th>PID </th>
+                        <th>Name </th>
                         <th>Qty</th>
-                        <th>Unit Price</th>
+                        <th>Price </th>
                         <th>Total Price</th>
-                      </tr>
+                    </tr>
                     </thead>
                     <tbody>
-                      <tr v-for="value in orders">
+                    <tr v-for="value in orders" :key="value.id">
+                        <td>{{ value.product_id }}</td>
                         <td>{{ value.product.product_name }}</td>
                         <td>{{ value.quantity }}</td>
-                        <td>{{ value.selling_price }}
-                          <sub v-if="value.unit_discount > 0"><del><small>{{ value.selling_price + value.unit_discount }}</small></del></sub>
-                        </td>
-                        <td>{{ value.total_selling_price }}</td>
-                      </tr>
+                        <td>{{ currency.symbol }}{{ value.selling_price }}</td>
+                        <td>{{ currency.symbol }}{{ value.total_selling_price }}</td>
+                    </tr>
                     </tbody>
-                  </table>
-                </main>
-                <footer>
-                  Invoice was created on a computer and is valid without the signature and seal.
-                </footer> 
+                </table>
+            </div>   
+        </div>
+
+        <div class="col-md-12 text-center" v-else>
+            <img :src="url+'images/loading.gif'">
+        </div>
+    </div>
+            </div>
+                <div class="col-sm-4"><h4>Message</h4>
+                  <form @submit.prevent="save()" role="form">
+                    <div class="form-group">
+                      <label>Text *</label> 
+                      <textarea v-model="form.message" rows="3" placeholder="Write some text..." class="form-control"></textarea>
+                    </div>
+                    <div class="form-group">
+                      <div class="i-checks"><label> <input type="checkbox" v-model="form.chk_invoice" value="" checked="" > <i></i> Invoice * </label></div>
+                      <div class="i-checks"><label> <input type="checkbox" v-model="form.chk_sms" value="" checked=""> <i></i> SMS * </label></div>
+                    </div>               
+                    <div class="form-group">
+                      <button class="btn btn-primary btn-block">{{ button_name }}</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
 				</div>
 			</div>
 		</div>
@@ -45,7 +63,7 @@
 
 <script>
 	
-	import {EventBus} from  '../../../vue-assets';
+	import { EventBus } from  '../../../vue-assets';
 
 	import Mixin from  '../../../mixin';
 
@@ -56,10 +74,17 @@
 		data(){
 
 			return {
+        form : {
+          order_id : '',
+          message : '',
+          chk_invoice : true,
+          chk_sms : false
+        },
 				orders : [],
 				isLoading : false,
-                output: null,
-                url : base_url,
+        output: null,
+        button_name : 'Send',
+        url : base_url,
 			}
 
 		},
@@ -78,17 +103,46 @@
 
 			orderinvoice(id){
             this.isLoading = true;
+            this.form.order_id = id;
             axios.get(base_url+'admin/order-invoice-send/'+id)
                  .then(response => {
                  	this.orders = response.data;
-                    console.log(response.data);
                  	this.isLoading = false;                 	
-                 })
+            })
 			},
 
-        }
+      save(){
+         this.button_name = "Sending..."; 
+         axios.post(base_url+'admin/send-sms-invoice-to-customer',this.form)
+            .then(response => {
+                if(response.data.status === 'success'){
+                  $('#order_invoice').modal('hide');
+                  this.resetForm();
+                  this.successMessage(response.data);
+                  this.button_name = "Send";
+                  EventBus.$emit('order-created');
+                } else {
+                  this.button_name = "Save";
+                  this.successMessage(response.data); 
+                }              
+            })
+            .catch(err => {
+                this.isloading = false;
+                this.button_name = "Send";
+                this.successMessage(err);
+            })
+         },
 
+      resetForm(){
+        this.form = {
+          message : '',
+          chk_invoice : false,
+          chk_sms : false
+        }
+      }
     }
+
+}
 
 </script>
 
@@ -96,10 +150,7 @@
 .modal-custom {
 	max-width: 90% !important;
 }
-.modal-body {
-    padding: 0px !important;
-}
-.clearfix:after{content:"";display:table;clear:both}a{color:#5d6975;text-decoration:underline}body{position:relative;width:24cm;min-height:20cm;margin:0 auto;color:#001028;background:#fff;font-family:Arial,sans-serif;font-size:15px;font-family:Arial}header{padding:10px 0;margin-bottom:10px;line-height: 1.3;}#logo{text-align:center;margin-bottom:10px;background: pink !important;}#logo img{/*width:90px*/}#project{float:left}#project span{color:#5d6975;text-align:right;width:64px;margin-right:10px;display:inline-block;font-size:.8em}#company{float:right;}#company div,#project div{white-space:nowrap}h1{border-top:1px solid #5d6975;border-bottom:1px solid #5d6975;color:#5d6975;font-size:1.8em;line-height:1.4em;font-weight:400;text-align:center;margin:0 0 20px 0;}table{width:100%;border-collapse:collapse;border-spacing:0;margin-bottom:20px}table tr:nth-child(2n-1) td{background:#f5f5f5;padding:4px 0px;}table td,table th{text-align:center; line-height: 2em;}table th{padding:5px 20px;color:#5d6975;border-bottom:1px solid #c1ced9;white-space:nowrap;font-size: 16px;}table td.total{font-size:1.2em; line-height: 1.4em;}table td.grand{border-top:1px solid #5d6975;}table td.unit{text-align: right;}footer{color:#5d6975;width:100%;height:30px;position:absolute;bottom:0;border-top:1px solid #c1ced9;padding:8px 0;text-align:center}
+
 @media screen and (max-width: 573px)
 {
 	.modal-custom {

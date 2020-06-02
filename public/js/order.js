@@ -1955,6 +1955,24 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -1962,9 +1980,16 @@ __webpack_require__.r(__webpack_exports__);
   props: ['currency', 'shop_info'],
   data: function data() {
     return {
+      form: {
+        order_id: '',
+        message: '',
+        chk_invoice: true,
+        chk_sms: false
+      },
       orders: [],
       isLoading: false,
       output: null,
+      button_name: 'Send',
       url: base_url
     };
   },
@@ -1982,11 +2007,44 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
 
       this.isLoading = true;
+      this.form.order_id = id;
       axios.get(base_url + 'admin/order-invoice-send/' + id).then(function (response) {
         _this2.orders = response.data;
-        console.log(response.data);
         _this2.isLoading = false;
       });
+    },
+    save: function save() {
+      var _this3 = this;
+
+      this.button_name = "Sending...";
+      axios.post(base_url + 'admin/send-sms-invoice-to-customer', this.form).then(function (response) {
+        if (response.data.status === 'success') {
+          $('#order_invoice').modal('hide');
+
+          _this3.resetForm();
+
+          _this3.successMessage(response.data);
+
+          _this3.button_name = "Send";
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
+        } else {
+          _this3.button_name = "Save";
+
+          _this3.successMessage(response.data);
+        }
+      })["catch"](function (err) {
+        _this3.isloading = false;
+        _this3.button_name = "Send";
+
+        _this3.successMessage(err);
+      });
+    },
+    resetForm: function resetForm() {
+      this.form = {
+        message: '',
+        chk_invoice: false,
+        chk_sms: false
+      };
     }
   }
 });
@@ -2400,6 +2458,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2407,12 +2478,16 @@ __webpack_require__.r(__webpack_exports__);
   props: ['currency'],
   data: function data() {
     return {
+      form: {
+        message: ''
+      },
       order: {
         order_details: []
       },
       address: {},
       isLoading: false,
       output: null,
+      button_name: 'Send Email with Invoice',
       url: base_url
     };
   },
@@ -2470,13 +2545,25 @@ __webpack_require__.r(__webpack_exports__);
     changeProcessStatus: function changeProcessStatus(id, event) {
       var _this5 = this;
 
-      var datavalue = event.target.value;
-      axios.get(base_url + 'admin/order/' + datavalue + '/process-status/' + id).then(function (response) {
-        _this5.successMessage(response.data);
+      Swal.fire({
+        title: 'Are you sure ?',
+        text: "Process Status will change!",
+        type: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, Change it!'
+      }, function () {}).then(function (result) {
+        if (result.value) {
+          var datavalue = event.target.value;
+          axios.get(base_url + 'admin/order/' + datavalue + '/process-status/' + id).then(function (response) {
+            _this5.successMessage(response.data);
 
-        _this5.orderDetails(id);
+            _this5.orderDetails(id);
 
-        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
+            _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
+          });
+        }
       });
     },
     deleteSingleItem: function deleteSingleItem(id) {
@@ -2531,8 +2618,42 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
-    deleteOrder: function deleteOrder(id) {
+    sendmail: function sendmail() {
       var _this8 = this;
+
+      this.button_name = "Sending...";
+      axios.post(base_url + 'admin/send-sms-invoice-to-customer', {
+        order_id: this.order.id,
+        message: this.form.message
+      }).then(function (response) {
+        console.log(response.data);
+
+        if (response.data.status === 'success') {
+          _this8.resetForm();
+
+          _this8.successMessage(response.data);
+
+          _this8.button_name = "Send Email with Invoice";
+        } else {
+          _this8.button_name = "Send Email with Invoice";
+
+          _this8.successMessage(response.data);
+        }
+      })["catch"](function (err) {
+        _this8.isloading = false;
+        _this8.button_name = "Send Email with Invoice";
+
+        _this8.successMessage(err);
+      });
+    },
+    resetForm: function resetForm() {
+      this.form = {
+        order_id: '',
+        message: ''
+      };
+    },
+    deleteOrder: function deleteOrder(id) {
+      var _this9 = this;
 
       Swal.fire({
         title: 'Are you sure ?',
@@ -2545,7 +2666,7 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/order/delete/' + id).then(function (res) {
-            _this8.successMessage(res.data);
+            _this9.successMessage(res.data);
 
             $('#order_details').modal('hide');
             _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
@@ -2894,7 +3015,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.modal-custom[data-v-3c2c1f4b] {\r\n\tmax-width: 90% !important;\n}\n.modal-body[data-v-3c2c1f4b] {\r\n    padding: 0px !important;\n}\n.clearfix[data-v-3c2c1f4b]:after{content:\"\";display:table;clear:both}a[data-v-3c2c1f4b]{color:#5d6975;text-decoration:underline}body[data-v-3c2c1f4b]{position:relative;width:24cm;min-height:20cm;margin:0 auto;color:#001028;background:#fff;font-family:Arial,sans-serif;font-size:15px;font-family:Arial}header[data-v-3c2c1f4b]{padding:10px 0;margin-bottom:10px;line-height: 1.3;}#logo[data-v-3c2c1f4b]{text-align:center;margin-bottom:10px;background: pink !important;}#logo img[data-v-3c2c1f4b]{/*width:90px*/}#project[data-v-3c2c1f4b]{float:left}#project span[data-v-3c2c1f4b]{color:#5d6975;text-align:right;width:64px;margin-right:10px;display:inline-block;font-size:.8em}#company[data-v-3c2c1f4b]{float:right;}#company div[data-v-3c2c1f4b],#project div[data-v-3c2c1f4b]{white-space:nowrap}h1[data-v-3c2c1f4b]{border-top:1px solid #5d6975;border-bottom:1px solid #5d6975;color:#5d6975;font-size:1.8em;line-height:1.4em;font-weight:400;text-align:center;margin:0 0 20px 0;}table[data-v-3c2c1f4b]{width:100%;border-collapse:collapse;border-spacing:0;margin-bottom:20px}table tr:nth-child(2n-1) td[data-v-3c2c1f4b]{background:#f5f5f5;padding:4px 0px;}table td[data-v-3c2c1f4b],table th[data-v-3c2c1f4b]{text-align:center; line-height: 2em;}table th[data-v-3c2c1f4b]{padding:5px 20px;color:#5d6975;border-bottom:1px solid #c1ced9;white-space:nowrap;font-size: 16px;}table td.total[data-v-3c2c1f4b]{font-size:1.2em; line-height: 1.4em;}table td.grand[data-v-3c2c1f4b]{border-top:1px solid #5d6975;}table td.unit[data-v-3c2c1f4b]{text-align: right;}footer[data-v-3c2c1f4b]{color:#5d6975;width:100%;height:30px;position:absolute;bottom:0;border-top:1px solid #c1ced9;padding:8px 0;text-align:center}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-3c2c1f4b] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
+exports.push([module.i, "\n.modal-custom[data-v-3c2c1f4b] {\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-3c2c1f4b] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
 
 // exports
 
@@ -2913,7 +3034,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.modal-custom[data-v-28a2f7c0] {\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-28a2f7c0] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
+exports.push([module.i, "\n.modal-custom[data-v-28a2f7c0] {\r\n\tmax-width: 90% !important;\n}\n.discount-price[data-v-28a2f7c0] {\r\n    text-decoration: line-through;\r\n    color: red;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-28a2f7c0] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
 
 // exports
 
@@ -26182,60 +26303,235 @@ var render = function() {
           _vm._m(0),
           _vm._v(" "),
           _c("div", { staticClass: "modal-body" }, [
-            _c("header", { staticClass: "clearfix" }, [
-              _c("div", { attrs: { id: "logo" } }, [
-                _c("img", {
-                  attrs: {
-                    src: _vm.url + "images/logo/" + _vm.shop_info.logo_header
-                  }
-                })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("main", [
-              _c("table", [
-                _vm._m(1),
+            _c("div", { staticClass: "row" }, [
+              _c("div", { staticClass: "col-sm-8 b-r" }, [
+                _c("h3", { staticClass: "m-t-none" }, [_vm._v("Order Items")]),
+                _vm._v(" "),
+                _c("div", { staticStyle: { margin: "0px 10px" } }, [
+                  !_vm.isLoading
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "row",
+                          staticStyle: { "margin-top": "10px" }
+                        },
+                        [
+                          _c("div", { staticClass: "table-responsive" }, [
+                            _c(
+                              "table",
+                              { staticClass: "table table-striped" },
+                              [
+                                _vm._m(1),
+                                _vm._v(" "),
+                                _c(
+                                  "tbody",
+                                  _vm._l(_vm.orders, function(value) {
+                                    return _c("tr", { key: value.id }, [
+                                      _c("td", [
+                                        _vm._v(_vm._s(value.product_id))
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _vm._v(
+                                          _vm._s(value.product.product_name)
+                                        )
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _vm._v(_vm._s(value.quantity))
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _vm._v(
+                                          _vm._s(_vm.currency.symbol) +
+                                            _vm._s(value.selling_price)
+                                        )
+                                      ]),
+                                      _vm._v(" "),
+                                      _c("td", [
+                                        _vm._v(
+                                          _vm._s(_vm.currency.symbol) +
+                                            _vm._s(value.total_selling_price)
+                                        )
+                                      ])
+                                    ])
+                                  }),
+                                  0
+                                )
+                              ]
+                            )
+                          ])
+                        ]
+                      )
+                    : _c("div", { staticClass: "col-md-12 text-center" }, [
+                        _c("img", {
+                          attrs: { src: _vm.url + "images/loading.gif" }
+                        })
+                      ])
+                ])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "col-sm-4" }, [
+                _c("h4", [_vm._v("Message")]),
                 _vm._v(" "),
                 _c(
-                  "tbody",
-                  _vm._l(_vm.orders, function(value) {
-                    return _c("tr", [
-                      _c("td", [_vm._v(_vm._s(value.product.product_name))]),
+                  "form",
+                  {
+                    attrs: { role: "form" },
+                    on: {
+                      submit: function($event) {
+                        $event.preventDefault()
+                        return _vm.save()
+                      }
+                    }
+                  },
+                  [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Text *")]),
                       _vm._v(" "),
-                      _c("td", [_vm._v(_vm._s(value.quantity))]),
-                      _vm._v(" "),
-                      _c("td", [
-                        _vm._v(
-                          _vm._s(value.selling_price) +
-                            "\n                          "
-                        ),
-                        value.unit_discount > 0
-                          ? _c("sub", [
-                              _c("del", [
-                                _c("small", [
-                                  _vm._v(
-                                    _vm._s(
-                                      value.selling_price + value.unit_discount
-                                    )
-                                  )
-                                ])
-                              ])
-                            ])
-                          : _vm._e()
+                      _c("textarea", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.form.message,
+                            expression: "form.message"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { rows: "3", placeholder: "Write some text..." },
+                        domProps: { value: _vm.form.message },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(_vm.form, "message", $event.target.value)
+                          }
+                        }
+                      })
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("div", { staticClass: "i-checks" }, [
+                        _c("label", [
+                          _c("input", {
+                            directives: [
+                              {
+                                name: "model",
+                                rawName: "v-model",
+                                value: _vm.form.chk_invoice,
+                                expression: "form.chk_invoice"
+                              }
+                            ],
+                            attrs: { type: "checkbox", value: "", checked: "" },
+                            domProps: {
+                              checked: Array.isArray(_vm.form.chk_invoice)
+                                ? _vm._i(_vm.form.chk_invoice, "") > -1
+                                : _vm.form.chk_invoice
+                            },
+                            on: {
+                              change: function($event) {
+                                var $$a = _vm.form.chk_invoice,
+                                  $$el = $event.target,
+                                  $$c = $$el.checked ? true : false
+                                if (Array.isArray($$a)) {
+                                  var $$v = "",
+                                    $$i = _vm._i($$a, $$v)
+                                  if ($$el.checked) {
+                                    $$i < 0 &&
+                                      _vm.$set(
+                                        _vm.form,
+                                        "chk_invoice",
+                                        $$a.concat([$$v])
+                                      )
+                                  } else {
+                                    $$i > -1 &&
+                                      _vm.$set(
+                                        _vm.form,
+                                        "chk_invoice",
+                                        $$a
+                                          .slice(0, $$i)
+                                          .concat($$a.slice($$i + 1))
+                                      )
+                                  }
+                                } else {
+                                  _vm.$set(_vm.form, "chk_invoice", $$c)
+                                }
+                              }
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("i"),
+                          _vm._v(" Invoice * ")
+                        ])
                       ]),
                       _vm._v(" "),
-                      _c("td", [_vm._v(_vm._s(value.total_selling_price))])
+                      _c("div", { staticClass: "i-checks" }, [
+                        _c("label", [
+                          _c("input", {
+                            directives: [
+                              {
+                                name: "model",
+                                rawName: "v-model",
+                                value: _vm.form.chk_sms,
+                                expression: "form.chk_sms"
+                              }
+                            ],
+                            attrs: { type: "checkbox", value: "", checked: "" },
+                            domProps: {
+                              checked: Array.isArray(_vm.form.chk_sms)
+                                ? _vm._i(_vm.form.chk_sms, "") > -1
+                                : _vm.form.chk_sms
+                            },
+                            on: {
+                              change: function($event) {
+                                var $$a = _vm.form.chk_sms,
+                                  $$el = $event.target,
+                                  $$c = $$el.checked ? true : false
+                                if (Array.isArray($$a)) {
+                                  var $$v = "",
+                                    $$i = _vm._i($$a, $$v)
+                                  if ($$el.checked) {
+                                    $$i < 0 &&
+                                      _vm.$set(
+                                        _vm.form,
+                                        "chk_sms",
+                                        $$a.concat([$$v])
+                                      )
+                                  } else {
+                                    $$i > -1 &&
+                                      _vm.$set(
+                                        _vm.form,
+                                        "chk_sms",
+                                        $$a
+                                          .slice(0, $$i)
+                                          .concat($$a.slice($$i + 1))
+                                      )
+                                  }
+                                } else {
+                                  _vm.$set(_vm.form, "chk_sms", $$c)
+                                }
+                              }
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("i"),
+                          _vm._v(" SMS * ")
+                        ])
+                      ])
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "form-group" }, [
+                      _c(
+                        "button",
+                        { staticClass: "btn btn-primary btn-block" },
+                        [_vm._v(_vm._s(_vm.button_name))]
+                      )
                     ])
-                  }),
-                  0
+                  ]
                 )
               ])
-            ]),
-            _vm._v(" "),
-            _c("footer", [
-              _vm._v(
-                "\n                  Invoice was created on a computer and is valid without the signature and seal.\n                "
-              )
             ])
           ])
         ])
@@ -26265,11 +26561,13 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("Name")]),
+        _c("th", [_vm._v("PID ")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Name ")]),
         _vm._v(" "),
         _c("th", [_vm._v("Qty")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Unit Price")]),
+        _c("th", [_vm._v("Price ")]),
         _vm._v(" "),
         _c("th", [_vm._v("Total Price")])
       ])
@@ -26968,7 +27266,7 @@ var render = function() {
                         _vm._v(" "),
                         _c("th", [_vm._v("Item Id")]),
                         _vm._v(" "),
-                        _c("th", [_vm._v("Item List")]),
+                        _c("th", [_vm._v("Item Name")]),
                         _vm._v(" "),
                         _c("th", [_vm._v("Quantity")]),
                         _vm._v(" "),
@@ -27062,8 +27360,22 @@ var render = function() {
                               _vm._s(_vm.currency.symbol) +
                                 _vm._s(
                                   _vm._f("formatPrice")(value.selling_price)
-                                )
-                            )
+                                ) +
+                                "\n                                    "
+                            ),
+                            value.unit_discount > 0
+                              ? _c("span", { staticClass: "discount-price" }, [
+                                  _vm._v(
+                                    _vm._s(_vm.currency.symbol) +
+                                      _vm._s(
+                                        _vm._f("formatPrice")(
+                                          value.selling_price +
+                                            value.unit_discount
+                                        )
+                                      )
+                                  )
+                                ])
+                              : _vm._e()
                           ]),
                           _vm._v(" "),
                           _c("td", [
@@ -27083,7 +27395,64 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "row mt-5 justify-content-end" }, [
+                _c("div", { staticClass: "row mt-5" }, [
+                  _c("div", { staticClass: "col-md-6" }, [
+                    _c(
+                      "form",
+                      {
+                        attrs: { role: "form" },
+                        on: {
+                          submit: function($event) {
+                            $event.preventDefault()
+                            return _vm.sendmail()
+                          }
+                        }
+                      },
+                      [
+                        _c("div", { staticClass: "form-group" }, [
+                          _c("label", [_vm._v("Text *")]),
+                          _vm._v(" "),
+                          _c("textarea", {
+                            directives: [
+                              {
+                                name: "model",
+                                rawName: "v-model",
+                                value: _vm.form.message,
+                                expression: "form.message"
+                              }
+                            ],
+                            staticClass: "form-control",
+                            attrs: {
+                              rows: "4",
+                              placeholder: "Write some text..."
+                            },
+                            domProps: { value: _vm.form.message },
+                            on: {
+                              input: function($event) {
+                                if ($event.target.composing) {
+                                  return
+                                }
+                                _vm.$set(
+                                  _vm.form,
+                                  "message",
+                                  $event.target.value
+                                )
+                              }
+                            }
+                          })
+                        ]),
+                        _vm._v(" "),
+                        _c("div", { staticClass: "form-group" }, [
+                          _c(
+                            "button",
+                            { staticClass: "btn btn-primary btn-block" },
+                            [_vm._v(_vm._s(_vm.button_name))]
+                          )
+                        ])
+                      ]
+                    )
+                  ]),
+                  _vm._v(" "),
                   _c("div", { staticClass: "col-md-6" }, [
                     _c("table", { staticClass: "table invoice-total" }, [
                       _c("tbody", [

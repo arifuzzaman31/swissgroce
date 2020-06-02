@@ -2955,6 +2955,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 
@@ -31525,6 +31527,8 @@ var render = function() {
                                 )
                               ]),
                               _vm._v(" "),
+                              _c("td", [_vm._v(_vm._s(value.stock_quantity))]),
+                              _vm._v(" "),
                               _c("td", [_vm._v(_vm._s(value.current_quantity))])
                             ])
                           }),
@@ -31693,11 +31697,11 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
-        _c("th", [_vm._v("P-Code")]),
+        _c("th", [_vm._v("Code")]),
         _vm._v(" "),
         _c("th", [_vm._v("Product")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Brand ")]),
+        _c("th", [_vm._v("Brand")]),
         _vm._v(" "),
         _c("th", [_vm._v("Category")]),
         _vm._v(" "),
@@ -31705,7 +31709,9 @@ var staticRenderFns = [
         _vm._v(" "),
         _c("th", [_vm._v("SubSubCategory")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Current Stock")])
+        _c("th", [_vm._v("OpeningStock")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("CurrentStock")])
       ])
     ])
   }

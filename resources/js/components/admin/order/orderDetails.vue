@@ -72,7 +72,7 @@
 
                                 <th v-if="order.status != 3 && order.order_details.length > 1" style="width:10%">Delete</th>
                                 <th>Item Id</th>
-                                <th>Item List</th>
+                                <th>Item Name</th>
                                 <th>Quantity</th>
                                 <th>Unit Price</th>
                                 <th>Total Price</th>
@@ -92,13 +92,26 @@
 
                                     <button v-if="order.status != 3" class="btn btn-sm btn-success ml-2" @click.prevent="updateQty('increment',value.id)">+</button>
                                 </td>
-                                <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}</td>
+                                <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}
+                                    <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }}{{ value.selling_price + value.unit_discount | formatPrice }}</span>
+                                </td>
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
                             </tbody>
                         </table>
                     </div><!-- /table-responsive -->
-                    <div class="row mt-5 justify-content-end">
+                    <div class="row mt-5">
+                        <div class="col-md-6">
+                            <form @submit.prevent="sendmail()" role="form">  
+                                <div class="form-group">
+                                    <label>Text *</label>
+                                    <textarea v-model="form.message" class="form-control" rows="4" placeholder="Write some text..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                  <button class="btn btn-primary btn-block">{{ button_name }}</button>
+                                </div>
+                            </form>
+                        </div>
                         <div class="col-md-6">
                             <table class="table invoice-total">
                                 <tbody>
@@ -143,10 +156,14 @@
 		data(){
 
 			return {
+                form : {
+                  message : ''
+                },
 				order : { order_details : [] },
                 address : {},
 				isLoading : false,
                 output: null,
+                button_name : 'Send Email with Invoice',
                 url : base_url,
 			}
 
@@ -159,7 +176,6 @@
 			EventBus.$on('order-details',function(id){
                 _this.orderDetails(id);
 				$('#order_details').modal('show');
-
 			})
 
 		},
@@ -208,6 +224,18 @@
             },
 
             changeProcessStatus(id,event){
+                Swal.fire({
+                title: 'Are you sure ?',
+                text: "Process Status will change!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, Change it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
                 var datavalue = event.target.value
                 axios.get(base_url+'admin/order/'+datavalue+'/process-status/'+id)
                 .then(response => {
@@ -215,6 +243,8 @@
                     this.orderDetails(id);
                     EventBus.$emit('order-created');
                 })
+            }
+        })
             },
 
             deleteSingleItem(id)
@@ -282,6 +312,34 @@
              
             },
 
+        sendmail(){
+         this.button_name = "Sending..."; 
+         axios.post(base_url+'admin/send-sms-invoice-to-customer',{ order_id : this.order.id, message: this.form.message })
+            .then(response => {
+                console.log(response.data)
+                if(response.data.status === 'success'){
+                  this.resetForm();
+                  this.successMessage(response.data);
+                  this.button_name = "Send Email with Invoice";
+                } else {
+                  this.button_name = "Send Email with Invoice";
+                  this.successMessage(response.data); 
+                }              
+            })
+            .catch(err => {
+                this.isloading = false;
+                this.button_name = "Send Email with Invoice";
+                this.successMessage(err);
+            })
+         },
+
+      resetForm(){
+        this.form = {
+          order_id : '',
+          message : '',
+        }
+      },
+
 
             deleteOrder(id){
                 Swal.fire({
@@ -316,7 +374,10 @@
 .modal-custom {
 	max-width: 90% !important;
 }
-
+.discount-price {
+    text-decoration: line-through;
+    color: red;
+}
 @media screen and (max-width: 573px)
 {
 	.modal-custom {

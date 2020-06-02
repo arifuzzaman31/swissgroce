@@ -106,13 +106,14 @@
                     <table class="table table-striped">
                         <thead>
                         <tr>
-                            <th>P-Code</th>
+                            <th>Code</th>
                             <th>Product</th>
-                            <th>Brand </th>
+                            <th>Brand</th>
                             <th>Category</th>
                             <th>Sub Category</th>
                             <th>SubSubCategory</th>
-                            <th>Current Stock</th>
+                            <th>OpeningStock</th>
+                            <th>CurrentStock</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -123,6 +124,7 @@
                             <td>{{ value.category.category_name }}</td>
                             <td>{{ value.sub_category.sub_category_name }}</td>
                             <td>{{ value.sub_sub_category.sub_sub_category_name }}</td>
+                            <td>{{ value.stock_quantity }}</td>
                             <td>{{ value.current_quantity }}</td>
                         </tr>
                         </tbody>

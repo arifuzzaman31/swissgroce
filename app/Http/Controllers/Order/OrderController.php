@@ -11,6 +11,7 @@ use App\Model\Setting\ShippingArea;
 use DB;
 use Illuminate\Http\Request;
 use PDF;
+use \Mail;
 
 // use App\Model\Setting\ShopSetting;
 
@@ -294,8 +295,8 @@ class OrderController extends Controller
         catch (\Exception $e)
         {
             DB::rollBack();
-            return $e;
-            return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
+            // return $e;
+            return response()->json(['status'=>'error','message' => $e->getMessage()]);
         }
 
     }
@@ -338,7 +339,15 @@ class OrderController extends Controller
 
     public function orderDetails($id)
     {
-      $orderdetails = OrderDetails::with('product:id,product_name,product_image')->where('order_id','=',$id)->get();
-        return $orderdetails;
+      return OrderDetails::with('product:id,product_name,product_image')->where('order_id','=',$id)->get();
+    }
+
+    public function sendMail(Request $request)
+    {
+      // return $request->all();
+      $data = Order::with('user')->find($request->order_id);
+      $address = $data->user['email'];
+      \Mail::to("$address")->send(new \App\Mail\invoicemail($request->message,$this->orderDetails($request->order_id),$data));
+      return response()->json(['status'=>'success','message' => 'Invoice Send Successfull']);
     }
 }
