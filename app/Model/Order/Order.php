@@ -15,6 +15,8 @@ class Order extends Model
 
     	return $this->belongsTo('App\User')->withDefault([
          'id'   => 0,
+         'email' => 'No email',
+         'phone' => 'No Number',
          'name' => 'Unknown customer' 
         ]);
     }

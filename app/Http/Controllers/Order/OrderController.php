@@ -11,6 +11,7 @@ use App\Model\Setting\ShippingArea;
 use DB;
 use Illuminate\Http\Request;
 use PDF;
+use \Mail;
 
 // use App\Model\Setting\ShopSetting;
 
@@ -266,10 +267,6 @@ class OrderController extends Controller
 
               $order_item->total_discount = ($order_item->unit_discount * ($order_item->quantity));
 
-
-
-
-
             $order_item->update();
            
             // calculate current order value and update order table 
@@ -291,16 +288,15 @@ class OrderController extends Controller
                        $order->update();
 
                     }
-                    
-
+                  
             DB::commit();
             return response()->json(['status'=>'success','message' => 'Qty Updated']);
         } 
         catch (\Exception $e)
         {
             DB::rollBack();
-            return $e;
-            return response()->json(['status'=>'error','message' => 'Something Went Wrong!']);
+            // return $e;
+            return response()->json(['status'=>'error','message' => $e->getMessage()]);
         }
 
     }
@@ -339,5 +335,19 @@ class OrderController extends Controller
             return redirect('/');
         }
 
+    }
+
+    public function orderDetails($id)
+    {
+      return OrderDetails::with('product:id,product_name,product_image')->where('order_id','=',$id)->get();
+    }
+
+    public function sendMail(Request $request)
+    {
+      // return $request->all();
+      $data = Order::with('user')->find($request->order_id);
+      $address = $data->user['email'];
+      \Mail::to("$address")->send(new \App\Mail\invoicemail($request->message,$this->orderDetails($request->order_id),$data));
+      return response()->json(['status'=>'success','message' => 'Invoice Send Successfull']);
     }
 }

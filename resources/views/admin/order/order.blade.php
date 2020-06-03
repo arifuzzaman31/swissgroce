@@ -19,7 +19,7 @@
     $currency = getCurrentCurrency();
    @endphp  
             <div class="wrapper wrapper-content">
-               <view-order :currency="{{ $currency }}"></view-order>
+               <view-order :currency="{{ $currency }}" :shop_info="{{ $shop_info }}"></view-order>
             </div>
 
 @endsection

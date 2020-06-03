@@ -20,7 +20,6 @@ class SalesReportExportView implements FromView
   
     public function view(): View
     {
-
         $product = OrderDetails::with(['product:id,product_name',
                   'brand:id,brand_name','category:id,category_name',
                    'sub_category:id,sub_category_name',
