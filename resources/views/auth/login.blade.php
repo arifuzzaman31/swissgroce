@@ -88,6 +88,29 @@
                                  @endforeach    
 
                                 </div>
+
+                                <div class="p-30 text-center">
+                                <p class="login-with-social" >or just login with phone number</p>
+                                <form action="{{ route('send.otp') }}" method="POST">
+                                    @csrf
+                                <div class="form-group">
+                                         
+                                        <input value="" 
+                                        class="sign-up-input form-control @error('phone') is-invalid @enderror"
+                                         name="phone" value="{{ old('phone') }}"
+                                          required autocomplete="phone" placeholder="Phone: ex-017********" autofocus max="11">
+                                        <p class="ptsan-regular text-danger">
+                                            @error('phone')
+
+                                            {{ $message }}
+
+                                            @enderror
+                                        </p>
+                                </div>
+
+                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Login With Phone</button>
+                                </form>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -69,3 +69,10 @@ Route::post('update-profile','Front\User\UserController@storeUpdateProfile');
 
 });
 
+
+// otp login system or just login with phone number 
+
+Route::post('otp','OTP\OTPController@store')->name('send.otp');
+Route::get('otp/submit/{phone}','OTP\OTPController@otpForm')->name('otp.form');
+Route::post('otp/submit','OTP\OTPController@otpSubmitByUser')->name('submit.otp');
+
