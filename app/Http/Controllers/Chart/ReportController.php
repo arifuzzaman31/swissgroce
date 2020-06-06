@@ -570,4 +570,11 @@ class ReportController extends Controller
             return Excel::download(new \App\Exports\SalesReportExportView($request->category,$request->sub_category,$request->sub_sub_category,$request->brand,$request->range), 'sales-report.xlsx');
         }
     }
+
+    public function stockUpdateByExcel(Request $request)
+    {
+        $this->validate($request, [
+            'email'   => 'required|mimes:xls,xlsx'
+        ]);
+    }
 }

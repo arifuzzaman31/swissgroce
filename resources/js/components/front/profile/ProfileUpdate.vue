@@ -23,15 +23,23 @@
 					</div>					
 
 					<div class="form-group col-lg-12 col-sm-12">
-						<label for="email-address" class="">Address&nbsp;<span class="text-danger" v-if="errors.hasOwnProperty('address')"> {{ errors.address[0] }} </span></label>
-						<textarea v-model="user.address" class="form-control" placeholder="Your Address"></textarea>
+						<label for="location" class="">Location&nbsp;<span class="text-danger" v-if="errors.hasOwnProperty('location')"> {{ errors.location[0] }} </span></label>
+						<select class="form-control" v-model="user.location_id" required>
+                            <option v-for="area in location" :selected="user.location_id == area.id" :value="area.id">{{ area.city }}</option>      
+                            
+                        </select>
+					</div>
+
+					<div class="form-group col-lg-12 col-sm-12">
+						<label for="address" class="">Address&nbsp;<span class="text-danger" v-if="errors.hasOwnProperty('address')"> {{ errors.address[0] }} </span></label>
+						<textarea v-model="user.address" class="form-control" placeholder="Your Address" id="address"></textarea>
 					</div>					
 
 					<div class="form-group col-lg-12 col-sm-12">
-						<label for="email-address" class="">Profile Picture &nbsp;<span class="text-danger" v-if="errors.hasOwnProperty('image')"> {{ errors.image[0] }} </span></label> <br>
+						<label for="Picture" class="">Profile Picture &nbsp;<span class="text-danger" v-if="errors.hasOwnProperty('image')"> {{ errors.image[0] }} </span></label> <br>
 		            <label class="btn-bs-file btn btn-lg theme-background">
 		                <i class='lni lni-image im-icon'></i>
-		                <input type="file" @change="onImageChange" />
+		                <input type="file" @change="onImageChange" id="Picture" />
 		            </label>
 					</div>
 
@@ -49,11 +57,13 @@
   import Mixin from  '../../../mixin';
 	export default {
         mixins : [Mixin],
+        props: ['getLocation'],
 		data()
 		{
 
 			return {
 
+				location : [],
 				user : {
 					id       : '',
 					name     : '',
@@ -61,7 +71,8 @@
 					phone    : '',
 					address  : '',
 					avatar   : '',
-					image    : ''
+					image    : '',
+					location_id : null,
 				},
 
 				errors : {},
@@ -75,7 +86,6 @@
 		{
 
 			this.getAuthenticatedUser();
-
 		},
 
 		methods : {
@@ -101,12 +111,14 @@
 
 				axios.get(base_url+'authenticate-user')
 				.then(response => {
-					this.user.id      = response.data.id;
-					this.user.name    = response.data.name;
-					this.user.email   = response.data.email;
-					this.user.phone   = response.data.phone;
-					this.user.address = response.data.address;
-					this.user.avatar  = response.data.avatar ? base_url+'images/avatar/'+response.data.avatar : base_url+'images/avatar/avatar.png';
+					this.user.id      = response.data.user.id;
+					this.user.name    = response.data.user.name;
+					this.user.location_id   = response.data.user.location_id;
+					this.user.email   = response.data.user.email;
+					this.user.phone   = response.data.user.phone;
+					this.user.address = response.data.user.address;
+					this.user.avatar  = response.data.user.avatar ? base_url+'images/avatar/'+response.data.user.avatar : base_url+'images/avatar/avatar.png';
+					this.location = response.data.location;
 				});
 
 			},

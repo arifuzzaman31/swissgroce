@@ -31564,6 +31564,7 @@ var render = function() {
               {
                 staticClass: "btn btn-success btn-sm",
                 attrs: {
+                  title: "Download Excel",
                   href:
                     _vm.url +
                     "admin/export?req=stock&keyword=" +
@@ -31580,7 +31581,7 @@ var render = function() {
               },
               [
                 _c("i", {
-                  staticClass: "fa fa-file-excel-o",
+                  staticClass: "fa fa-download",
                   attrs: { "aria-hidden": "true" }
                 }),
                 _vm._v(" Excel")
@@ -31592,6 +31593,7 @@ var render = function() {
               {
                 staticClass: "btn btn-primary btn-sm",
                 attrs: {
+                  title: "Download PDF",
                   href:
                     _vm.url +
                     "admin/product-report-pdf?keyword=" +
@@ -31618,8 +31620,9 @@ var render = function() {
             _c(
               "a",
               {
-                staticClass: "btn btn-primary btn-sm ml-1",
+                staticClass: "btn btn-primary btn-sm",
                 attrs: {
+                  title: "Print",
                   href:
                     _vm.url +
                     "admin/product-report-print?keyword=" +
@@ -44437,7 +44440,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\report.js */"./resources/js/report.js");
 
 
 /***/ })

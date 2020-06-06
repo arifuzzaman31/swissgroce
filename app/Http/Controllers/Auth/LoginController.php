@@ -68,7 +68,7 @@ class LoginController extends Controller
                 'name' => $userSocial->getName(),
                 'email' => $userSocial->getEmail(),
                 'phone' => $userSocial->getId(),
-                'avatar' => $userSocial->getAvatar(),
+                'avatar' => uniqid().'_social_'.$userSocial->getAvatar(),
             ]);
             Auth::login($user);
             // return redirect($this->$redirectTo);

@@ -64,8 +64,22 @@
                                         @enderror
                                         <p class="ptsan-regular"></p>
                                     </div>
+                                    
+                                    <div class="form-group">   
+                                    <select class="sign-up-input form-control @error('location') is-invalid @enderror" name="location" required="">
+                                       <option value="">Select Location</option>
+                                       @foreach(getLocationData() as $location)      
+                                        <option value="{{ $location->id }}">{{ $location->city }}</option>      
+                                       @endforeach    
+                                    </select> 
+                                        @error('location')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                        <p class="ptsan-regular"></p>
+                                    </div>   
                                     <div class="form-group">
-                                        
                                         <input 
                                         class="sign-up-input form-control @error('password') is-invalid @enderror" 
                                         name="password" type="password"
@@ -78,6 +92,7 @@
                                         @enderror
                                         <p class="ptsan-regular"></p>
                                     </div>
+
                                     <div class="form-group">
                             
                                         <input id="password-confirm"
@@ -87,9 +102,6 @@
                                           name="password_confirmation" required autocomplete="new-password">
                                         <p class="ptsan-regular"></p>
                                     </div>
-                                    <!-- <div class="form-group">
-                                        <input type="checkbox" name="starterPrice[]" class="starterPrice " value="" id="signup-agree"><label for="signup-agree">I Agree Terms & Conditions</label>
-                                    </div> -->
 
                                     <button type="submit" 
                                     class="button button-md bg-dark2 color-white theme-background" 

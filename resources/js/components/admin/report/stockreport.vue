@@ -146,12 +146,12 @@
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
             <div class="col-md-3">
-                <a :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
-                <a :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
+                <a title="Download Excel" :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-success btn-sm"><i class="fa fa-download" aria-hidden="true"></i> Excel</a>
+                <a title="Download PDF" :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
-                <a :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm ml-1"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
+                <a title="Print" :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
             </div>
-        </div>  
+        </div>
     </div>
 </div>
 </div>
@@ -180,7 +180,6 @@
        data(){
 
            return {
-
             products : [],
             category : '',
             sub_category : '',
@@ -238,8 +237,6 @@
     },
 
     methods : {
-
-
         getProduct(page = 1){
 
          this.isLoading = true;

@@ -50,6 +50,7 @@
                     <div class="row">
                      <profile-update></profile-update>
                     </div>
+
                 </div>
 
             </div>

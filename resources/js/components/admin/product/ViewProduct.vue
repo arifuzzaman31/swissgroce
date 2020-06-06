@@ -183,6 +183,9 @@
 <div class="ibox">
     <discount-product :categories="categories"></discount-product>
 </div>
+<div class="ibox">
+    <bulk-storage></bulk-storage>
+</div>
 </div>
 
 
@@ -203,6 +206,7 @@
 
     import UpdateProduct from './UpdateProduct';
     import DiscountProduct from './DiscountProduct';
+    import BulkStorage from './Bulkstock';
     
     export default {
 
@@ -214,7 +218,7 @@
 
            'pagination' : Pagination,
            'update-product' : UpdateProduct,
-           Multiselect,DiscountProduct
+           Multiselect,DiscountProduct,BulkStorage
 
        },
 
@@ -259,7 +263,6 @@
         _this.getCategories();
 
         EventBus.$on('product-created',function(){
-            
         // getting updated data when insert update delete happend 
         _this.getProduct();
 

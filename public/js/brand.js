@@ -2150,16 +2150,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -39206,7 +39196,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\brand.js */"./resources/js/brand.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\brand.js */"./resources/js/brand.js");
 
 
 /***/ })

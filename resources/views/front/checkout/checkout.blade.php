@@ -68,7 +68,7 @@
                                     </label>
                                     <select class="form-control" name="delivery_area">
                                         <option value="">Select Area</option>
-                                        @foreach($shipping_area as $area)
+                                        @foreach(getLocationData() as $area)
                                         <option value="{{ $area->id }}">{{ $area->city }}</option>
                                         @endforeach
                                     </select>

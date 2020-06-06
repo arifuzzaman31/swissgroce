@@ -3791,12 +3791,22 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  props: ['getLocation'],
   data: function data() {
     return {
+      location: [],
       user: {
         id: '',
         name: '',
@@ -3804,7 +3814,8 @@ __webpack_require__.r(__webpack_exports__);
         phone: '',
         address: '',
         avatar: '',
-        image: ''
+        image: '',
+        location_id: null
       },
       errors: {},
       button: 'Update'
@@ -3833,12 +3844,14 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       axios.get(base_url + 'authenticate-user').then(function (response) {
-        _this.user.id = response.data.id;
-        _this.user.name = response.data.name;
-        _this.user.email = response.data.email;
-        _this.user.phone = response.data.phone;
-        _this.user.address = response.data.address;
-        _this.user.avatar = response.data.avatar ? base_url + 'images/avatar/' + response.data.avatar : base_url + 'images/avatar/avatar.png';
+        _this.user.id = response.data.user.id;
+        _this.user.name = response.data.user.name;
+        _this.user.location_id = response.data.user.location_id;
+        _this.user.email = response.data.user.email;
+        _this.user.phone = response.data.user.phone;
+        _this.user.address = response.data.user.address;
+        _this.user.avatar = response.data.user.avatar ? base_url + 'images/avatar/' + response.data.user.avatar : base_url + 'images/avatar/avatar.png';
+        _this.location = response.data.location;
       });
     },
     submit: function submit() {
@@ -30538,7 +30551,66 @@ var render = function() {
             ]),
             _vm._v(" "),
             _c("div", { staticClass: "form-group col-lg-12 col-sm-12" }, [
-              _c("label", { attrs: { for: "email-address" } }, [
+              _c("label", { attrs: { for: "location" } }, [
+                _vm._v("Location "),
+                _vm.errors.hasOwnProperty("location")
+                  ? _c("span", { staticClass: "text-danger" }, [
+                      _vm._v(" " + _vm._s(_vm.errors.location[0]) + " ")
+                    ])
+                  : _vm._e()
+              ]),
+              _vm._v(" "),
+              _c(
+                "select",
+                {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.user.location_id,
+                      expression: "user.location_id"
+                    }
+                  ],
+                  staticClass: "form-control",
+                  attrs: { required: "" },
+                  on: {
+                    change: function($event) {
+                      var $$selectedVal = Array.prototype.filter
+                        .call($event.target.options, function(o) {
+                          return o.selected
+                        })
+                        .map(function(o) {
+                          var val = "_value" in o ? o._value : o.value
+                          return val
+                        })
+                      _vm.$set(
+                        _vm.user,
+                        "location_id",
+                        $event.target.multiple
+                          ? $$selectedVal
+                          : $$selectedVal[0]
+                      )
+                    }
+                  }
+                },
+                _vm._l(_vm.location, function(area) {
+                  return _c(
+                    "option",
+                    {
+                      domProps: {
+                        selected: _vm.user.location_id == area.id,
+                        value: area.id
+                      }
+                    },
+                    [_vm._v(_vm._s(area.city))]
+                  )
+                }),
+                0
+              )
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "form-group col-lg-12 col-sm-12" }, [
+              _c("label", { attrs: { for: "address" } }, [
                 _vm._v("Address "),
                 _vm.errors.hasOwnProperty("address")
                   ? _c("span", { staticClass: "text-danger" }, [
@@ -30557,7 +30629,7 @@ var render = function() {
                   }
                 ],
                 staticClass: "form-control",
-                attrs: { placeholder: "Your Address" },
+                attrs: { placeholder: "Your Address", id: "address" },
                 domProps: { value: _vm.user.address },
                 on: {
                   input: function($event) {
@@ -30571,7 +30643,7 @@ var render = function() {
             ]),
             _vm._v(" "),
             _c("div", { staticClass: "form-group col-lg-12 col-sm-12" }, [
-              _c("label", { attrs: { for: "email-address" } }, [
+              _c("label", { attrs: { for: "Picture" } }, [
                 _vm._v("Profile Picture  "),
                 _vm.errors.hasOwnProperty("image")
                   ? _c("span", { staticClass: "text-danger" }, [
@@ -30589,7 +30661,7 @@ var render = function() {
                   _c("i", { staticClass: "lni lni-image im-icon" }),
                   _vm._v(" "),
                   _c("input", {
-                    attrs: { type: "file" },
+                    attrs: { type: "file", id: "Picture" },
                     on: { change: _vm.onImageChange }
                   })
                 ]
@@ -47280,7 +47352,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })

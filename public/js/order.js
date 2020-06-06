@@ -1899,158 +1899,6 @@ module.exports = {
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
-/* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['currency', 'shop_info'],
-  data: function data() {
-    return {
-      form: {
-        order_id: '',
-        message: '',
-        chk_invoice: true,
-        chk_sms: false
-      },
-      orders: [],
-      isLoading: false,
-      output: null,
-      button_name: 'Send',
-      url: base_url
-    };
-  },
-  mounted: function mounted() {
-    var _this = this;
-
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('order-invoice', function (id) {
-      _this.orderinvoice(id);
-
-      $('#order_invoice').modal('show');
-    });
-  },
-  methods: {
-    orderinvoice: function orderinvoice(id) {
-      var _this2 = this;
-
-      this.isLoading = true;
-      this.form.order_id = id;
-      axios.get(base_url + 'admin/order-invoice-send/' + id).then(function (response) {
-        _this2.orders = response.data;
-        _this2.isLoading = false;
-      });
-    },
-    save: function save() {
-      var _this3 = this;
-
-      this.button_name = "Sending...";
-      axios.post(base_url + 'admin/send-sms-invoice-to-customer', this.form).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#order_invoice').modal('hide');
-
-          _this3.resetForm();
-
-          _this3.successMessage(response.data);
-
-          _this3.button_name = "Send";
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-created');
-        } else {
-          _this3.button_name = "Save";
-
-          _this3.successMessage(response.data);
-        }
-      })["catch"](function (err) {
-        _this3.isloading = false;
-        _this3.button_name = "Send";
-
-        _this3.successMessage(err);
-      });
-    },
-    resetForm: function resetForm() {
-      this.form = {
-        message: '',
-        chk_invoice: false,
-        chk_sms: false
-      };
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/ViewOrder.vue?vue&type=script&lang=js&":
 /*!********************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/ViewOrder.vue?vue&type=script&lang=js& ***!
@@ -2066,7 +1914,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _orderDetails__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./orderDetails */ "./resources/js/components/admin/order/orderDetails.vue");
-/* harmony import */ var _OrderInvoice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./OrderInvoice */ "./resources/js/components/admin/order/OrderInvoice.vue");
 //
 //
 //
@@ -2206,9 +2053,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-
 
 
 
@@ -2220,7 +2064,6 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
     'order-details': _orderDetails__WEBPACK_IMPORTED_MODULE_4__["default"],
-    'order-invoice': _OrderInvoice__WEBPACK_IMPORTED_MODULE_5__["default"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
   },
   data: function data() {
@@ -2278,9 +2121,6 @@ __webpack_require__.r(__webpack_exports__);
     getDetails: function getDetails(id) {
       _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-details', id);
     },
-    getOrderInvoice: function getOrderInvoice(id) {
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('order-invoice', id);
-    },
     clearFilter: function clearFilter() {
       this.cities = [];
       this.city = '';
@@ -2326,7 +2166,6 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
-//
 //
 //
 //
@@ -3000,25 +2839,6 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
 });
-
-/***/ }),
-
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css&":
-/*!******************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css& ***!
-  \******************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.modal-custom[data-v-3c2c1f4b] {\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-3c2c1f4b] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
-
-// exports
-
 
 /***/ }),
 
@@ -20726,36 +20546,6 @@ process.umask = function() { return 0; };
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css&":
-/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css& ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/orderDetails.vue?vue&type=style&index=0&id=28a2f7c0&scoped=true&lang=css&":
 /*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/orderDetails.vue?vue&type=style&index=0&id=28a2f7c0&scoped=true&lang=css& ***!
@@ -26279,307 +26069,6 @@ var index = {
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true&":
-/*!***************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true& ***!
-  \***************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    { staticClass: "modal fade", attrs: { id: "order_invoice" } },
-    [
-      _c("div", { staticClass: "modal-dialog modal-lg" }, [
-        _c("div", { staticClass: "modal-content" }, [
-          _vm._m(0),
-          _vm._v(" "),
-          _c("div", { staticClass: "modal-body" }, [
-            _c("div", { staticClass: "row" }, [
-              _c("div", { staticClass: "col-sm-8 b-r" }, [
-                _c("h3", { staticClass: "m-t-none" }, [_vm._v("Order Items")]),
-                _vm._v(" "),
-                _c("div", { staticStyle: { margin: "0px 10px" } }, [
-                  !_vm.isLoading
-                    ? _c(
-                        "div",
-                        {
-                          staticClass: "row",
-                          staticStyle: { "margin-top": "10px" }
-                        },
-                        [
-                          _c("div", { staticClass: "table-responsive" }, [
-                            _c(
-                              "table",
-                              { staticClass: "table table-striped" },
-                              [
-                                _vm._m(1),
-                                _vm._v(" "),
-                                _c(
-                                  "tbody",
-                                  _vm._l(_vm.orders, function(value) {
-                                    return _c("tr", { key: value.id }, [
-                                      _c("td", [
-                                        _vm._v(_vm._s(value.product_id))
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _vm._v(
-                                          _vm._s(value.product.product_name)
-                                        )
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _vm._v(_vm._s(value.quantity))
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _vm._v(
-                                          _vm._s(_vm.currency.symbol) +
-                                            _vm._s(value.selling_price)
-                                        )
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _vm._v(
-                                          _vm._s(_vm.currency.symbol) +
-                                            _vm._s(value.total_selling_price)
-                                        )
-                                      ])
-                                    ])
-                                  }),
-                                  0
-                                )
-                              ]
-                            )
-                          ])
-                        ]
-                      )
-                    : _c("div", { staticClass: "col-md-12 text-center" }, [
-                        _c("img", {
-                          attrs: { src: _vm.url + "images/loading.gif" }
-                        })
-                      ])
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "col-sm-4" }, [
-                _c("h4", [_vm._v("Message")]),
-                _vm._v(" "),
-                _c(
-                  "form",
-                  {
-                    attrs: { role: "form" },
-                    on: {
-                      submit: function($event) {
-                        $event.preventDefault()
-                        return _vm.save()
-                      }
-                    }
-                  },
-                  [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Text *")]),
-                      _vm._v(" "),
-                      _c("textarea", {
-                        directives: [
-                          {
-                            name: "model",
-                            rawName: "v-model",
-                            value: _vm.form.message,
-                            expression: "form.message"
-                          }
-                        ],
-                        staticClass: "form-control",
-                        attrs: { rows: "3", placeholder: "Write some text..." },
-                        domProps: { value: _vm.form.message },
-                        on: {
-                          input: function($event) {
-                            if ($event.target.composing) {
-                              return
-                            }
-                            _vm.$set(_vm.form, "message", $event.target.value)
-                          }
-                        }
-                      })
-                    ]),
-                    _vm._v(" "),
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("div", { staticClass: "i-checks" }, [
-                        _c("label", [
-                          _c("input", {
-                            directives: [
-                              {
-                                name: "model",
-                                rawName: "v-model",
-                                value: _vm.form.chk_invoice,
-                                expression: "form.chk_invoice"
-                              }
-                            ],
-                            attrs: { type: "checkbox", value: "", checked: "" },
-                            domProps: {
-                              checked: Array.isArray(_vm.form.chk_invoice)
-                                ? _vm._i(_vm.form.chk_invoice, "") > -1
-                                : _vm.form.chk_invoice
-                            },
-                            on: {
-                              change: function($event) {
-                                var $$a = _vm.form.chk_invoice,
-                                  $$el = $event.target,
-                                  $$c = $$el.checked ? true : false
-                                if (Array.isArray($$a)) {
-                                  var $$v = "",
-                                    $$i = _vm._i($$a, $$v)
-                                  if ($$el.checked) {
-                                    $$i < 0 &&
-                                      _vm.$set(
-                                        _vm.form,
-                                        "chk_invoice",
-                                        $$a.concat([$$v])
-                                      )
-                                  } else {
-                                    $$i > -1 &&
-                                      _vm.$set(
-                                        _vm.form,
-                                        "chk_invoice",
-                                        $$a
-                                          .slice(0, $$i)
-                                          .concat($$a.slice($$i + 1))
-                                      )
-                                  }
-                                } else {
-                                  _vm.$set(_vm.form, "chk_invoice", $$c)
-                                }
-                              }
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("i"),
-                          _vm._v(" Invoice * ")
-                        ])
-                      ]),
-                      _vm._v(" "),
-                      _c("div", { staticClass: "i-checks" }, [
-                        _c("label", [
-                          _c("input", {
-                            directives: [
-                              {
-                                name: "model",
-                                rawName: "v-model",
-                                value: _vm.form.chk_sms,
-                                expression: "form.chk_sms"
-                              }
-                            ],
-                            attrs: { type: "checkbox", value: "", checked: "" },
-                            domProps: {
-                              checked: Array.isArray(_vm.form.chk_sms)
-                                ? _vm._i(_vm.form.chk_sms, "") > -1
-                                : _vm.form.chk_sms
-                            },
-                            on: {
-                              change: function($event) {
-                                var $$a = _vm.form.chk_sms,
-                                  $$el = $event.target,
-                                  $$c = $$el.checked ? true : false
-                                if (Array.isArray($$a)) {
-                                  var $$v = "",
-                                    $$i = _vm._i($$a, $$v)
-                                  if ($$el.checked) {
-                                    $$i < 0 &&
-                                      _vm.$set(
-                                        _vm.form,
-                                        "chk_sms",
-                                        $$a.concat([$$v])
-                                      )
-                                  } else {
-                                    $$i > -1 &&
-                                      _vm.$set(
-                                        _vm.form,
-                                        "chk_sms",
-                                        $$a
-                                          .slice(0, $$i)
-                                          .concat($$a.slice($$i + 1))
-                                      )
-                                  }
-                                } else {
-                                  _vm.$set(_vm.form, "chk_sms", $$c)
-                                }
-                              }
-                            }
-                          }),
-                          _vm._v(" "),
-                          _c("i"),
-                          _vm._v(" SMS * ")
-                        ])
-                      ])
-                    ]),
-                    _vm._v(" "),
-                    _c("div", { staticClass: "form-group" }, [
-                      _c(
-                        "button",
-                        { staticClass: "btn btn-primary btn-block" },
-                        [_vm._v(_vm._s(_vm.button_name))]
-                      )
-                    ])
-                  ]
-                )
-              ])
-            ])
-          ])
-        ])
-      ])
-    ]
-  )
-}
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "modal-header " }, [
-      _c(
-        "button",
-        {
-          staticClass: "btn btn-default text-right",
-          attrs: { "data-dismiss": "modal" }
-        },
-        [_vm._v("X")]
-      )
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("thead", [
-      _c("tr", [
-        _c("th", [_vm._v("PID ")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Name ")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Qty")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Price ")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Total Price")])
-      ])
-    ])
-  }
-]
-render._withStripped = true
-
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/ViewOrder.vue?vue&type=template&id=068b1a0d&":
 /*!************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/order/ViewOrder.vue?vue&type=template&id=068b1a0d& ***!
@@ -26878,26 +26367,6 @@ var render = function() {
                                   attrs: { title: "Delete" }
                                 })
                               ]
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "a",
-                              {
-                                staticClass: "btn btn-success",
-                                attrs: { href: "" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.getOrderInvoice(value.id)
-                                  }
-                                }
-                              },
-                              [
-                                _c("i", {
-                                  staticClass: "fa fa-paper-plane",
-                                  attrs: { title: "Send Mail" }
-                                })
-                              ]
                             )
                           ])
                         ])
@@ -26928,17 +26397,6 @@ var render = function() {
         "div",
         { staticClass: "ibox" },
         [_c("order-details", { attrs: { currency: this.currency } })],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "ibox" },
-        [
-          _c("order-invoice", {
-            attrs: { currency: this.currency, shop_info: this.shop_info }
-          })
-        ],
         1
       )
     ])
@@ -40219,93 +39677,6 @@ module.exports = g;
 
 /***/ }),
 
-/***/ "./resources/js/components/admin/order/OrderInvoice.vue":
-/*!**************************************************************!*\
-  !*** ./resources/js/components/admin/order/OrderInvoice.vue ***!
-  \**************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _OrderInvoice_vue_vue_type_template_id_3c2c1f4b_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true& */ "./resources/js/components/admin/order/OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true&");
-/* harmony import */ var _OrderInvoice_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./OrderInvoice.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/order/OrderInvoice.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css& */ "./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _OrderInvoice_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _OrderInvoice_vue_vue_type_template_id_3c2c1f4b_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _OrderInvoice_vue_vue_type_template_id_3c2c1f4b_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  "3c2c1f4b",
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/components/admin/order/OrderInvoice.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./resources/js/components/admin/order/OrderInvoice.vue?vue&type=script&lang=js&":
-/*!***************************************************************************************!*\
-  !*** ./resources/js/components/admin/order/OrderInvoice.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderInvoice.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css&":
-/*!***********************************************************************************************************************!*\
-  !*** ./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css& ***!
-  \***********************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=style&index=0&id=3c2c1f4b&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_style_index_0_id_3c2c1f4b_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
-
-/***/ }),
-
-/***/ "./resources/js/components/admin/order/OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true&":
-/*!*********************************************************************************************************!*\
-  !*** ./resources/js/components/admin/order/OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true& ***!
-  \*********************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_template_id_3c2c1f4b_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/order/OrderInvoice.vue?vue&type=template&id=3c2c1f4b&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_template_id_3c2c1f4b_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderInvoice_vue_vue_type_template_id_3c2c1f4b_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "./resources/js/components/admin/order/ViewOrder.vue":
 /*!***********************************************************!*\
   !*** ./resources/js/components/admin/order/ViewOrder.vue ***!
@@ -40752,7 +40123,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\order.js */"./resources/js/order.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\order.js */"./resources/js/order.js");
 
 
 /***/ })

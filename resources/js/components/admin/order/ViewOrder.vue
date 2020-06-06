@@ -109,7 +109,7 @@
                             <td>
                                 <a @click.prevent="getDetails(value.id)" class="btn btn-primary" href=""><i class="fa fa-eye" title="View Details"></i></a> 
                                 <a @click.prevent="deleteorder(value.id)" class="btn btn-danger" href=""><i class="fa fa-trash" title="Delete"></i></a>
-                                <a @click.prevent="getOrderInvoice(value.id)" class="btn btn-success" href=""><i class="fa fa-paper-plane" title="Send Mail"></i></a>
+                                
                             </td>
                         </tr>
 
@@ -131,9 +131,7 @@
         <div class="ibox">
             <order-details :currency="this.currency"></order-details>
         </div>
-        <div class="ibox">
-            <order-invoice :currency="this.currency" :shop_info="this.shop_info"></order-invoice>
-        </div> 
+        
     </div>
 
 </div>
@@ -148,17 +146,14 @@
     import Pagination from  '../pagination/Pagination';
     import Multiselect from 'vue-multiselect';
     import OrderDetails from './orderDetails';
-    import OrderInvoice from './OrderInvoice';
     
     export default {
 
         mixins : [Mixin],
         props : ['currency','shop_info'],
         components : {
-         
          'pagination'    : Pagination,
          'order-details' : OrderDetails,
-         'order-invoice' : OrderInvoice,
          Multiselect
 
         },
@@ -225,7 +220,6 @@
 
         getCity()
         {
-
            axios.get(base_url+'admin/all-cities')
            .then(response => {
               this.cities = response.data;
@@ -240,16 +234,12 @@
             EventBus.$emit('order-details',id);
         },
 
-        getOrderInvoice(id){       
-            EventBus.$emit('order-invoice',id);
-        },
-
         clearFilter(){
 
-           this.cities       = [];
-           this.city   = '';
+           this.cities = [];
+           this.city = '';
            this.payment_status = '';
-           this.status        = '';
+           this.status = '';
            this.getOrder();
 
        },

@@ -44,6 +44,11 @@ class User extends Authenticatable
         return $this->hasMany('App\Model\Order\Order');
     } 
 
+    public function location()
+    {
+        return $this->hasMany('App\Model\Setting\ShippingArea');
+    } 
+
 
 
     

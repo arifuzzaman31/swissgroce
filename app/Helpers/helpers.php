@@ -140,3 +140,8 @@ function getCurrentCurrency()
 {
       return  App\Model\Currency::where('currency_status',1)->first();
 }
+
+function getLocationData()
+{
+  return  App\Model\Setting\ShippingArea::where('status',1)->get();
+}

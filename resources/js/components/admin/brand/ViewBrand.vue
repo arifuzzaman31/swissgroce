@@ -173,12 +173,7 @@
         // edit brand 
 
         edit(id){
-            
-            
-
-            EventBus.$emit('update-brand',id);
-
-            
+            EventBus.$emit('update-brand',id);   
         },
 
         // delete brand 
@@ -207,10 +202,6 @@
         }) 
 
        },
-
-
-
-
 
        }
 

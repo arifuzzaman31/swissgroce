@@ -72,7 +72,6 @@ class UserController extends Controller
         $pdf = PDF::loadView('front.user.pdf.orderdetailspdf',['orderdetails' => $orderdetails, 'order' => $order]);
 
         $pdf->setPaper('A4', 'landscape');
-        // return $pdf->stream();
         return $pdf->download("orderdetails-Pdf-".$id.".pdf");
     }
 
@@ -88,7 +87,7 @@ class UserController extends Controller
     {
         $user = Auth::user();
 
-        return $user;
+        return ['user' => $user,'location' => getLocationData()];
     }
 
     public function storeUpdateProfile(Request $request)
@@ -98,6 +97,7 @@ class UserController extends Controller
          'name'      => 'required',
          'email'     => 'required|email|unique:users,email,'.$request->id,
          'phone'     => 'required|unique:users,phone,'.$request->id,
+         'location_id' => 'required',
          'address'   => 'required',
          'image'     => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
         ],[
@@ -110,6 +110,7 @@ class UserController extends Controller
             $user->name         = $request->name;
             $user->email        = $request->email;
             $user->phone        = $request->phone;
+            $user->location_id  = $request->location_id;
             $user->address      = $request->address;
 
             $imageData          = $request->get('image');

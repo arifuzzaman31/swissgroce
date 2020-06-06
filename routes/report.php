@@ -30,5 +30,6 @@ Route::get('product-amount-report-pdf','Chart\ReportController@amountListPdf');
 Route::get('product-amount-report-print','Chart\ReportController@amountListPrint');
 
 Route::get('export', 'Chart\ReportController@export')->name('export');
+Route::post('excel-import', 'Chart\ReportController@stockUpdateByExcel');
 
 });

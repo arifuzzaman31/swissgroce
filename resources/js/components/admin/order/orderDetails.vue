@@ -69,7 +69,6 @@
                         <table class="table invoice-table">
                             <thead>
                             <tr>
-
                                 <th v-if="order.status != 3 && order.order_details.length > 1" style="width:10%">Delete</th>
                                 <th>Item Id</th>
                                 <th>Item Name</th>
