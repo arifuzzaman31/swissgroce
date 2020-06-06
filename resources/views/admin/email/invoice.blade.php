@@ -13,12 +13,14 @@
   <body>
     <header class="clearfix">
       <div id="logo">
-        <img src="{{asset('images/logo/'.$shop_info->logo_header )}}">
+        <a href="{{ url('/') }}">
+          <img src="{{asset('images/logo/'.$shop_info->logo_header )}}">
+        </a>
       </div>
       <h1>Invoice<strong>#{{ $data->id }}</strong></h1>
     </header>
     <main>
-    <div style="margin: 0px 20px;"><p> {{ $sms }}</p></div>
+    <div style="margin: 0px 20px;"><p> {!! $sms !!}</p></div>
       <table>
         <thead>
           <tr>
@@ -59,7 +61,7 @@
       </table>
     </main>
     <footer>
-      Invoice was created on a computer and is valid without the signature and seal.
+      please visit <a href="{{ url('/') }}">{{ url('/') }}</a> and save your time by shopping online 
     </footer>
   </body>
 </html>

@@ -2440,6 +2440,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -59119,7 +59122,7 @@ var render = function() {
                       ]),
                       _vm._v(" "),
                       _c("option", { domProps: { value: "order" } }, [
-                        _vm._v("Recent Order")
+                        _vm._v("Current Month Order")
                       ]),
                       _vm._v(" "),
                       _c("option", { domProps: { value: "sale" } }, [
@@ -59205,37 +59208,6 @@ var render = function() {
               "a",
               {
                 attrs: {
-                  href: _vm.url + "admin/stock-report",
-                  "data-toggle": "tooltip",
-                  "data-placement": "right",
-                  title: "Show Stock"
-                }
-              },
-              [
-                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                  _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-superpowers fa-4x" }),
-                    _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.stock))
-                    ]),
-                    _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Current Stock\r\n                        "
-                      )
-                    ])
-                  ])
-                ])
-              ]
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
-            _c(
-              "a",
-              {
-                attrs: {
                   href: _vm.url + "admin/category",
                   "data-toggle": "tooltip",
                   "data-placement": "top",
@@ -59316,6 +59288,37 @@ var render = function() {
                     _c("h3", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Product\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/stock-report",
+                  "data-toggle": "tooltip",
+                  "data-placement": "right",
+                  title: "Show Stock"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-superpowers fa-4x" }),
+                    _vm._v(" "),
+                    _c("h1", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.stock))
+                    ]),
+                    _vm._v(" "),
+                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            Current Stock\r\n                        "
                       )
                     ])
                   ])

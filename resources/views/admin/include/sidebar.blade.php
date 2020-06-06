@@ -15,7 +15,7 @@
                         <span class="text-muted text-xs block">{{ Auth::guard('admin')->user()->role->role_name }}<b class="caret"></b></span>
                     </a>
                     <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                        <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+<!--                         <li><a class="dropdown-item" href="profile.html">Profile</a></li> -->
                         <li><a class="dropdown-item" href="{{ route('change.password')}}">Change Password</a></li>
                         <li><a class="dropdown-item" href="{{ route('admin.logout') }}">Logout</a></li>
                     </ul>
