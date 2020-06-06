@@ -140,3 +140,13 @@ function getCurrentCurrency()
 {
       return  App\Model\Currency::where('currency_status',1)->first();
 }
+
+// calculating minute difference between to date time
+
+function minuteCalculate($from_date_time,$to_date_time)
+{
+  
+$to_time = strtotime($to_date_time);
+$from_time = strtotime($from_date_time);
+return  round(abs($to_time - $from_time) / 60,2);
+}

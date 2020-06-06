@@ -1,7 +1,7 @@
 @extends('front.master.master')
 
 @section('title')
- {{ $shop_info->shop_name }} | Login
+ {{ $shop_info->shop_name }} | Submit OTP
 @endsection
 
 @section('meta')
@@ -28,7 +28,7 @@
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
                                 <h4 class="pt10 color-dark login-headline">OTP Confirm</h4>
-                                <small class="heading heading-solid center-block heading-width-100 border-light">please provide the otp which we provide on your phone number within 5 minutes</small>
+                                <small class="heading  center-block heading-width-100 border-light  mb-10">Please provide the otp code which we sended on your phone number within 5 minutes</small>
                             </div>
                             <div class="p30">
                                 <form method="POST" action="{{ route('submit.otp') }}">
@@ -49,13 +49,15 @@
                                     </div>
 
                                     <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Submit OTP & Login</button>
+
+
                                 </form>
-<!--                                 <div class="account-info text-center clearfix width-res">
-                                    <h5 class="color-dark">
-                                        <a class="float-l te-und-ho" href="{{ route('password.request') }}">Forget Password?</a>
-                                        <a href="{{ url('register') }}" class="float-r te-und-ho">Create Account</a>
-                                    </h5>
-                                </div> -->
+                                <form method="POST" action="{{ route('send.otp') }}" >
+                                	@csrf
+                                    <input type="hidden" name="phone" value="{{ $phone }}">
+                                	<button type="submit" class="btn btn-link text-center">Din't get code ? Click here to Resend Code</button>
+                                	
+                                </form>
                             </div>
                         </div>
                     </div>

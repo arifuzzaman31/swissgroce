@@ -9,6 +9,9 @@ use App\User;
 use App\Sms\AdnSms;
 use App\Model\Setting\ShopSetting;
 use DB;
+use Session;
+use Auth;
+use Cart;
 class OTPController extends Controller
 {
     /**
@@ -107,9 +110,77 @@ class OTPController extends Controller
 
     	$request->validate([
           'code' => 'required',
-    	])
+    	]);
 
-    	return $request->all();
+       try
+       {
+       	// match and get code from database 
+       	$otp = OTP::where('code','=',$request->code)
+       	            ->where('phone','=',$request->phone)
+       	            ->orderBy('id','desc')
+       	            ->first();
+
+       	 if($otp)
+       	 {
+           
+          // calculate minute passed since code stored  
+          $minute_passed = minuteCalculate($otp->created_at,date('Y-m-d H:i:s'));
+
+          $time_out_minute = 5;
+
+          // if time expired redirect user to the back 
+
+          if ($minute_passed > $time_out_minute)
+          {
+          	Session::flash('error','the code has been expired try to resend code');
+          	return redirect()->back();
+          }
+
+          // if not expired check user with phone number and login with phone
+
+          $user = User::where('phone','=',$request->phone)->first();
+
+          if($user)
+          {
+           Auth::loginUsingId($user->id);
+            // delete otp code 
+            $otp->delete();
+           // if user has product on cart send him to checkout else send him for update information 
+
+           if(Cart::total() > 0)
+           {
+             return redirect('checkout');
+           }
+           else
+           {
+           	return redirect()->route('user.information');
+           }
+
+      
+
+          }
+
+          else
+          {
+
+            Session::flash('error','User not found on database');
+            return redirect()->back();
+          }
+
+       	 }
+
+       	 else
+       	 {  
+       	 	Session::flash('error','oops! the code does not match with databse');
+       	 	return redirect()->back();
+       	 }           
+
+       }
+       catch(\Exception $e)
+       {
+       	 Session::flash('error','something went wrong!');
+         return redirect()->back();
+       }
     }
 
     /**

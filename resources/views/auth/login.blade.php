@@ -95,7 +95,7 @@
                                     @csrf
                                 <div class="form-group">
                                          
-                                        <input value="" 
+                                        <input  
                                         class="sign-up-input form-control @error('phone') is-invalid @enderror"
                                          name="phone" value="{{ old('phone') }}"
                                           required autocomplete="phone" placeholder="Phone: ex-017********" autofocus max="11">
