@@ -3,7 +3,7 @@
         <!-- start avatar -->
         <a href="{{ route('user.profile') }}" title="{{ Auth::user()->name }}">
             @php 
-            $user_photo = Auth::user()->avatar ? Auth::user()->avatar : 'avatar.png';
+            $user_photo = Auth::user()->avatar ? Auth::user()->avatar : 'default_avatar.png';
             @endphp
             <img src="{{ asset('images/avatar/'.$user_photo ) }}" class="img-fluid" alt="{{ Auth::user()->name }}">
         </a>

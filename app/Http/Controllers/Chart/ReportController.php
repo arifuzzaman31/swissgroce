@@ -562,7 +562,7 @@ class ReportController extends Controller
             return Excel::download(new \App\Exports\PaymentExportView($request->methods,$request->singledate,$request->range), 'payment-report.xlsx');
         }
         elseif ($request->req == 'stock') {
-           return Excel::download(new \App\Exports\StockReportExportView($request->keyword,$request->category,$request->sub_category,$request->sub_sub_category,$request->brand), 'stock-report.xlsx');
+           return Excel::download(new \App\Exports\StockReportExportView($request->keyword,$request->category,$request->sub_category,$request->sub_sub_category,$request->brand,$request->bulkstore), 'stock-report.xlsx');
         }
         elseif ($request->req == 'invoice') {
             return Excel::download(new \App\Exports\InvoiceReportExportView($request->city,$request->range), 'invoice-report.xlsx');
@@ -577,17 +577,20 @@ class ReportController extends Controller
         $this->validate($request, [
             'file'   => 'required|mimes:xls,xlsx'
         ]);
-        $data =  Excel::toCollection(new ProductsImport,$request->file('file'));
-         
-        dd($data[0][1]); 
-
-        // foreach ($data as $key => $value) 
-        // {
-        //     echo $value.'<br>';
-
-        //  }   
         
-        exit();
-         return response()->json(['status' => 'success', 'message' => 'File Uploaded']);
+        $data =  Excel::toCollection(new ProductsImport,$request->file('file'));
+
+        foreach ($data as $key => $value) 
+        {
+            foreach ($value as $k => $v) {
+                if(is_int($v[0]) && is_int($v[7])){
+                    $product = Product::find($v[0]);
+                    $product->stock_quantity += $v[7];
+                    $product->update();
+                }
+            }
+
+         }  
+    return response()->json(['status'=>'success','message'=>'File Uploaded !']);
     }
 }

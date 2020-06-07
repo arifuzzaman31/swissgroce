@@ -8,14 +8,15 @@ use DB;
 
 class StockReportExportView implements FromView
 {
-   protected $keyword,$category,$sub_category,$sub_sub_category,$brand;
+   protected $keyword,$category,$sub_category,$sub_sub_category,$brand,$bulkstore;
 
-	public function __construct($keyword,$category,$sub_category,$sub_sub_category,$brand) {
+	public function __construct($keyword,$category,$sub_category,$sub_sub_category,$brand,$bulkstore) {
 	        $this->keyword = $keyword;
 	        $this->category = $category;
             $this->sub_category = $sub_category;
             $this->sub_sub_category = $sub_sub_category;
 	        $this->brand = $brand;
+            $this->bulkstore = $bulkstore;
 	 }
   
     public function view(): View
@@ -56,7 +57,11 @@ class StockReportExportView implements FromView
                   ->orWhere('product_keyword','LIKE','%'.$search_keyword.'%');
             });
          }
-       $product = $product->get();
+        $product = $product->get();
+         if ($this->bulkstore == 'yes') 
+         {
+            return view('admin.report.excel.bulkstorage',['product' => $product]);
+         }
     	return view('admin.report.excel.stockreport',['product' => $product]);
     }
 }

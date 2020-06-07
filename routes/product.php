@@ -22,7 +22,6 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 
   Route::get('category-list','Product\CategoryController@categoryList');
 
-  
   // brand in admin
   Route::resource('brand','Product\BrandController');
 

@@ -2043,6 +2043,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2071,12 +2072,9 @@ __webpack_require__.r(__webpack_exports__);
         }
       }).then(function (response) {
         if (response.data.status === 'success') {
-          $('#modal-bulk').modal('hide');
-
-          _this.resetForm();
-
           _this.successMessage(response.data);
 
+          $('#modal-bulk').modal('hide');
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
           _this.button_name = "Upload";
         } else {
@@ -40931,7 +40929,7 @@ var render = function() {
         _vm._m(0),
         _vm._v(" "),
         _c("div", { staticClass: "modal-body" }, [
-          _c("div", { staticClass: "row d-flex justify-content-right" }, [
+          _c("div", { staticClass: "row justify-content-right" }, [
             _vm.validation_error
               ? _c(
                   "div",
@@ -40963,7 +40961,6 @@ var render = function() {
               _c(
                 "form",
                 {
-                  staticClass: "form-inline",
                   attrs: { role: "form" },
                   on: {
                     submit: function($event) {
@@ -40992,31 +40989,39 @@ var render = function() {
                     _vm._v(" "),
                     _c("br"),
                     _vm._v(" "),
-                    _c("input", {
-                      ref: "file",
-                      attrs: { type: "file", id: "file" },
-                      on: {
-                        change: function($event) {
-                          return _vm.handleFileUpload()
-                        }
-                      }
-                    }),
-                    _vm._v(" "),
                     _c(
-                      "button",
-                      {
-                        staticClass: "btn btn-info ml-1",
-                        attrs: { type: "submit" }
-                      },
+                      "span",
+                      { staticClass: "btn btn-block btn-primary btn-file" },
                       [
-                        _c("i", {
-                          staticClass: "fa fa-upload",
-                          attrs: { "aria-hidden": "true" }
-                        }),
-                        _vm._v(" " + _vm._s(_vm.button_name))
+                        _vm._m(1),
+                        _vm._v(" "),
+                        _c("input", {
+                          ref: "file",
+                          attrs: { type: "file", id: "file" },
+                          on: {
+                            change: function($event) {
+                              return _vm.handleFileUpload()
+                            }
+                          }
+                        })
                       ]
                     )
-                  ])
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-block btn-info",
+                      attrs: { type: "submit" }
+                    },
+                    [
+                      _c("i", {
+                        staticClass: "fa fa-upload",
+                        attrs: { "aria-hidden": "true" }
+                      }),
+                      _vm._v(" " + _vm._s(_vm.button_name))
+                    ]
+                  )
                 ]
               )
             ])
@@ -41042,6 +41047,15 @@ var staticRenderFns = [
         },
         [_vm._v("X")]
       )
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("span", { staticClass: "fileinput-new" }, [
+      _c("i", { staticClass: "fa fa-file-excel-o" }),
+      _vm._v(" Chose File")
     ])
   }
 ]
@@ -57134,7 +57148,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })

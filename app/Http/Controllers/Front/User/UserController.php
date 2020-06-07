@@ -161,7 +161,7 @@ class UserController extends Controller
           $user->password = Hash::make($request->password);
           $user->save();
           Auth::logout();
-          Session::flash('success','Password is Changed Successfully!');
+          Session::flash('success','Password Changed Successfully!');
           return redirect()->route('login');
        } else {
          Session::flash('error','Current Password is Invalid!');
