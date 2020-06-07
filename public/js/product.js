@@ -2029,23 +2029,75 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
-      form: {
-        excel_file: null
-      }
+      file: '',
+      url: base_url,
+      button_name: "Upload",
+      validation_error: null
     };
   },
   methods: {
+    handleFileUpload: function handleFileUpload() {
+      this.file = this.$refs.file.files[0];
+    },
     uploadExcel: function uploadExcel() {
-      axios.post(base_url + 'admin/excel-import', this.form).then(function (response) {
-        return console.log(response.data);
-      })["catch"](function (error) {
-        return console.log(error);
+      var _this = this;
+
+      this.button_name = "Uploading...";
+      var formData = new FormData();
+      formData.append('file', this.file);
+      axios.post(base_url + 'admin/import', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }).then(function (response) {
+        if (response.data.status === 'success') {
+          $('#modal-bulk').modal('hide');
+
+          _this.resetForm();
+
+          _this.successMessage(response.data);
+
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
+          _this.button_name = "Upload";
+        } else {
+          _this.successMessage(response.data);
+
+          _this.button_name = "Upload";
+        }
+
+        _this.data = new FormData();
+      })["catch"](function (err) {
+        if (err.response.status == 422) {
+          _this.validation_error = err.response.data.errors;
+
+          _this.validationError();
+
+          _this.file = new FormData();
+          _this.button_name = "Upload";
+        } else {
+          _this.successMessage(err); // this.isloading = false;
+
+
+          _this.button_name = "Upload";
+          _this.file = new FormData();
+        }
       });
     }
   }
@@ -40876,6 +40928,33 @@ var render = function() {
         _vm._m(0),
         _vm._v(" "),
         _c("div", { staticClass: "modal-body" }, [
+          _c("div", { staticClass: "row d-flex justify-content-right" }, [
+            _vm.validation_error
+              ? _c(
+                  "div",
+                  {
+                    staticClass: "col-md-12",
+                    staticStyle: { "margin-top": "20px" }
+                  },
+                  [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("div", [
+                        _c(
+                          "ul",
+                          _vm._l(_vm.validation_error, function(error) {
+                            return _c("li", { staticClass: "text-danger" }, [
+                              _vm._v(_vm._s(error[0]))
+                            ])
+                          }),
+                          0
+                        )
+                      ])
+                    ])
+                  ]
+                )
+              : _vm._e()
+          ]),
+          _vm._v(" "),
           _c("div", { staticClass: "row" }, [
             _c(
               "form",
@@ -40889,7 +40968,34 @@ var render = function() {
                   }
                 }
               },
-              [_vm._m(1)]
+              [
+                _c("div", { staticClass: "form-group" }, [
+                  _c("input", {
+                    ref: "file",
+                    attrs: { type: "file", id: "file" },
+                    on: {
+                      change: function($event) {
+                        return _vm.handleFileUpload()
+                      }
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-info ml-1",
+                      attrs: { type: "submit" }
+                    },
+                    [
+                      _c("i", {
+                        staticClass: "fa fa-upload",
+                        attrs: { "aria-hidden": "true" }
+                      }),
+                      _vm._v(" " + _vm._s(_vm.button_name))
+                    ]
+                  )
+                ])
+              ]
             )
           ])
         ])
@@ -40903,7 +41009,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "modal-header " }, [
-      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Product")]),
+      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Upload")]),
       _vm._v(" "),
       _c(
         "button",
@@ -40912,29 +41018,6 @@ var staticRenderFns = [
           attrs: { "data-dismiss": "modal" }
         },
         [_vm._v("X")]
-      )
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "form-group" }, [
-      _c("input", {
-        staticClass: "form-control",
-        attrs: { type: "file", id: "excel_upload", name: "excel_upload" }
-      }),
-      _vm._v(" "),
-      _c(
-        "button",
-        { staticClass: "btn btn-info ml-1", attrs: { type: "submit" } },
-        [
-          _c("i", {
-            staticClass: "fa fa-upload",
-            attrs: { "aria-hidden": "true" }
-          }),
-          _vm._v(" Upload")
-        ]
       )
     ])
   }
@@ -56481,14 +56564,15 @@ __webpack_require__.r(__webpack_exports__);
 /*!*************************************************************!*\
   !*** ./resources/js/components/admin/product/Bulkstock.vue ***!
   \*************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Bulkstock_vue_vue_type_template_id_59286a6e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Bulkstock.vue?vue&type=template&id=59286a6e& */ "./resources/js/components/admin/product/Bulkstock.vue?vue&type=template&id=59286a6e&");
 /* harmony import */ var _Bulkstock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Bulkstock.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/product/Bulkstock.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _Bulkstock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _Bulkstock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -56518,7 +56602,7 @@ component.options.__file = "resources/js/components/admin/product/Bulkstock.vue"
 /*!**************************************************************************************!*\
   !*** ./resources/js/components/admin/product/Bulkstock.vue?vue&type=script&lang=js& ***!
   \**************************************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

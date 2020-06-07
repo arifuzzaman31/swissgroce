@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Model\Setting\SocialCreadential;
 use App\Providers\RouteServiceProvider;
 use App\User;
-use Auth;
+use Auth, File;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Socialite;
 
@@ -50,31 +50,28 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         $social_provider = SocialCreadential::select('id', 'provider')
-                                        ->where('status', '=', 1)
-                                       ->get();
-        return view('auth.login',['social_provider'=>$social_provider]);
+                           ->where('status', '=', 1)
+                           ->get();
+        return view('auth.login',['social_provider' => $social_provider]);
     }
 
     public function handleProviderCallback($provider)
     {
         $userSocial = Socialite::driver($provider)->stateless()->user();
-        $user = User::where('email', $userSocial->getEmail())->orWhere('phone', $userSocial->getId())->first();
+        $user = User::where('email', $userSocial->getEmail())->first();
         if ($user) {
             Auth::login($user);
-            // return redirect($this->$redirectTo);
             return redirect()->intended('profile');
         } else {
+            
             $user = User::create([
                 'name' => $userSocial->getName(),
                 'email' => $userSocial->getEmail(),
-                'phone' => $userSocial->getId(),
-                'avatar' => uniqid().'_social_'.$userSocial->getAvatar(),
             ]);
             Auth::login($user);
-            // return redirect($this->$redirectTo);
+            // return redirect($this->redirectTo);
             return redirect()->intended('profile');
         }
-        // return $userSocial->getId();
     }
 
 }

@@ -3,18 +3,13 @@ use Illuminate\Support\Facades\DB;
 
 function generate_order_no(){
  // this function will generate a five digit order number 
-
  $data =  DB::table('orders')->select('id')->orderBy('id','desc')->first();
  $code = 1001;
  
  if($data){
-   
    $code = $data->id+1;
-
  }
-
  return $code;
-
 }
 
 function sideMenu($role_id){
@@ -78,12 +73,10 @@ function makeNested($source) {
                   // no parent_id so we put it in the root of the array
                   $menu[] = &$s;
             }  
-
             if ( $s['parent_id'] != 0 ) {
                   // it have  parent id so making child id
                   $sub_menu[] = &$s;
             }
-
       }
 
      // in this loop we are puting child into there parent 
@@ -96,7 +89,6 @@ function makeNested($source) {
                    array_push($value['sub_menu'],$sub);
                    
                   }  
-
              }
 
              array_push($new_menu,$value);
@@ -144,4 +136,13 @@ function getCurrentCurrency()
 function getLocationData()
 {
   return  App\Model\Setting\ShippingArea::where('status',1)->get();
+// calculating minute difference between to date time
+}
+
+function minuteCalculate($from_date_time,$to_date_time)
+{
+  
+$to_time = strtotime($to_date_time);
+$from_time = strtotime($from_date_time);
+return  round(abs($to_time - $from_time) / 60,2);
 }

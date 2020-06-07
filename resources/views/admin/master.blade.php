@@ -35,6 +35,13 @@
    .theme-hover-color:hover {
     color : {{ $shop_info->theme_color }} !important;
    }
+   
+   /*vue js date picker style */
+   .v2-date-wrap
+   {
+    min-height: 42px !important;
+    width: 100% !important;
+   }
 
     </style>
     

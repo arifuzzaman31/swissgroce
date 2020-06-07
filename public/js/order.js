@@ -26868,7 +26868,7 @@ var render = function() {
                       },
                       [
                         _c("div", { staticClass: "form-group" }, [
-                          _c("label", [_vm._v("Text *")]),
+                          _vm._m(0),
                           _vm._v(" "),
                           _c("textarea", {
                             directives: [
@@ -26915,7 +26915,7 @@ var render = function() {
                     _c("table", { staticClass: "table invoice-total" }, [
                       _c("tbody", [
                         _c("tr", [
-                          _vm._m(0),
+                          _vm._m(1),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -26926,7 +26926,7 @@ var render = function() {
                         ]),
                         _vm._v(" "),
                         _c("tr", [
-                          _vm._m(1),
+                          _vm._m(2),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -26941,7 +26941,7 @@ var render = function() {
                         ]),
                         _vm._v(" "),
                         _c("tr", [
-                          _vm._m(2),
+                          _vm._m(3),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -27004,6 +27004,17 @@ var render = function() {
   )
 }
 var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Additional Text "),
+      _c("small", [
+        _vm._v("(if u don't provide text just invoice will be sended)")
+      ])
+    ])
+  },
   function() {
     var _vm = this
     var _h = _vm.$createElement

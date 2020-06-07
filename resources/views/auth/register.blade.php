@@ -64,7 +64,14 @@
                                         @enderror
                                         <p class="ptsan-regular"></p>
                                     </div>
-                                    
+                                    <div class="form-group">
+                                        <input class="sign-up-input form-control @error('phone') is-invalid @enderror"
+                                         name="phone"
+                                          type="text"
+                                           id="phone"
+                                           placeholder="Your Phone Number"
+                                            value="{{ old('phone') }}" required autocomplete="phone">
+                                    </div>
                                     <div class="form-group">   
                                     <select class="sign-up-input form-control @error('location') is-invalid @enderror" name="location" required="">
                                        <option value="">Select Location</option>

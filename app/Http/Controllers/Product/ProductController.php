@@ -27,35 +27,23 @@ class ProductController extends Controller
 
     public   function getAllCategory($edit_time = '')
     {     
-
-
-     
-          $category = Category::select('id','category_name','category_native_name')
+        $category = Category::select('id','category_name','category_native_name')
                                 ->orderBy('category_name','desc');
-
             // during edit time will pass a value and will get all category active in_active 
-
             if ($edit_time = '') 
             {
-
-               $category->where('status','=',AllStatic::$active);
-              
-            }            
-            
+               $category->where('status','=',AllStatic::$active);   
+            }             
             return $category = $category->get();
-
     }
 
     public function getSubCategoryByCategory($id)
     {
-        
         $sub_category = SubCategory::select('id','sub_category_name','sub_category_native_name')
                                     ->where('category_id','=',$id)
                                     ->orderBy('sub_category_name','ASC')
                                     ->get();
-
         return $sub_category;                            
-
     }
 
     public function getSubSubCategoryBySubCategory($id)
@@ -64,35 +52,29 @@ class ProductController extends Controller
         ->where('sub_category_id','=',$id)
         ->orderBy('sub_sub_category_name','ASC')
         ->get();
-
         return $sub_sub_category; 
-
     }
 
 
     public function brandBySubcategory($id)
     {
      
-         $brand_id = SubCategoryBrand::where('sub_sub_category_id','=',$id)
+        $brand_id = SubCategoryBrand::where('sub_sub_category_id','=',$id)
                                        ->where('status','=',AllStatic::$active)
                                        ->pluck('brand_id');
 
-         $sub_category_brand = Brand::select('id','brand_name','brand_native_name')
+        $sub_category_brand = Brand::select('id','brand_name','brand_native_name')
                                   ->orderBy('brand_name','asc')
                                   ->whereIn('id',$brand_id)
                                   ->get();
 
-         return $sub_category_brand;  
-
+         return $sub_category_brand;
     }
 
     public function index()
     {   
       
-
-    
-      $category = $this->getAllCategory();
-
+    $category = $this->getAllCategory();
         return view('admin.product.product',[
          'category' => $category
         ]);
@@ -232,21 +214,17 @@ class ProductController extends Controller
             $fileName = uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
             Image::make($request->get('image'))->save('images/product/feature/'.$fileName);
 
+            $product->product_image  =  $fileName;
 
-            $product->product_image        =  $fileName;
-
-             }
+            }
 
              $product->save();
-
-
 
             // prduct tag 
              if ($request->product_tag) 
              {
 
              foreach ($request->product_tag as $value) {
-
                    $product_keyword = new ProductKeyword;
                    $product_keyword->keyword_name = $value;
                    $product_keyword->product_id   = $product->id;

@@ -11,6 +11,7 @@ use App\Model\Setting\PaymentSetting;
 use App\User;
 use App\AllStatic;
 use DB,PDF,Session,Excel;
+use App\Imports\ProductsImport;
 
 class ReportController extends Controller
 {
@@ -571,10 +572,12 @@ class ReportController extends Controller
         }
     }
 
-    public function stockUpdateByExcel(Request $request)
+    public function import(Request $request)
     {
         $this->validate($request, [
-            'email'   => 'required|mimes:xls,xlsx'
+            'file'   => 'required|mimes:xls,xlsx'
         ]);
+        Excel::import(new ProductsImport,request()->file('file'));
+        return response()->json(['status' => 'success', 'message' => 'File Uploaded']);
     }
 }

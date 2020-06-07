@@ -245,10 +245,7 @@
             keyword : '',
 
             url : base_url,
-
-
         }
-
     },
 
     mounted(){

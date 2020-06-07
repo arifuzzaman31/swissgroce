@@ -7,11 +7,22 @@
                     <button class="btn btn-default text-right" data-dismiss="modal">X</button>
                 </div>
                 <div class="modal-body">
+                    <div class="row d-flex justify-content-right">
+                        <div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
+                            <div class="form-group">
+                                <div>
+                                    <ul>
+                                        <li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row">
                         <form @submit.prevent="uploadExcel()" class="form-inline" role="form">
                             <div class="form-group">
-                                <input type="file" name="excel_upload" class="form-control">
-                                <button type="submit" class="btn btn-info ml-1"><i class="fa fa-upload" aria-hidden="true"></i> Upload</button>
+                                <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/>
+                                <button type="submit" class="btn btn-info ml-1"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
                             </div>
                         </form>
                     </div>
@@ -21,7 +32,7 @@
     </div>
 </template>
 <script>
-    import {EventBus} from  '../../../vue-assets';
+    import { EventBus } from  '../../../vue-assets';
     import Mixin from  '../../../mixin';
     export default {
 
@@ -30,18 +41,65 @@
         data(){
 
             return {
-                form : {
-                    excel_file : null
-                },
+                file : '',
+                url : base_url,
+                button_name : "Upload",
+                validation_error : null,
             }
 
         },
 
         methods : {
+            handleFileUpload(){
+                this.file = this.$refs.file.files[0];
+            },
+
             uploadExcel(){
-            axios.post(base_url+'admin/excel-import',this.form)
-                .then(response => console.log(response.data))
-                .catch(error => console.log(error))
+                 this.button_name = "Uploading...";
+                let formData = new FormData();
+                formData.append('file', this.file);
+                axios.post(base_url+'admin/import',
+                  formData,
+                  {
+                    headers : {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                  }
+                ).then(response => {
+                    if(response.data.status === 'success'){
+                        $('#modal-bulk').modal('hide');
+                        this.resetForm();
+                        this.successMessage(response.data);
+                        EventBus.$emit('product-created');
+                        this.button_name = "Upload";
+                    }
+                   else
+                    {
+                      this.successMessage(response.data);   
+                      this.button_name = "Upload";
+                    }                           
+                    this.data = new FormData();
+                })
+                .catch(err => {
+                            if (err.response.status == 422) 
+                            {
+                                this.validation_error = err.response.data.errors;
+        
+                                this.validationError();
+        
+                                this.file = new FormData()
+        
+                                this.button_name = "Upload";
+                            } 
+                            else 
+                            {
+                                this.successMessage(err);
+                                // this.isloading = false;
+                                this.button_name = "Upload";
+                                this.file = new FormData();
+                            }
+                        }
+                );
             },
         }
 

@@ -103,7 +103,7 @@
                         <div class="col-md-6">
                             <form @submit.prevent="sendmail()" role="form">  
                                 <div class="form-group">
-                                    <label>Text *</label>
+                                    <label>Additional Text <small>(if u don't provide text just invoice will be sended)</small></label>
                                     <textarea v-model="form.message" class="form-control" rows="4" placeholder="Write some text..."></textarea>
                                 </div>
                                 <div class="form-group">

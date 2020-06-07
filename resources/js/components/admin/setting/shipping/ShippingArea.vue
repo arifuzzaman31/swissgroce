@@ -32,6 +32,7 @@
                     <div class="col-md-3 m-b-xs">
                     <div class="input-group">
                         <select class="form-control" v-model="status" @change="getOrderArea()" >
+                          <option value="">All</option>
                           <option value="0">Inactive</option>
                      	  <option value="1">Active</option>
                         </select>                    		

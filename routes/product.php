@@ -91,14 +91,12 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   // product in admin
   Route::resource('product','Product\ProductController');
   Route::post('product/update/{id}',[
-
-    'as'=>'product.update',
-    'uses'=>'Product\ProductController@update'
-
+    'as'    =>  'product.update',
+    'uses'  =>'Product\ProductController@update'
   ]);
 
   Route::get('product/delete/{id}',[
-   'as' => 'product.subcategory',
+   'as'   => 'product.subcategory',
    'uses' => 'Product\ProductController@destroy',
   ]);
 
@@ -116,6 +114,5 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 // Route On product Discount
   Route::get('product/{id}/discount','Product\ProductController@getForDiscount');
   Route::post('set-discount','Product\ProductController@setDiscount');
-
 
 });
