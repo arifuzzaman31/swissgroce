@@ -70,22 +70,9 @@
                                           type="text"
                                            id="phone"
                                            placeholder="Your Phone Number"
-                                            value="{{ old('phone') }}" required autocomplete="phone">
+                                            value="{{ old('phone') }}" autocomplete="phone">
                                     </div>
-                                    <div class="form-group">   
-                                    <select class="sign-up-input form-control @error('location') is-invalid @enderror" name="location" required="">
-                                       <option value="">Select Location</option>
-                                       @foreach(getLocationData() as $location)      
-                                        <option value="{{ $location->id }}">{{ $location->city }}</option>      
-                                       @endforeach    
-                                    </select> 
-                                        @error('location')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                        <p class="ptsan-regular"></p>
-                                    </div>   
+ 
                                     <div class="form-group">
                                         <input 
                                         class="sign-up-input form-control @error('password') is-invalid @enderror" 

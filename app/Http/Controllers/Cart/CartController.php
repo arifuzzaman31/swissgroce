@@ -227,6 +227,7 @@ class CartController extends Controller
             {
                 $user = User::find(Auth::user()->id);
                 $user->name    = $request->name;
+                $user->location_id    = $request->delivery_area;
                 $user->phone   = $request->phone;
                 $user->address = $request->address;
                 $user->update();
