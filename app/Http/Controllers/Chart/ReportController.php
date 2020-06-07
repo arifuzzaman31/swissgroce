@@ -591,6 +591,6 @@ class ReportController extends Controller
             }
 
          }  
-    return response()->json(['status'=>'success','message'=>'File Uploaded !']);
+    return response()->json(['status'=>'success','message'=>'Stock Updated !']);
     }
 }

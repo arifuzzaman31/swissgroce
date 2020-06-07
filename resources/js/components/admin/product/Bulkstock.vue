@@ -26,7 +26,7 @@
                                 <span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-file-excel-o"></i> Chose File</span>
                                 <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/></span>
                             </div>
-                            <button type="submit" class="btn btn-block btn-info"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
+                            <button type="submit" class="btn btn-info"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
                         </form>
                     </div>
                     </div>
@@ -71,6 +71,7 @@
                   }
                 ).then(response => {
                     if(response.data.status === 'success'){
+                        console.log(response.data);
                         this.successMessage(response.data);
                         $('#modal-bulk').modal('hide');
                         EventBus.$emit('product-created');
