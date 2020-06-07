@@ -577,7 +577,17 @@ class ReportController extends Controller
         $this->validate($request, [
             'file'   => 'required|mimes:xls,xlsx'
         ]);
-        Excel::import(new ProductsImport,request()->file('file'));
-        return response()->json(['status' => 'success', 'message' => 'File Uploaded']);
+        $data =  Excel::toCollection(new ProductsImport,$request->file('file'));
+         
+        dd($data[0][1]); 
+
+        // foreach ($data as $key => $value) 
+        // {
+        //     echo $value.'<br>';
+
+        //  }   
+        
+        exit();
+         return response()->json(['status' => 'success', 'message' => 'File Uploaded']);
     }
 }

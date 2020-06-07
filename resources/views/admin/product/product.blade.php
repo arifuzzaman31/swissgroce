@@ -16,7 +16,7 @@
                 </div>
                 <div class="col-sm-8">
                     <div class="title-action">
-                        <a data-toggle="modal" class="btn btn-primary" href="#modal-bulk">Bulk Storage</a>
+                        <a data-toggle="modal" class="btn btn-primary" href="#modal-bulk">Bulk Stock in</a>
                         <a data-toggle="modal" class="btn btn-primary" href="#modal-form">Create Product</a>
                     </div>
                 </div>

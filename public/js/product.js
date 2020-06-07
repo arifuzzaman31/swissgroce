@@ -2040,6 +2040,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -40956,47 +40959,67 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "row" }, [
-            _c(
-              "form",
-              {
-                staticClass: "form-inline",
-                attrs: { role: "form" },
-                on: {
-                  submit: function($event) {
-                    $event.preventDefault()
-                    return _vm.uploadExcel()
-                  }
-                }
-              },
-              [
-                _c("div", { staticClass: "form-group" }, [
-                  _c("input", {
-                    ref: "file",
-                    attrs: { type: "file", id: "file" },
-                    on: {
-                      change: function($event) {
-                        return _vm.handleFileUpload()
-                      }
+            _c("div", { staticClass: "col-md-12" }, [
+              _c(
+                "form",
+                {
+                  staticClass: "form-inline",
+                  attrs: { role: "form" },
+                  on: {
+                    submit: function($event) {
+                      $event.preventDefault()
+                      return _vm.uploadExcel()
                     }
-                  }),
-                  _vm._v(" "),
-                  _c(
-                    "button",
-                    {
-                      staticClass: "btn btn-info ml-1",
-                      attrs: { type: "submit" }
-                    },
-                    [
-                      _c("i", {
-                        staticClass: "fa fa-upload",
-                        attrs: { "aria-hidden": "true" }
-                      }),
-                      _vm._v(" " + _vm._s(_vm.button_name))
-                    ]
-                  )
-                ])
-              ]
-            )
+                  }
+                },
+                [
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("p", [
+                      _vm._v(
+                        "Download format and product list by filtering in "
+                      ),
+                      _c(
+                        "a",
+                        { attrs: { href: _vm.url + "admin/stock-report" } },
+                        [_vm._v("stock list report ")]
+                      ),
+                      _vm._v(" "),
+                      _c("br"),
+                      _vm._v(
+                        " you will find a button download sample product list"
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _c("br"),
+                    _vm._v(" "),
+                    _c("input", {
+                      ref: "file",
+                      attrs: { type: "file", id: "file" },
+                      on: {
+                        change: function($event) {
+                          return _vm.handleFileUpload()
+                        }
+                      }
+                    }),
+                    _vm._v(" "),
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn btn-info ml-1",
+                        attrs: { type: "submit" }
+                      },
+                      [
+                        _c("i", {
+                          staticClass: "fa fa-upload",
+                          attrs: { "aria-hidden": "true" }
+                        }),
+                        _vm._v(" " + _vm._s(_vm.button_name))
+                      ]
+                    )
+                  ])
+                ]
+              )
+            ])
           ])
         ])
       ])
@@ -56564,15 +56587,14 @@ __webpack_require__.r(__webpack_exports__);
 /*!*************************************************************!*\
   !*** ./resources/js/components/admin/product/Bulkstock.vue ***!
   \*************************************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Bulkstock_vue_vue_type_template_id_59286a6e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Bulkstock.vue?vue&type=template&id=59286a6e& */ "./resources/js/components/admin/product/Bulkstock.vue?vue&type=template&id=59286a6e&");
 /* harmony import */ var _Bulkstock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Bulkstock.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/product/Bulkstock.vue?vue&type=script&lang=js&");
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _Bulkstock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _Bulkstock_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -56602,7 +56624,7 @@ component.options.__file = "resources/js/components/admin/product/Bulkstock.vue"
 /*!**************************************************************************************!*\
   !*** ./resources/js/components/admin/product/Bulkstock.vue?vue&type=script&lang=js& ***!
   \**************************************************************************************/
-/*! no static exports found */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -57112,7 +57134,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })

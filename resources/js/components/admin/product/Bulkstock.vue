@@ -19,12 +19,15 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-12">
                         <form @submit.prevent="uploadExcel()" class="form-inline" role="form">
                             <div class="form-group">
+                                <p>Download format and product list by filtering in <a :href="url+'admin/stock-report'">stock list report </a> <br> you will find a button download sample product list</p> <br>
                                 <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/>
                                 <button type="submit" class="btn btn-info ml-1"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
                             </div>
                         </form>
+                    </div>
                     </div>
                 </div>
             </div>

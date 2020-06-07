@@ -2,7 +2,7 @@
 
 namespace App\Imports;
 
-use App\Product;
+use App\Model\Product;
 use Maatwebsite\Excel\Concerns\ToModel;
 
 class ProductsImport implements ToModel
@@ -14,12 +14,12 @@ class ProductsImport implements ToModel
     */
     public function model(array $row)
     {
-       dd($row);
-        foreach ($row->toObject() as $key => $value) {
-            dd($value);
-        }
+       // dd($row);
+       //  foreach ($row->toObject() as $key => $value) {
+       //      dd($value);
+       //  }
         return new Product([
-            //
+
         ]);
     }
 }
