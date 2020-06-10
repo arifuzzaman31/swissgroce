@@ -85,7 +85,7 @@ class CartController extends Controller
            $product_name = $product_name.'('.$qty_unit.')'; 
         }
 
-        // checking stock 
+        // checking available in stock 
         if($qty > $current_qty)
         {
             return response()->json(['status'=>'error','message' => 'Product out of Stock']);
@@ -94,6 +94,7 @@ class CartController extends Controller
 
         }
          $cart =  Cart::content()->where('id',$id)->first();
+         
          // checking if cart have the product alredy 
          if($cart)
          {  
@@ -201,6 +202,7 @@ class CartController extends Controller
 
             }
 
+           // Saving invoice infromatio 
             $order = new Order;
 
             $order->id                     = $order_id;
