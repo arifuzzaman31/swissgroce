@@ -347,7 +347,12 @@ class OrderController extends Controller
       // return $request->all();
       $data = Order::with('user')->find($request->order_id);
       $address = $data->user['email'];
+      if (!$address) {
+           return response()->json(['status'=>'error','message' => 'User Not Having an Email !']);
+      }
+      else { 
       \Mail::to("$address")->send(new \App\Mail\invoicemail($request->message,$this->orderDetails($request->order_id),$data));
       return response()->json(['status'=>'success','message' => 'Invoice Send Successfull']);
+      }
     }
 }
