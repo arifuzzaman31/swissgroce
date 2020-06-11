@@ -5019,8 +5019,10 @@ table.table-mail tr td {
 }
 .lazur-bg,
 .bg-info {
-  background-color: #23c6c8 !important;
-  color: #ffffff;
+background-color: #404653 !important;
+color: #ffffff;
+/*margin-top: 20px;*/
+box-shadow: 5px 10px 10px #9f9e9e;
 }
 .yellow-bg,
 .bg-warning {
