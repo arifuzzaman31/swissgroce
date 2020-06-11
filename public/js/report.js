@@ -2957,6 +2957,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 
 
 
@@ -31549,7 +31552,7 @@ var render = function() {
         _c("div", { staticClass: "row" }, [
           _c(
             "div",
-            { staticClass: "col-md-9" },
+            { staticClass: "col-md-8" },
             [
               _vm.products.meta
                 ? _c("pagination", { attrs: { pageData: _vm.products.meta } })
@@ -31558,7 +31561,37 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("div", { staticClass: "col-md-3" }, [
+          _c("div", { staticClass: "col-md-4" }, [
+            _c(
+              "a",
+              {
+                staticClass: "btn btn-info btn-sm",
+                attrs: {
+                  title: "Excel Sample for Bulk Store",
+                  href:
+                    _vm.url +
+                    "admin/export?req=stock&keyword=" +
+                    this.keyword +
+                    "&category=" +
+                    this.category.id +
+                    "&sub_category=" +
+                    this.sub_category.id +
+                    "&sub_sub_category=" +
+                    this.sub_sub_category.id +
+                    "&brand=" +
+                    this.brand.id +
+                    "&bulkstore=yes"
+                }
+              },
+              [
+                _c("i", {
+                  staticClass: "fa fa-download",
+                  attrs: { "aria-hidden": "true" }
+                }),
+                _vm._v(" Sample Excel")
+              ]
+            ),
+            _vm._v(" "),
             _c(
               "a",
               {
@@ -31576,7 +31609,8 @@ var render = function() {
                     "&sub_sub_category=" +
                     this.sub_sub_category.id +
                     "&brand=" +
-                    this.brand.id
+                    this.brand.id +
+                    "&bulkstore=no"
                 }
               },
               [
@@ -44440,7 +44474,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\report.js */"./resources/js/report.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\report.js */"./resources/js/report.js");
 
 
 /***/ })

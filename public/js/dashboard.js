@@ -59203,7 +59203,7 @@ var render = function() {
   return _c("div", { staticClass: "wrapper wrapper-content" }, [
     !_vm.isLoading
       ? _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59217,13 +59217,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-gift fa-4x" }),
+                    _c("i", { staticClass: "fa fa-gift fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.category))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Category\r\n                        "
                       )
@@ -59234,7 +59234,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59248,13 +59248,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-sitemap fa-4x" }),
+                    _c("i", { staticClass: "fa fa-sitemap fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.subcategory))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Sub-Category\r\n                        "
                       )
@@ -59265,7 +59265,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59279,13 +59279,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-shopping-basket fa-4x" }),
+                    _c("i", { staticClass: "fa fa-shopping-basket fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.product))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Product\r\n                        "
                       )
@@ -59296,7 +59296,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59310,13 +59310,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-superpowers fa-4x" }),
+                    _c("i", { staticClass: "fa fa-superpowers fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.stock))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Current Stock\r\n                        "
                       )
@@ -59327,7 +59327,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59341,13 +59341,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-group fa-4x" }),
+                    _c("i", { staticClass: "fa fa-group fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.customer))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Customers\r\n                        "
                       )
@@ -59358,7 +59358,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59372,13 +59372,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-first-order fa-4x" }),
+                    _c("i", { staticClass: "fa fa-first-order fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.order))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                           Total Order\r\n                        "
                       )
@@ -59389,7 +59389,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59403,13 +59403,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-shield fa-4x" }),
+                    _c("i", { staticClass: "fa fa-shield fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.delivered))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                           Delivered Order\r\n                        "
                       )
@@ -59420,7 +59420,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59434,15 +59434,15 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-pied-piper-alt fa-4x" }),
+                    _c("i", { staticClass: "fa fa-pied-piper-alt fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.ondelivery))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                           On Delivery Order\r\n                        "
+                        "\r\n                           On Delivery\r\n                        "
                       )
                     ])
                   ])
@@ -59451,7 +59451,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59465,13 +59465,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-paw fa-4x" }),
+                    _c("i", { staticClass: "fa fa-paw fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.pendingorder))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                           Pending Order\r\n                        "
                       )
@@ -59482,7 +59482,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59496,13 +59496,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-life-ring fa-4x" }),
+                    _c("i", { staticClass: "fa fa-life-ring fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.paidorder))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Paid Order\r\n                        "
                       )
@@ -59513,7 +59513,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59527,13 +59527,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-circle-o-notch fa-4x" }),
+                    _c("i", { staticClass: "fa fa-circle-o-notch fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.unpaidorder))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Unpaid Order\r\n                        "
                       )
@@ -59544,7 +59544,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59558,15 +59558,15 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-refresh fa-4x" }),
+                    _c("i", { staticClass: "fa fa-refresh fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.onprocess))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                            On Process Order\r\n                        "
+                        "\r\n                            On Process\r\n                        "
                       )
                     ])
                   ])
@@ -59575,7 +59575,7 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3 tooltip-demo" }, [
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
             _c(
               "a",
               {
@@ -59589,13 +59589,13 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-free-code-camp fa-4x" }),
+                    _c("i", { staticClass: "fa fa-free-code-camp fa-2x" }),
                     _vm._v(" "),
-                    _c("h1", { staticClass: "m-xs" }, [
+                    _c("h4", { staticClass: "m-xs" }, [
                       _vm._v(_vm._s(_vm.counter.campaign))
                     ]),
                     _vm._v(" "),
-                    _c("h3", { staticClass: "font-bold no-margins" }, [
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
                         "\r\n                            Campaign\r\n                        "
                       )
@@ -72249,7 +72249,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\dashboard.js */"./resources/js/dashboard.js");
 
 
 /***/ })

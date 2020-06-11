@@ -117,7 +117,7 @@
 					this.user.email   = response.data.user.email;
 					this.user.phone   = response.data.user.phone;
 					this.user.address = response.data.user.address;
-					this.user.avatar  = response.data.user.avatar ? base_url+'images/avatar/'+response.data.user.avatar : base_url+'images/avatar/avatar.png';
+					this.user.avatar  = response.data.user.avatar ? base_url+'images/avatar/'+response.data.user.avatar : base_url+'images/avatar/default_avatar.png';
 					this.location = response.data.location;
 				});
 

@@ -14,10 +14,6 @@ class ProductsImport implements ToModel
     */
     public function model(array $row)
     {
-       // dd($row);
-       //  foreach ($row->toObject() as $key => $value) {
-       //      dd($value);
-       //  }
         return new Product([
 
         ]);

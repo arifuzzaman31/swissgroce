@@ -142,11 +142,14 @@
 
     <div class="ibox animated fadeInRightBig">
         <div class="row">
-            <div class="col-md-9">
+            <div class="col-md-8">
                 <pagination v-if="products.meta" :pageData="products.meta"></pagination>
             </div>
-            <div class="col-md-3">
-                <a title="Download Excel" :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-success btn-sm"><i class="fa fa-download" aria-hidden="true"></i> Excel</a>
+            <div class="col-md-4">
+                <a title="Excel Sample for Bulk Store" :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&bulkstore=yes'" class="btn btn-info btn-sm"><i class="fa fa-download" aria-hidden="true"></i> Sample Excel</a>
+
+                <a title="Download Excel" :href="url+'admin/export?req=stock&keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&bulkstore=no'" class="btn btn-success btn-sm"><i class="fa fa-download" aria-hidden="true"></i> Excel</a>
+
                 <a title="Download PDF" :href="url+'admin/product-report-pdf?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
                 <a title="Print" :href="url+'admin/product-report-print?keyword='+this.keyword+'&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>

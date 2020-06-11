@@ -7,7 +7,7 @@
                     <button class="btn btn-default text-right" data-dismiss="modal">X</button>
                 </div>
                 <div class="modal-body">
-                    <div class="row d-flex justify-content-right">
+                    <div class="row justify-content-right">
                         <div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
                             <div class="form-group">
                                 <div>
@@ -20,12 +20,13 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                        <form @submit.prevent="uploadExcel()" class="form-inline" role="form">
+                        <form @submit.prevent="uploadExcel()" role="form">
                             <div class="form-group">
                                 <p>Download format and product list by filtering in <a :href="url+'admin/stock-report'">stock list report </a> <br> you will find a button download sample product list</p> <br>
-                                <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/>
-                                <button type="submit" class="btn btn-info ml-1"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
+                                <span class="btn btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-file-excel-o"></i> Chose Excel</span>
+                                <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/></span>
                             </div>
+                            <button type="submit" class="btn btn-info"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
                         </form>
                     </div>
                     </div>
@@ -70,9 +71,9 @@
                   }
                 ).then(response => {
                     if(response.data.status === 'success'){
-                        $('#modal-bulk').modal('hide');
-                        this.resetForm();
+                        console.log(response.data);
                         this.successMessage(response.data);
+                        $('#modal-bulk').modal('hide');
                         EventBus.$emit('product-created');
                         this.button_name = "Upload";
                     }
@@ -84,24 +85,24 @@
                     this.data = new FormData();
                 })
                 .catch(err => {
-                            if (err.response.status == 422) 
-                            {
-                                this.validation_error = err.response.data.errors;
-        
-                                this.validationError();
-        
-                                this.file = new FormData()
-        
-                                this.button_name = "Upload";
-                            } 
-                            else 
-                            {
-                                this.successMessage(err);
-                                // this.isloading = false;
-                                this.button_name = "Upload";
-                                this.file = new FormData();
-                            }
+                        if (err.response.status == 422) 
+                        {
+                            this.validation_error = err.response.data.errors;
+    
+                            this.validationError();
+    
+                            this.file = new FormData()
+    
+                            this.button_name = "Upload";
+                        } 
+                        else 
+                        {
+                            this.successMessage(err);
+                            // this.isloading = false;
+                            this.button_name = "Upload";
+                            this.file = new FormData();
                         }
+                    }
                 );
             },
         }

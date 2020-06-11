@@ -3850,7 +3850,7 @@ __webpack_require__.r(__webpack_exports__);
         _this.user.email = response.data.user.email;
         _this.user.phone = response.data.user.phone;
         _this.user.address = response.data.user.address;
-        _this.user.avatar = response.data.user.avatar ? base_url + 'images/avatar/' + response.data.user.avatar : base_url + 'images/avatar/avatar.png';
+        _this.user.avatar = response.data.user.avatar ? base_url + 'images/avatar/' + response.data.user.avatar : base_url + 'images/avatar/default_avatar.png';
         _this.location = response.data.location;
       });
     },
@@ -47352,7 +47352,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\front.js */"./resources/js/front.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\front.js */"./resources/js/front.js");
 
 
 /***/ })
