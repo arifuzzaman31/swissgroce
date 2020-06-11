@@ -590,7 +590,12 @@ class ReportController extends Controller
                 }
             }
 
+<<<<<<< HEAD
         }  
     return response()->json(['status' => 'success', 'message' => 'Stock Updated !']);
+=======
+         }  
+    return response()->json(['status'=>'success','message'=>'Stock Updated !']);
+>>>>>>> bad1ea4a9711a33ad116873c5904c25206175147
     }
 }
