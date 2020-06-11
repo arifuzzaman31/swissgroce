@@ -30,8 +30,6 @@
 									<div class="fileinput fileinput-new" data-provides="fileinput">
 										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Chose Icon</span>
 										<span class="fileinput-exists">Change Icon</span><input type="file" name="..." @change="onImageChange"/></span>
-<!-- 											<span class="fileinput-filename"></span>
-	<a href="#" class="close fileinput-exists" data-dismiss="fileinput" style="float: none">×</a> -->
                                   </div> 
                                   </div>	
 
@@ -47,8 +45,6 @@
 
 									<div style="margin-bottom: 20px;">
 										<button  class="btn btn-lg  btn-primary float-right " type="submit"><strong>{{ button_name }}</strong></button>
-
-
 									</div>
 									</form>
 									</div>
