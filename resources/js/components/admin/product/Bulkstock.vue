@@ -23,10 +23,10 @@
                         <form @submit.prevent="uploadExcel()" role="form">
                             <div class="form-group">
                                 <p>Download format and product list by filtering in <a :href="url+'admin/stock-report'">stock list report </a> <br> you will find a button download sample product list</p> <br>
-                                <span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-file-excel-o"></i> Chose File</span>
+                                <span class="btn btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-file-excel-o"></i> Chose Excel</span>
                                 <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/></span>
                             </div>
-                            <button type="submit" class="btn btn-block btn-info"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
+                            <button type="submit" class="btn btn-info"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
                         </form>
                     </div>
                     </div>
@@ -71,6 +71,7 @@
                   }
                 ).then(response => {
                     if(response.data.status === 'success'){
+                        console.log(response.data);
                         this.successMessage(response.data);
                         $('#modal-bulk').modal('hide');
                         EventBus.$emit('product-created');
