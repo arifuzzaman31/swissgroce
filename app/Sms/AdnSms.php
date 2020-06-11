@@ -9,6 +9,7 @@ class AdnSms
 
 //   sending adn digital sms from this file 
 	public static function send($number,$message,$type='TEXT'){
+    
     $curl = curl_init();
 
     curl_setopt_array($curl, array(

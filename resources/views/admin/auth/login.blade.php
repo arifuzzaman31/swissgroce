@@ -30,10 +30,10 @@
                     <input type="password" class="form-control" placeholder="Password" required="" name="password">
                 </div>   
 
-                <div class="form-group">
+<!--                 <div class="form-group">
                     	<input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }} id="rememberme" class="filled-in chk-col-pink">
 						<label for="rememberme">Remember Me</label>
-                </div>
+                </div> -->
                 <button type="submit" class="btn btn-primary block full-width m-b">Login</button>
 
                 <a href="{{ route('password-change.request') }}"><small>Forgot password?</small></a>
