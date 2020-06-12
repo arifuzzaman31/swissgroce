@@ -85,14 +85,28 @@
                 </div>
             </a>
         </div>
+        
         <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Delivered Order">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
-                        <i class="fa fa-shield fa-2x"></i>
-                        <h4 class="m-xs">{{ counter.delivered }}</h4>
+                        <i class="fa fa-paw fa-2x"></i>
+                        <h4 class="m-xs">{{ counter.pendingorder }}</h4>
                         <h5 class="font-bold no-margins">
-                           Delivered Order
+                           Pending Order
+                        </h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-2 tooltip-demo">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+                <div class="widget lazur-bg p-lg text-center">
+                    <div class="m-b-md">
+                        <i class="fa fa-refresh fa-2x"></i>
+                        <h4 class="m-xs">{{ counter.onprocess }}</h4>
+                        <h5 class="font-bold no-margins">
+                            On Process
                         </h5>
                     </div>
                 </div>
@@ -112,26 +126,13 @@
             </a>
         </div>
         <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Delivered Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
-                        <i class="fa fa-paw fa-2x"></i>
-                        <h4 class="m-xs">{{ counter.pendingorder }}</h4>
+                        <i class="fa fa-shield fa-2x"></i>
+                        <h4 class="m-xs">{{ counter.delivered }}</h4>
                         <h5 class="font-bold no-margins">
-                           Pending Order
-                        </h5>
-                    </div>
-                </div>
-            </a>
-        </div>
-        <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
-                <div class="widget lazur-bg p-lg text-center">
-                    <div class="m-b-md">
-                        <i class="fa fa-life-ring fa-2x"></i>
-                        <h4 class="m-xs">{{ counter.paidorder }}</h4>
-                        <h5 class="font-bold no-margins">
-                            Paid Order
+                           Delivered Order
                         </h5>
                     </div>
                 </div>
@@ -154,16 +155,17 @@
             <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
-                        <i class="fa fa-refresh fa-2x"></i>
-                        <h4 class="m-xs">{{ counter.onprocess }}</h4>
+                        <i class="fa fa-life-ring fa-2x"></i>
+                        <h4 class="m-xs">{{ counter.paidorder }}</h4>
                         <h5 class="font-bold no-margins">
-                            On Process
+                            Paid Order
                         </h5>
                     </div>
                 </div>
             </a>
         </div>
-        <div class="col-lg-2 tooltip-demo">
+        
+        <!-- <div class="col-lg-2 tooltip-demo">
             <a :href="url+'admin/offer'" data-toggle="tooltip" data-placement="right" title="Manage Campaign">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
@@ -175,7 +177,7 @@
                     </div>
                 </div>
             </a>
-        </div>
+        </div> -->
     </div>
     <div class="row" v-else>
         <div class="col-md-12 text-center">

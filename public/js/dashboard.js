@@ -2443,6 +2443,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -59397,21 +59399,52 @@ var render = function() {
                   href: _vm.url + "admin/order",
                   "data-toggle": "tooltip",
                   "data-placement": "top",
-                  title: "Delivered Order"
+                  title: "Manage Order"
                 }
               },
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-shield fa-2x" }),
+                    _c("i", { staticClass: "fa fa-paw fa-2x" }),
                     _vm._v(" "),
                     _c("h4", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.delivered))
+                      _vm._v(_vm._s(_vm.counter.pendingorder))
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                           Delivered Order\r\n                        "
+                        "\r\n                           Pending Order\r\n                        "
+                      )
+                    ])
+                  ])
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
+            _c(
+              "a",
+              {
+                attrs: {
+                  href: _vm.url + "admin/order",
+                  "data-toggle": "tooltip",
+                  "data-placement": "top",
+                  title: "Manage Order"
+                }
+              },
+              [
+                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
+                  _c("div", { staticClass: "m-b-md" }, [
+                    _c("i", { staticClass: "fa fa-refresh fa-2x" }),
+                    _vm._v(" "),
+                    _c("h4", { staticClass: "m-xs" }, [
+                      _vm._v(_vm._s(_vm.counter.onprocess))
+                    ]),
+                    _vm._v(" "),
+                    _c("h5", { staticClass: "font-bold no-margins" }, [
+                      _vm._v(
+                        "\r\n                            On Process\r\n                        "
                       )
                     ])
                   ])
@@ -59459,52 +59492,21 @@ var render = function() {
                   href: _vm.url + "admin/order",
                   "data-toggle": "tooltip",
                   "data-placement": "top",
-                  title: "Manage Order"
+                  title: "Delivered Order"
                 }
               },
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-paw fa-2x" }),
+                    _c("i", { staticClass: "fa fa-shield fa-2x" }),
                     _vm._v(" "),
                     _c("h4", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.pendingorder))
+                      _vm._v(_vm._s(_vm.counter.delivered))
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                           Pending Order\r\n                        "
-                      )
-                    ])
-                  ])
-                ])
-              ]
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
-            _c(
-              "a",
-              {
-                attrs: {
-                  href: _vm.url + "admin/order",
-                  "data-toggle": "tooltip",
-                  "data-placement": "top",
-                  title: "Manage Order"
-                }
-              },
-              [
-                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                  _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-life-ring fa-2x" }),
-                    _vm._v(" "),
-                    _c("h4", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.paidorder))
-                    ]),
-                    _vm._v(" "),
-                    _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Paid Order\r\n                        "
+                        "\r\n                           Delivered Order\r\n                        "
                       )
                     ])
                   ])
@@ -59558,46 +59560,15 @@ var render = function() {
               [
                 _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
                   _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-refresh fa-2x" }),
+                    _c("i", { staticClass: "fa fa-life-ring fa-2x" }),
                     _vm._v(" "),
                     _c("h4", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.onprocess))
+                      _vm._v(_vm._s(_vm.counter.paidorder))
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
                       _vm._v(
-                        "\r\n                            On Process\r\n                        "
-                      )
-                    ])
-                  ])
-                ])
-              ]
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "col-lg-2 tooltip-demo" }, [
-            _c(
-              "a",
-              {
-                attrs: {
-                  href: _vm.url + "admin/offer",
-                  "data-toggle": "tooltip",
-                  "data-placement": "right",
-                  title: "Manage Campaign"
-                }
-              },
-              [
-                _c("div", { staticClass: "widget lazur-bg p-lg text-center" }, [
-                  _c("div", { staticClass: "m-b-md" }, [
-                    _c("i", { staticClass: "fa fa-free-code-camp fa-2x" }),
-                    _vm._v(" "),
-                    _c("h4", { staticClass: "m-xs" }, [
-                      _vm._v(_vm._s(_vm.counter.campaign))
-                    ]),
-                    _vm._v(" "),
-                    _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Campaign\r\n                        "
+                        "\r\n                            Paid Order\r\n                        "
                       )
                     ])
                   ])

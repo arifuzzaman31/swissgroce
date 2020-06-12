@@ -2044,6 +2044,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2051,15 +2057,26 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       file: '',
+      attachment: '',
+      upload_size: 0,
       url: base_url,
       button_name: "Upload",
       validation_error: null
     };
   },
   methods: {
-    handleFileUpload: function handleFileUpload() {
-      this.file = this.$refs.file.files[0];
+    // This function will be called every time you add a file
+    uploadFieldChange: function uploadFieldChange(e) {
+      var files = e.target.files; // if (!files.length)
+      //     return;
+      // this.attachment.push(files[0]);
+
+      console.log(files[0].name); // Reset the form to avoid copying these files multiple times into this.attachments
+      // document.getElementById("excel-file").value = files[0].name;
     },
+    // handleFileUpload(){
+    //     this.file = this.$refs.file.files[0];
+    // },
     uploadExcel: function uploadExcel() {
       var _this = this;
 
