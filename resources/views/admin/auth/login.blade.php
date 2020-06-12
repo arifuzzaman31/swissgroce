@@ -5,13 +5,13 @@
 	@include('admin.include.header_asset')
 </head>
 
-<body class="gray-bg">
+<body style="background-color: #ececec;">
  <div class="row">
      <div class="col-md-4 mr-auto ml-auto">
                 <div class="middle-box text-center loginscreen animated fadeInDown" style="padding-top: 0 !important">
         <div>
             <div>
-     <img class="img-fluid" style="margin: 20px 0px;" src="{{ asset('images/logo/'.$shop_info->logo_footer)}}">
+     <a href="{{ url('/') }}"><img class="img-fluid" style="margin: 20px 0px;" src="{{ asset('images/logo/'.$shop_info->logo_footer)}}"></a>
             </div>
             <h3>Login as admin</h3>
 
