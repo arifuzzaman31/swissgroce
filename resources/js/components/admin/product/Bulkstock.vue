@@ -23,14 +23,8 @@
                         <form @submit.prevent="uploadExcel()" role="form">
                             <div class="form-group">
                                 <p>Download format and product list by filtering in <a :href="url+'admin/stock-report'">stock list report </a> <br> you will find a button download sample product list</p> <br>
-                                <span class="btn btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-file-excel-o"></i> Chose Excel</span>
+                                <span class="btn btn-primary btn-file"><span class="fileinput-new" id="excel-file"><i class="fa fa-file-excel-o"></i> Chose Excel</span>
                                 <input type="file" id="file" ref="file" v-on:change="handleFileUpload()"/></span>
-
-                                <!-- <div class="fileinput fileinput-new" data-provides="fileinput">
-                                    <span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Chose File</span>
-                                    <span class="fileinput-exists">Change File</span><input id="excel-file" type="file" name="excel_file" @change="uploadFieldChange"/></span>
-                                </div> -->
-
                             </div>
                             <button type="submit" class="btn btn-info"><i class="fa fa-upload" aria-hidden="true"></i> {{ button_name }}</button>
                         </form>
@@ -63,25 +57,13 @@
 
         methods : {
 
-            // This function will be called every time you add a file
-            uploadFieldChange(e) {
-
-                var files = e.target.files;
-                // if (!files.length)
-                //     return;
-                
-                // this.attachment.push(files[0]);
-                console.log(files[0].name);
-                // Reset the form to avoid copying these files multiple times into this.attachments
-                // document.getElementById("excel-file").value = files[0].name;
+            handleFileUpload(){
+                this.file = this.$refs.file.files[0];
+                document.getElementById("excel-file").innerHTML = '<i class="fa fa-file-excel-o"></i> ' + this.file.name;
             },
 
-            // handleFileUpload(){
-            //     this.file = this.$refs.file.files[0];
-            // },
-
             uploadExcel(){
-                 this.button_name = "Uploading...";
+                this.button_name = "Uploading...";
                 let formData = new FormData();
                 formData.append('file', this.file);
                 axios.post(base_url+'admin/import',
@@ -110,11 +92,8 @@
                         if (err.response.status == 422) 
                         {
                             this.validation_error = err.response.data.errors;
-    
                             this.validationError();
-    
                             this.file = new FormData()
-    
                             this.button_name = "Upload";
                         } 
                         else 

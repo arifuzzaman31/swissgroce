@@ -2044,12 +2044,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2065,18 +2059,10 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   methods: {
-    // This function will be called every time you add a file
-    uploadFieldChange: function uploadFieldChange(e) {
-      var files = e.target.files; // if (!files.length)
-      //     return;
-      // this.attachment.push(files[0]);
-
-      console.log(files[0].name); // Reset the form to avoid copying these files multiple times into this.attachments
-      // document.getElementById("excel-file").value = files[0].name;
+    handleFileUpload: function handleFileUpload() {
+      this.file = this.$refs.file.files[0];
+      document.getElementById("excel-file").innerHTML = '<i class="fa fa-file-excel-o"></i> ' + this.file.name;
     },
-    // handleFileUpload(){
-    //     this.file = this.$refs.file.files[0];
-    // },
     uploadExcel: function uploadExcel() {
       var _this = this;
 
@@ -41065,10 +41051,11 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("span", { staticClass: "fileinput-new" }, [
-      _c("i", { staticClass: "fa fa-file-excel-o" }),
-      _vm._v(" Chose Excel")
-    ])
+    return _c(
+      "span",
+      { staticClass: "fileinput-new", attrs: { id: "excel-file" } },
+      [_c("i", { staticClass: "fa fa-file-excel-o" }), _vm._v(" Chose Excel")]
+    )
   }
 ]
 render._withStripped = true
@@ -57160,7 +57147,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })
