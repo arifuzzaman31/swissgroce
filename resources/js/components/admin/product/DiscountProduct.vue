@@ -120,9 +120,9 @@
 
 				discform : {
 					id : '',  
-					discount : '', 
-					discount_type : '', 
-					discount_amount : '',  
+					discount : 0, 
+					discount_type : 1, 
+					discount_amount : 0,  
 					discount_status : 1,
 				},
 				feature_image : '',  
@@ -160,14 +160,11 @@
             	this.button_name = "Saving...";
             	axios.post(base_url+'admin/set-discount',this.discform)
             	.then(response => {
-
-            			$('#modal-discount').modal('hide');
-            			this.successMessage(response.data);
-            			this.button_name = "Save";
-            			this.resetForm();
-            			EventBus.$emit('product-created');
-						
-
+                    $('#modal-discount').modal('hide');
+                    this.successMessage(response.data);
+                    EventBus.$emit('product-created');
+                    this.button_name = "Save";
+                    this.resetForm();
             	})
             	.catch(err => {
 
@@ -199,11 +196,12 @@
         resetForm(){
         	this.discform = {
 					id : '',  
-					discount : '', 
-					discount_type : '', 
-					discount_amount : '',  
+					discount : 0, 
+					discount_type : 1, 
+					discount_amount : 0,  
 					discount_status : '',
-				}
+				};
+            this.validation_error = null;
         },
 
         watch : {

@@ -2709,9 +2709,9 @@ __webpack_require__.r(__webpack_exports__);
     return {
       discform: {
         id: '',
-        discount: '',
-        discount_type: '',
-        discount_amount: '',
+        discount: 0,
+        discount_type: 1,
+        discount_amount: 0,
         discount_status: 1
       },
       feature_image: '',
@@ -2747,11 +2747,10 @@ __webpack_require__.r(__webpack_exports__);
 
         _this3.successMessage(response.data);
 
+        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
         _this3.button_name = "Save";
 
         _this3.resetForm();
-
-        _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
       })["catch"](function (err) {
         if (err.response.status == 422) {
           _this3.validation_error = err.response.data.errors;
@@ -2781,11 +2780,12 @@ __webpack_require__.r(__webpack_exports__);
   resetForm: function resetForm() {
     this.discform = {
       id: '',
-      discount: '',
-      discount_type: '',
-      discount_amount: '',
+      discount: 0,
+      discount_type: 1,
+      discount_amount: 0,
       discount_status: ''
     };
+    this.validation_error = null;
   },
   watch: {}
 });
@@ -57147,7 +57147,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! G:\server\htdocs\limmerz\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! I:\xampp\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })
