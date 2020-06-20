@@ -112,7 +112,10 @@
                         <th>Sub Category</th>
                         <th>SubSubCategory</th>
                         <th>Brand </th>
-                        <th>Sale Qty</th>
+                        <th>Total Sale Qty</th>
+                        <th>Total Buying Amount</th>
+                        <th>Total Sales Amount</th>
+                        <th>Profit</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -123,7 +126,10 @@
                         <td>{{ value.sub_category.sub_category_name }}</td>
                         <td>{{ value.sub_sub_category.sub_sub_category_name }}</td>
                         <td>{{ value.brand.brand_name }}</td>
-                        <td>{{ value.sold_qty }}</td>
+                        <td>{{ value.total_sold_qty }}</td>
+                        <td>{{ value.total_buying_amount }}</td>
+                        <td>{{ value.total_sales_amount }}</td>
+                        <td>{{ value.total_sales_amount - value.total_buying_amount }}</td>
                     </tr>
                     </tbody>
                 </table>
@@ -141,7 +147,7 @@
 <div class="ibox animated fadeInRightBig">
         <div class="row">
             <div class="col-md-9">
-                <pagination v-if="products.meta" :pageData="products.meta"></pagination>
+                <pagination v-if="products.data" :pageData="products.data"></pagination>
             </div>
             <div class="col-md-3">
                 <a :href="url+'admin/export?req=sales&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
@@ -255,12 +261,9 @@
             '&range='+this.rangeDate
             )
          .then(response => {
-            console.log(response.data)
              this.products = response.data;
              this.isLoading = false;
-
          });
-
      },
 
      pageClicked(pageNo){

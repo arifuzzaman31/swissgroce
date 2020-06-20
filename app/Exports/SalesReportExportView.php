@@ -29,7 +29,9 @@ class SalesReportExportView implements FromView
             sub_category_id,
             sub_sub_category_id,
             brand_id,
-            sum(quantity) as sold_qty'
+            sum(total_selling_price) as total_sales_amount,
+            sum(total_buying_price) as total_buying_amount,
+            sum(quantity) as total_sold_qty'
          )
         ->groupBy([
             'product_id',

@@ -603,12 +603,14 @@ class ProductController extends Controller
         $request->validate([
             'discount' => 'required|numeric|gt:0'
         ]);
+
+        $status = $request->discount_status ? 1 : 0;
         Product::where('id','=',$request->id)
               ->update([
                       'discount'        => (float)$request->discount,
                       'discount_amount' => (float)$request->discount_amount,
                       'discount_type'   => $request->discount_type,
-                      'discount_status' => $request->discount_status,
+                      'discount_status' => $status
                   ]);
         return response()->json(['status'=>'success','message' => 'Discount Added Successfull!']);
     }

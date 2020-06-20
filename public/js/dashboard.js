@@ -59429,7 +59429,7 @@ var render = function() {
                 attrs: {
                   href: _vm.url + "admin/order",
                   "data-toggle": "tooltip",
-                  "data-placement": "top",
+                  "data-placement": "right",
                   title: "Manage Order"
                 }
               },
@@ -59460,7 +59460,7 @@ var render = function() {
                 attrs: {
                   href: _vm.url + "admin/order",
                   "data-toggle": "tooltip",
-                  "data-placement": "top",
+                  "data-placement": "bottom",
                   title: "Manage Order"
                 }
               },
@@ -59522,7 +59522,7 @@ var render = function() {
                 attrs: {
                   href: _vm.url + "admin/order",
                   "data-toggle": "tooltip",
-                  "data-placement": "top",
+                  "data-placement": "bottom",
                   title: "Manage Order"
                 }
               },
@@ -59553,7 +59553,7 @@ var render = function() {
                 attrs: {
                   href: _vm.url + "admin/order",
                   "data-toggle": "tooltip",
-                  "data-placement": "top",
+                  "data-placement": "left",
                   title: "Manage Order"
                 }
               },

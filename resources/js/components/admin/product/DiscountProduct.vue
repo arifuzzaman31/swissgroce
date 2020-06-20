@@ -123,7 +123,7 @@
 					discount : 0, 
 					discount_type : 1, 
 					discount_amount : 0,  
-					discount_status : 1,
+					discount_status : null,
 				},
 				feature_image : '',  
 				product_name : '',  
@@ -191,6 +191,13 @@
             		return parseFloat(discount).toFixed(2);
             	}
             }
+        },
+
+        changeDiscountStatus()
+        {
+            let status = this.discform.discount_status == 1 ? 0 : 1;
+            this.discform.discount_status = status;
+            console.log(this.discform.discount_status);
         },
 
         resetForm(){

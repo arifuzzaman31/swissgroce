@@ -2075,8 +2075,6 @@ __webpack_require__.r(__webpack_exports__);
         }
       }).then(function (response) {
         if (response.data.status === 'success') {
-          console.log(response.data);
-
           _this.successMessage(response.data);
 
           $('#modal-bulk').modal('hide');
@@ -2712,7 +2710,7 @@ __webpack_require__.r(__webpack_exports__);
         discount: 0,
         discount_type: 1,
         discount_amount: 0,
-        discount_status: 1
+        discount_status: null
       },
       feature_image: '',
       product_name: '',
@@ -2776,6 +2774,11 @@ __webpack_require__.r(__webpack_exports__);
         return parseFloat(_discount).toFixed(2);
       }
     }
+  },
+  changeDiscountStatus: function changeDiscountStatus() {
+    var status = this.discform.discount_status == 1 ? 0 : 1;
+    this.discform.discount_status = status;
+    console.log(this.discform.discount_status);
   },
   resetForm: function resetForm() {
     this.discform = {

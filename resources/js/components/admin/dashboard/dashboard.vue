@@ -100,7 +100,7 @@
             </a>
         </div>
         <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="right" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-refresh fa-2x"></i>
@@ -113,7 +113,7 @@
             </a>
         </div>
         <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="bottom" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-pied-piper-alt fa-2x"></i>
@@ -139,7 +139,7 @@
             </a>
         </div>
         <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="bottom" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-circle-o-notch fa-2x"></i>
@@ -152,7 +152,7 @@
             </a>
         </div>
         <div class="col-lg-2 tooltip-demo">
-            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="top" title="Manage Order">
+            <a :href="url+'admin/order'" data-toggle="tooltip" data-placement="left" title="Manage Order">
                 <div class="widget lazur-bg p-lg text-center">
                     <div class="m-b-md">
                         <i class="fa fa-life-ring fa-2x"></i>

@@ -2623,6 +2623,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2694,7 +2700,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
       axios.get(base_url + 'admin/product-sale-report?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&sub_sub_category=' + this.sub_sub_category.id + '&brand=' + this.brand.id + '&range=' + this.rangeDate).then(function (response) {
-        console.log(response.data);
         _this2.products = response.data;
         _this2.isLoading = false;
       });
@@ -31075,7 +31080,24 @@ var render = function() {
                                 _vm._v(_vm._s(value.brand.brand_name))
                               ]),
                               _vm._v(" "),
-                              _c("td", [_vm._v(_vm._s(value.sold_qty))])
+                              _c("td", [_vm._v(_vm._s(value.total_sold_qty))]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _vm._v(_vm._s(value.total_buying_amount))
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _vm._v(_vm._s(value.total_sales_amount))
+                              ]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _vm._v(
+                                  _vm._s(
+                                    value.total_sales_amount -
+                                      value.total_buying_amount
+                                  )
+                                )
+                              ])
                             ])
                           }),
                           0
@@ -31097,8 +31119,8 @@ var render = function() {
             "div",
             { staticClass: "col-md-9" },
             [
-              _vm.products.meta
-                ? _c("pagination", { attrs: { pageData: _vm.products.meta } })
+              _vm.products.data
+                ? _c("pagination", { attrs: { pageData: _vm.products.data } })
                 : _vm._e()
             ],
             1
@@ -31255,7 +31277,13 @@ var staticRenderFns = [
         _vm._v(" "),
         _c("th", [_vm._v("Brand ")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Sale Qty")])
+        _c("th", [_vm._v("Total Sale Qty")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Total Buying Amount")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Total Sales Amount")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Profit")])
       ])
     ])
   }

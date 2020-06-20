@@ -75,7 +75,6 @@
                   }
                 ).then(response => {
                     if(response.data.status === 'success'){
-                        console.log(response.data);
                         this.successMessage(response.data);
                         $('#modal-bulk').modal('hide');
                         EventBus.$emit('product-created');
