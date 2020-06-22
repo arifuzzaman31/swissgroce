@@ -14,17 +14,9 @@
                         </li>
                     </ol>
                 </div>
-                <!-- <div class="col-sm-8">
-                    <div class="title-action">
-                        <a data-toggle="modal" class="btn btn-primary" href="#modal-form">Create New</a>
-                    </div>
-                </div> -->
+             
             </div>
-
-            <!-- <create-category></create-category> -->
-
- 
-
+            
             <div class="wrapper wrapper-content">
                <view-email></view-email>
             </div>

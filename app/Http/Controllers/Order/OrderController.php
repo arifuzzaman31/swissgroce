@@ -12,8 +12,7 @@ use DB;
 use Illuminate\Http\Request;
 use PDF;
 use \Mail;
-
-// use App\Model\Setting\ShopSetting;
+use App\Model\Setting\ShopSetting;
 
 class OrderController extends Controller
 {
@@ -344,14 +343,24 @@ class OrderController extends Controller
 
     public function sendMail(Request $request)
     {
-      // return $request->all();
       $data = Order::with('user')->find($request->order_id);
-      $address = $data->user['email'];
-      if (!$address) {
+      $to = $data->user['email'];
+      if (!$to) {
            return response()->json(['status'=>'error','message' => 'User Not Having an Email !']);
       }
-      else { 
-      \Mail::to("$address")->send(new \App\Mail\invoicemail($request->message,$this->orderDetails($request->order_id),$data));
+      else {
+        $shop_info = ShopSetting::orderBy('id','desc')->first();
+        $subject = $request->subject;
+        $text_body = $request->text_body;
+        $email = $shop_info->email;
+        $name = $shop_info->shop_name;
+        $subject = 'Order Invoice No-'.$request->order_id.' from '.$name;
+
+        Mail::send('admin.email.invoice_email_temp',['sms' => $request->message, 'orderdetails' => $this->orderDetails($request->order_id),'data' => $data], 
+                  function ($message) use ($to,$email,$name,$subject){
+                      $message->from($email,$name);
+                      $message->to($to)->subject($subject);
+             });
       return response()->json(['status'=>'success','message' => 'Invoice Send Successfull']);
       }
     }

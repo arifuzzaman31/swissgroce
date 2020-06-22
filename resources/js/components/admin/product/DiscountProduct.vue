@@ -173,13 +173,11 @@
             			this.validation_error = err.response.data.errors;
                         this.validationError();
             			this.button_name = "Save";
-            			this.resetForm();
             		} 
             		else 
             		{
             			this.successMessage(err);
 						this.button_name = "Save";
-						this.resetForm();
 					}
 				})
             },
@@ -191,13 +189,6 @@
             		return parseFloat(discount).toFixed(2);
             	}
             }
-        },
-
-        changeDiscountStatus()
-        {
-            let status = this.discform.discount_status == 1 ? 0 : 1;
-            this.discform.discount_status = status;
-            console.log(this.discform.discount_status);
         },
 
         resetForm(){
@@ -228,15 +219,10 @@
 
 @media screen and (max-width: 573px)
 {
-
-
 	.modal-custom {
-
 		max-width: 100% !important;
 		background-color: #000 !important;
 	}
-
-
 
 }
 </style>

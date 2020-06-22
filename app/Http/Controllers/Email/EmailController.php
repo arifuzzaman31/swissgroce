@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Email;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Model\Setting\Email;
+use App\Model\Setting\ShopSetting;
 use App\Model\Subscribe;
 use App\User;
 use \Mail;
@@ -38,32 +39,40 @@ class EmailController extends Controller
 
     public function send(Request $request)
     {
-      // return $request->all();
-      // $mails = array_merge($request->selected_email,$request->selected_subscriber);
-      // return response()->json($mails);
-      $details = [
-	        'subject' => $request->subject,
-	        'text_body' => $request->text_body
-	    ];
+      $request->validate([
+        'selected_email.*.email' => 'required|email',
+        'subject' => 'required'
+      ]);
+      try {
+        $shop_info = ShopSetting::orderBy('id','desc')->first();
+        $subject = $request->subject;
+        $text_body = $request->text_body;
+        $email = $shop_info->email;
+        $name = $shop_info->shop_name;
 
-	    $request->validate([
-	    	'selected_email.*.email' => 'required|email',
-	    	'subject' => 'required'
-	    ]);
+        $emailStatus = Email::first();
+        if ($emailStatus->status == 1) {
+          $all_mail = array_merge($request->selected_email,$request->selected_subscriber);
 
-      // \Mail::to('mokhles@gmail.com')->send(new \App\Mail\email($details));
-      $email = Email::first();
-      if ($email->status == 1) {
-        $all_mail = array_merge($request->selected_email,$request->selected_subscriber);
-        // return $all_mail;
-        foreach ($all_mail as $value) {
-          \Mail::to($value['email'])->send(new \App\Mail\email($details));
+          foreach ($all_mail as $value) {
+             $to = $value['email'];
+            Mail::send('admin.email.subscriber_email_temp',['subject' => $subject, 'text_body' => $text_body], 
+                  function ($message) use ($to,$email,$name,$subject){
+                      $message->from($email,$name);
+                      $message->to($to)->subject($subject);
+             });
+    
+          }
+          $message = ['status' => 'success', 'message' => 'Mail Send Successfully!'];
+        } else {
+          $message = ['status' => 'error', 'message' => 'Please, Active Your Mail Setting.'];
         }
-        $message = ['status' => 'success', 'message' => 'Mail Send Successfully'];
-      } else {
-        $message = ['status' => 'error', 'message' => 'Please, Active Your Mail Setting'];
+        return response()->json($message);
+        
+      } catch (\Exception $e) {
+        return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
       }
-      return response()->json($message);
+      
 	    
     }
 

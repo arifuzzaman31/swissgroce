@@ -2756,14 +2756,10 @@ __webpack_require__.r(__webpack_exports__);
           _this3.validationError();
 
           _this3.button_name = "Save";
-
-          _this3.resetForm();
         } else {
           _this3.successMessage(err);
 
           _this3.button_name = "Save";
-
-          _this3.resetForm();
         }
       });
     },
@@ -2774,11 +2770,6 @@ __webpack_require__.r(__webpack_exports__);
         return parseFloat(_discount).toFixed(2);
       }
     }
-  },
-  changeDiscountStatus: function changeDiscountStatus() {
-    var status = this.discform.discount_status == 1 ? 0 : 1;
-    this.discform.discount_status = status;
-    console.log(this.discform.discount_status);
   },
   resetForm: function resetForm() {
     this.discform = {
@@ -5776,7 +5767,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.modal-custom[data-v-5f5b3333] {\r\n\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-5f5b3333] {\r\n\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
+exports.push([module.i, "\n.modal-custom[data-v-5f5b3333] {\r\n\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-5f5b3333] {\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
 
 // exports
 
