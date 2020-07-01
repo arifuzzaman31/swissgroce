@@ -96,7 +96,7 @@ Route::group(['prefix'=>'admin/setting','middleware'=>['auth:admin','permission'
 
   Route::get('change/publishing/status/{id}','Setting\PageSettingController@changePublish');
 
-  Route::get('setting/page/{id}/delete',[
+  Route::get('page/{id}/delete',[
     'as' => 'page.delete',
     'uses' => 'Setting\PageSettingController@destroy',
   ]);

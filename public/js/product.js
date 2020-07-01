@@ -41654,7 +41654,7 @@ var render = function() {
                     "button",
                     {
                       staticClass: "btn btn-primary",
-                      attrs: { type: "submit" }
+                      attrs: { type: "submit", id: "btn-edit" }
                     },
                     [_vm._v(_vm._s(_vm.button_name))]
                   ),
@@ -57141,7 +57141,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! I:\xampp\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\product.js */"./resources/js/product.js");
 
 
 /***/ })

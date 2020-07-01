@@ -186,7 +186,7 @@
 							</div>
 
 							<div class="col-md-12">
-								<button type="submit" class="btn btn-primary">{{ button_name }}</button>
+								<button type="submit" id="btn-edit" class="btn btn-primary">{{ button_name }}</button>
 								<button type="close" class="btn btn-default" data-dismiss="modal">Close</button>
 							</div>
 
