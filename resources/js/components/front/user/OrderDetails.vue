@@ -55,7 +55,7 @@
 					                    <td>{{ value.quantity }}</td>
 					                    <td>
 					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
-                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ value.selling_price + value.unit_discount | formatPrice }}</span>
+                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
 					                    </td>
 					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
 					                </tr>

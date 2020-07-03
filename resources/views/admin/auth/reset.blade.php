@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Login</title>
+    <title>Admin Reset Password</title>
     @include('admin.include.header_asset')
 </head>
 
-<body class="gray-bg">
+<body style="background-color: #ececec;">
 
-        <div class="middle-box text-center loginscreen animated fadeInDown">
+<div class="row">
+     <div class="col-md-4 mr-auto ml-auto">
+                <div class="middle-box text-center loginscreen animated fadeInDown" style="padding-top: 0 !important">
         <div>
             <div>
-
-                <h1 class="logo-name">SG+</h1>
-
+     <a href="{{ url('/') }}"><img class="img-fluid" style="margin: 20px 0px;" src="{{ asset('images/logo/'.$shop_info->logo_footer)}}"></a>
             </div>
-            <h3>Welcome to SwissGroce</h3>
-             <p>
+            <h3>Welcome to {{ $shop_info->shop_name }}</h3>
 
-            </p>
             <p>Login as admin to control over.</p>
             @if (session('resent'))
                 <div class="alert alert-success" role="alert">
@@ -32,8 +30,8 @@
                     <span class="text-danger"><strong>{{ $errors->first('email') }}</strong></span>
                     @endif
                 </div>
+               
                 <button type="submit" class="btn btn-primary block full-width m-b">Send Password Reset Link</button>
-
             </form>
 
             @if(session()->has('error'))
@@ -42,9 +40,8 @@
   
         </div>
     </div>
-
-    
-
+     </div>
+ </div>
 
     @include('admin.include.footer_asset')
 

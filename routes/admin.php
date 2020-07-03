@@ -61,7 +61,8 @@ Route::post('admin/mail-check', [
   'uses'=>'Auth\AdminLoginController@sendmail'
 ]);
 
-Route::get('admin/reset/password','Auth\AdminLoginController@viewResetPage');
+Route::get('admin/reset/{token?}','Auth\AdminLoginController@viewResetPage');
+
 Route::post('confirm-password',[
   'as' => 'admin.confirm.password',
   'uses' => 'Auth\AdminLoginController@storeNewPassword']);

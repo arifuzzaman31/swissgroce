@@ -62,15 +62,10 @@
                                       {{ selling_price - discform.discount_amount }}
                         			</td>
                         			<td>
-                                      <div class="switch">
-                                            <div class="onoffswitch">
-                                                <input v-model="discform.discount_status" type="checkbox" :checked="discform.discount_status == 1 ? true : false " class="onoffswitch-checkbox" :id="discform.id+'discount'">
-                                                <label class="onoffswitch-label" :for="discform.id+'discount'">
-                                                    <span class="onoffswitch-inner"></span>
-                                                    <span class="onoffswitch-switch"></span>
-                                                </label>
-                                            </div>
-                                        </div>
+                                        <select class="form-control" v-model="discform.discount_status">
+                                            <option value="1">ON</option>
+                                            <option value="0">OFF</option>
+                                        </select>
                         			</td>
                         			</tr>
                         		</tbody>

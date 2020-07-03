@@ -31,6 +31,11 @@
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
                             <div class="p30">
+                                @if (session('status'))
+                                    <div class="alert alert-success" role="alert">
+                                        {{ session()->get('status') }}
+                                    </div>
+                                @endif
                                 <form method="POST" action="{{ route('password.update') }}">
                                     @csrf
                                     <div class="form-group">

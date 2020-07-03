@@ -27,21 +27,21 @@
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <h4 class="pt10 color-dark login-headline">Reset  Password</h4>
+                                <h4 class="pt10 color-dark login-headline">Reset Password</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
 
                             <div class="p30">
                                 <div class="forget-pass pb30 text-center">
                                   
-                                    <p>Provide that email  you used in sign up</p>
+                                    <p>Provide that email you used in sign up</p>
                                 </div>
                                 @if (session('status'))
                                     <div class="alert alert-success">
                                         {{ session('status') }}
                                     </div>
                                 @endif
-                                <form method="POST" action="{{ route('password.email') }}">
+                                <form method="POST" action="{{ route('user-password-email-reset-link') }}">
                                     {{ csrf_field() }}
                                     <div class="form-group {{ $errors->has('email') ? ' has-error' : '' }}">
                                        

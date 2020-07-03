@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Admin;
 use Auth,Hash,Session;
+use App\Model\Setting\ShopSetting;
+use \Mail;
 
 class AdminLoginController extends Controller
 {
@@ -53,15 +55,25 @@ class AdminLoginController extends Controller
         $result = Admin::where('email',$request->email)->first();
         $result->reset_token = $token;
         $result->update();
+
+        $shop_info = ShopSetting::orderBy('id','desc')->first();
+        $subject = 'Confim Email For Reset Admin Password';
+        $to = $request->email;
+        $email = $shop_info->email;
+        $name = $shop_info->shop_name;
+        Mail::send('admin.auth.reset_email_temp',['token' => $token], 
+                  function ($message) use ($to,$email,$name,$subject){
+                      $message->from($email,$name);
+                      $message->to($to)->subject($subject);
+             });
         \Session::flash('resent','A fresh verification link has been sent to your email address.');
-        \Mail::to($request->email)->send(new \App\Mail\resetmail($token));
         return redirect()->back();
     }
 
     public function viewResetPage(Request $request)
     { 
       $result = Admin::where('reset_token',$request->token)->first();
-      if($result){
+      if($result->count() > 0){
         return view('admin.auth.confirm',['token' => $request->token]);
       } else {
         Session::flash('error','Please, try again!!');

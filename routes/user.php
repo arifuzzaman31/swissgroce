@@ -41,12 +41,8 @@ Route::get('user-order-list',
     ]
 );
 
-// Route::get('user-order-pdf','Front\User\UserController@userOrderPdf');
-// Route::get('user-order-print','Front\User\UserController@userOrderPrint');
-
 Route::get('user/order/{id}/details','Front\User\UserController@getUserOrderDetails');
 Route::get('user-order-details-pdf/{id}','Front\User\UserController@OrderDetailsPdf');
-// Route::get('user-order-details-print/{id}','Front\User\UserController@OrderDetailsPrint');
 
 Route::get('profile/change-password',
 	[
@@ -76,6 +72,12 @@ Route::group(['middleware' => 'guest'],function(){
 Route::post('otp','OTP\OTPController@store')->name('send.otp');
 Route::get('otp/submit/{phone}','OTP\OTPController@otpForm')->name('otp.form');
 Route::post('otp/submit','OTP\OTPController@otpSubmitByUser')->name('submit.otp');
+
+
+Route::post('user-password-email-reset-link','Front\User\UserController@sendEmailLink')->name('user-password-email-reset-link');
+Route::get('user/reset/{token?}','Front\User\UserController@viewUserResetPage');
+Route::post('user/reset/password','Front\User\UserController@storeResetPassword')->name('user.confirm.password');
+
 
 });
 

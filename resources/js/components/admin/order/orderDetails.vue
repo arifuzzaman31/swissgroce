@@ -92,7 +92,7 @@
                                     <button v-if="order.status != 3" class="btn btn-sm btn-success ml-2" @click.prevent="updateQty('increment',value.id)">+</button>
                                 </td>
                                 <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}
-                                    <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }}{{ value.selling_price + value.unit_discount | formatPrice }}</span>
+                                    <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }}{{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
                                 </td>
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
