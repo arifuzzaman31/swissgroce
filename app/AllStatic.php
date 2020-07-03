@@ -27,5 +27,6 @@ class AllStatic
  public static $paypal      =  2;
  public static $stripe      =  3;
  public static $ssl         =  4;
+ public static $razor       =  5;
 
 }

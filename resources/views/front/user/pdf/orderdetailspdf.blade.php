@@ -32,6 +32,7 @@
           @elseif($order->payment_method == 2)<span>Paypal</span>
           @elseif($order->payment_method == 3)<span>Stripe</span>
           @elseif($order->payment_method == 4)<span>SSL Commerz</span>
+          @elseif($order->payment_method == 5)<span>Razorpay</span>
           @else<span>Non Paid</span>
           @endif
         </div>

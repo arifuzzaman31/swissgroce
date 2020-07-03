@@ -58,6 +58,7 @@
                                         <span v-else-if="order.payment_method == 2">Paypal</span>
                                         <span v-else-if="order.payment_method == 3">Stripe</span>
                                         <span v-else-if="order.payment_method == 4">{{ order.card_type }}</span>
+                                        <span v-else-if="order.payment_method == 5">Razorpay</span>
                                         <span v-else>Cash On Delivery</span>
                                     </span>
                                 </p>

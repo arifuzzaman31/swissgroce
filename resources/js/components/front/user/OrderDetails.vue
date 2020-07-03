@@ -29,6 +29,7 @@
                                  <span v-if="order.payment_method == 2">Paypal</span>
                                  <span v-else-if="order.payment_method == 3">Stripe</span>
                                  <span v-else-if="order.payment_method == 4">SSL Commerz</span>
+                                 <span v-else-if="order.payment_method == 5">Razorpay</span>
                                  <span v-else>Cash on Delivery</span>
                             </p>
                             <p ><span class="text-muted">Order Placed: </span> {{ order.order_date | dateToString }}</p>

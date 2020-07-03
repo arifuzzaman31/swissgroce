@@ -62,3 +62,10 @@ Route::group(['middleware'=>'auth'],function(){
 	'as'   => 'order.completed',
 	'uses' =>  'Order\OrderController@orderSuccess'
 	 ]);
+
+// route for the RazorPay
+// for Initiate the order
+Route::get('Razorpay/{order_id}','Payment\RazorpayController@Initiate')->name('Razorpay');
+
+// for Payment complete
+Route::post('payment-complete','Payment\RazorpayController@Complete');

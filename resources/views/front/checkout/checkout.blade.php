@@ -125,6 +125,10 @@
                                     <img  src="{{ url('assets/image/payment/ssl.jpg') }}" class="img-fluid" alt="SSL  Commerz">
                                     @endif
 
+                                    @if($value->id == 5)
+                                    <img  src="{{ url('assets/image/payment/logo_invert.svg') }}" class="img-fluid" alt="Razor-Pay" style="background: #123e6c">
+                                    @endif
+
                                <!-- card no option for stripe payment  -->
                                     @if($value->id == 3)
                                     <div class="pay-box payment_method_stripe row">

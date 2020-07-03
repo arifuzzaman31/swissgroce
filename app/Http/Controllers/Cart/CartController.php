@@ -155,7 +155,7 @@ class CartController extends Controller
          'expire_month.date_format'   => 'Invalid format try ex:04',
          'expire_year.date_format'    => 'Invalid format try ex:2030',
          'cart_total.*'            => 'Your Cart is Empty',
-        ]); 
+        ]);
 
         try
         {
@@ -266,6 +266,9 @@ class CartController extends Controller
             elseif ($request->payment_method == AllStatic::$ssl) {
                 return redirect()->route('payment.ssl',$order_id);
             }
+            elseif ($request->payment_method == AllStatic::$razor) {
+                return redirect()->route('Razorpay',$order_id);
+            }
             else{
 
                 // default order will save as cash on delivery 
@@ -285,8 +288,7 @@ class CartController extends Controller
         {
            
             DB::rollback();
-
-            return  $e->getMessage();
+            return response()->json(['status' => 'success','message' => $e->getMessage()]);
 
         }
 
