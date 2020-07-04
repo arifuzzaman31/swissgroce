@@ -8,6 +8,7 @@ use Razorpay\Api\Api;
 use Illuminate\Support\Str;
 use App\Model\Order\Order;
 use App\Model\Setting\PaymentSetting;
+use App\Model\Currency;
 use App\AllStatic;
 
 class RazorpayController extends Controller
@@ -29,16 +30,19 @@ class RazorpayController extends Controller
         // Let's see the documentation for creating the order
     	$order_data    = Order::find($order_id);
         // Generate random receipt id
-        $receiptId = Str::random(20);
+        $receiptId = $order_id;
+        $currency  = Currency::where('currency_status',1)->first();
 
         $api = new Api($this->razorpayId, $this->razorpayKey);
 
         // In razorpay you have to convert rupees into paise we multiply by 100
         // Currency will be INR
         // Creating order
+        $final_amount = $order_data->total_amount + $order_data->shipping_amount;
+
         $order = $api->order->create(array(
             'receipt' => $receiptId,
-            'amount' => $order_data->total_amount * 100,
+            'amount' => $final_amount * 100,
             'currency' => 'INR'
             )
         );
@@ -49,9 +53,9 @@ class RazorpayController extends Controller
         $response = [
             'orderId' => $order['id'],
             'razorpayId' => $this->razorpayId,
-            'amount' => $order_data->total_amount * 100,
+            'amount' =>   $final_amount * 100,
             'name' => $order_data->customer_name,
-            'currency' => 'INR',
+            'currency' => "$currency->code",
             'email' => $order_data->email,
             'contactNumber' => $order_data->phone,
             'address' => $order_data->address,

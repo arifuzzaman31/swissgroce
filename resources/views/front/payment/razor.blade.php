@@ -31,7 +31,7 @@ var options = {
         "address": "{{$response['address']}}"
     },
     "theme": {
-        "color": "#F37254"
+        "color": "{{ $shop_info->theme_color }}"
     }
 };
 var rzp1 = new Razorpay(options);
