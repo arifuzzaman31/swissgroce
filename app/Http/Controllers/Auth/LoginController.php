@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Model\Setting\SocialCreadential;
 use App\Providers\RouteServiceProvider;
+use Illuminate\Http\Request;
 use App\User;
 use Auth, File;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
@@ -53,6 +54,11 @@ class LoginController extends Controller
                            ->where('status', '=', 1)
                            ->get();
         return view('auth.login',['social_provider' => $social_provider]);
+    }
+
+   public function authenticated(Request $request, $user)
+    {
+        return redirect()->intended('profile');
     }
 
     public function handleProviderCallback($provider)
