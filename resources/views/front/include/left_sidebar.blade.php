@@ -3,6 +3,16 @@
 
 @else
 <nav class="sidebar">
+    <ul>
+        @if(count(frontCampaign()) > 0)
+            @foreach(frontCampaign() as $campaign)
+                <li class="initially_selected">
+                    <a href="{{ url('offer/'.$campaign->id.'/'.str_replace('%','-percent',str_replace(' ','-',$campaign->title))) }}" title="{{ $campaign->title }}">
+                        <img src="{{ asset('images/campaign/icon/gift.png') }}" style="max-width: 23px; max-height: 23px; " alt="icon" class="img-fluid">{!! $campaign->title !!}</a>
+                </li>
+            @endforeach
+        @endif
+    </ul>
     <div class="sidebar-header">
         <h3>Category</h3>
     </div>
