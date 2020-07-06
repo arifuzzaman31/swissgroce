@@ -223,6 +223,7 @@ class CartController extends Controller
             $order->phone                  = $request->phone;
             $order->email                  = $request->email;
             $order->address                = $request->address;
+            $order->note                   = $request->note;
             $order->shipping_amount        = $request->delivery_cost;
             $order->total_item             = Cart::count();
             $order->total_amount           = $request->cart_total;

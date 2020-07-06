@@ -80,7 +80,17 @@
                                     {{ $message }}
                                     @enderror
                                     </span></label>
-                                    <textarea rows="3" class="form-control" name="address" placeholder="Address" id="address">{{ Auth::user()->address }}</textarea>
+                                    <textarea rows="2" class="form-control" name="address" placeholder="Address" id="address">{{ Auth::user()->address }}</textarea>
+                                    <p class="ptsan-regular"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="note">Note (Optional) <span class="text-danger">
+                                    @error('note')
+                                    {{ $message }}
+                                    @enderror
+                                    </span></label>
+                                    <textarea rows="2" class="form-control" name="note" placeholder="Write something if you have order related note." id="note"></textarea>
                                     <p class="ptsan-regular"></p>
                                 </div>
 
@@ -115,6 +125,9 @@
                                 <div class="payment-method">
                                     <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" class="input-radio" name="payment_method"  value="{{ $value->id }}" type="radio">
                                     <label for="payment-method-{{ str_replace(' ','-',$value->provider) }}">{{ ucwords(str_replace('-',' ',$value->provider)) }}</label>
+                                    @if($value->id == 1)
+                                    <img  src="{{ url('assets/image/payment/c-cash.jpg') }}" alt="Cash Image">
+                                    @endif
                                     @if($value->id == 2)
                                     <img  src="{{ url('assets/image/payment/paypal-payment-icon.png') }}" alt="Paypal Image">
                                     @endif

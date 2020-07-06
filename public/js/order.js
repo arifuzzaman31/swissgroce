@@ -2311,6 +2311,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -26727,6 +26730,8 @@ var render = function() {
                         _vm._v(" "),
                         _c("th", [_vm._v("Item Id")]),
                         _vm._v(" "),
+                        _c("th", [_vm._v("Image")]),
+                        _vm._v(" "),
                         _c("th", [_vm._v("Item Name")]),
                         _vm._v(" "),
                         _c("th", [_vm._v("Quantity")]),
@@ -26762,6 +26767,20 @@ var render = function() {
                             : _vm._e(),
                           _vm._v(" "),
                           _c("td", [_vm._v(_vm._s(value.product_id))]),
+                          _vm._v(" "),
+                          _c("td", [
+                            _c("img", {
+                              attrs: {
+                                src:
+                                  _vm.url +
+                                  "images/product/feature/" +
+                                  value.product.product_image,
+                                alt: "Product Image",
+                                height: "50",
+                                width: "50"
+                              }
+                            })
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             _vm._v(_vm._s(value.product.product_name) + " "),
@@ -26853,7 +26872,13 @@ var render = function() {
                       }),
                       0
                     )
-                  ])
+                  ]),
+                  _vm._v(" "),
+                  _vm.order.note
+                    ? _c("h5", { staticClass: "text-bold text-black" }, [
+                        _vm._v("Customer Note: " + _vm._s(_vm.order.note))
+                      ])
+                    : _vm._e()
                 ]),
                 _vm._v(" "),
                 _c("div", { staticClass: "row mt-5" }, [
