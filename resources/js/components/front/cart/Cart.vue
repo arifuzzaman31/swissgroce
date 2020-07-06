@@ -70,7 +70,7 @@
                    <span class="woocommerce-Price-amount amount">
                        <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal | formatPrice }}</span>
                </strong>
-             <a v-if="cartCount > 0" class="slider_right_order theme-background" :href="url+'checkout'">Checkout</a>
+             <a v-if="cartCount > 0" @click="checkMinimumAmount($event,shipping.minimum_order_amount,cartTotal)" class="slider_right_order theme-background" :href="url+'checkout'">Checkout</a>
            </div>
 
        </div>
@@ -145,6 +145,21 @@
    },
 
    methods : {
+
+    checkMinimumAmount(event,minimum_order_amount,cart_total){
+
+      if(minimum_order_amount > cart_total) 
+      {
+
+      Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: 'Minimum order amount is '+minimum_order_amount,
+            });
+
+      event.preventDefault();
+      }
+    },
     removeItem(id)
     {
       axios.get(base_url+'cart/remove/'+id)

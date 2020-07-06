@@ -69,7 +69,7 @@
                                     <select class="form-control" name="delivery_area">
                                         <option value="">Select Area</option>
                                         @foreach(getLocationData() as $area)
-                                        <option value="{{ $area->id }}">{{ $area->city }}</option>
+                                        <option @if(Auth::user()->location_id == $area->id) selected @endif value="{{ $area->id }}">{{ $area->city }}</option>
                                         @endforeach
                                     </select>
                                 </div>

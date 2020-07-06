@@ -160,6 +160,17 @@ class CartController extends Controller
         try
         {
 
+          $shipping_cost =  ShippingCost::orderBy('id')->first();  
+
+
+          if($request->cart_total < $shipping_cost->minimum_order_amount) 
+            {
+                
+                \Session::flash('error','minimum shipping amount is '.$shipping_cost->minimum_order_amount);
+                return redirect()->back();
+
+            }  
+
           $order_id = generate_order_no();
 
             DB::beginTransaction();
