@@ -3,7 +3,7 @@
     <div class="col-sm-10"><h3 class="m-t-none m-b">Update Setting</h3>
         <form @submit.prevent="save()" role="form">
             <div class="form-group">
-                <label>Minimum Order Amount (This is Flat Rate)</label> 
+                <label>Minimum Order Amount (Customer order amount must upto this amount)</label> 
                 <input v-model="form.minimum_order_amount" type="text" placeholder="Minimum Order Amount" class="form-control">
             </div> 
 

@@ -3,7 +3,7 @@
 
 @else
 <nav class="sidebar">
-    <ul>
+    <!-- <ul>
         @if(count(frontCampaign()) > 0)
             @foreach(frontCampaign() as $campaign)
                 <li class="initially_selected">
@@ -12,7 +12,7 @@
                 </li>
             @endforeach
         @endif
-    </ul>
+    </ul> -->
     <div class="sidebar-header">
         <h3>Category</h3>
     </div>
