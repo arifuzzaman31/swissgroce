@@ -28,6 +28,9 @@ class CreateShopSettingsTable extends Migration
             $table->string('logo_footer')->nullable();
             $table->string('favicon');
             $table->string('theme_color');
+            $table->tinyInteger('hot_deal_status')->nullable()->default(1);
+            $table->tinyInteger('slider_status')->nullable()->default(1);
+            $table->tinyInteger('onsale_status')->nullable()->default(1);
             $table->timestamps();
         });
     }

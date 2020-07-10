@@ -65,6 +65,9 @@ class ShopSettingController extends Controller
             $shop->twitter             =  $request->twitter_link;
             $shop->youtube             =  $request->youtube_link;
             $shop->theme_color         =  $request->theme_color;
+            $shop->hot_deal_status     =  $request->hot_deal_status;
+            $shop->slider_status       =  $request->slider_status;
+            $shop->onsale_status       =  $request->onsale_status;
             $header_logo               =  $request->get('header_logo');
             $footer_logo               =  $request->get('footer_logo');
             $favicon                   =  $request->get('favicon');

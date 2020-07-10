@@ -2219,6 +2219,38 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2242,7 +2274,10 @@ __webpack_require__.r(__webpack_exports__);
         facebook_link: '',
         twitter_link: '',
         youtube_link: '',
-        theme_color: ''
+        theme_color: '',
+        hot_deal_status: '',
+        slider_status: '',
+        onsale_status: ''
       },
       isLoading: false,
       button_name: 'update',
@@ -2324,6 +2359,9 @@ __webpack_require__.r(__webpack_exports__);
         _this2.form.twitter_link = response.data.twitter;
         _this2.form.youtube_link = response.data.youtube;
         _this2.form.theme_color = response.data.theme_color;
+        _this2.form.hot_deal_status = response.data.hot_deal_status;
+        _this2.form.slider_status = response.data.slider_status;
+        _this2.form.onsale_status = response.data.onsale_status;
       });
     },
     save: function save() {
@@ -37135,6 +37173,112 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
+            _vm._m(0),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.form.theme_color,
+                  expression: "form.theme_color"
+                }
+              ],
+              staticClass: "form-control",
+              attrs: {
+                type: "text",
+                placeholder: "Theme Color Code EX : #e3106e"
+              },
+              domProps: { value: _vm.form.theme_color },
+              on: {
+                input: function($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.$set(_vm.form, "theme_color", $event.target.value)
+                }
+              }
+            })
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "form-group" }, [
+            _c(
+              "div",
+              {
+                staticClass: "fileinput fileinput-new",
+                attrs: { "data-provides": "fileinput" }
+              },
+              [
+                _c(
+                  "span",
+                  { staticClass: "btn btn-block btn-primary btn-file" },
+                  [
+                    _vm._m(1),
+                    _vm._v(" "),
+                    _c("span", { staticClass: "fileinput-exists" }, [
+                      _vm._v("header logo")
+                    ]),
+                    _c("input", {
+                      attrs: { type: "file", name: "..." },
+                      on: { change: _vm.onHeaderImageChange }
+                    })
+                  ]
+                )
+              ]
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              {
+                staticClass: "fileinput fileinput-new",
+                attrs: { "data-provides": "fileinput" }
+              },
+              [
+                _c(
+                  "span",
+                  { staticClass: "btn btn-block btn-primary btn-file" },
+                  [
+                    _vm._m(2),
+                    _vm._v(" "),
+                    _c("span", { staticClass: "fileinput-exists" }, [
+                      _vm._v("footer logo")
+                    ]),
+                    _c("input", {
+                      attrs: { type: "file", name: "..." },
+                      on: { change: _vm.onFooterImageChange }
+                    })
+                  ]
+                )
+              ]
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              {
+                staticClass: "fileinput fileinput-new",
+                attrs: { "data-provides": "fileinput" }
+              },
+              [
+                _c(
+                  "span",
+                  { staticClass: "btn btn-block btn-primary btn-file" },
+                  [
+                    _vm._m(3),
+                    _vm._v(" "),
+                    _c("span", { staticClass: "fileinput-exists" }, [
+                      _vm._v("Favicon")
+                    ]),
+                    _c("input", {
+                      attrs: { type: "file", name: "..." },
+                      on: { change: _vm.onFaviconChange }
+                    })
+                  ]
+                )
+              ]
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "form-group" }, [
             _c("label", [_vm._v("Facebook Link")]),
             _vm._v(" "),
             _c("input", {
@@ -37239,107 +37383,136 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _vm._m(0),
+            _vm._m(4),
             _vm._v(" "),
-            _c("input", {
-              directives: [
-                {
-                  name: "model",
-                  rawName: "v-model",
-                  value: _vm.form.theme_color,
-                  expression: "form.theme_color"
-                }
-              ],
-              staticClass: "form-control",
-              attrs: {
-                type: "text",
-                placeholder: "Theme Color Code EX : #e3106e"
-              },
-              domProps: { value: _vm.form.theme_color },
-              on: {
-                input: function($event) {
-                  if ($event.target.composing) {
-                    return
+            _c(
+              "select",
+              {
+                directives: [
+                  {
+                    name: "model",
+                    rawName: "v-model",
+                    value: _vm.form.slider_status,
+                    expression: "form.slider_status"
                   }
-                  _vm.$set(_vm.form, "theme_color", $event.target.value)
+                ],
+                staticClass: "form-control",
+                on: {
+                  change: function($event) {
+                    var $$selectedVal = Array.prototype.filter
+                      .call($event.target.options, function(o) {
+                        return o.selected
+                      })
+                      .map(function(o) {
+                        var val = "_value" in o ? o._value : o.value
+                        return val
+                      })
+                    _vm.$set(
+                      _vm.form,
+                      "slider_status",
+                      $event.target.multiple ? $$selectedVal : $$selectedVal[0]
+                    )
+                  }
                 }
-              }
-            })
+              },
+              [
+                _c("option", { attrs: { value: "1" } }, [
+                  _vm._v("Show Slider")
+                ]),
+                _vm._v(" "),
+                _c("option", { attrs: { value: "0" } }, [
+                  _vm._v("Don't Show Slider")
+                ])
+              ]
+            )
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c(
-              "div",
-              {
-                staticClass: "fileinput fileinput-new",
-                attrs: { "data-provides": "fileinput" }
-              },
-              [
-                _c(
-                  "span",
-                  { staticClass: "btn btn-block btn-primary btn-file" },
-                  [
-                    _vm._m(1),
-                    _vm._v(" "),
-                    _c("span", { staticClass: "fileinput-exists" }, [
-                      _vm._v("header logo")
-                    ]),
-                    _c("input", {
-                      attrs: { type: "file", name: "..." },
-                      on: { change: _vm.onHeaderImageChange }
-                    })
-                  ]
-                )
-              ]
-            ),
+            _vm._m(5),
             _vm._v(" "),
             _c(
-              "div",
+              "select",
               {
-                staticClass: "fileinput fileinput-new",
-                attrs: { "data-provides": "fileinput" }
+                directives: [
+                  {
+                    name: "model",
+                    rawName: "v-model",
+                    value: _vm.form.hot_deal_status,
+                    expression: "form.hot_deal_status"
+                  }
+                ],
+                staticClass: "form-control",
+                on: {
+                  change: function($event) {
+                    var $$selectedVal = Array.prototype.filter
+                      .call($event.target.options, function(o) {
+                        return o.selected
+                      })
+                      .map(function(o) {
+                        var val = "_value" in o ? o._value : o.value
+                        return val
+                      })
+                    _vm.$set(
+                      _vm.form,
+                      "hot_deal_status",
+                      $event.target.multiple ? $$selectedVal : $$selectedVal[0]
+                    )
+                  }
+                }
               },
               [
-                _c(
-                  "span",
-                  { staticClass: "btn btn-block btn-primary btn-file" },
-                  [
-                    _vm._m(2),
-                    _vm._v(" "),
-                    _c("span", { staticClass: "fileinput-exists" }, [
-                      _vm._v("footer logo")
-                    ]),
-                    _c("input", {
-                      attrs: { type: "file", name: "..." },
-                      on: { change: _vm.onFooterImageChange }
-                    })
-                  ]
-                )
+                _c("option", { attrs: { value: "1" } }, [
+                  _vm._v("Show Hot Deal")
+                ]),
+                _vm._v(" "),
+                _c("option", { attrs: { value: "0" } }, [
+                  _vm._v("Don't Show Hot Deal")
+                ])
               ]
-            ),
+            )
+          ]),
+          _vm._v(" "),
+          _c("div", { staticClass: "form-group" }, [
+            _vm._m(6),
             _vm._v(" "),
             _c(
-              "div",
+              "select",
               {
-                staticClass: "fileinput fileinput-new",
-                attrs: { "data-provides": "fileinput" }
+                directives: [
+                  {
+                    name: "model",
+                    rawName: "v-model",
+                    value: _vm.form.onsale_status,
+                    expression: "form.onsale_status"
+                  }
+                ],
+                staticClass: "form-control",
+                on: {
+                  change: function($event) {
+                    var $$selectedVal = Array.prototype.filter
+                      .call($event.target.options, function(o) {
+                        return o.selected
+                      })
+                      .map(function(o) {
+                        var val = "_value" in o ? o._value : o.value
+                        return val
+                      })
+                    _vm.$set(
+                      _vm.form,
+                      "onsale_status",
+                      $event.target.multiple ? $$selectedVal : $$selectedVal[0]
+                    )
+                  }
+                }
               },
               [
-                _c(
-                  "span",
-                  { staticClass: "btn btn-block btn-primary btn-file" },
-                  [
-                    _vm._m(3),
-                    _vm._v(" "),
-                    _c("span", { staticClass: "fileinput-exists" }, [
-                      _vm._v("Favicon")
-                    ]),
-                    _c("input", {
-                      attrs: { type: "file", name: "..." },
-                      on: { change: _vm.onFaviconChange }
-                    })
-                  ]
-                )
+                _c("option", { attrs: { value: "1" } }, [
+                  _vm._v("Show on Sale Section")
+                ]),
+                _vm._v(" "),
+                _c("option", { attrs: { value: "0" } }, [
+                  _vm._v("Don't Show on Sale Section")
+                ])
               ]
             )
           ]),
@@ -37477,6 +37650,46 @@ var staticRenderFns = [
     return _c("span", { staticClass: "fileinput-new" }, [
       _c("i", { staticClass: "fa fa-camera" }),
       _vm._v(" Favicon")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Slider Status ("),
+      _c("small", [
+        _vm._v("you can on or  off showing slider on home page by this option")
+      ]),
+      _vm._v(")")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Hot Deal Status ("),
+      _c("small", [
+        _vm._v(
+          "you can on or  off showing hot deal on home page by this option"
+        )
+      ]),
+      _vm._v(")")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("On Sale Status ("),
+      _c("small", [
+        _vm._v(
+          "you can on or  off showing on sale section on home page by this option"
+        )
+      ]),
+      _vm._v(")")
     ])
   }
 ]
