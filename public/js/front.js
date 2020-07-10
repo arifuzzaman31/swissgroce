@@ -2064,6 +2064,16 @@ __webpack_require__.r(__webpack_exports__);
     this.getShipping();
   },
   methods: {
+    checkMinimumAmount: function checkMinimumAmount(event, minimum_order_amount, cart_total) {
+      if (minimum_order_amount > cart_total) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Oops...',
+          text: 'Minimum order amount is ' + minimum_order_amount
+        });
+        event.preventDefault();
+      }
+    },
     removeItem: function removeItem(id) {
       var _this = this;
 
@@ -2996,6 +3006,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+/* harmony import */ var _SingleProduct__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SingleProduct */ "./resources/js/components/front/product/SingleProduct.vue");
 //
 //
 //
@@ -3115,13 +3126,35 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['currency', 'product'],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  components: {
+    'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
   data: function data() {
     return {
+      hotProducts: [],
       url: base_url,
       cart: {
         'qty': 1
@@ -3133,6 +3166,9 @@ __webpack_require__.r(__webpack_exports__);
     havingProduct: function havingProduct() {
       return this.$store.getters.productWithId(this.product.id);
     }
+  },
+  mounted: function mounted() {
+    this.getDeals();
   },
   methods: {
     addToCart: function addToCart(id, product_name, qty_unit, qty, current_qty, price, product_image, discount) {
@@ -3173,6 +3209,22 @@ __webpack_require__.r(__webpack_exports__);
     },
     activateLessText: function activateLessText() {
       this.readMoreActive = false;
+    },
+    fetchProduct: function fetchProduct() {
+      return axios.get(base_url + 'related-product/' + this.product.category_id + '/' + this.product.id);
+    },
+    getDeals: function getDeals() {
+      var _this3 = this;
+
+      this.fetchProduct().then(function (response) {
+        if (response.data.data.length > 0) {
+          _this3.hotProducts = response.data.data;
+        } else {
+          console.log('Product not available');
+        }
+      })["catch"](function (e) {
+        return console.log(e);
+      });
     }
   }
 });
@@ -4715,7 +4767,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 1.5em;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n\r\n\tdisplay: inline;\n}\n.qty_text[data-v-5f1758f8]\r\n{\r\n\r\nfloat: left;\r\n/*width: 34px;*/\r\nheight: 40px;\r\nline-height: 40px;\r\nborder: none;\r\nbackground-color: transparent;\r\ntext-align: center;\r\npadding: 0px 10px 0px 10px;\r\nmargin: 0px;\r\nfont-size: 1.5em;\n}\r\n", ""]);
 
 // exports
 
@@ -28385,7 +28437,16 @@ var render = function() {
                           "a",
                           {
                             staticClass: "slider_right_order theme-background",
-                            attrs: { href: _vm.url + "checkout" }
+                            attrs: { href: _vm.url + "checkout" },
+                            on: {
+                              click: function($event) {
+                                return _vm.checkMinimumAmount(
+                                  $event,
+                                  _vm.shipping.minimum_order_amount,
+                                  _vm.cartTotal
+                                )
+                              }
+                            }
                           },
                           [_vm._v("Checkout")]
                         )
@@ -29961,10 +30022,47 @@ var render = function() {
           ])
         ])
       ])
+    ]),
+    _vm._v(" "),
+    _c("section", { staticClass: "product-details mt30" }, [
+      _c("div", { staticClass: "container" }, [
+        _vm._m(0),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "row offers" },
+          _vm._l(_vm.hotProducts, function(value) {
+            return _c(
+              "div",
+              { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+              [
+                _c("single-product", {
+                  attrs: { currency: _vm.currency, product: value }
+                })
+              ],
+              1
+            )
+          }),
+          0
+        )
+      ])
     ])
   ])
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "row" }, [
+      _c("div", { staticClass: "col-md-12 offers" }, [
+        _c("div", { staticClass: "title text-center" }, [
+          _c("h4", [_vm._v("Raleted Product")])
+        ])
+      ])
+    ])
+  }
+]
 render._withStripped = true
 
 

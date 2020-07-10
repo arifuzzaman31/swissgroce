@@ -128,6 +128,13 @@ function frontCategory()
 
 }
 
+function frontCampaign()
+{
+
+    return App\Model\Campaign::select('id','title')->where('status','=',1)->get();
+
+}
+
 function getCurrentCurrency()
 {
       return  App\Model\Currency::where('currency_status',1)->first();

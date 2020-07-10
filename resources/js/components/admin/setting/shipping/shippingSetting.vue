@@ -3,6 +3,11 @@
     <div class="col-sm-10"><h3 class="m-t-none m-b">Update Setting</h3>
         <form @submit.prevent="save()" role="form">
             <div class="form-group">
+                <label>Minimum Order Amount (Customer order amount must upto this amount)</label> 
+                <input v-model="form.minimum_order_amount" type="text" placeholder="Minimum Order Amount" class="form-control">
+            </div> 
+
+            <div class="form-group">
                 <label>Shipping Amount* (This is Flat Rate)</label> 
                 <input v-model="form.shipping_amount" type="text" placeholder="Shipping Amount" class="form-control">
             </div>                                  
@@ -79,6 +84,7 @@
             
             form : {
 
+                minimum_order_amount :   '',
                 shipping_amount :   '',
                 order_amount    :   '',
                 discount_amount :   '',
@@ -123,6 +129,7 @@
              axios.get(base_url+'admin/setting/shipping/discount')
                   .then(response => {
                        this.form.shipping_amount = response.data.shipping_amount;
+                       this.form.minimum_order_amount = response.data.minimum_order_amount;
                        this.form.order_amount    = response.data.order_amount;
                        this.form.discount_amount = response.data.discount_amount;
                        this.form.shipping_status = response.data.shipping_status;

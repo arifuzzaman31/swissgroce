@@ -15,6 +15,7 @@ class CreateShippingCostsTable extends Migration
     {
         Schema::create('shipping_costs', function (Blueprint $table) {
             $table->Increments('id');
+            $table->double('minimum_order_amount')->nullable();
             $table->double('shipping_amount');
             $table->double('order_amount');
             $table->double('discount_amount');

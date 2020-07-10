@@ -2535,6 +2535,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2543,6 +2548,7 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       form: {
+        minimum_order_amount: '',
         shipping_amount: '',
         order_amount: '',
         discount_amount: '',
@@ -2572,6 +2578,7 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'admin/setting/shipping/discount').then(function (response) {
         _this2.form.shipping_amount = response.data.shipping_amount;
+        _this2.form.minimum_order_amount = response.data.minimum_order_amount;
         _this2.form.order_amount = response.data.order_amount;
         _this2.form.discount_amount = response.data.discount_amount;
         _this2.form.shipping_status = response.data.shipping_status;
@@ -24893,6 +24900,40 @@ var render = function() {
           }
         },
         [
+          _c("div", { staticClass: "form-group" }, [
+            _c("label", [
+              _vm._v(
+                "Minimum Order Amount (Customer order amount must upto this amount)"
+              )
+            ]),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.form.minimum_order_amount,
+                  expression: "form.minimum_order_amount"
+                }
+              ],
+              staticClass: "form-control",
+              attrs: { type: "text", placeholder: "Minimum Order Amount" },
+              domProps: { value: _vm.form.minimum_order_amount },
+              on: {
+                input: function($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.$set(
+                    _vm.form,
+                    "minimum_order_amount",
+                    $event.target.value
+                  )
+                }
+              }
+            })
+          ]),
+          _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
             _c("label", [_vm._v("Shipping Amount* (This is Flat Rate)")]),
             _vm._v(" "),

@@ -22,7 +22,8 @@ class ShippingController extends Controller
     {
     	// $cost = $request->shipping_amount ? $request->shipping_amount : 0;
     	$request->validate([
-    		'shipping_amount' => 'nullable|regex:/^\d+(\.\d{1,2})?$/',
+            'shipping_amount' => 'nullable|regex:/^\d+(\.\d{1,2})?$/',
+    		'minimum_order_amount' => 'nullable|regex:/^\d+(\.\d{1,2})?$/',
     		'order_amount' => 'required',
     		'discount_amount' => 'nullable|regex:/^\d+(\.\d{1,2})?$/',
     	]);
@@ -31,7 +32,8 @@ class ShippingController extends Controller
            return response()->json(['status'=> 'error', 'message' => 'Discount amount may not grater then Shipping amount']);
         }
     	$result = ShippingCost::find(1);
-    	$result->shipping_amount = $request->shipping_amount;
+        $result->shipping_amount = $request->shipping_amount;
+    	$result->minimum_order_amount = $request->minimum_order_amount;
     	$result->order_amount 	 = $request->order_amount;
     	$result->discount_amount = $request->discount_amount;
     	$result->shipping_status = $request->shipping_status;

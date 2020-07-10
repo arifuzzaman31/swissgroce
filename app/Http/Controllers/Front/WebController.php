@@ -68,6 +68,18 @@ class WebController extends Controller
         return ProductResource::collection($product);
     }
 
+    public function relatedDeal($cat_id,$id)
+    {
+        $product = Product::where('category_id','=',$cat_id)
+            ->where('id','!=',$id)
+            ->orderBy('updated_at', 'desc')
+            ->where('status', '=', AllStatic::$active)
+            ->inRandomOrder()
+            ->take(8)->get();
+
+        return ProductResource::collection($product);
+    }
+
     public function searchProduct(Request $request)
     {
 

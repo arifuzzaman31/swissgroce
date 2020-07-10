@@ -114,20 +114,41 @@
                 </div>
             </div>
         </section>
+        <!--Raleted product-->
+      <section class="product-details mt30">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-12 offers">
+              <div class="title text-center">
+                <h4>Raleted Product</h4>
+              </div>
+            </div>
+          </div>
+            <div class="row offers">
+              <div class="col-6 col-lg-3 col-sm-6" v-for="value in hotProducts" :key="value.id">
+                <single-product :currency="currency" :product="value"></single-product>
+              </div>
+            </div>
+        </div>
+      </section>
  </div>
 </template>
 
 <script>
 	import {EventBus} from  '../../../vue-assets';
 	import Mixin from  '../../../mixin';
+  import SingleProduct from './SingleProduct';
 
 	export default {
 		props : ['currency','product'],
 		mixins : [Mixin],
+    components : {
+     'single-product' : SingleProduct
+    },
 		data(){
 
 			return {
-
+        hotProducts : [],
 				url : base_url,
 
 				cart : {
@@ -136,18 +157,22 @@
 
 				},
 
-                readMoreActive : false
+        readMoreActive : false
 
 			}
 
 		},
 
         computed : {
-
-        havingProduct(){
-          return this.$store.getters.productWithId(this.product.id); 
-        }
+          havingProduct(){
+            return this.$store.getters.productWithId(this.product.id); 
+          }
         },
+
+    mounted()
+    {
+      this.getDeals();
+    },
 
 		methods : {
           addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image,discount)
@@ -203,6 +228,25 @@
         activateLessText(){
             this.readMoreActive = false
         },
+
+      fetchProduct: function() {
+      
+      return axios.get(base_url+'related-product/'+this.product.category_id+'/'+this.product.id);
+
+       },
+       
+       getDeals()
+       {
+        this.fetchProduct()
+        .then(response => {
+          if (response.data.data.length > 0) {
+            this.hotProducts = response.data.data;
+          }else{
+            console.log('Product not available');
+          }
+        })
+        .catch(e => console.log(e))
+       },
 
     },
 

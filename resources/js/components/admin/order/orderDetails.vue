@@ -72,6 +72,7 @@
                             <tr>
                                 <th v-if="order.status != 3 && order.order_details.length > 1" style="width:10%">Delete</th>
                                 <th>Item Id</th>
+                                <th>Image</th>
                                 <th>Item Name</th>
                                 <th>Quantity</th>
                                 <th>Unit Price</th>
@@ -84,6 +85,7 @@
                                     <i class="fa fa-trash"></i>
                                     </a></td>
                                 <td>{{ value.product_id }}</td>    
+                                <td><img :src="url+'images/product/feature/'+value.product.product_image" alt="Product Image" height="50" width="50"/></td>
                                 <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
                                 <td>
                                     <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
@@ -99,6 +101,7 @@
                             </tr>
                             </tbody>
                         </table>
+                        <h5 v-if="order.note" class="text-bold text-black">Customer Note: {{ order.note }}</h5>
                     </div><!-- /table-responsive -->
                     <div class="row mt-5">
                         <div class="col-md-6">

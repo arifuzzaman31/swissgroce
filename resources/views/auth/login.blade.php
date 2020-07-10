@@ -89,7 +89,7 @@
 
                                 </div>
 
-                                <div class="p-30 text-center">
+                                <!-- <div class="p-30 text-center">
                                 <p class="login-with-social" >or just login with phone number</p>
                                 <form action="{{ route('send.otp') }}" method="POST">
                                     @csrf
@@ -110,7 +110,7 @@
 
                                     <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Login With Phone</button>
                                 </form>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
