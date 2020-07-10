@@ -63,8 +63,18 @@ class WebController extends Controller
         $product = Product::orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('hot_deal', '=', AllStatic::$active)
-            ->paginate(8);
+            ->take(20)
+            ->get();
 
+        return ProductResource::collection($product);
+    }    
+
+    public function onSale()
+    {
+        $product = Product::orderBy('updated_at', 'desc')
+            ->where('status', '=', AllStatic::$active)
+            ->where('discount_status', '=', AllStatic::$active)
+            ->paginate(8);
         return ProductResource::collection($product);
     }
 
