@@ -8,7 +8,7 @@ Route::get('hot-deal','Front\WebController@hotDeal');
 Route::get('offers','Offers\CampaignController@allOffer');
 Route::get('offer/{id}/{name}','Offers\CampaignController@getOffer')->name('all-offer.product');
 
-Route::get('related-product/{cat_id}/{id}','Front\WebController@relatedDeal');
+Route::get('related-product/{sub_cat_id}/{id}','Front\WebController@relatedDeal');
 // product searching by keyword 
 Route::get('search-product','Front\WebController@searchProduct');
 

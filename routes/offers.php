@@ -11,4 +11,8 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::get('offer/product-list/search','Offers\CampaignController@productList');
   Route::get('offer/status/{id}','Offers\CampaignController@offerStatus');
 
+  // Slider
+  Route::resource('slider','Offers\SliderController');
+  Route::get('slider-list','Offers\SliderController@sliderList');
+  Route::get('slider-status/{id}','Offers\SliderController@sliderStatus');
  });

@@ -68,9 +68,9 @@ class WebController extends Controller
         return ProductResource::collection($product);
     }
 
-    public function relatedDeal($cat_id,$id)
+    public function relatedDeal($sub_cat_id,$id)
     {
-        $product = Product::where('category_id','=',$cat_id)
+        $product = Product::where('sub_category_id','=',$sub_cat_id)
             ->where('id','!=',$id)
             ->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)

@@ -231,7 +231,7 @@
 
       fetchProduct: function() {
       
-      return axios.get(base_url+'related-product/'+this.product.category_id+'/'+this.product.id);
+      return axios.get(base_url+'related-product/'+this.product.sub_category_id+'/'+this.product.id);
 
        },
        
