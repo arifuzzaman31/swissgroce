@@ -31,13 +31,23 @@
   <ol class="carousel-indicators">
     <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
     <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
   </ol>
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img class="d-block w-100" src="https://df17fp68uwcso.cloudfront.net/eyJidWNrZXQiOiAibWVkaWEuZXZhbHkuY29tLmJkIiwgImtleSI6ICJtZWRpYS9pbWFnZXMvMjAzYTM3YzEwNjI1LWViYXphci13ZWJzbGllci5wbmciLCAiZWRpdHMiOiB7InJlc2l6ZSI6IHsid2lkdGgiOiAxMzUwLCAiaGVpZ2h0IjogNDYwLCAiZml0IjogImNvbnRhaW4ifSwgImJhY2tncm91bmQiOiB7InIiOiAyNTUsICJnIjogMjU1LCAiYiI6IDI1NSwgImFscGhhIjogMX0sICJmbGF0dGVuIjogdHJ1ZSwgImpwZWciOiB7InF1YWxpdHkiOiA3NX19fQ==" alt="First slide">
+      <a href=""><img class="d-block w-100" src="{{ url('images/slider/3.png') }}" alt="First slide"></a>
     </div>
     <div class="carousel-item">
-      <img class="d-block w-100" src="http://limmerz.limmexbd.com/images/campaign/banner/banner_image_5eb6d0233c4df.jpeg" alt="Second slide">
+      <a href=""><img class="d-block w-100" src="{{ url('images/slider/4.png') }}" alt="Second slide"></a>
+    </div>    
+
+    <div class="carousel-item">
+      <a href=""><img class="d-block w-100" src="{{ url('images/slider/5.png') }}" alt="Second slide"></a>
+    </div>    
+
+    <div class="carousel-item">
+      <a href=""><img class="d-block w-100" src="{{ url('images/slider/6.png') }}" alt="Second slide"></a>
     </div>
   </div>
   <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
@@ -70,7 +80,11 @@
             $currency = getCurrentCurrency();
             @endphp 
          <hot-deal :currency="{{ $currency }}"></hot-deal>
+
         <!--  end   hot deal -->
+         <!-- on slae  -->
+        <on-sale-product :currency="{{ $currency }}"></on-sale-product>
+         <!-- on slae  -->
 @endsection
 
 @push('script')

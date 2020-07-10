@@ -306,7 +306,7 @@ sidebar Menu
     justify-content: center;
     width: 115px;
     right: 0px;
-    bottom: 40%;
+    bottom: 35%;
     color: #fff;
     border-bottom-left-radius: 15px;
     border-top-left-radius: 15px;
@@ -592,7 +592,8 @@ Category
 .category .box {
     color: #7E879A;
     background-color: #F8F9FB;
-    box-shadow: 0 0 0 0 #ffffff;
+    /*box-shadow: 0 0 0 0 #ffffff;*/
+    box-shadow: 0px 5px 15px #dfdfdf;
     border-radius: 3px;
     margin: 0px 0px 30px 0px;
     padding: 20px;

@@ -15,6 +15,7 @@ Vue.component('category-subcategory', require('./components/front/category/Categ
 Vue.component('category-product', require('./components/front/category/CategoryProduct.vue').default);
 Vue.component('home-offers', require('./components/front/offer/HomeOffer.vue').default);
 Vue.component('hot-deal', require('./components/front/product/HotDeal.vue').default);
+Vue.component('on-sale-product', require('./components/front/product/onSaleProduct.vue').default);
 // cart
 Vue.component('cart', require('./components/front/cart/Cart.vue').default);
 Vue.component('checkout-cart', require('./components/front/cart/CheckoutCart.vue').default);

@@ -5,6 +5,7 @@ Route::get('page/{slug}','Front\WebController@ShowPage');
 Route::get('category-list','Front\WebController@categoryList');
 Route::get('home-offers','Front\WebController@homeOffers');
 Route::get('hot-deal','Front\WebController@hotDeal');
+Route::get('on-sale','Front\WebController@onSale');
 Route::get('offers','Offers\CampaignController@allOffer');
 Route::get('offer/{id}/{name}','Offers\CampaignController@getOffer')->name('all-offer.product');
 
