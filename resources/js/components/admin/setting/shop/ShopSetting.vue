@@ -19,23 +19,7 @@
                 <label>Email *</label> 
                 <input v-model="form.email" type="text" placeholder="Email" class="form-control">
             </div>                                 
-            <div class="form-group">
-                <label>Facebook Link</label> 
-                <input v-model="form.facebook_link" type="text" placeholder="Facebook Link" class="form-control">
-            </div>                                
-            <div class="form-group">
-                <label>Twitter Link</label> 
-                <input v-model="form.twitter_link" type="text" placeholder="Twitter Link" class="form-control">
-            </div>                                
-            <div class="form-group">
-                <label>Youtube Link</label> 
-                <input v-model="form.youtube_link" type="text" placeholder="Youtube Link" class="form-control">
-            </div>
-            <div class="form-group">
-                <label>Footer Text</label> 
-                <textarea v-model="form.footer_text" class="form-control" placeholder="Footer Text"></textarea>
-
-            </div>     
+  
 
             <div class="form-group">
                 <label>Theme Color (<span class="text-danger">Remeber Your Color Will Combination with white text</span>)</label> 
@@ -62,7 +46,55 @@
                 </div>                                        
 
               </div>       
+                
+            <div class="form-group">
+                <label>Facebook Link</label> 
+                <input v-model="form.facebook_link" type="text" placeholder="Facebook Link" class="form-control">
+            </div>                                
+            <div class="form-group">
+                <label>Twitter Link</label> 
+                <input v-model="form.twitter_link" type="text" placeholder="Twitter Link" class="form-control">
+            </div>                                
+            <div class="form-group">
+                <label>Youtube Link</label> 
+                <input v-model="form.youtube_link" type="text" placeholder="Youtube Link" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Footer Text</label> 
+                <textarea v-model="form.footer_text" class="form-control" placeholder="Footer Text"></textarea>
 
+            </div>              
+
+            <div class="form-group">
+                <label>Slider Status (<small>you can on or  off showing slider on home page by this option</small>)</label> 
+
+                <select class="form-control" v-model="form.slider_status">
+                    <option value="1">Show Slider</option>
+                    <option value="0">Don't Show Slider</option>
+                </select>
+
+            </div>              
+
+
+            <div class="form-group">
+                <label>Hot Deal Status (<small>you can on or  off showing hot deal on home page by this option</small>)</label> 
+
+                <select class="form-control" v-model="form.hot_deal_status">
+                    <option value="1">Show Hot Deal</option>
+                    <option value="0">Don't Show Hot Deal</option>
+                </select>
+
+            </div>             
+
+            <div class="form-group">
+                <label>On Sale Status (<small>you can on or  off showing on sale section on home page by this option</small>)</label> 
+
+                <select class="form-control" v-model="form.onsale_status">
+                    <option value="1">Show on Sale Section</option>
+                    <option value="0">Don't Show on Sale Section</option>
+                </select>
+
+            </div>   
 
                 <div style="margin-bottom: 20px;">
                     <button style="margin-bottom: 20px;"  class="btn btn-lg  btn-primary float-right " type="submit"><strong>{{ button_name }}</strong></button>
@@ -147,6 +179,9 @@
                 twitter_link     :   '',
                 youtube_link     :   '',
                 theme_color      :   '',
+                hot_deal_status  :   '',
+                slider_status    :   '',
+                onsale_status    :   '',
 
             },
 
@@ -252,6 +287,9 @@
                 this.form.twitter_link     =  response.data.twitter;
                 this.form.youtube_link     =  response.data.youtube;
                 this.form.theme_color      =  response.data.theme_color;
+                this.form.hot_deal_status  =  response.data.hot_deal_status;
+                this.form.slider_status    =  response.data.slider_status;
+                this.form.onsale_status    =  response.data.onsale_status;
                
               });
 
