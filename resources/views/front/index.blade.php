@@ -25,30 +25,30 @@
 
 
    <!-- slider  -->
+   @if($shop_info->slider_status === 1)
    <div class="container-fluid">
        <div class="row">
            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
   <ol class="carousel-indicators">
-    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+    @if(count($sliders) > 0)
+       @php $i = 0 @endphp
+      @foreach($sliders as $slider)
+        <li data-target="#carouselExampleIndicators" data-slide-to="{{ $i }}" class="@if($loop->first) active @endif"></li>
+        @php $i++ @endphp
+      @endforeach
+    @endif
   </ol>
   <div class="carousel-inner">
-    <div class="carousel-item active">
-      <a href=""><img class="d-block w-100" src="{{ url('images/slider/3.png') }}" alt="First slide"></a>
-    </div>
-    <div class="carousel-item">
+    @if(count($sliders) > 0)
+      @foreach($sliders as $slider)
+        <div class="carousel-item @if($loop->first) active @endif">
+          <a href="{{ $slider->back_link_url }}"><img class="d-block w-100" src="{{ url('images/slider/'.$slider->slider_image) }}" alt="{{ $slider->title }}"></a>
+        </div>
+      @endforeach
+    @endif
+    <!-- <div class="carousel-item">
       <a href=""><img class="d-block w-100" src="{{ url('images/slider/4.png') }}" alt="Second slide"></a>
-    </div>    
-
-    <div class="carousel-item">
-      <a href=""><img class="d-block w-100" src="{{ url('images/slider/5.png') }}" alt="Second slide"></a>
-    </div>    
-
-    <div class="carousel-item">
-      <a href=""><img class="d-block w-100" src="{{ url('images/slider/6.png') }}" alt="Second slide"></a>
-    </div>
+    </div> -->    
   </div>
   <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -61,6 +61,7 @@
 </div>
        </div>
    </div>
+  @endif
    <!-- slider  -->
 
    <!-- home category from js  -->

@@ -19,6 +19,7 @@ use App\Model\SubCategory;
 use App\Model\SubSubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Subscribe;
+use App\Model\Slider;
 use Illuminate\Http\Request;
 
 class WebController extends Controller
@@ -27,7 +28,8 @@ class WebController extends Controller
     public function index()
     {
     //    return frontCategory();
-        return view('front.index');
+        $slider = Slider::where('status','=',AllStatic::$active)->get();
+        return view('front.index',['sliders' => $slider]);
     }
 
     public function ShowPage($slug)
