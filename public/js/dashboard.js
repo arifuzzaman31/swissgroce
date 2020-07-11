@@ -72220,7 +72220,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! I:\xampp\htdocs\software\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
+module.exports = __webpack_require__(/*! E:\server\htdocs\swissgroce\resources\js\dashboard.js */"./resources/js/dashboard.js");
 
 
 /***/ })

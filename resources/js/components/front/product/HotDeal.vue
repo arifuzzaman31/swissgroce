@@ -8,7 +8,6 @@
        </div>
       </div>
       <carousel :class="'offers'"
-      :navigationEnabled="true"
       :perPageCustom="[[0, 2],[985, 3],[1200,4]]"
       :autoplay="true"
       :autoplayHoverPause="true"

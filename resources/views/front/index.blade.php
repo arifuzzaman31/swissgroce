@@ -80,12 +80,17 @@
         @php 
             $currency = getCurrentCurrency();
             @endphp 
+
+         @if($shop_info->hot_deal_status == 1)   
          <hot-deal :currency="{{ $currency }}"></hot-deal>
+         @endif
 
         <!--  end   hot deal -->
+        @if($shop_info->onsale_status == 1)
          <!-- on slae  -->
         <on-sale-product :currency="{{ $currency }}"></on-sale-product>
          <!-- on slae  -->
+        @endif  
 @endsection
 
 @push('script')
