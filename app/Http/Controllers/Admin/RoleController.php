@@ -193,7 +193,7 @@ class RoleController extends Controller
        if(Auth::guard('admin')->user()->role_id == $request->id){
 
         Session::forget('side_menu');
-        $permited_menu = sideMenu(Auth::user()->role_id);
+        $permited_menu = sideMenu(Auth::guard('admin')->user()->role_id);
         Session::push('side_menu',$permited_menu);
 
        }

@@ -141,7 +141,7 @@ $google_analytics = googleAnalytics();
             @endphp
 <search-product :currency="{{ $currency  }}"></search-product>
 <!-- search result apear  -->
-<div class="message" style="width: 100%; height: 75px;background: #032c44; display: none;">
+<div class="message" style="width: 100%; height: 75px;/*background: #032c44;*/ display: none;">
   @foreach (['warning', 'success', 'error'] as $msg)
     @if(Session::has($msg))
      <p class="text-center" style="padding-top: 20px; font-size: 22px; color: #fff;">{{ Session::get($msg) }}</p>
@@ -186,6 +186,16 @@ $google_analytics = googleAnalytics();
        $(document).ready(function($){
           @foreach (['warning', 'success', 'error'] as $msg)
             @if(Session::has($msg))
+              @switch($msg)
+                @case('warning')
+                  $('.message').addClass('bg-warning');
+                @break;
+                @case('error')
+                  $('.message').addClass('bg-danger');
+                @break;
+                @default
+                  $('.message').addClass('bg-success');
+              @endswitch
               $('.message').slideDown("slow").delay(4500).slideUp("slow");
             @endif
         @endforeach

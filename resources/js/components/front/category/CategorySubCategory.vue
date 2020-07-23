@@ -8,7 +8,7 @@
     </div>
   </div>
   <div class="row category" v-if="category.sub_category.length > 0 ">
-    <div class="col-lg-4 col-sm-6" v-for="(value,index) in category.sub_category" :key="index">
+    <div class="col-6 col-lg-3 col-sm-6" v-for="(value,index) in category.sub_category" :key="index">
      <a :href="url+'product/sub-category/'+value.id+'/'+value.sub_category_slug">
       <div class="box">
         <div class="content">

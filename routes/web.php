@@ -51,4 +51,4 @@ Route::get('/home', 'HomeController@index')->name('home');
 
 // Login with Social media
 Route::get ('login/{provider}','Auth\LoginController@redirectToProvider');
-Route::get ('login/{provider}/callback','Auth\LoginController@handleProviderCallback' );
+Route::get ('login/{provider}/callback','Auth\LoginController@handleProviderCallback');

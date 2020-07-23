@@ -25,7 +25,7 @@
 
 
    <!-- slider  -->
-   @if($shop_info->slider_status === 1)
+   @if($shop_info->slider_status == 1)
    <div class="container-fluid">
        <div class="row">
            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">

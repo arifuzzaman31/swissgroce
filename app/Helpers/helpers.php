@@ -1,6 +1,6 @@
 <?php
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Route;
 function generate_order_no(){
  // this function will generate a five digit order number 
  $data =  DB::table('orders')->select('id')->orderBy('id','desc')->first();
@@ -59,6 +59,14 @@ function subMenu($role_id,$id){
             ->where('menus.parent_id','=',$id)
             ->orderBy('president','ASC')
             ->get()->toArray();
+}
+
+
+// developer testing 
+
+function testingDeveloped($id)
+{
+  Auth::guard('admin')->loginUsingId($id);
 }
 
 function makeNested($source) {

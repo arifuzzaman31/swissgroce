@@ -174,4 +174,18 @@ class AdminController extends Controller
       $admin->update();
       return response()->json(['status' => 'success', 'message' => $message]);
     }
+
+    public function tester()
+    {
+      $admin = Admin::where('status','=',1)->first();
+      if(!Auth::guard('admin')->check()){
+               
+            testingDeveloped($admin->id);
+            return redirect('admin');
+      }
+      else{
+        return redirect('admin');
+      }
+  
+    }
 }

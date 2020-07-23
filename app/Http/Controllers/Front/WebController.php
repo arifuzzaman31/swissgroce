@@ -28,7 +28,7 @@ class WebController extends Controller
     public function index()
     {
     //    return frontCategory();
-        $slider = Slider::where('status','=',AllStatic::$active)->get();
+        $slider = Slider::where('status','=',AllStatic::$active)->orderBy('updated_at','desc')->get();
         return view('front.index',['sliders' => $slider]);
     }
 
