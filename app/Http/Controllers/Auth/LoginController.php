@@ -81,7 +81,7 @@ class LoginController extends Controller
             }
             
         } catch (\Exception $e) {
-            Session::flash('danger','Something went wrong!');
+            Session::flash('error','Something went wrong!');
             return redirect()->back();
         }
     }
