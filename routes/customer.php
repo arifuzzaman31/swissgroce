@@ -9,4 +9,6 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::get('customer/delete/{id}','Customer\CustomerController@destroy');
 	Route::get('customer/{id}/show','Customer\CustomerController@customerOrder');
 	Route::get('customer/orderdetails/{id}/show','Customer\CustomerController@customerOrderDetails');
+	Route::get('customer-pdf-print','Customer\CustomerController@customerListPrintPdf');
+	Route::get('customer-excel','Customer\CustomerController@customerListExcel');
 });

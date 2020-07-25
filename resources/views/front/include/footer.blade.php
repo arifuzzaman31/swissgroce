@@ -1,5 +1,19 @@
 <footer>
 <div class="container">
+<!--     <div class="row">
+        <div class="col-md-12">
+            <div class="footer-first">
+                <ul class="footer-link list-unstyled">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Reutrn Policy</a></li>
+                    <li><a href="#">Reutrn Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div> -->
     <div class="row footer-primary clearfix   mb20 ">
                 <div class="col-lg-3 col-sm-6 xs-mb30">
                     <div class="logo">
@@ -13,7 +27,7 @@
                             <!-- it's coming from hlpers  in app/helpers/helpers -->
                             @if(count(allPages()) > 0)
                                 @foreach(allPages() as $value)
-                                    <li><a href="{{ url('page',str_replace(' ','-',$value->title))}}"><i class='lni lni-chevron-right'></i> {{ $value->title }}</a></li>
+                                    <li><a title="Bajar Time {{ $value->title }}" href="{{ url('page',str_replace(' ','-',$value->title))}}"><i class='lni lni-chevron-right'></i> {{ $value->title }}</a></li>
                                 @endforeach
                             @endif
                         </ul>
@@ -51,7 +65,14 @@
 <div class="footer-secondary  p30" style="background-color:#F8F8F8;">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 col-sm-12 xs-mb30">
+ 
+                <div class="col-lg-6 col-sm-12 col-xs-12">
+                    <div class="footer-copyright  xs-text-c float-left">
+                        <span>{!! $shop_info->footer_text !!}</span>
+                    </div>
+                </div>
+
+            <div class="col-lg-6 col-sm-12 text-r text-right xs-mb30">
                 <div class="social-icons ">
                     <ul>
                         <li><a href="{{ $shop_info->facebook }}"><i class="lni-facebook-filled"></i></a></li>
@@ -62,11 +83,6 @@
                     </ul>
                 </div>
             </div>
-                <div class="col-lg-6 col-sm-12 col-xs-12">
-                    <div class="footer-copyright text-r xs-text-c">
-                        <span>{!! $shop_info->footer_text !!}</span>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

@@ -37,7 +37,26 @@
    {
      color : {{ $shop_info->theme_color }} ;
    }
+   @media(max-width: 576px){
+    .mobilenone{ 
+        font-size: 13px;
+    }
 
+    .email-header {
+      display: none;
+    }
+
+    .mobile-right
+    {
+      /*float: right !important;*/
+      text-align: right !important;
+      padding-right: 10px; 
+    }
+   }
+.bg-light-yellow{
+  background-color: #ffe9cc;
+}
+   
   </style>
 
   <!-- google analytics  -->
@@ -61,6 +80,18 @@ $google_analytics = googleAnalytics();
 </head>
 
 <body id="app_body" >
+     <div class="container-fluid">
+      <div class="row bg-light-yellow  mobilenone">
+        <div class="col-md-12">
+        <div class=" float-left "><a class="" href="tel:{{$shop_info->phone}}"> <i class="lni lni-phone"></i>  {{$shop_info->phone}}</a></div>
+       <div class="text-center mobile-right"> <a href="{{ route('order.track') }}"> Track Your Order </a>  
+
+        <a class="email-header float-right"  href="mailto:{{$shop_info->email}}"> <i class="lni lni-envelope"></i> {{$shop_info->email}}</a></div>
+        </div>
+
+    </div>
+     </div>
+
   <div id="front-wrapper">
     <header class="header theme-background">
         <div class="container-fluid">
@@ -93,7 +124,6 @@ $google_analytics = googleAnalytics();
                             <li><a href="{{ route('login') }}"><span>Login</span></a></li>
                             <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                            
                             @endguest
-                            <li><a href="{{ route('order.track') }}">Track Order</a></li>
                         </ul>
                     </div>
             </div>
@@ -104,7 +134,13 @@ $google_analytics = googleAnalytics();
             <div class="d-none d-sm-block col-3 col-lg-3 col-sm-3 text-center">
                     <div class="user-menu">
                         <a href="#">
-                            <i class="lni lni-user" style="font-size: 20px"></i>
+                            @auth
+                              {{ auth()->user()->name }}
+                            @endauth
+                            @guest
+                              Hi Guest !
+                            @endguest
+                            <i class="lni lni-chevron-down"></i>
                         </a>
                         <ul class="dropdown-menu1">
                             @auth
@@ -115,7 +151,7 @@ $google_analytics = googleAnalytics();
                             <li><a href="{{ route('login') }}"><span>Login</span></a></li>
                             <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                            
                             @endguest
-                            <li><a href="{{ route('order.track') }}">Track Order</a></li>
+  
                         </ul>
                     </div>
             </div>
@@ -141,7 +177,7 @@ $google_analytics = googleAnalytics();
             @endphp
 <search-product :currency="{{ $currency  }}"></search-product>
 <!-- search result apear  -->
-<div class="message" style="width: 100%; height: 75px;/*background: #032c44;*/ display: none;">
+<div class="message" style="width: 100%; /*height: 75px;background: #032c44;*/ display: none;">
   @foreach (['warning', 'success', 'error'] as $msg)
     @if(Session::has($msg))
      <p class="text-center" style="padding-top: 20px; font-size: 22px; color: #fff;">{{ Session::get($msg) }}</p>
@@ -196,6 +232,7 @@ $google_analytics = googleAnalytics();
                 @default
                   $('.message').addClass('bg-success');
               @endswitch
+              $('.message').attr('style', 'height:75px;');
               $('.message').slideDown("slow").delay(4500).slideUp("slow");
             @endif
         @endforeach

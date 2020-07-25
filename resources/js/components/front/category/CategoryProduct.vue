@@ -9,7 +9,7 @@
 </div>
 <div class="row offers">
 
-  <div class="col-6 col-lg-3 col-sm-6" v-for="(value,index) in categoryProducts" :key="index">
+  <div class="col-lg-4 col-sm-6" v-for="(value,index) in categoryProducts" :key="index">
    <single-product :currency="currency" :product="value">  
    </single-product>
  </div>

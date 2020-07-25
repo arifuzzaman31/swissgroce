@@ -150,10 +150,10 @@
                 <pagination v-if="products.data" :pageData="products.data"></pagination>
             </div>
             <div class="col-md-3">
-                <a :href="url+'admin/export?req=sales&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
-                <a :href="url+'admin/product-sales-report-pdf?category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
+                <a :href="url+'admin/export?req=sales&category='+category.id + '&sub_category='+sub_category.id+'&sub_sub_category='+sub_sub_category.id+'&brand='+brand.id+'&range='+rangeDate" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
+                <a :href="url+'admin/product-sales-report-pdf?category='+category.id + '&sub_category='+sub_category.id+'&sub_sub_category='+sub_sub_category.id+'&brand='+brand.id+'&range='+rangeDate" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
-                <a :href="url+'admin/product-sales-report-print?category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
+                <a :href="url+'admin/product-sales-report-print?category='+category.id + '&sub_category='+sub_category.id+'&sub_sub_category='+sub_sub_category.id+'&brand='+brand.id+'&range='+rangeDate" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
             </div>
         </div>
      

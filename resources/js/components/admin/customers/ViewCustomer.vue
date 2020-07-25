@@ -24,11 +24,8 @@
                 </div>
                 <div class="ibox-content">
                     <div class="row">
-                        <div class="col-sm-5 m-b-xs">
-
-                        </div>
-                        <div class="col-sm-4 m-b-xs">
-
+                        <div class="col-sm-3 m-b-xs pb-1">
+                          <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getcustomer()"></v2-datepicker-range>
                         </div>
                         <div class="col-sm-3">
                             <div class="input-group">
@@ -84,9 +81,18 @@
             </div>
 
             <div class="ibox animated fadeInRightBig">
-               <pagination v-if="customers" :pageData="customers"></pagination> 
-            </div>
+                <div class="row">
+                    <div class="col-md-9">
+                        <pagination v-if="customers" :pageData="customers"></pagination>
+                    </div>
+                    <div class="col-md-3">
+                        <a :href="url+'admin/customer-excel?range='+rangeDate" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
+                        <a :href="url+'admin/customer-pdf-print?req=pdf&range='+rangeDate" class="btn btn-primary btn-sm"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</a>
 
+                        <a :href="url+'admin/customer-pdf-print?req=print&range='+rangeDate" target="_blank" class="btn btn-primary btn-sm"><i class="fa fa-print" aria-hidden="true"></i> Print</a>
+                    </div>
+                </div>
+            </div>
             <div class="ibox">
                 <show-order></show-order>
             </div>
@@ -118,6 +124,34 @@
        data(){
          
          return {
+            rangeDate: '',
+                pickerOptions: {
+                    shortcuts: [{
+                        text: 'Last Week',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: 'Last Month',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }, {
+                        text: 'Last 3 Month',
+                        onClick (picker) {
+                            const end = new Date();
+                            const start = new Date();
+                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+                            picker.$emit('pick', [start, end]);
+                        }
+                    }]
+                },
             
             customers : [],
 
@@ -158,7 +192,7 @@
 
            this.isLoading = true;
          
-         axios.get(base_url+'admin/customer-list?page='+page+'&keyword='+this.keyword)
+         axios.get(base_url+'admin/customer-list?page='+page+'&keyword='+this.keyword+'&range='+this.rangeDate)
               .then(response => {
                  this.customers = response.data;
                  this.isLoading = false;
