@@ -63,6 +63,13 @@
    </div>
   @endif
    <!-- slider  -->
+   
+       <!--start banner-->
+        <div class="container">
+         <home-offers></home-offers>
+        </div>
+        <!--end banner-->
+
 
    <!-- home category from js  -->
     <home-category></home-category>
@@ -70,11 +77,7 @@
 
         <!--  end category-->
 
-        <!--start banner-->
-        <div class="container">
-         <home-offers></home-offers>
-        </div>
-        <!--end banner-->
+ 
 
         <!--  start hot deal -->
         @php 

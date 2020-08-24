@@ -70,7 +70,7 @@
                    <span class="woocommerce-Price-amount amount">
                        <span class="woocommerce-Price-currencySymbol">{{ currency.symbol }}</span>{{ cartTotal | formatPrice }}</span>
                </strong>
-             <a v-if="cartCount > 0" @click="checkMinimumAmount($event,shipping.minimum_order_amount,cartTotal)" class="slider_right_order theme-background" :href="url+'checkout'">Checkout</a>
+             <a v-if="cartCount > 0" @click="checkMinimumAmount($event,shipping.minimum_order_amount,cartTotal)" class="slider_right_order theme-background" :href="url+'checkout'">Place Order</a>
            </div>
 
        </div>

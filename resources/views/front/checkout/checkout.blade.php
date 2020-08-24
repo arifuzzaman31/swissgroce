@@ -125,9 +125,9 @@
                                 <div class="payment-method">
                                     <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" class="input-radio" name="payment_method"  value="{{ $value->id }}" type="radio">
                                     <label for="payment-method-{{ str_replace(' ','-',$value->provider) }}">{{ ucwords(str_replace('-',' ',$value->provider)) }}</label>
-                                    @if($value->id == 1)
+                                    <!-- @if($value->id == 1)
                                     <img  src="{{ url('assets/image/payment/c-cash.jpg') }}" alt="Cash Image">
-                                    @endif
+                                    @endif -->
                                     @if($value->id == 2)
                                     <img  src="{{ url('assets/image/payment/paypal-payment-icon.png') }}" alt="Paypal Image">
                                     @endif
@@ -194,7 +194,7 @@
                                 </div>
                             @endforeach
 
-                                <button class="button button-md theme-background color-white mb20 w-100" type="submit">Place Order</button>
+                                <button class="button button-md theme-background color-white mb20 w-100" type="submit">Confirm Order</button>
                             </div>
                         </div>
                     </div>
