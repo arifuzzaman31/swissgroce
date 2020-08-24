@@ -263,10 +263,7 @@ border-color : #32BEA6;
   color: red;
 }
 /* checkout cart  */
-.fb_dialog_advanced {
-  /* border-radius: 0px !important; */
-  padding: 0px !important;
-  }
+
 /* sidebar left  */
 .fb_dialog {
   z-index : 899 !important;
