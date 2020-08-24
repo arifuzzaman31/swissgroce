@@ -592,8 +592,8 @@ Category
 .category .box {
     color: #7E879A;
     background-color: #F8F9FB;
-    box-shadow: 0 0 0 0 #ffffff;
-    /*box-shadow: 0px 5px 14px #e3e0e0;*/
+    /*box-shadow: 0 0 0 0 #ffffff;*/
+    box-shadow: 0px 5px 15px #c6c6c6;
     border-radius: 3px;
     margin: 0px 0px 30px 0px;
     padding: 10px;
@@ -603,15 +603,15 @@ Category
 .category .box img {
     width: 50px;
     height: 50px;
-    margin-right: 15px;
-    float: left;
+    /*margin-right: 15px;*/
+    /*float: left;*/
 }
 
 .category .box .content h3 {
     color: #2D2E2F;
     font-size: 16px;
     line-height: 50px;
-    display: flex;
+    /*display: flex;*/
     /*    font-weight: 600;*/
 }
 
@@ -763,7 +763,6 @@ Offer Product
     width: 100%;
     margin: 0 auto;
     overflow: hidden;
-    margin-top: 1em;
 }
 
 .offers .offer .content span.regular-price {
@@ -863,10 +862,7 @@ Product Details
 #product_small img {
     width: 80px;
 }
-.short-des{
-    max-height: 150px;
-    overflow-y: auto;
-}
+
 .product-details .pro-det-right .pro-items,
 .product-details .pro-det-right h3,
 .product-details .pro-det-right .price,
@@ -1950,7 +1946,7 @@ footer ul {
 }
 
 .footer-secondary .social-icons ul li {
-    float: right;
+    float: left;
     margin-right: 20px;
     display: inline-block;
 }
@@ -1963,20 +1959,6 @@ footer ul {
 .footer-secondary .footer-copyright span {
     font-size: 16px;
     color: #777 !important;
-}
-
-/*new footer element */
-ul.footer-link{
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-ul.footer-link  li{
-    display: inline;
-    padding: 10px;
-}
-
-ul.footer-link  li a{
-  
 }
 
 /*=====================

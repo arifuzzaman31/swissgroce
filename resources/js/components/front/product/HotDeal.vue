@@ -12,7 +12,6 @@
       :autoplay="true"
       :autoplayHoverPause="true"
       :autoplayTimeout="2000"
-      :loop="true"
       >
       <slide  :class="'col-12'" v-for="value in hotProducts" :key="value.id">
         <single-product :currency="currency" :product="value">  

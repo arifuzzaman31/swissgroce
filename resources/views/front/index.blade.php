@@ -25,7 +25,7 @@
 
 
    <!-- slider  -->
-   @if($shop_info->slider_status == 1)
+   @if($shop_info->slider_status === 1)
    <div class="container-fluid">
        <div class="row">
            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
@@ -63,13 +63,6 @@
    </div>
   @endif
    <!-- slider  -->
-   
-       <!--start banner-->
-        <div class="container">
-         <home-offers></home-offers>
-        </div>
-        <!--end banner-->
-
 
    <!-- home category from js  -->
     <home-category></home-category>
@@ -77,7 +70,11 @@
 
         <!--  end category-->
 
- 
+        <!--start banner-->
+        <div class="container">
+         <home-offers></home-offers>
+        </div>
+        <!--end banner-->
 
         <!--  start hot deal -->
         @php 

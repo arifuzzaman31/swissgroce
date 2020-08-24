@@ -26,44 +26,6 @@
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
-                            <div class="p-30 text-center">
-                                <!-- <p class="login-with-social" >or just login with phone number</p> -->
-                                <form action="{{ route('send.otp') }}" method="POST">
-                                    @csrf
-                                <div class="form-group">
-                                         
-                                        <input  
-                                        class="sign-up-input form-control @error('phone') is-invalid @enderror"
-                                         name="phone" value="{{ old('phone') }}"
-                                          required autocomplete="phone" placeholder="Phone: ex-017********" autofocus max="11">
-                                        <p class="ptsan-regular text-danger">
-                                            @error('phone')
-
-                                            {{ $message }}
-
-                                            @enderror
-                                        </p>
-                                </div>
-
-                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Login With Phone</button>
-                                </form>
-                            </div>
-
-                            <div class="register-social text-center mt20">
-                                <p class="login-with-social" >Login with Social Media</p>
-                                @foreach($social_provider as $value)
-                                    <a href="{{ url('login/'.$value->provider) }}"
-                                     class="button ml-social button-sm 
-                                     @if($value->provider == 'facebook') bg-fb @endif
-                                     @if($value->provider == 'google') bg-plus @endif
-                                     @if($value->provider == 'twitter') bg-info @endif
-                                      color-white mb10">
-                                     <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> 
-                                     </a>
-                                 @endforeach    
-
-                            </div>
-
                             <div class="heading text-center clearfix">
                                 <h4 class="pt10 color-dark login-headline">{{ __('Login') }}</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
@@ -112,7 +74,43 @@
                                         <a href="{{ url('register') }}" class="float-r te-und-ho">Create Account</a>
                                     </h5>
                                 </div>
-                                
+                                <div class="register-social text-center mt20">
+                                <p class="login-with-social" >Login with Social Media</p>
+                                @foreach($social_provider as $value)
+                                    <a href="{{ url('login/'.$value->provider) }}"
+                                     class="button ml-social button-sm 
+                                     @if($value->provider == 'facebook') bg-fb @endif
+                                     @if($value->provider == 'google') bg-plus @endif
+                                     @if($value->provider == 'twitter') bg-info @endif
+                                      color-white mb10">
+                                     <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> 
+                                     </a>
+                                 @endforeach    
+
+                                </div>
+
+                                <!-- <div class="p-30 text-center">
+                                <p class="login-with-social" >or just login with phone number</p>
+                                <form action="{{ route('send.otp') }}" method="POST">
+                                    @csrf
+                                <div class="form-group">
+                                         
+                                        <input  
+                                        class="sign-up-input form-control @error('phone') is-invalid @enderror"
+                                         name="phone" value="{{ old('phone') }}"
+                                          required autocomplete="phone" placeholder="Phone: ex-017********" autofocus max="11">
+                                        <p class="ptsan-regular text-danger">
+                                            @error('phone')
+
+                                            {{ $message }}
+
+                                            @enderror
+                                        </p>
+                                </div>
+
+                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Login With Phone</button>
+                                </form>
+                                </div> -->
                             </div>
                         </div>
                     </div>
