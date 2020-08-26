@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Product;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Model\Size;
 
 class SizeController extends Controller
 {
@@ -14,7 +15,21 @@ class SizeController extends Controller
      */
     public function index()
     {
-        //
+        return view('product.size.size');
+    }
+
+    public function sizeList(Request $request)
+    {
+       $size = Size::orderBy('name');
+
+       if($request->keyword)
+       {
+         $size->where('name','like','%'.$request->keyword.'%');
+       }
+
+       $size = $size->paginate(10);
+
+       return  $size;
     }
 
     /**

@@ -19,16 +19,16 @@ class ColorController extends Controller
     }
 
 
-    public function colorList()
+    public function colorList(Request $request)
     {
        $color = Color::orderBy('name');
 
-       if($request->name)
+       if($request->keyword)
        {
-         $color->where('name','like','%'.$request->name.'%');
+         $color->where('name','like','%'.$request->keyword.'%');
        }
 
-       $color = $color->pagiante(10);
+       $color = $color->paginate(10);
 
        return  $color;
     }
@@ -116,7 +116,7 @@ class ColorController extends Controller
                 $color->color_code = $request->color_code;
                 $color->update();
         
-                return response()->json(['status'=>'success','message'=>'Color Added']);
+                return response()->json(['status'=>'success','message'=>'Color Updated']);
             }
             catch(Exception $e)
             {

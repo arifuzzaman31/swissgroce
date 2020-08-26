@@ -114,4 +114,12 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::get('product/{id}/discount','Product\ProductController@getForDiscount');
   Route::post('set-discount','Product\ProductController@setDiscount');
 
+  // Route On product Color
+  Route::resource('product-color','Product\ColorController');
+  Route::get('color-list','Product\ColorController@colorList');
+
+  // Route On product Size
+  Route::resource('product-size','Product\SizeController');
+  Route::get('size-list','Product\SizeController@sizeList');
+
 });
