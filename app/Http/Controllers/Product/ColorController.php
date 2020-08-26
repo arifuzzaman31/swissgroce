@@ -52,24 +52,24 @@ class ColorController extends Controller
     public function store(Request $request)
     {
     
-   $request->validate([
-           'name' => 'required',
-           'color_code' => 'required|unique:colors,color_code'
-       ]);
-     
-    try
-    {
-        $color = new Color;
-        $color->name = $request->name;
-        $color->color_code = $request->color_code;
-        $color->save();
- 
-        return response()->json(['status'=>'success','message'=>'Color Added']);
-    }
-    catch(Exception $e)
-    {
-        return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
-    }
+        $request->validate([
+                'name' => 'required',
+                'color_code' => 'required|unique:colors,color_code'
+            ]);
+            
+            try
+            {
+                $color = new Color;
+                $color->name = $request->name;
+                $color->color_code = $request->color_code;
+                $color->save();
+        
+                return response()->json(['status'=>'success','message'=>'Color Added']);
+            }
+            catch(Exception $e)
+            {
+                return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
+            }
 
     }
 
@@ -81,7 +81,7 @@ class ColorController extends Controller
      */
     public function show($id)
     {
-        //
+      
     }
 
     /**
@@ -104,24 +104,25 @@ class ColorController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'name' => 'required',
-            'color_code' => 'required|unique:colors,color_code,'.$id
-        ]);
-      
-     try
-     {
-         $color = Color::find($id);
-         $color->name = $request->name;
-         $color->color_code = $request->color_code;
-         $color->update();
-  
-         return response()->json(['status'=>'success','message'=>'Color Added']);
-     }
-     catch(Exception $e)
-     {
-         return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
-     }
+            $request->validate([
+                'name' => 'required',
+                'color_code' => 'required|unique:colors,color_code,'.$id
+            ]);
+            
+            try
+            {
+                $color = Color::find($id);
+                $color->name = $request->name;
+                $color->color_code = $request->color_code;
+                $color->update();
+        
+                return response()->json(['status'=>'success','message'=>'Color Added']);
+            }
+            catch(Exception $e)
+            {
+                return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
+            }
+
     }
 
     /**
@@ -132,9 +133,11 @@ class ColorController extends Controller
      */
     public function destroy($id)
     {
-      $color = Color::find($id);
-      $color->delete();
 
-      return response()->json(['status'=>'success','message'=>'Color Deleted']);
+        $color = Color::find($id);
+        $color->delete();
+
+        return response()->json(['status'=>'success','message'=>'Color Deleted']);
+
     }
 }
