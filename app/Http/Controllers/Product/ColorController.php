@@ -66,7 +66,7 @@ class ColorController extends Controller
         
                 return response()->json(['status'=>'success','message'=>'Color Added']);
             }
-            catch(Exception $e)
+            catch(\Exception $e)
             {
                 return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
             }

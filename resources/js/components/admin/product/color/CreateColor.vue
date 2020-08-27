@@ -123,7 +123,7 @@
 
             	this.form = {
 
-					color_name : '',  
+					name : '',  
 					color_code : ''
 				};
 

@@ -21,10 +21,10 @@
                 </div>
             </div>
 
-            <create-size></create-size>
+            <create-size :categories="{{ $category }}"></create-size>
 
             <div class="wrapper wrapper-content">
-               <view-size></view-size>
+               <view-size :categories="{{ $category }}"></view-size>
             </div>
 
 @endsection

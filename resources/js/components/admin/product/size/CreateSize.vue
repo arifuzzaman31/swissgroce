@@ -3,7 +3,7 @@
 		<div class="modal-dialog modal-lg modal-custom">
 			<div class="modal-content">
 				<div class="modal-header ">
-					<h3 class="m-t-none m-b">Add Color</h3>
+					<h3 class="m-t-none m-b">Add Size</h3>
 					<button class="btn btn-default text-right" data-dismiss="modal">X</button>
 				</div>
 				<div class="modal-body">
@@ -14,7 +14,7 @@
 
 									<div>
 										<ul>
-											<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+											<li class="text-danger" v-for="error in validation_error" :key="error">{{ error[0] }}</li>
 										</ul>
 									</div>
 
@@ -24,16 +24,17 @@
 						<div class="row">
 							<div class="col-md-6">
 								<div class="form-group">
-									<label>Color Name*</label> 
-									<input type="text" v-model="form.name"   class="form-control" placeholder="Color Name">
+									<label>Size Name*</label> 
+									<input type="text" v-model="form.name"   class="form-control" placeholder="Size Name">
 								</div>
 						    </div>						
 
 						    <div class="col-md-6">
-								<div class="form-group">
-									<label>Color Code*</label> 
-									<input type="color" v-model="form.color_code"   class="form-control" placeholder="Color Code">
-								</div>
+								<label>Choose Category</label>
+								<select class="form-control" v-model="form.category_id">
+									<option selected="" value=""> Choose a Option</option>
+									<option v-for="category in categories" :value="category.id" :key="category.id">{{ category.category_name }}</option>
+								</select>
 							</div>	
 						</div>	
 
@@ -54,18 +55,19 @@
 	
 	import {EventBus} from  '../../../../vue-assets';
 	import Mixin from  '../../../../mixin';
-
+	import Multiselect from 'vue-multiselect';
 	export default {
 
 		mixins : [Mixin],
-
+		props: ['categories'],
+		components : { Multiselect },
 		data(){
 
 			return {
 
 				form : {
 					name : '',  
-                    color_code : ''
+                    category_id : ''
 				},
 
 				button_name : "Save",
@@ -80,12 +82,12 @@
             save(){
 
             	this.button_name = "Saving...";
-            	axios.post(base_url+'admin/product-color',this.form)
+            	axios.post(base_url+'admin/product-size',this.form)
             	.then(response => {
             		if(response.data.status === 'success'){
             			$('#modal-form').modal('hide');
             			this.resetForm();
-            			EventBus.$emit('color-created');
+            			EventBus.$emit('size-created');
             			this.successMessage(response.data);
             			this.button_name = "Save";
 					}
@@ -117,14 +119,23 @@
 					}
 				})
 
+			},
+			
+			addTag (newTag) {
+            	const tag = {
+            		keyword_name: newTag,
+            		id: newTag.substring(0, 2) + Math.floor((Math.random() * 10000000))
+            	}
+            	this.tags.push(tag)
+            	this.form.product_id.push(tag)
             },
 
             resetForm(){
 
             	this.form = {
 
-					color_name : '',  
-					color_code : ''
+					name : '',  
+					category_id : ''
 				};
 
 				this.validation_error = null;

@@ -3862,7 +3862,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     resetForm: function resetForm() {
       this.form = {
-        color_name: '',
+        name: '',
         color_code: ''
       };
       this.validation_error = null;
@@ -4202,6 +4202,8 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_2__);
 //
 //
 //
@@ -4254,15 +4256,21 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  props: ['categories'],
+  components: {
+    Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default.a
+  },
   data: function data() {
     return {
       form: {
         name: '',
-        color_code: ''
+        category_id: ''
       },
       button_name: "Save",
       validation_error: null,
@@ -4274,13 +4282,13 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.button_name = "Saving...";
-      axios.post(base_url + 'admin/product-color', this.form).then(function (response) {
+      axios.post(base_url + 'admin/product-size', this.form).then(function (response) {
         if (response.data.status === 'success') {
           $('#modal-form').modal('hide');
 
           _this.resetForm();
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('color-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('size-created');
 
           _this.successMessage(response.data);
 
@@ -4305,10 +4313,18 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
+    addTag: function addTag(newTag) {
+      var tag = {
+        keyword_name: newTag,
+        id: newTag.substring(0, 2) + Math.floor(Math.random() * 10000000)
+      };
+      this.tags.push(tag);
+      this.form.product_id.push(tag);
+    },
     resetForm: function resetForm() {
       this.form = {
-        color_name: '',
-        color_code: ''
+        name: '',
+        category_id: ''
       };
       this.validation_error = null;
       this.isLoading = false;
@@ -4329,6 +4345,8 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_2__);
 //
 //
 //
@@ -4381,16 +4399,22 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  props: ['categories'],
+  components: {
+    Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default.a
+  },
   data: function data() {
     return {
       form: {
         id: '',
         name: '',
-        color_code: ''
+        category_id: ''
       },
       button_name: "Update",
       validation_error: null,
@@ -4400,9 +4424,9 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this = this;
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('update-color', function (value) {
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('update-size', function (value) {
       _this.form = value;
-      $('#modal-update').modal('show');
+      $('#update-form').modal('show');
     });
   },
   methods: {
@@ -4410,13 +4434,13 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
 
       this.button_name = "Updating...";
-      axios.put(base_url + 'admin/product-color/' + this.form.id, this.form).then(function (response) {
+      axios.put(base_url + 'admin/product-size/' + this.form.id, this.form).then(function (response) {
         if (response.data.status === 'success') {
-          $('#modal-update').modal('hide');
+          $('#update-form').modal('hide');
 
           _this2.resetForm();
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('color-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('size-created');
 
           _this2.successMessage(response.data);
 
@@ -4443,8 +4467,8 @@ __webpack_require__.r(__webpack_exports__);
     },
     resetForm: function resetForm() {
       this.form = {
-        color_name: '',
-        color_code: ''
+        name: '',
+        category_id: ''
       };
       this.validation_error = null;
       this.isLoading = false;
@@ -4552,15 +4576,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  props: ['categories'],
   components: {
     'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
     UpdateSize: _EditSize__WEBPACK_IMPORTED_MODULE_3__["default"]
@@ -4574,14 +4596,11 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   mounted: function mounted() {
-    // this  will not work in eventBus that why 
-    // we are initializing with _this
     var _this = this;
 
     _this.getSizes();
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('color-created', function () {
-      // getting updated data when insert update delete happend
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('size-created', function () {
       _this.getSizes();
     });
   },
@@ -4601,11 +4620,11 @@ __webpack_require__.r(__webpack_exports__);
       var vm = this;
       vm.getSizes(pageNo);
     },
-    edit: function edit(color) {
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('update-color', color);
+    edit: function edit(size) {
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('update-size', size);
     },
     // delete category 
-    deleteColor: function deleteColor(id) {
+    deleteSize: function deleteSize(id) {
       var _this3 = this;
 
       Swal.fire({
@@ -4618,7 +4637,7 @@ __webpack_require__.r(__webpack_exports__);
         confirmButtonText: 'Yes, delete it!'
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios["delete"](base_url + 'admin/product-color/' + id).then(function (res) {
+          axios["delete"](base_url + 'admin/product-size/' + id).then(function (res) {
             _this3.successMessage(res.data);
 
             _this3.getSizes();
@@ -45185,7 +45204,7 @@ var render = function() {
                               _vm._l(_vm.validation_error, function(error) {
                                 return _c(
                                   "li",
-                                  { staticClass: "text-danger" },
+                                  { key: error, staticClass: "text-danger" },
                                   [_vm._v(_vm._s(error[0]))]
                                 )
                               }),
@@ -45201,7 +45220,7 @@ var render = function() {
               _c("div", { staticClass: "row" }, [
                 _c("div", { staticClass: "col-md-6" }, [
                   _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Color Name*")]),
+                    _c("label", [_vm._v("Size Name*")]),
                     _vm._v(" "),
                     _c("input", {
                       directives: [
@@ -45213,7 +45232,7 @@ var render = function() {
                         }
                       ],
                       staticClass: "form-control",
-                      attrs: { type: "text", placeholder: "Color Name" },
+                      attrs: { type: "text", placeholder: "Size Name" },
                       domProps: { value: _vm.form.name },
                       on: {
                         input: function($event) {
@@ -45228,31 +45247,58 @@ var render = function() {
                 ]),
                 _vm._v(" "),
                 _c("div", { staticClass: "col-md-6" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Color Code*")]),
-                    _vm._v(" "),
-                    _c("input", {
+                  _c("label", [_vm._v("Choose Category")]),
+                  _vm._v(" "),
+                  _c(
+                    "select",
+                    {
                       directives: [
                         {
                           name: "model",
                           rawName: "v-model",
-                          value: _vm.form.color_code,
-                          expression: "form.color_code"
+                          value: _vm.form.category_id,
+                          expression: "form.category_id"
                         }
                       ],
                       staticClass: "form-control",
-                      attrs: { type: "color", placeholder: "Color Code" },
-                      domProps: { value: _vm.form.color_code },
                       on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(_vm.form, "color_code", $event.target.value)
+                        change: function($event) {
+                          var $$selectedVal = Array.prototype.filter
+                            .call($event.target.options, function(o) {
+                              return o.selected
+                            })
+                            .map(function(o) {
+                              var val = "_value" in o ? o._value : o.value
+                              return val
+                            })
+                          _vm.$set(
+                            _vm.form,
+                            "category_id",
+                            $event.target.multiple
+                              ? $$selectedVal
+                              : $$selectedVal[0]
+                          )
                         }
                       }
-                    })
-                  ])
+                    },
+                    [
+                      _c("option", { attrs: { selected: "", value: "" } }, [
+                        _vm._v(" Choose a Option")
+                      ]),
+                      _vm._v(" "),
+                      _vm._l(_vm.categories, function(category) {
+                        return _c(
+                          "option",
+                          {
+                            key: category.id,
+                            domProps: { value: category.id }
+                          },
+                          [_vm._v(_vm._s(category.category_name))]
+                        )
+                      })
+                    ],
+                    2
+                  )
                 ])
               ]),
               _vm._v(" "),
@@ -45290,7 +45336,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "modal-header " }, [
-      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Color")]),
+      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Size")]),
       _vm._v(" "),
       _c(
         "button",
@@ -45326,7 +45372,7 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "div",
-    { staticClass: "modal fade", attrs: { id: "modal-update" } },
+    { staticClass: "modal fade", attrs: { id: "update-form" } },
     [
       _c("div", { staticClass: "modal-dialog modal-lg modal-custom" }, [
         _c("div", { staticClass: "modal-content" }, [
@@ -45360,7 +45406,7 @@ var render = function() {
                                 _vm._l(_vm.validation_error, function(error) {
                                   return _c(
                                     "li",
-                                    { staticClass: "text-danger" },
+                                    { key: error, staticClass: "text-danger" },
                                     [_vm._v(_vm._s(error[0]))]
                                   )
                                 }),
@@ -45376,7 +45422,7 @@ var render = function() {
                 _c("div", { staticClass: "row" }, [
                   _c("div", { staticClass: "col-md-6" }, [
                     _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Color Name*")]),
+                      _c("label", [_vm._v("Size Name*")]),
                       _vm._v(" "),
                       _c("input", {
                         directives: [
@@ -45388,7 +45434,7 @@ var render = function() {
                           }
                         ],
                         staticClass: "form-control",
-                        attrs: { type: "text", placeholder: "Color Name" },
+                        attrs: { type: "text", placeholder: "Size Name" },
                         domProps: { value: _vm.form.name },
                         on: {
                           input: function($event) {
@@ -45403,35 +45449,58 @@ var render = function() {
                   ]),
                   _vm._v(" "),
                   _c("div", { staticClass: "col-md-6" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Color Code*")]),
-                      _vm._v(" "),
-                      _c("input", {
+                    _c("label", [_vm._v("Choose Category")]),
+                    _vm._v(" "),
+                    _c(
+                      "select",
+                      {
                         directives: [
                           {
                             name: "model",
                             rawName: "v-model",
-                            value: _vm.form.color_code,
-                            expression: "form.color_code"
+                            value: _vm.form.category_id,
+                            expression: "form.category_id"
                           }
                         ],
                         staticClass: "form-control",
-                        attrs: { type: "color", placeholder: "Color Code" },
-                        domProps: { value: _vm.form.color_code },
                         on: {
-                          input: function($event) {
-                            if ($event.target.composing) {
-                              return
-                            }
+                          change: function($event) {
+                            var $$selectedVal = Array.prototype.filter
+                              .call($event.target.options, function(o) {
+                                return o.selected
+                              })
+                              .map(function(o) {
+                                var val = "_value" in o ? o._value : o.value
+                                return val
+                              })
                             _vm.$set(
                               _vm.form,
-                              "color_code",
-                              $event.target.value
+                              "category_id",
+                              $event.target.multiple
+                                ? $$selectedVal
+                                : $$selectedVal[0]
                             )
                           }
                         }
-                      })
-                    ])
+                      },
+                      [
+                        _c("option", { attrs: { selected: "" } }, [
+                          _vm._v(" Choose a Option")
+                        ]),
+                        _vm._v(" "),
+                        _vm._l(_vm.categories, function(category) {
+                          return _c(
+                            "option",
+                            {
+                              key: category.id,
+                              domProps: { value: category.id }
+                            },
+                            [_vm._v(_vm._s(category.category_name))]
+                          )
+                        })
+                      ],
+                      2
+                    )
                   ])
                 ]),
                 _vm._v(" "),
@@ -45470,7 +45539,7 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "modal-header " }, [
-      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Edit Color")]),
+      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Edit Size")]),
       _vm._v(" "),
       _c(
         "button",
@@ -45571,25 +45640,14 @@ var render = function() {
                     _vm._v(" "),
                     _c(
                       "tbody",
-                      _vm._l(_vm.sizes.data, function(color, index) {
+                      _vm._l(_vm.sizes.data, function(size, index) {
                         return _c("tr", { key: index }, [
-                          _c("td", [_vm._v(" " + _vm._s(color.name) + " ")]),
+                          _c("td", [_vm._v(" " + _vm._s(index + 1) + " ")]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(color.color_code))]),
+                          _c("td", [_vm._v(" " + _vm._s(size.name) + " ")]),
                           _vm._v(" "),
                           _c("td", [
-                            _c(
-                              "svg",
-                              { attrs: { width: "60", height: "25" } },
-                              [
-                                _c("rect", {
-                                  style:
-                                    "stroke-width:3;stroke:rgb(0,0,0);fill:" +
-                                    color.color_code,
-                                  attrs: { width: "60", height: "20" }
-                                })
-                              ]
-                            )
+                            _vm._v(_vm._s(size.category.category_name))
                           ]),
                           _vm._v(" "),
                           _c("td", [
@@ -45601,7 +45659,7 @@ var render = function() {
                                 on: {
                                   click: function($event) {
                                     $event.preventDefault()
-                                    return _vm.edit(color)
+                                    return _vm.edit(size)
                                   }
                                 }
                               },
@@ -45621,7 +45679,7 @@ var render = function() {
                                 on: {
                                   click: function($event) {
                                     $event.preventDefault()
-                                    return _vm.deleteColor(color.id)
+                                    return _vm.deleteSize(size.id)
                                   }
                                 }
                               },
@@ -45657,7 +45715,12 @@ var render = function() {
         1
       ),
       _vm._v(" "),
-      _c("div", { staticClass: "ibox" }, [_c("update-size")], 1)
+      _c(
+        "div",
+        { staticClass: "ibox" },
+        [_c("update-size", { attrs: { categories: _vm.categories } })],
+        1
+      )
     ])
   ])
 }
@@ -45709,11 +45772,11 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
+        _c("th", [_vm._v("SL No.")]),
+        _vm._v(" "),
         _c("th", [_vm._v("Name")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Code")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Color")]),
+        _c("th", [_vm._v("Category")]),
         _vm._v(" "),
         _c("th", [_vm._v("Action")])
       ])

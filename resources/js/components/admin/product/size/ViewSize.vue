@@ -43,23 +43,20 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
+                                        <th>SL No.</th>
                                         <th>Name</th>
-                                        <th>Code</th>
-                                        <th>Color</th>
+                                        <th>Category</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(color,index) in sizes.data" :key="index">
-                                        <td> {{ color.name }} </td>
-                                        <td>{{ color.color_code }}</td>
-                                        <td><svg width="60" height="25">
-                                                <rect width="60" height="20" :style="'stroke-width:3;stroke:rgb(0,0,0);fill:'+color.color_code" />
-                                            </svg>
-                                        </td>
+                                    <tr v-for="(size,index) in sizes.data" :key="index">
+                                        <td> {{ index+1 }} </td>
+                                        <td> {{ size.name }} </td>
+                                        <td>{{ size.category.category_name }}</td>
                                     <td>
-                                        <a @click.prevent="edit(color)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 
-                                        <a @click.prevent="deleteColor(color.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
+                                        <a @click.prevent="edit(size)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 
+                                        <a @click.prevent="deleteSize(size.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
                                     </td>
                                 </tr>
 
@@ -79,7 +76,7 @@
      </div>
 
      <div class="ibox">
-        <update-size></update-size>
+        <update-size :categories="categories"></update-size>
     </div>
 </div>
 
@@ -98,7 +95,7 @@
     export default {
 
         mixins : [Mixin],
-
+        props: ['categories'],
         components : {
 
            'pagination' : Pagination,
@@ -121,18 +118,11 @@
 
     mounted(){
 
-
-        // this  will not work in eventBus that why 
-        // we are initializing with _this
-
         var _this = this;
          _this.getSizes()
-        EventBus.$on('color-created',function(){
-        // getting updated data when insert update delete happend
+        EventBus.$on('size-created',function(){
             _this.getSizes()
         });
-
-
 
     },
 
@@ -158,15 +148,15 @@
 
        
 
-    edit(color){
+    edit(size){
 
-        EventBus.$emit('update-color',color);
+        EventBus.$emit('update-size',size);
     },
 
    
         // delete category 
 
-        deleteColor(id){
+        deleteSize(id){
             Swal.fire({
                 title: 'Are you sure ?',
                 text: "You won't be able to revert this!",
@@ -180,7 +170,7 @@
             }).then((result) => {
                 if (result.value) {
 
-                    axios.delete(base_url+'admin/product-color/'+id)
+                    axios.delete(base_url+'admin/product-size/'+id)
                     .then(res => {
 
                         this.successMessage(res.data);
