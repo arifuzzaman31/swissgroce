@@ -38,6 +38,11 @@
      color : {{ $shop_info->theme_color }} ;
    }
 
+   .my-radio
+    {
+        display: none;
+    }
+
   </style>
 
   <!-- google analytics  -->
@@ -184,11 +189,15 @@ $google_analytics = googleAnalytics();
 
 <script type="text/javascript">
        $(document).ready(function($){
+
           @foreach (['warning', 'success', 'error'] as $msg)
             @if(Session::has($msg))
               $('.message').slideDown("slow").delay(4500).slideUp("slow");
             @endif
         @endforeach
+
+        // $('.sidebar').addClass('active');
+        
        })
 </script>
 <!-- coming from app/helpers/helper  -->

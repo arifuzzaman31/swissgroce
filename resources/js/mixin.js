@@ -35,11 +35,11 @@
 					})
 				},
 
-				validationError(){
+				validationError(message = 'please fill form correctly'){
 					   Swal.fire({
 						icon: 'error',
 						title: 'Oops...',
-						text: 'please fill form correctly',
+						text: message,
 						// footer: '<a href>Why do I have this issue?</a>'
 						});
 				}

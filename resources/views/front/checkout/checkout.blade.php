@@ -19,6 +19,14 @@
 
 @endsection
 
+@push('style')
+
+<style>
+
+</style>
+
+@endpush
+
 @section('content')
 
 <section class="checkout">
@@ -98,7 +106,7 @@
                                  <input id="info-update" type="checkbox"
                                   value="1"
                                   name="profile_update"
-                                   class="input-radio"
+                                   class="input-radio my-radio"
                                    >
                                     <label for="info-update">
                                     Update my profile with this information
@@ -123,7 +131,9 @@
 
                             @foreach($payment_method as $value)
                                 <div class="payment-method">
-                                    <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" class="input-radio" name="payment_method"  value="{{ $value->id }}" type="radio">
+                                    <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" 
+                                    class="input-radio my-radio" name="payment_method" 
+                                     value="{{ $value->id }}" type="radio">
                                     <label for="payment-method-{{ str_replace(' ','-',$value->provider) }}">{{ ucwords(str_replace('-',' ',$value->provider)) }}</label>
                                     @if($value->id == 1)
                                     <img  src="{{ url('assets/image/payment/c-cash.jpg') }}" alt="Cash Image">

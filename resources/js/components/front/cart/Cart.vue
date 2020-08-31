@@ -5,13 +5,16 @@
        <div class="sidebar_right_inner">
            <a class="sidebar_right_close theme-hover-bg"><i class='lni lni-close'></i></a>
        </div>
+
+ 
+
        <div class="slider_right_content " style="opacity: 1;">
-           <h2>My bag(<span class="cart-pro-count">{{ cartCount }}</span>)</h2>
-
-           
-
+ 
+           <h2>
+            <strong v-if="section_active == 'cart'">My Cart(<span class="cart-pro-count">{{ cartCount }}</span>)</strong>
+            <strong v-else>My Trial(<span class="cart-pro-count">0</span>)</strong>
+           </h2>
           <div class="cart-body">
-
            <ul class="slider_right_product">
                       
            <div v-if="shipping.shipping_status == 1">
@@ -25,10 +28,28 @@
             <div v-else>
              <span class="shipping-discount bg-success">Free Shipping</span>
            </div>
+
+           <!-- cart button  -->
+          <div class="mt-2 mb-1 flex text-center">
+            <button @click="changeSection('cart')"
+            :class="section_active == 'cart' ? 'btn btn-sm btn-outline-secondary theme-background  active' : 'btn btn-outline-secondary btn-sm'">
+              <i class='lni lni-shopping-basket'></i> Cart
+              </button>
+            <button @click="changeSection('trial')"
+            :class="section_active == 'trial' ? 'btn  btn-sm btn-outline-secondary theme-background  active' : 'btn btn-outline-secondary  btn-sm '">
+               <i class='lni lni-tshirt'></i> Trial
+              </button>
+          </div>
+           <!-- cart button  -->
+
+
                <!--cart empty icon-->
                 
                <!--cart product-->
-               <table class="table-responsive" v-if="cartCount > 0">
+               <div class="cart-section">
+
+                 <div class="cart-item" v-if="section_active == 'cart'">
+                <table class="table-responsive" v-if="cartCount > 0">
                    <tbody>
                        <tr v-for="(value,index) in cartItems" :key="index">
                            <td>
@@ -62,6 +83,23 @@
                    </div>
                    <span>Your shopping bag is empty. Start shopping now.</span>
                </div>
+
+                 </div>
+                 
+                 <!-- trial cart system  -->
+                 <div class="trial-item" v-else>
+                <div class="cart-empty">
+                   <div class="icon">
+                       <i class="lni lni-tshirt"></i>
+                   </div>
+                   <span>You Don't have any product on trial.</span>
+               </div>
+                 </div>
+                 <!-- trial cart system  -->
+
+               </div>
+               <!-- end cart product  -->
+
            </ul>
          </div>
            <div class="slider-right__money p10" v-if="cartCount > 0">
@@ -133,6 +171,7 @@
      // search_keyword : {}
      url : base_url,
      shipping : {},
+     section_active: 'cart',
     }
    },
 
@@ -192,6 +231,11 @@
     },
     formatToPrice(value) {
       return value.toFixed(2);
+    },
+
+    changeSection(value)
+    {
+       this.section_active = value;
     }
    },
 
@@ -224,6 +268,12 @@
 
   }
 </script>
+
+<style  scoped>
+ .actived {
+   border-bottom : none !important;
+ }
+</style>
 
 
 

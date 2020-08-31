@@ -40415,10 +40415,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     validationError: function validationError() {
+      var message = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'please fill form correctly';
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
-        text: 'please fill form correctly' // footer: '<a href>Why do I have this issue?</a>'
+        text: message // footer: '<a href>Why do I have this issue?</a>'
 
       });
     }

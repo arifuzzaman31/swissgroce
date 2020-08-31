@@ -8,6 +8,15 @@ Route::get('cart/remove/{id}','Cart\CartController@destroy');
 Route::get('cart/update/{id}/{status}','Cart\CartController@update');
 Route::get('get-shipping','Cart\CartController@shippingAmount');
 
+
+
+Route::post('add-to-trial','Trial\TrialController@store');
+Route::get('trial-items','Trial\TrialController@TrialItem');
+Route::get('trial/remove/{id}','Trial\TrialController@destroy');
+Route::get('trial/update/{id}/{status}','Trial\TrialController@update');
+
+
+
 // will get after login 
 Route::group(['middleware' => 'auth'],function(){
 
