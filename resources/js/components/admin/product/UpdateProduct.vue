@@ -54,7 +54,7 @@
 								</div>
 							</div>						
 
-<div class="col-md-4">
+							<div class="col-md-4">
 								<div class="form-group">
 									<label>Sub Category*</label> 
 									<multiselect
@@ -148,7 +148,44 @@
 									<multiselect v-model="product.product_tag" tag-placeholder="Add this as new tag" placeholder="Search or add a tag" label="keyword_name" track-by="id" :options="tags" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
 								</div>
 							</div>						
+							
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Size*</label> 
+									<multiselect
+									v-model="product.size"
+									deselect-label
+									track-by="id"
+									label="name"
+									:loading="isCategoryLoading"
+									:searchable="true"
+									:multiple="true"
+									open-direction="bottom"
+									placeholder="Chose a Size"
+									:options="sizes"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>
 
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Color*</label> 
+									<multiselect
+									v-model="product.color"
+									deselect-label
+									track-by="id"
+									label="name"
+									:loading="isSubCategoryLoading"
+									:searchable="true"
+									:multiple="true" 
+									open-direction="bottom"
+									placeholder="Chose Color"
+									:options="colors"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>
 
 							<div class="col-md-4">
 								<div class="form-group">
@@ -232,7 +269,9 @@
 					category : '',  
 					sub_category : '',  
 					sub_sub_category : '',  
-					brand : '', 
+					brand : '',
+					size : '', 
+					color : '', 
 					quantity : '', 
 					quantity_unit : '', 
 					buying_price : '', 
@@ -255,6 +294,9 @@
 
 				brands : [],
 				tags : [],
+
+				sizes : [],
+				colors : [],
 
 				multiple_image : [],
 
@@ -334,7 +376,7 @@
             	this.data.append('category',this.product.category.id ? this.product.category.id : ''  );
             	this.data.append('sub_category',this.product.sub_category.id ? this.product.sub_category.id : '' );
             	this.data.append('sub_sub_category',this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '' );
-            	this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
+				this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
             	this.data.append('quantity',this.product.quantity);
             	this.data.append('quantity_unit',this.product.quantity_unit);
             	this.data.append('buying_price',this.product.buying_price);
@@ -345,6 +387,16 @@
             	if (this.product.product_tag.length > 0) {
 
             		this.product.product_tag.forEach((tag, i) => this.data.append(`product_tag[${i}]`, tag.keyword_name));
+
+				}
+				if (this.product.size.length > 0) {
+
+            		this.product.size.forEach((siz, i) => this.data.append(`product_size[${i}]`,siz.id));
+
+            	}
+            	if (this.product.color.length > 0) {
+
+            		this.product.color.forEach((col, i) => this.data.append(`product_color[${i}]`, col.id));
 
             	}
                 // this.data.append('product_tag[]',this.product.product_tag);
@@ -374,13 +426,14 @@
              
              axios.get(base_url+'admin/product/'+id+'/edit')
                   .then(response => {
-
-                    
+					  console.log(response.data)
                   	this.categories         = response.data.categories;
                   	this.sub_categories     = response.data.sub_categories;
                   	this.sub_sub_categories = response.data.sub_sub_categories;
                   	this.brands             = response.data.brands;
-                  	this.tags               = response.data.product.product_keyword;
+					this.tags               = response.data.product.product_keyword;
+					this.product.size       =  response.data.product.product_size;
+                    this.product.color      =  response.data.product.product_color;
                     // returned from product resource 
                     this.product.product_name        =  response.data.product.product_name;
                     this.product.product_native_name =  response.data.product.product_native_name;
@@ -485,7 +538,8 @@
             		this.isCategoryLoading = true;
             		axios.get(base_url+'admin/get-subcategory/'+this.product.category.id)
             		.then(response => {
-            			this.sub_categories = response.data;
+						this.sub_categories = response.data.sub_Categories;
+						this.sizes = response.data.sizes;
             			this.isCategoryLoading = false;
             		});
 
@@ -508,8 +562,9 @@
 					this.isSubCategoryLoading = true;
 					axios.get(base_url+'admin/get-sub-subcategory/'+this.product.sub_category.id)
 					     .then(response => {
-							 this.sub_sub_categories = response.data;
-							 this.isSubCategoryLoading = false;
+							this.sub_sub_categories = response.data.sub_sub_Categories;
+							this.colors = response.data.colors;
+							this.isSubCategoryLoading = false;
 						 })
 				}
 

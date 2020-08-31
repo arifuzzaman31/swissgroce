@@ -2325,6 +2325,43 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2351,6 +2388,8 @@ __webpack_require__.r(__webpack_exports__);
         selling_price: '',
         product_tag: [],
         image: '',
+        size: '',
+        color: '',
         attachments: [],
         description: '',
         status: 1
@@ -2360,6 +2399,8 @@ __webpack_require__.r(__webpack_exports__);
       sub_sub_categories: [],
       brands: [],
       tags: [],
+      sizes: [],
+      colors: [],
       isCategoryLoading: false,
       isSubCategoryLoading: false,
       isBrandLoading: false,
@@ -2413,7 +2454,9 @@ __webpack_require__.r(__webpack_exports__);
       this.data.append('category', this.product.category.id ? this.product.category.id : '');
       this.data.append('sub_category', this.product.sub_category.id ? this.product.sub_category.id : '');
       this.data.append('sub_sub_category', this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '');
-      this.data.append('brand', this.product.brand.id ? this.product.brand.id : '');
+      this.data.append('brand', this.product.brand.id ? this.product.brand.id : ''); // this.data.append('size',this.product.size.id ? this.product.size.id : '' );
+      // this.data.append('color',this.product.color.id ? this.product.color.id : '' );
+
       this.data.append('quantity', this.product.quantity);
       this.data.append('quantity_unit', this.product.quantity_unit);
       this.data.append('buying_price', this.product.buying_price);
@@ -2424,6 +2467,18 @@ __webpack_require__.r(__webpack_exports__);
       if (this.product.product_tag.length > 0) {
         this.product.product_tag.forEach(function (tag, i) {
           return _this2.data.append("product_tag[".concat(i, "]"), tag.keyword_name);
+        });
+      }
+
+      if (this.product.size.length > 0) {
+        this.product.size.forEach(function (siz, i) {
+          return _this2.data.append("product_size[".concat(i, "]"), siz.id);
+        });
+      }
+
+      if (this.product.color.length > 0) {
+        this.product.color.forEach(function (col, i) {
+          return _this2.data.append("product_color[".concat(i, "]"), col.id);
         });
       } // this.data.append('product_tag[]',this.product.product_tag);
 
@@ -2509,7 +2564,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this4.sub_categories = response.data;
+          _this4.sub_categories = response.data.sub_Categories;
+          _this4.sizes = response.data.sizes;
           _this4.isCategoryLoading = false;
         });
       }
@@ -2527,7 +2583,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isSubCategoryLoading = true;
         axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
-          _this5.sub_sub_categories = response.data;
+          _this5.sub_sub_categories = response.data.sub_sub_Categories;
+          _this5.colors = response.data.colors;
           _this5.isSubCategoryLoading = false;
         });
       }
@@ -3003,6 +3060,43 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3023,6 +3117,8 @@ __webpack_require__.r(__webpack_exports__);
         sub_category: '',
         sub_sub_category: '',
         brand: '',
+        size: '',
+        color: '',
         quantity: '',
         quantity_unit: '',
         buying_price: '',
@@ -3040,6 +3136,8 @@ __webpack_require__.r(__webpack_exports__);
       sub_sub_categories: [],
       brands: [],
       tags: [],
+      sizes: [],
+      colors: [],
       multiple_image: [],
       isCategoryLoading: false,
       isSubCategoryLoading: false,
@@ -3118,6 +3216,18 @@ __webpack_require__.r(__webpack_exports__);
         this.product.product_tag.forEach(function (tag, i) {
           return _this3.data.append("product_tag[".concat(i, "]"), tag.keyword_name);
         });
+      }
+
+      if (this.product.size.length > 0) {
+        this.product.size.forEach(function (siz, i) {
+          return _this3.data.append("product_size[".concat(i, "]"), siz.id);
+        });
+      }
+
+      if (this.product.color.length > 0) {
+        this.product.color.forEach(function (col, i) {
+          return _this3.data.append("product_color[".concat(i, "]"), col.id);
+        });
       } // this.data.append('product_tag[]',this.product.product_tag);
 
 
@@ -3143,11 +3253,14 @@ __webpack_require__.r(__webpack_exports__);
       var _this4 = this;
 
       axios.get(base_url + 'admin/product/' + id + '/edit').then(function (response) {
+        console.log(response.data);
         _this4.categories = response.data.categories;
         _this4.sub_categories = response.data.sub_categories;
         _this4.sub_sub_categories = response.data.sub_sub_categories;
         _this4.brands = response.data.brands;
-        _this4.tags = response.data.product.product_keyword; // returned from product resource 
+        _this4.tags = response.data.product.product_keyword;
+        _this4.product.size = response.data.product.product_size;
+        _this4.product.color = response.data.product.product_color; // returned from product resource 
 
         _this4.product.product_name = response.data.product.product_name;
         _this4.product.product_native_name = response.data.product.product_native_name;
@@ -3227,7 +3340,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this6.sub_categories = response.data;
+          _this6.sub_categories = response.data.sub_Categories;
+          _this6.sizes = response.data.sizes;
           _this6.isCategoryLoading = false;
         });
       }
@@ -3245,7 +3359,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isSubCategoryLoading = true;
         axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
-          _this7.sub_sub_categories = response.data;
+          _this7.sub_sub_categories = response.data.sub_sub_Categories;
+          _this7.colors = response.data.colors;
           _this7.isSubCategoryLoading = false;
         });
       }
@@ -42695,6 +42810,72 @@ var render = function() {
                 ]),
                 _vm._v(" "),
                 _c("div", { staticClass: "col-md-4" }, [
+                  _c(
+                    "div",
+                    { staticClass: "form-group" },
+                    [
+                      _c("label", [_vm._v("Size")]),
+                      _vm._v(" "),
+                      _c("multiselect", {
+                        attrs: {
+                          "deselect-label": "",
+                          "track-by": "id",
+                          label: "name",
+                          loading: _vm.isBrandLoading,
+                          searchable: true,
+                          multiple: true,
+                          "open-direction": "bottom",
+                          placeholder: "Chose a Size",
+                          options: _vm.sizes,
+                          disabled: false
+                        },
+                        model: {
+                          value: _vm.product.size,
+                          callback: function($$v) {
+                            _vm.$set(_vm.product, "size", $$v)
+                          },
+                          expression: "product.size"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-4" }, [
+                  _c(
+                    "div",
+                    { staticClass: "form-group" },
+                    [
+                      _c("label", [_vm._v("Color*")]),
+                      _vm._v(" "),
+                      _c("multiselect", {
+                        attrs: {
+                          "deselect-label": "",
+                          "track-by": "id",
+                          label: "name",
+                          loading: _vm.isCategoryLoading,
+                          searchable: true,
+                          multiple: true,
+                          "open-direction": "bottom",
+                          placeholder: "Chose Color",
+                          options: _vm.colors,
+                          disabled: false
+                        },
+                        model: {
+                          value: _vm.product.color,
+                          callback: function($$v) {
+                            _vm.$set(_vm.product, "color", $$v)
+                          },
+                          expression: "product.color"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-4" }, [
                   _c("div", { staticClass: "form-group" }, [
                     _vm._m(1),
                     _vm._v(" "),
@@ -43722,6 +43903,72 @@ var render = function() {
                               _vm.$set(_vm.product, "product_tag", $$v)
                             },
                             expression: "product.product_tag"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Size*")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "name",
+                            loading: _vm.isCategoryLoading,
+                            searchable: true,
+                            multiple: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose a Size",
+                            options: _vm.sizes,
+                            disabled: false
+                          },
+                          model: {
+                            value: _vm.product.size,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "size", $$v)
+                            },
+                            expression: "product.size"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Color*")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "name",
+                            loading: _vm.isSubCategoryLoading,
+                            searchable: true,
+                            multiple: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose Color",
+                            options: _vm.colors,
+                            disabled: false
+                          },
+                          model: {
+                            value: _vm.product.color,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "color", $$v)
+                            },
+                            expression: "product.color"
                           }
                         })
                       ],

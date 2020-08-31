@@ -9,6 +9,7 @@ use App\Model\Category;
 use App\Model\Brand;
 use App\Model\SubCategoryBrand;
 use App\Model\Product;
+use App\Model\Size;
 use App\AllStatic;
 use App\Http\Resources\Product\SubCategoryResource;
 use DB;
@@ -80,8 +81,14 @@ class SubCategoryController extends Controller
             {
              $sub_category->where('status',AllStatic::$active);
             }
+          $sub_category =  $sub_category->get();
 
-        return $sub_category->get();
+          $size = Size::select('id','name','category_id')
+            ->where('category_id','=',$id)
+            ->orderBy('name','ASC')
+            ->get();
+
+        return response()->json(['sub_Categories' => $sub_category, 'sizes' => $size]);
 
     }    
 

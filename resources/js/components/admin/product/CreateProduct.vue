@@ -149,6 +149,43 @@
 								</div>
 							</div>						
 
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Size</label> 
+									<multiselect
+									v-model="product.size"
+									deselect-label
+									track-by="id"
+									label="name"
+									:loading="isBrandLoading"
+									:searchable="true"
+									:multiple="true"
+									open-direction="bottom"
+									placeholder="Chose a Size"
+									:options="sizes"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>
+
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Color*</label> 
+									<multiselect
+									v-model="product.color"
+									deselect-label
+									track-by="id"
+									label="name"
+									:loading="isCategoryLoading"
+									:searchable="true"
+									:multiple="true"
+									open-direction="bottom"
+									placeholder="Chose Color"
+									:options="colors"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>
 
 							<div class="col-md-4">
 								<div class="form-group">
@@ -239,6 +276,8 @@
 					selling_price : '',
 					product_tag : [], 
 					image : '',
+					size : '',
+					color : '',
 					attachments : [],
 					description : '',  
 					status : 1,   
@@ -252,6 +291,9 @@
 
 				brands : [],
 				tags : [],
+				
+				sizes : [],
+				colors : [],
 
 				isCategoryLoading : false,
 				isSubCategoryLoading : false,
@@ -311,6 +353,8 @@
             	this.data.append('sub_category',this.product.sub_category.id ? this.product.sub_category.id : '' );
             	this.data.append('sub_sub_category',this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '' );
             	this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
+            	// this.data.append('size',this.product.size.id ? this.product.size.id : '' );
+            	// this.data.append('color',this.product.color.id ? this.product.color.id : '' );
             	this.data.append('quantity',this.product.quantity);
             	this.data.append('quantity_unit',this.product.quantity_unit);
             	this.data.append('buying_price',this.product.buying_price);
@@ -321,6 +365,16 @@
             	if (this.product.product_tag.length > 0) {
 
             		this.product.product_tag.forEach((tag, i) => this.data.append(`product_tag[${i}]`, tag.keyword_name));
+
+            	}
+            	if (this.product.size.length > 0) {
+
+            		this.product.size.forEach((siz, i) => this.data.append(`product_size[${i}]`, siz.id));
+
+            	}
+            	if (this.product.color.length > 0) {
+
+            		this.product.color.forEach((col, i) => this.data.append(`product_color[${i}]`, col.id));
 
             	}
                 // this.data.append('product_tag[]',this.product.product_tag);
@@ -430,7 +484,8 @@
             		this.isCategoryLoading = true;
             		axios.get(base_url+'admin/get-subcategory/'+this.product.category.id)
             		.then(response => {
-            			this.sub_categories = response.data;
+            			this.sub_categories = response.data.sub_Categories;
+            			this.sizes = response.data.sizes;
             			this.isCategoryLoading = false;
             		});
 
@@ -453,7 +508,8 @@
 					this.isSubCategoryLoading = true;
 					axios.get(base_url+'admin/get-sub-subcategory/'+this.product.sub_category.id)
 					     .then(response => {
-							 this.sub_sub_categories = response.data;
+							 this.sub_sub_categories = response.data.sub_sub_Categories;
+							 this.colors = response.data.colors;
 							 this.isSubCategoryLoading = false;
 						 })
 				}

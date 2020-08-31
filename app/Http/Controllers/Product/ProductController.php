@@ -10,6 +10,8 @@ use App\Model\SubSubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Brand;
 use App\Model\Product;
+use App\Model\ProductColor;
+use App\Model\ProductSize;
 use App\Model\ProductImage;
 use App\Model\ProductKeyword;
 use App\Model\Order\OrderDetails;
@@ -156,6 +158,7 @@ class ProductController extends Controller
     public function store(Request $request)
     {
 
+        // return $request->all();
 
         $request->validate([
             'product_name'  => 'required',
@@ -233,6 +236,31 @@ class ProductController extends Controller
 
              }
 
+             if ($request->product_size) 
+             {
+
+             foreach ($request->product_size as $value) {
+                   $size = new ProductSize;
+                   $size->size_id = $value;
+                   $size->product_id   = $product->id;
+                   $size->status   = 1;
+                   $size->save();     
+               }
+
+             }
+             if ($request->product_color) 
+             {
+
+             foreach ($request->product_color as $value) {
+                   $color = new ProductColor;
+                   $color->color_id = $value;
+                   $color->product_id   = $product->id;
+                   $color->status   = 1;
+                   $color->save();     
+               }
+
+             }
+
            if($request->file('attachments'))
             {
 
@@ -260,7 +288,7 @@ class ProductController extends Controller
         catch(\Exception $e)
         {
 
-            return $e;
+            // return $e;
 
             DB::rollBack();
 
@@ -295,6 +323,8 @@ class ProductController extends Controller
         'sub_category:id,sub_category_name,sub_category_native_name',
         'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
         'brand:id,brand_name,brand_native_name',
+        'productSize:id,product_id,size_id',
+        'productColor:id,product_id,color_id',
         'multiple_image:id,product_id,image_name',
         'productKeyword:id,product_id,keyword_name')->find($id));
 
@@ -386,6 +416,31 @@ class ProductController extends Controller
                $product->product_keyword   =  $keywords;
 
             }
+
+            if ($request->product_size) 
+             {
+                ProductSize::where('product_id','=',$id)->delete();
+             foreach ($request->product_size as $value) {
+                   $size = new ProductSize;
+                   $size->size_id = $value;
+                   $size->product_id   = $product->id;
+                   $size->status   = 1;
+                   $size->save();     
+               }
+
+             }
+             if ($request->product_color) 
+             {
+                ProductColor::where('product_id','=',$id)->delete();
+             foreach ($request->product_color as $value) {
+                   $color = new ProductColor;
+                   $color->color_id = $value;
+                   $color->product_id   = $product->id;
+                   $color->status   = 1;
+                   $color->save();     
+               }
+
+             }
 
             $imageData = $request->get('image');
             

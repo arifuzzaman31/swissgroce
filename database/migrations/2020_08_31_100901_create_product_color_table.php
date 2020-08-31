@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateSizesTable extends Migration
+class CreateProductColorTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,11 @@ class CreateSizesTable extends Migration
      */
     public function up()
     {
-        Schema::create('sizes', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('size_name');
+        Schema::create('product_color', function (Blueprint $table) {
+            $table->id();
+            $table->integer('product_id');
+            $table->integer('color_id');
+            $table->integer('quantity')->nullable()->default(0);
             $table->tinyInteger('status')->default(0);
             $table->timestamps();
         });
@@ -28,6 +30,6 @@ class CreateSizesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sizes');
+        Schema::dropIfExists('product_color');
     }
 }

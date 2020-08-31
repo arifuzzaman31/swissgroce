@@ -13,4 +13,9 @@ class Size extends Model
             'category_native_name' => 'N/A'
         ]);
     }
+
+    public function product()
+    {
+        return $this->hasMany('App\Model\Product');
+    }
 }

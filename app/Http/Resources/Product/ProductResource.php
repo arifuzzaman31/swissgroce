@@ -52,6 +52,8 @@ class ProductResource extends JsonResource
             'sub_category'        => new SubCategoryResource($this->whenLoaded('sub_category')),
             'sub_sub_category'    => new SubSubCategoryResource($this->whenLoaded('sub_sub_category')),
             'brand'               => new BrandResource($this->whenLoaded('brand')),
+            'product_size'        => $this->whenLoaded('productSize'),
+            'product_color'       => $this->whenLoaded('productColor'),
             'product_keyword'     => $this->whenLoaded('productKeyword'),
             'multiple_image'      => ProductImageResource::collection($this->whenLoaded('multiple_image')),
 
