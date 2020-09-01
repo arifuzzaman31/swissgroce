@@ -14,6 +14,7 @@ use App\Http\Resources\Product\SubSubCategoryResource;
 use Illuminate\Http\Request;
 use DB;
 use Image;
+use Cache;
 
 class SubSubCategoryController extends Controller
 {
@@ -200,7 +201,11 @@ class SubSubCategoryController extends Controller
             }
    
             DB::commit();
-   
+           
+            // clearing cache 
+
+            cache()->forget('all-category');
+
             return response()->json(['status' => 'success','message' => 'Sub Sub Category Added Successfully !']);
    
            }
@@ -336,6 +341,10 @@ class SubSubCategoryController extends Controller
             }
    
             DB::commit();
+
+            // clearing cache 
+
+            cache()->forget('all-category');
    
             return response()->json(['status' => 'success','message' => 'Sub Sub Category Updated !']);
    
@@ -387,6 +396,10 @@ class SubSubCategoryController extends Controller
    
                     $sub_category->delete();
                     DB::commit();
+
+                     // clearing cache 
+
+                      cache()->forget('all-category');
                     return response()->json(['status'=>'success','message'=>'Delete Successfull !']);
    
    

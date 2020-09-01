@@ -111,6 +111,9 @@ class ShopSettingController extends Controller
             }
 
             $shop->update();
+            
+            // clear cache 
+            cache()->forget('shop-info');
 
             return response()->json(['status' => 'success','message' => 'Shop Setting Updated']);
 

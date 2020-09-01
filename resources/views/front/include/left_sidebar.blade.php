@@ -3,16 +3,6 @@
 
 @else
 <nav class="sidebar">
-    <!-- <ul>
-        @if(count(frontCampaign()) > 0)
-            @foreach(frontCampaign() as $campaign)
-                <li class="initially_selected">
-                    <a href="{{ url('offer/'.$campaign->id.'/'.str_replace('%','-percent',str_replace(' ','-',$campaign->title))) }}" title="{{ $campaign->title }}">
-                        <img src="{{ asset('images/campaign/icon/gift.png') }}" style="max-width: 23px; max-height: 23px; " alt="icon" class="img-fluid">{!! $campaign->title !!}</a>
-                </li>
-            @endforeach
-        @endif
-    </ul> -->
     <div class="sidebar-header">
         <h3>Category</h3>
     </div>
@@ -34,7 +24,7 @@
                 @foreach($value->sub_category as $sub_cat)
                 <li 
                 class="{{ request()->is('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))? 'sub_category_active active_color' : '' }}">
-                <a href="{{url('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))}}">
+                <a href="{{ count($sub_cat->sub_sub_category) > 0 ? '#' : url('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name)) }}">
                 {!! $sub_cat->sub_category_name !!}
                 @if(count($sub_cat->sub_sub_category) > 0) <i class="lni-chevron-right"> @endif</i></a>
 

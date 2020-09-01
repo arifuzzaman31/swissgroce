@@ -26,15 +26,16 @@ class PageSettingController extends Controller
             	'description' => 'Required'
         	]);
     	try {
+
     		DB::beginTransaction();
     		$result = PageSetting::create($request->all());
-            if ($result) {
-                DB::commit();
-                $message = ['status' => 'success', 'message' => 'Page Created successfully'];
-            } else {
-                DB::rollback();
-                $message = ['status' => 'error', 'message' => 'Page not Created'];
-            }
+            DB::commit();
+            // cache clear 
+            cache()->forget('static-page');
+            $message = ['status' => 'success', 'message' => 'Page Created successfully'];
+            
+            
+     
     		
     	} catch (Exception $e) {
     		DB::rollback();
@@ -57,6 +58,7 @@ class PageSettingController extends Controller
             $result->description = $request->description;
             $result->update();
             DB::commit();
+            cache()->forget('static-page');
             $message = ['status' => 'success', 'message' => 'Page Updated Successfully'];
         } catch (Exception $e) {
             DB::rollback();
@@ -72,6 +74,7 @@ class PageSettingController extends Controller
        $setvalue = $result->publish == 1 ? 0 : 1;
        $result->publish = $setvalue;
        $result->update();
+       cache()->forget('static-page');
        $message = ['status' => 'success', 'message' => 'Page Status Changed!'];
        return $message;
     }
@@ -80,6 +83,7 @@ class PageSettingController extends Controller
     {
        $result = PageSetting::find($id);
        $result->delete();
+       cache()->forget('static-page');
        $message = ['status' => 'success', 'message' => 'Page Deleted Successfully'];
        return $message;
     }

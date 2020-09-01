@@ -256,17 +256,17 @@ export default {
       readMoreActive: false,
 
       sizes: [
-        // { id: 1, name: "XL" },
-        // { id: 2, name: "XXL" },
-        // { id: 3, name: "M" },
-        // { id: 4, name: "S" },
+        { id: 1, name: "XL" },
+        { id: 2, name: "XXL" },
+        { id: 3, name: "M" },
+        { id: 4, name: "S" },
       ],
 
       colors: [
-        // { id: 1, name: "Green",  color_code: "green"   },
-        // { id: 2, name: "purple", color_code: "#563d7c" },
-        // { id: 3, name: "Black",  color_code: "black"   },
-        // { id: 4, name: "white",  color_code: "white"   },
+        { id: 1, name: "Green",  color_code: "green"   },
+        { id: 2, name: "purple", color_code: "#563d7c" },
+        { id: 3, name: "Black",  color_code: "black"   },
+        { id: 4, name: "white",  color_code: "white"   },
       ],
     };
   },

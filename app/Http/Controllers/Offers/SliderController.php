@@ -64,6 +64,8 @@ class SliderController extends Controller
 
             $slider->save();
 
+            cache()->forget('home-slider');
+
             return response()->json(['status'=>'success','message'=>'New Slider Added!']);
         }
 
@@ -143,6 +145,8 @@ class SliderController extends Controller
 
             $slider->update();
 
+            cache()->forget('home-slider');
+
             return response()->json(['status'=>'success','message'=>'Slider Updated!']);
         }
 
@@ -163,6 +167,8 @@ class SliderController extends Controller
             $message = $slider->status == AllStatic::$active ? 'Slider Activated!' : 'Slider Deactivated!';
 
             $slider->update();
+
+            cache()->forget('home-slider');
 
             return response()->json(['status'=>'success','message' => $message]);
         }
@@ -189,6 +195,9 @@ class SliderController extends Controller
                 unlink('images/slider/'.$slider->slider_image);
             }  
             $slider->delete();
+
+            cache()->forget('home-slider');
+            
             return response()->json(['status' => 'success','message' => 'Slider Deleted  !']);
         }
         catch(\Exception $e)

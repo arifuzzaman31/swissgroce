@@ -63,7 +63,8 @@
                                         </p>
                                     </div>
                                     <div class="form-group">
-                                        <input class="starterPrice " type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="remember">{{ __('Remember Me') }}</label>
+                                        <input class="starterPrice my-radio" type="checkbox" 
+                                        name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="remember">{{ __('Remember Me') }}</label>
                                     </div>
 
                                     <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">{{ __('Login') }}</button>

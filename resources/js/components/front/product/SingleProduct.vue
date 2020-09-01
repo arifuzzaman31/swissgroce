@@ -1,8 +1,8 @@
 <template>
   <div class="offer">
-   <a href="" class="btn theme-background color-white" title="Add To Trial">
+   <!-- <a href="" class="btn theme-background color-white" title="Add To Trial">
      <i class="lni lni-tshirt"></i>
-   </a>
+   </a> -->
    <a :href="url+'product/'+product.id+'/'+product.product_slug"> <img v-lazy="product.feature_image"  class="img-fluid">
    </a>
    <div class="content">

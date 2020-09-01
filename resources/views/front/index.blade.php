@@ -26,6 +26,9 @@
 
    <!-- slider  -->
    @if($shop_info->slider_status === 1)
+   @php
+   $sliders = homeSlider();
+   @endphp
    <div class="container-fluid">
        <div class="row">
            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">

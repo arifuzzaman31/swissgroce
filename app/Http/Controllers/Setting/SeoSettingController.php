@@ -103,6 +103,9 @@ class SeoSettingController extends Controller
          }
 
          DB::commit();
+        
+          // clear cache 
+          cache()->forget('seo-info');
 
          return response()->json(['status'=>'success','message'=>'Seo Setting Updated']);
 

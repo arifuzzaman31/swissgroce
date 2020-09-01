@@ -4,9 +4,10 @@ namespace App\Http\Controllers\Product;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Product\CategoryResource;
-use Illuminate\Http\Request;
 use App\Model\Category;
 use App\Model\SubCategory;
+use Cache;
+use Illuminate\Http\Request;
 use Image;
 
 class CategoryController extends Controller
@@ -21,20 +22,18 @@ class CategoryController extends Controller
         return view('admin.category.category');
     }
 
+    public function categoryList(Request $request)
+    {
 
-    public function categoryList(Request $request){
-        
-        $category = Category::orderBy('updated_at','desc');
+        $category = Category::orderBy('updated_at', 'desc');
 
-        if ($request->keyword != '') 
-        {
-            $category->where('category_name','LIKE','%'.$request->keyword.'%')
-                     ->orWhere('category_native_name','LIKE','%'.$request->keyword.'%');
+        if ($request->keyword != '') {
+            $category->where('category_name', 'LIKE', '%' . $request->keyword . '%')
+                ->orWhere('category_native_name', 'LIKE', '%' . $request->keyword . '%');
 
         }
 
         $category = $category->paginate(10);
-
 
         return CategoryResource::collection($category);
     }
@@ -58,53 +57,48 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-           
-             'name' => 'required|unique:categories,category_name',
-             'image' => 'required|image64:jpeg,jpg,png,gif'
+
+            'name'  => 'required|unique:categories,category_name',
+            'image' => 'required|image64:jpeg,jpg,png,gif',
         ],
-        [
-         'image.image64' => 'File must be an image of jpeg,png,gif'
-        ]);
+            [
+                'image.image64' => 'File must be an image of jpeg,png,gif',
+            ]);
 
         try
         {
 
-         $category = new Category;
+            $category = new Category;
 
-         $category->category_name        =  $request->name;   
-         $category->category_native_name =  $request->native_name;   
-         $category->status               =  $request->status;   
-         
-         $imageData = $request->get('image');
-         
-         if($imageData){
-          
-          $fileName = uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-          Image::make($request->get('image'))->save('images/category/icon/'.$fileName);
+            $category->category_name        = $request->name;
+            $category->category_native_name = $request->native_name;
+            $category->status               = $request->status;
 
-          $category->icon = $fileName;
+            $imageData = $request->get('image');
 
+            if ($imageData) {
 
-         }
+                $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+                Image::make($request->get('image'))->save('images/category/icon/' . $fileName);
 
-         $category->save();
+                $category->icon = $fileName;
 
-         return response()->json(['status' => 'success','message' => 'Category Added Successfully !']);
+            }
 
-        }
+            $category->save();
 
-        catch(\Exception $e)
-        {
-          
-          // return $e;
-          
-          return response()->json(['status' => 'error','message' => 'Opps Something Went Wrong!']);
+            //  clear home page category cache
+            Cache::forget('all-category');
 
+            return response()->json(['status' => 'success', 'message' => 'Category Added Successfully !']);
+
+        } catch (\Exception $e) {
+
+            // return $e;
+
+            return response()->json(['status' => 'error', 'message' => 'Opps Something Went Wrong!']);
 
         }
-
-         
-
 
     }
 
@@ -139,54 +133,52 @@ class CategoryController extends Controller
      */
     public function update(Request $request, $id)
     {
-         $request->validate([
-           
-             'name' => 'required|unique:categories,category_name,'.$id.',id',
-             'image' => 'nullable|image64:jpeg,jpg,png,gif'
+        $request->validate([
+
+            'name'  => 'required|unique:categories,category_name,' . $id . ',id',
+            'image' => 'nullable|image64:jpeg,jpg,png,gif',
         ],
-        [
-         'image.image64' => 'File must be an image of jpeg,png,gif'
-        ]);
+            [
+                'image.image64' => 'File must be an image of jpeg,png,gif',
+            ]);
 
         try
         {
 
-         $category = Category::find($id);
+            $category = Category::find($id);
 
-         $category->category_name        =  $request->name;   
-         $category->category_native_name =  $request->native_name;   
-         $category->status               =  $request->status;   
-         
-         $imageData = $request->get('image');
-         
-         if($imageData){
+            $category->category_name        = $request->name;
+            $category->category_native_name = $request->native_name;
+            $category->status               = $request->status;
 
-            if (file_exists('images/category/icon/'.$category->icon) && !empty($category->icon)) {
-               
-               unlink('images/category/icon/'.$category->icon);
+            $imageData = $request->get('image');
+
+            if ($imageData) {
+
+                if (file_exists('images/category/icon/' . $category->icon) && !empty($category->icon)) {
+
+                    unlink('images/category/icon/' . $category->icon);
+                }
+
+                $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+                Image::make($request->get('image'))->save('images/category/icon/' . $fileName);
+
+                $category->icon = $fileName;
+
             }
-          
-          $fileName = uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-          Image::make($request->get('image'))->save('images/category/icon/'.$fileName);
 
-          $category->icon = $fileName;
+            $category->save();
 
+            //  clear home page category cache
+            Cache::forget('all-category');
 
-         }
+            return response()->json(['status' => 'success', 'message' => 'Category  Successfully Updated!']);
 
-         $category->save();
+        } catch (\Exception $e) {
 
-         return response()->json(['status' => 'success','message' => 'Category  Successfully Updated!']);
+            // return $e;
 
-        }
-
-        catch(\Exception $e)
-        {
-          
-          // return $e;
-          
-          return response()->json(['status' => 'error','message' => 'Opps Something Went Wrong!']);
-
+            return response()->json(['status' => 'error', 'message' => 'Opps Something Went Wrong!']);
 
         }
     }
@@ -199,37 +191,35 @@ class CategoryController extends Controller
      */
     public function destroy($id)
     {
-        
+
         // if it have sub category then it can't be delete
 
-        $count_subacategory = SubCategory::where('category_id','=',$id)->count();
+        $count_subacategory = SubCategory::where('category_id', '=', $id)->count();
 
-        if($count_subacategory > 0)
-        {
+        if ($count_subacategory > 0) {
 
-
-            return response()->json(['status' => 'error' , 'message' => 'Can\'t delete the category it have sub category']);
+            return response()->json(['status' => 'error', 'message' => 'Can\'t delete the category it have sub category']);
 
         }
 
         try
         {
             $category = Category::find($id);
-            
-           if (file_exists('images/category/icon/'.$category->icon) && !empty($category->icon)) {
-               
-               unlink('images/category/icon/'.$category->icon);
+
+            if (file_exists('images/category/icon/' . $category->icon) && !empty($category->icon)) {
+
+                unlink('images/category/icon/' . $category->icon);
             }
 
             $category->delete();
 
-            return response()->json(['status' => 'success' , 'message' => 'Category Deleted']);
+            //  clear home page category cache
+            Cache::forget('all-category');
+
+            return response()->json(['status' => 'success', 'message' => 'Category Deleted']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Something Went Wrong !']);
         }
 
-        catch(\Exception $e)
-        {
-            return response()->json(['status' => 'error' , 'message' => 'Something Went Wrong !']);
-        }
-        
     }
 }

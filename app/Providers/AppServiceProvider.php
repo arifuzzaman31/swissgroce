@@ -48,8 +48,14 @@ class AppServiceProvider extends ServiceProvider
         // sharing  data in all view
 
         // $current_currency = Currency::where('currency_status',1)->first();
-        $shop_info = ShopSetting::orderBy('id','desc')->first();
-        $seo_info = SeoSetting::orderBy('id','desc')->first();
+        $shop_info = cache()->rememberForever('shop-info',function(){
+            return ShopSetting::orderBy('id','desc')->first();
+        });
+
+        $seo_info = cache()->rememberForever('seo-info',function(){
+          return SeoSetting::orderBy('id','desc')->first();  
+        });
+        
 
         return View::share([
             // 'current_currency' => $current_currency, 

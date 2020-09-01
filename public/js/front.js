@@ -3258,16 +3258,36 @@ __webpack_require__.r(__webpack_exports__);
         color_code: ''
       },
       readMoreActive: false,
-      sizes: [// { id: 1, name: "XL" },
-        // { id: 2, name: "XXL" },
-        // { id: 3, name: "M" },
-        // { id: 4, name: "S" },
-      ],
-      colors: [// { id: 1, name: "Green",  color_code: "green"   },
-        // { id: 2, name: "purple", color_code: "#563d7c" },
-        // { id: 3, name: "Black",  color_code: "black"   },
-        // { id: 4, name: "white",  color_code: "white"   },
-      ]
+      sizes: [{
+        id: 1,
+        name: "XL"
+      }, {
+        id: 2,
+        name: "XXL"
+      }, {
+        id: 3,
+        name: "M"
+      }, {
+        id: 4,
+        name: "S"
+      }],
+      colors: [{
+        id: 1,
+        name: "Green",
+        color_code: "green"
+      }, {
+        id: 2,
+        name: "purple",
+        color_code: "#563d7c"
+      }, {
+        id: 3,
+        name: "Black",
+        color_code: "black"
+      }, {
+        id: 4,
+        name: "white",
+        color_code: "white"
+      }]
     };
   },
   computed: {
@@ -31742,8 +31762,6 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "offer" }, [
-    _vm._m(0),
-    _vm._v(" "),
     _c(
       "a",
       {
@@ -31832,7 +31850,7 @@ var render = function() {
                   }
                 }
               },
-              [_vm._m(1)]
+              [_vm._m(0)]
             ),
             _vm._v(" "),
             _c("div", { staticClass: "qty-text float-left" }, [
@@ -31851,7 +31869,7 @@ var render = function() {
                   }
                 }
               },
-              [_vm._m(2)]
+              [_vm._m(1)]
             )
           ])
         : _c(
@@ -31890,19 +31908,6 @@ var render = function() {
   ])
 }
 var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "btn theme-background color-white",
-        attrs: { href: "", title: "Add To Trial" }
-      },
-      [_c("i", { staticClass: "lni lni-tshirt" })]
-    )
-  },
   function() {
     var _vm = this
     var _h = _vm.$createElement

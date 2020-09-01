@@ -31,7 +31,7 @@ class CurrencyController extends Controller
         }
 
         $currency = $currency->paginate(15);
-
+      
         return $currency;
     }
 
@@ -70,6 +70,9 @@ class CurrencyController extends Controller
          $currency->code      =  $request->code; 
          $currency->symbol    =  $request->symbol;
          $currency->save(); 
+         
+        //  clear front currency cache 
+        cache()->forget('currency');
 
          return response()->json(['status'=>'success','message' => 'Currency Added']);
 
@@ -130,6 +133,9 @@ class CurrencyController extends Controller
          $currency->code      =  $request->code; 
          $currency->symbol    =  $request->symbol;
          $currency->update(); 
+        
+         //  clear front currency cache 
+        cache()->forget('currency');
 
          return response()->json(['status'=>'success','message' => 'Currency Updated']);
          
@@ -156,13 +162,15 @@ class CurrencyController extends Controller
             $currency = Currency::find($id);
             $currency->currency_status = $active;
             $currency->update();
+            //  clear front currency cache 
+            cache()->forget('currency');
 
             return response()->json(['status'=>'success','message' => 'Current Currency Changed!']);
 
         }
         catch(\Exception $e)
         {
-            return $e;
+     
             return response()->json(['status'=>'error','message' => 'something went wrong!']);
         }
     }
@@ -189,6 +197,9 @@ class CurrencyController extends Controller
         {
           
           $currency->delete();
+
+            //  clear front currency cache 
+            cache()->forget('currency');
 
           return response()->json(['status' => 'succes','message'=>'Data Successfully deleted !']);
 

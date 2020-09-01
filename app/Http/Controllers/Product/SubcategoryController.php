@@ -13,6 +13,7 @@ use App\AllStatic;
 use App\Http\Resources\Product\SubCategoryResource;
 use DB;
 use Image;
+use Cache;
 
 class SubCategoryController extends Controller
 {
@@ -143,7 +144,8 @@ class SubCategoryController extends Controller
          $sub_category->save();
 
          DB::commit();
-
+        //  clear home page category cache 
+         Cache::forget('all-category');
          return response()->json(['status' => 'success','message' => 'Sub Category Added Successfully !']);
 
         }
@@ -237,7 +239,9 @@ class SubCategoryController extends Controller
          $sub_category->update();
 
          DB::commit();
-
+        
+         //  clear home page category cache 
+        Cache::forget('all-category');
          return response()->json(['status' => 'success','message' => 'Sub Category Updated !']);
 
         }
@@ -284,6 +288,9 @@ class SubCategoryController extends Controller
                  }
 
                  $sub_category->delete();
+
+                //  clear home page category cache
+                Cache::forget('all-category');
 
                  return response()->json(['status'=>'success','message'=>'Delete Successfull !']);
 

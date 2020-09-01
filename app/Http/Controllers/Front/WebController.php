@@ -28,8 +28,8 @@ class WebController extends Controller
     public function index()
     {
     //    return frontCategory();
-        $slider = Slider::where('status','=',AllStatic::$active)->get();
-        return view('front.index',['sliders' => $slider]);
+    
+        return view('front.index');
     }
 
     public function ShowPage($slug)

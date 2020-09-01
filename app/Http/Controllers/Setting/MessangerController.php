@@ -33,6 +33,10 @@ class MessangerController extends Controller
 			$update = Messenger::find(1);
 			$update->app_id = $request->app_id;
 			$update->update();
+
+			// clearing cache 
+			cache()->forget('facebook-setting');
+
 			$message = ['status' => 'success', 'message' => 'Facebook Page Id Updated Successfully!'];
     	} catch (Exception $e) {
     		$message = ['status' => 'error', 'message' => $e->errorInfo[2]];
@@ -53,6 +57,8 @@ class MessangerController extends Controller
     		$message = 'Facebook Chat  Activated!';
     	}
 		$result->update();
+		// clearing cache 
+		cache()->forget('facebook-setting');
 		return response()->json(['status' => 'success', 'message' => $message]);
     }
 
@@ -65,6 +71,8 @@ class MessangerController extends Controller
 			$update = GoogleAnalytic::find(1);
 			$update->app_id = $request->app_id;
 			$update->update();
+			// clearing cache 
+			cache()->forget('google-setting');
 			$message = ['status' => 'success', 'message' => 'Google Analytics ID updated!'];
     	} catch (Exception $e) {
     		$message = ['status' => 'error', 'message' => $e->errorInfo[2]];
@@ -81,7 +89,9 @@ class MessangerController extends Controller
     	} else {
     		$result->status = 1;
 			$message = 'Google Analytics Activated!';
-    	}
+		}
+		// clearing cache 
+		cache()->forget('google-setting');
 		$result->update();
 		return response()->json(['status' => 'success', 'message' => $message]);
     }
