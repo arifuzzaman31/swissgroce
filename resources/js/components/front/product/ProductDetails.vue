@@ -156,7 +156,14 @@
                 </a>
               </span>
               <span class="button-wrapper" style="margin-top:-15px">
-                <a href class="button btn-cart">
+                <a href="" class="button btn-cart" 
+                @click.prevent="addToTrial(product.id,
+                            		product.product_name,
+                            		product.quantity_unit,
+                            		cart.qty,
+                            		product.current_quantity,
+                            		product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
+                            		product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)">
                   Add To Trial
                   <i class="lni-tshirt"></i>
                 </a>
@@ -401,7 +408,7 @@ export default {
             // dispatch a store commit
             this.$store.dispatch("getTrial");
           } else {
-            this.successMessage(response.data);
+                 this.validationError(response.data.message);
           }
         });
 

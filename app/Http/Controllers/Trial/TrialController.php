@@ -20,7 +20,7 @@ class TrialController extends Controller
 
     }
 
-    public function CartItem()
+    public function TrialItem()
     {
 
         $cart_items = Cart::instance('trial')->content();
@@ -53,7 +53,68 @@ class TrialController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        try
+        {
+            // Cart::instance('trial')->destroy();
+            $id           = $request->id;
+            $product_name = $request->product_name;
+            $qty          = $request->qty;
+            $price        = $request->price;
+            $current_qty  = $request->current_qty;
+            $image        = $request->product_image;
+            $qty_unit     = $request->qty_unit;
+            $discount     = $request->discount;
+
+            // check cart item before trial
+            if (Cart::count() <= 0) {
+
+                return response()->json(['status' => 'error', 'message' => 'Please add atleast 1 product in cart to get  trial facility']);
+            }
+
+            // checking total trial item
+
+            if (Cart::instance('trial')->count() >= 2) {
+
+                return response()->json(['status' => 'error', 'message' => 'Opps! Maximum trial product is 2']);
+            }
+
+            $cart = Cart::instance('trial')->content()->where('id', $id)->first();
+
+            if ($cart) {
+                return response()->json(['status' => 'error', 'message' => 'Product Already added in trial']);
+            }
+
+            if ($qty_unit != '') {
+                $product_name = $product_name . '(' . $qty_unit . ')';
+            }
+
+            Cart::instance('trial')->add(
+                [
+                    'id'      => $id,
+                    'name'    => $product_name,
+                    'qty'     => $qty,
+                    'price'   => $price,
+                    'weight'  => 0,
+                    'options' =>
+                    [
+                        'image'      => $image,
+                        'discount'   => (float) $discount,
+                        'size_id'    => $request->size_id,
+                        'size_name'  => $request->size_name,
+                        'color_id'   => $request->color_id,
+                        'color_name' => $request->color_name,
+                        'color_code' => $request->color_code,
+                    ]
+                    , 'discount' => 0]);
+
+            return response()->json(['status' => 'success', 'message' => 'Added To Trial']);
+
+        } catch (\Exception $e) {
+
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
+
+        }
     }
 
     /**
@@ -87,57 +148,6 @@ class TrialController extends Controller
      */
     public function update(Request $request, $id)
     {
-
-        try
-        {
-            // check cart item before trial
-            if (Cart::count() <= 0) {
-
-                return response()->json(['status' => 'error', 'message' => 'Please add atleast 1 product in cart to get  trial facility']);
-            }
-
-            // checking total trial item
-
-            if (Cart::instance('trial')->count() >= 2) {
-
-                return response()->json(['status' => 'error', 'message' => 'Opps! Maximum trial product is 2']);
-            }
-
-            $id           = $request->id;
-            $product_name = $request->product_name;
-            $qty          = $request->qty;
-            $price        = $request->price;
-            $image        = $request->product_image;
-            $size         = $request->size;
-            $color        = $request->color;
-
-            $cart = Cart::instance('trial')->content()->where('id', $id)->first();
-
-            if ($cart) {
-                return response()->json(['status', 'error', 'message' => 'Already added in trial']);
-            }
-
-            Cart::instance('trial')->add([
-                'id'      => $id,
-                'name'    => $product_name,
-                'qty'     => $qty,
-                'price'   => $price,
-                'weight'  => 0,
-                'options' =>
-                ['image'   => $image,
-                    'stock'    => $current_qty,
-                    'size'     => $size ? $size : 'N/A',
-                    'color'    => $color ? $color : 'N/A',
-                    'discount' => (float) $discount]
-                , 'discount' => 0]);
-
-            return response()->json(['status', 'success', 'message' => 'Added To Trial']);
-
-        } catch (\Exception $e) {
-
-            return response()->json(['status', 'error', 'message' => $e->getMessage()]);
-
-        }
 
     }
 
