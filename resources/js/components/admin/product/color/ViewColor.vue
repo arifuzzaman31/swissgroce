@@ -40,9 +40,10 @@
                     </div>
                     </div>
                         <div class="table-responsive" style="margin-top: 15px;" v-if="!isLoading">
-                            <table class="table table-bordered">
+                            <table class="table table-bordered text-center">
                                 <thead>
                                     <tr>
+                                        <th>#</th>
                                         <th>Name</th>
                                         <th>Code</th>
                                         <th>Color</th>
@@ -51,6 +52,7 @@
                                 </thead>
                                 <tbody>
                                     <tr v-for="(color,index) in colors.data" :key="index">
+                                        <td> {{ index+1 }} </td>
                                         <td> {{ color.name }} </td>
                                         <td>{{ color.color_code }}</td>
                                         <td><svg width="60" height="25">

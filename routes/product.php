@@ -77,7 +77,7 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
   Route::get('get-subcategory/{category_id}','Product\SubCategoryController@getSubCategory');
   // get sub sub category under a subcategory 
   Route::get('get-sub-subcategory/{sub_category_id}','Product\SubSubCategoryController@getSubSubCategory');
-  
+  Route::get('get-color','Product\ColorController@getColor');
   // get those brand which is assign to a specific sub_sub_category   
   Route::get('get-brand/{sub_sub_category_id}','Product\SubSubCategoryController@getSubSubCategoryBrand');
 

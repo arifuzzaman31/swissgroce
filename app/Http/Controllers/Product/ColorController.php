@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Product;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Model\Color;
+use DB;
 
 class ColorController extends Controller
 {
@@ -18,6 +19,14 @@ class ColorController extends Controller
         return view('product.color.color');
     }
 
+    public function getColor()
+    {
+        $color = Color::select('id','name','color_code')
+        ->orderBy('name','ASC')
+        ->get();
+
+        return $color;
+    }
 
     public function colorList(Request $request)
     {
@@ -63,6 +72,11 @@ class ColorController extends Controller
                 $color->name = $request->name;
                 $color->color_code = $request->color_code;
                 $color->save();
+
+                if($request->from === 'createproduct'){
+                    return $data = DB::table('colors')->latest()->first();
+                    return $data;
+                }
         
                 return response()->json(['status'=>'success','message'=>'Color Added']);
             }

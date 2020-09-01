@@ -14,7 +14,7 @@
 
 									<div>
 										<ul>
-											<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+											<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
 										</ul>
 									</div>
 
@@ -22,17 +22,23 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="col-md-6">
+							<div class="col-md-4">
 								<div class="form-group">
 									<label>Color Name*</label> 
 									<input type="text" v-model="form.name"   class="form-control" placeholder="Color Name">
 								</div>
 						    </div>						
 
-						    <div class="col-md-6">
+						    <div class="col-md-4">
+								<div class="form-group">
+									<label>Color*</label> 
+									<input type="color" v-model="form.color_code"   class="form-control" placeholder="Select Color">
+								</div>
+							</div>	
+						    <div class="col-md-4">
 								<div class="form-group">
 									<label>Color Code*</label> 
-									<input type="color" v-model="form.color_code"   class="form-control" placeholder="Color Code">
+									<input type="text" v-model="form.color_code" class="form-control" placeholder="Color Code">
 								</div>
 							</div>	
 						</div>	
@@ -65,7 +71,7 @@
 
 				form : {
 					name : '',  
-                    color_code : ''
+					color_code : ''
 				},
 
 				button_name : "Save",
@@ -78,7 +84,12 @@
 
 		methods : {
             save(){
-
+				// this.colorCodeValidation(this.form.color_code)
+				var code = this.form.color_code.trim();
+				if((code.indexOf('#') > 0) || (code.indexOf('#') != 0) || (code.length !=7)){
+					this.successMessage({'status' : 'error', 'message' : 'Enter Invalid Color Code!'});
+					return ;
+				}
             	this.button_name = "Saving...";
             	axios.post(base_url+'admin/product-color',this.form)
             	.then(response => {
@@ -117,12 +128,11 @@
 					}
 				})
 
-            },
+			},
 
             resetForm(){
 
             	this.form = {
-
 					name : '',  
 					color_code : ''
 				};

@@ -323,8 +323,7 @@ class ProductController extends Controller
         'sub_category:id,sub_category_name,sub_category_native_name',
         'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
         'brand:id,brand_name,brand_native_name',
-        'productSize:id,product_id,size_id',
-        'productColor:id,product_id,color_id',
+        'color','size',
         'multiple_image:id,product_id,image_name',
         'productKeyword:id,product_id,keyword_name')->find($id));
 
@@ -502,7 +501,7 @@ class ProductController extends Controller
         }
         catch(\Exception $e)
         {
-            return $e;
+            // return $e;
             DB::rollBack();
             return response()->json(['status'=>'error','message'=>'oops! something went wrong']); 
         }

@@ -314,7 +314,7 @@
 		mounted()
 		{
 
-
+		this.getColors()
          var _this = this;
          EventBus.$on('update-product',function(id){
            
@@ -421,7 +421,12 @@
                 document.getElementById("attachments").value = [];
             },
 
-
+			getColors(){
+				axios.get(base_url+'admin/get-color')
+					.then(response => {
+						this.colors = response.data
+					})
+			},
             getProduct(id){
              
              axios.get(base_url+'admin/product/'+id+'/edit')
@@ -562,8 +567,7 @@
 					this.isSubCategoryLoading = true;
 					axios.get(base_url+'admin/get-sub-subcategory/'+this.product.sub_category.id)
 					     .then(response => {
-							this.sub_sub_categories = response.data.sub_sub_Categories;
-							this.colors = response.data.colors;
+							this.sub_sub_categories = response.data;
 							this.isSubCategoryLoading = false;
 						 })
 				}

@@ -65,20 +65,28 @@ class Product extends Model
       
     }
 
-    public function size()
-    {
-          return $this->belongsTo('App\Model\Size');
-    }
+//     public function size()
+//     {
+//           return $this->belongsTo('App\Model\Size');
+//     }
+
+//     public function color()
+//     {
+//           return $this->belongsTo('App\Model\Color');
+//     }
+
+    public function productSize(){
+
+      return $this->hasMany('App\Model\ProductSize');
+
+    } 
 
     public function color()
     {
-          return $this->belongsTo('App\Model\Color');
-    }
-
-    public function productSize(){
-      return $this->hasMany('App\Model\ProductSize');
+        return $this->belongsToMany('App\Model\Color','product_color');
     } 
-    public function productColor(){
-      return $this->hasMany('App\Model\ProductColor');
+    public function size()
+    {
+        return $this->belongsToMany('App\Model\Size','product_size');
     } 
 }

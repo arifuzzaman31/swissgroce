@@ -98,12 +98,7 @@ class SubSubCategoryController extends Controller
                 $sub_category->where('status',AllStatic::$active);
                }
                $sub_category =  $sub_category->get();
-
-            $color = Color::select('id','name','color_code')
-                 ->orderBy('name','ASC')
-                 ->get();
-     
-             return response()->json(['sub_sub_Categories' => $sub_category, 'colors' => $color]);
+             return $sub_category;
    
        }    
    

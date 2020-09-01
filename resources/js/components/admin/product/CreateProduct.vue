@@ -125,8 +125,6 @@
 									<input type="text"  v-model="product.quantity_unit" class="form-control" placeholder="Ex: 1 pieces,1/2 Kg,250gram,1kg per bag">
 								</div>
 							</div>	
-
-
 							<div class="col-md-4">
 								<div class="form-group">
 									<label>Cost Price/Quantity*</label> 
@@ -186,14 +184,30 @@
 									></multiselect>
 								</div>
 							</div>
-
+							<div class="col-md-1">
+								<div class="form-group">
+								<label>Add Color</label> <br>
+									<div class="fileinput fileinput-new" data-provides="fileinput">
+										<span @click="colorModal()" class="btn btn-primary">Add Color</span>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="form-group">
+									<label>Trialable</label>
+									<select class="form-control" v-model="product.trialable">
+										<option value="1">ON</option>
+										<option value="0">OFF</option>
+									</select>
+								</div>
+							</div>
+							
 							<div class="col-md-4">
 								<div class="form-group">
 									<label>Main/Feature Image <small>(600X600 or 350X350 make sure every image is same sizes)</small> *</label> <br>
 									<div class="fileinput fileinput-new" data-provides="fileinput">
 										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Chose Image</span>
 										<span class="fileinput-exists">Change Iimage</span><input type="file" name="..." @change="onImageChange"/></span>
-
 										<img style="height: 80px;" v-if="product.image" :src="product.image">
 									</div>
 								</div>
@@ -230,7 +244,7 @@
 
 						</div>
 					</form>
-
+					<color-form></color-form>
 				</div>
 			</div>
 		</div>
@@ -240,8 +254,8 @@
 <script>
 	
 	import {EventBus} from  '../../../vue-assets';
-
 	import Mixin from  '../../../mixin';
+	import ColorForm from './Color'
 	import { VueEditor } from "vue2-editor";
 	import Multiselect from 'vue-multiselect'
 
@@ -252,10 +266,9 @@
 		props: ['categories'],
 
 		components : {
-
 			VueEditor,
-			Multiselect
-
+			Multiselect,
+			ColorForm
 		},
 
 		data(){
@@ -278,6 +291,7 @@
 					image : '',
 					size : '',
 					color : '',
+					trialable : 0,
 					attachments : [],
 					description : '',  
 					status : 1,   
@@ -306,7 +320,10 @@
 
 		},
 
-
+		mounted(){
+			this.getColors()
+		},
+		
 		methods : {
 
             // main feature image 
@@ -353,8 +370,7 @@
             	this.data.append('sub_category',this.product.sub_category.id ? this.product.sub_category.id : '' );
             	this.data.append('sub_sub_category',this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '' );
             	this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
-            	// this.data.append('size',this.product.size.id ? this.product.size.id : '' );
-            	// this.data.append('color',this.product.color.id ? this.product.color.id : '' );
+            	this.data.append('trialable',this.product.trialable);
             	this.data.append('quantity',this.product.quantity);
             	this.data.append('quantity_unit',this.product.quantity_unit);
             	this.data.append('buying_price',this.product.buying_price);
@@ -508,12 +524,18 @@
 					this.isSubCategoryLoading = true;
 					axios.get(base_url+'admin/get-sub-subcategory/'+this.product.sub_category.id)
 					     .then(response => {
-							 this.sub_sub_categories = response.data.sub_sub_Categories;
-							 this.colors = response.data.colors;
+							 this.sub_sub_categories = response.data;
 							 this.isSubCategoryLoading = false;
 						 })
 				}
 
+			},
+
+			getColors(){
+				axios.get(base_url+'admin/get-color')
+					.then(response => {
+						this.colors = response.data
+					})
 			},
             getBrand()
             {
@@ -546,6 +568,9 @@
             	this.product.product_tag.push(tag)
             },
 
+			colorModal(){
+				EventBus.$emit('color-added');
+			},
 
             resetForm(){
                 this.data = new FormData();

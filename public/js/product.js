@@ -2109,6 +2109,153 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/Color.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
+/* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  data: function data() {
+    return {
+      form: {
+        from: 'createproduct',
+        name: '',
+        color_code: ''
+      },
+      button_name: "Save",
+      validation_error: null,
+      isLoading: false
+    };
+  },
+  mounted: function mounted() {
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('color-added', function () {
+      document.getElementById('modal-color').style.display = 'block';
+      $('#modal-color').modal('show');
+    });
+  },
+  methods: {
+    save: function save() {
+      var _this = this;
+
+      // this.colorCodeValidation(this.form.color_code)
+      var code = this.form.color_code.trim();
+
+      if (code.indexOf('#') > 0 || code.indexOf('#') != 0 || code.length != 7) {
+        this.successMessage({
+          'status': 'error',
+          'message': 'Enter Invalid Color Code!'
+        });
+        return;
+      }
+
+      this.button_name = "Saving...";
+      axios.post(base_url + 'admin/product-color', this.form).then(function (response) {
+        if (response.data.status === 'success') {
+          $('#modal-color').modal('hide');
+
+          _this.resetForm();
+
+          console.log(response.data);
+          _this.button_name = "Save";
+        } else {
+          _this.successMessage(response.data);
+
+          _this.button_name = "Save";
+        }
+      })["catch"](function (err) {
+        if (err.response.status == 422) {
+          _this.validation_error = err.response.data.errors;
+
+          _this.validationError();
+
+          _this.button_name = "Save";
+        } else {
+          _this.successMessage(err); // this.isloading = false;
+
+
+          _this.button_name = "Save";
+        }
+      });
+    },
+    resetForm: function resetForm() {
+      this.form = {
+        name: '',
+        color_code: ''
+      };
+      this.validation_error = null;
+      this.isLoading = false;
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/CreateProduct.vue?vue&type=script&lang=js&":
 /*!**************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/CreateProduct.vue?vue&type=script&lang=js& ***!
@@ -2120,9 +2267,10 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
-/* harmony import */ var vue2_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue2-editor */ "./node_modules/vue2-editor/dist/vue2-editor.esm.js");
-/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
-/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _Color__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Color */ "./resources/js/components/admin/product/Color.vue");
+/* harmony import */ var vue2_editor__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue2-editor */ "./node_modules/vue2-editor/dist/vue2-editor.esm.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
+/* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_4__);
 //
 //
 //
@@ -2362,6 +2510,21 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -2370,8 +2533,9 @@ __webpack_require__.r(__webpack_exports__);
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   props: ['categories'],
   components: {
-    VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_2__["VueEditor"],
-    Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
+    VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_3__["VueEditor"],
+    Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_4___default.a,
+    ColorForm: _Color__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     return {
@@ -2390,6 +2554,7 @@ __webpack_require__.r(__webpack_exports__);
         image: '',
         size: '',
         color: '',
+        trialable: 0,
         attachments: [],
         description: '',
         status: 1
@@ -2407,6 +2572,9 @@ __webpack_require__.r(__webpack_exports__);
       button_name: "Save",
       validation_error: null
     };
+  },
+  mounted: function mounted() {
+    this.getColors();
   },
   methods: {
     // main feature image 
@@ -2454,9 +2622,8 @@ __webpack_require__.r(__webpack_exports__);
       this.data.append('category', this.product.category.id ? this.product.category.id : '');
       this.data.append('sub_category', this.product.sub_category.id ? this.product.sub_category.id : '');
       this.data.append('sub_sub_category', this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '');
-      this.data.append('brand', this.product.brand.id ? this.product.brand.id : ''); // this.data.append('size',this.product.size.id ? this.product.size.id : '' );
-      // this.data.append('color',this.product.color.id ? this.product.color.id : '' );
-
+      this.data.append('brand', this.product.brand.id ? this.product.brand.id : '');
+      this.data.append('trialable', this.product.trialable);
       this.data.append('quantity', this.product.quantity);
       this.data.append('quantity_unit', this.product.quantity_unit);
       this.data.append('buying_price', this.product.buying_price);
@@ -2583,14 +2750,20 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isSubCategoryLoading = true;
         axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
-          _this5.sub_sub_categories = response.data.sub_sub_Categories;
-          _this5.colors = response.data.colors;
+          _this5.sub_sub_categories = response.data;
           _this5.isSubCategoryLoading = false;
         });
       }
     },
-    getBrand: function getBrand() {
+    getColors: function getColors() {
       var _this6 = this;
+
+      axios.get(base_url + 'admin/get-color').then(function (response) {
+        _this6.colors = response.data;
+      });
+    },
+    getBrand: function getBrand() {
+      var _this7 = this;
 
       this.product.brand = '';
       this.brands = [];
@@ -2600,8 +2773,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isBrandLoading = true;
         axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
-          _this6.brands = response.data;
-          _this6.isBrandLoading = false;
+          _this7.brands = response.data;
+          _this7.isBrandLoading = false;
         });
       }
     },
@@ -2612,6 +2785,9 @@ __webpack_require__.r(__webpack_exports__);
       };
       this.tags.push(tag);
       this.product.product_tag.push(tag);
+    },
+    colorModal: function colorModal() {
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('color-added');
     },
     resetForm: function resetForm() {
       this.data = new FormData();
@@ -3147,6 +3323,8 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   mounted: function mounted() {
+    this.getColors();
+
     var _this = this;
 
     _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('update-product', function (id) {
@@ -3249,37 +3427,44 @@ __webpack_require__.r(__webpack_exports__);
 
       document.getElementById("attachments").value = [];
     },
-    getProduct: function getProduct(id) {
+    getColors: function getColors() {
       var _this4 = this;
+
+      axios.get(base_url + 'admin/get-color').then(function (response) {
+        _this4.colors = response.data;
+      });
+    },
+    getProduct: function getProduct(id) {
+      var _this5 = this;
 
       axios.get(base_url + 'admin/product/' + id + '/edit').then(function (response) {
         console.log(response.data);
-        _this4.categories = response.data.categories;
-        _this4.sub_categories = response.data.sub_categories;
-        _this4.sub_sub_categories = response.data.sub_sub_categories;
-        _this4.brands = response.data.brands;
-        _this4.tags = response.data.product.product_keyword;
-        _this4.product.size = response.data.product.product_size;
-        _this4.product.color = response.data.product.product_color; // returned from product resource 
+        _this5.categories = response.data.categories;
+        _this5.sub_categories = response.data.sub_categories;
+        _this5.sub_sub_categories = response.data.sub_sub_categories;
+        _this5.brands = response.data.brands;
+        _this5.tags = response.data.product.product_keyword;
+        _this5.product.size = response.data.product.product_size;
+        _this5.product.color = response.data.product.product_color; // returned from product resource 
 
-        _this4.product.product_name = response.data.product.product_name;
-        _this4.product.product_native_name = response.data.product.product_native_name;
-        _this4.product.category = response.data.product.category;
-        _this4.product.sub_category = response.data.product.sub_category;
-        _this4.product.sub_sub_category = response.data.product.sub_sub_category;
-        _this4.product.brand = response.data.product.brand;
-        _this4.product.description = response.data.product.product_description;
-        _this4.product.product_tag = response.data.product.product_keyword;
-        _this4.product.buying_price = response.data.product.buying_price;
-        _this4.product.selling_price = response.data.product.selling_price;
-        _this4.product.quantity = response.data.product.current_quantity;
-        _this4.product.quantity_unit = response.data.product.quantity_unit;
-        _this4.product.view_image = response.data.product.feature_image;
-        _this4.multiple_image = response.data.product.multiple_image;
+        _this5.product.product_name = response.data.product.product_name;
+        _this5.product.product_native_name = response.data.product.product_native_name;
+        _this5.product.category = response.data.product.category;
+        _this5.product.sub_category = response.data.product.sub_category;
+        _this5.product.sub_sub_category = response.data.product.sub_sub_category;
+        _this5.product.brand = response.data.product.brand;
+        _this5.product.description = response.data.product.product_description;
+        _this5.product.product_tag = response.data.product.product_keyword;
+        _this5.product.buying_price = response.data.product.buying_price;
+        _this5.product.selling_price = response.data.product.selling_price;
+        _this5.product.quantity = response.data.product.current_quantity;
+        _this5.product.quantity_unit = response.data.product.quantity_unit;
+        _this5.product.view_image = response.data.product.feature_image;
+        _this5.multiple_image = response.data.product.multiple_image;
       });
     },
     save: function save() {
-      var _this5 = this;
+      var _this6 = this;
 
       this.button_name = "Updating...";
       this.prepareFields();
@@ -3296,38 +3481,38 @@ __webpack_require__.r(__webpack_exports__);
         if (response.data.status === 'success') {
           $('#modal-update').modal('hide');
 
-          _this5.resetForm();
+          _this6.resetForm();
 
-          _this5.successMessage(response.data);
+          _this6.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
-          _this5.button_name = "Save";
+          _this6.button_name = "Save";
         } else {
-          _this5.successMessage(response.data);
+          _this6.successMessage(response.data);
 
-          _this5.button_name = "Save";
+          _this6.button_name = "Save";
         }
 
-        _this5.data = new FormData();
+        _this6.data = new FormData();
       })["catch"](function (err) {
         if (err.response.status == 422) {
-          _this5.validation_error = err.response.data.errors;
+          _this6.validation_error = err.response.data.errors;
 
-          _this5.validationError();
+          _this6.validationError();
 
-          _this5.data = new FormData();
-          _this5.button_name = "Update";
+          _this6.data = new FormData();
+          _this6.button_name = "Update";
         } else {
-          _this5.successMessage(err); // this.isloading = false;
+          _this6.successMessage(err); // this.isloading = false;
 
 
-          _this5.button_name = "Update";
-          _this5.data = new FormData();
+          _this6.button_name = "Update";
+          _this6.data = new FormData();
         }
       });
     },
     getSubCategory: function getSubCategory() {
-      var _this6 = this;
+      var _this7 = this;
 
       this.product.sub_category = '';
       this.product.brand = '';
@@ -3340,14 +3525,14 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this6.sub_categories = response.data.sub_Categories;
-          _this6.sizes = response.data.sizes;
-          _this6.isCategoryLoading = false;
+          _this7.sub_categories = response.data.sub_Categories;
+          _this7.sizes = response.data.sizes;
+          _this7.isCategoryLoading = false;
         });
       }
     },
     getSubSubCategories: function getSubSubCategories() {
-      var _this7 = this;
+      var _this8 = this;
 
       this.product.sub_sub_category = '';
       this.product.brand = '';
@@ -3359,14 +3544,13 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isSubCategoryLoading = true;
         axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
-          _this7.sub_sub_categories = response.data.sub_sub_Categories;
-          _this7.colors = response.data.colors;
-          _this7.isSubCategoryLoading = false;
+          _this8.sub_sub_categories = response.data;
+          _this8.isSubCategoryLoading = false;
         });
       }
     },
     getBrand: function getBrand() {
-      var _this8 = this;
+      var _this9 = this;
 
       this.product.brand = '';
       this.brands = [];
@@ -3376,8 +3560,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isBrandLoading = true;
         axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
-          _this8.brands = response.data;
-          _this8.isBrandLoading = false;
+          _this9.brands = response.data;
+          _this9.isBrandLoading = false;
         });
       }
     },
@@ -3418,7 +3602,7 @@ __webpack_require__.r(__webpack_exports__);
       this.tags = [];
     },
     deleteImage: function deleteImage(image_id) {
-      var _this9 = this;
+      var _this10 = this;
 
       // 'product/image/{id}/delete'
       Swal.fire({
@@ -3432,9 +3616,9 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/product/image/' + image_id + '/delete').then(function (res) {
-            _this9.successMessage(res.data);
+            _this10.successMessage(res.data);
 
-            _this9.getProduct(_this9.product.id);
+            _this10.getProduct(_this10.product.id);
           });
         }
       });
@@ -3924,6 +4108,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3942,6 +4132,17 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     save: function save() {
       var _this = this;
+
+      // this.colorCodeValidation(this.form.color_code)
+      var code = this.form.color_code.trim();
+
+      if (code.indexOf('#') > 0 || code.indexOf('#') != 0 || code.length != 7) {
+        this.successMessage({
+          'status': 'error',
+          'message': 'Enter Invalid Color Code!'
+        });
+        return;
+      }
 
       this.button_name = "Saving...";
       axios.post(base_url + 'admin/product-color', this.form).then(function (response) {
@@ -4051,6 +4252,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4078,6 +4284,16 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     save: function save() {
       var _this2 = this;
+
+      var code = this.form.color_code.trim();
+
+      if (code.indexOf('#') > 0 || code.indexOf('#') != 0 || code.length != 7) {
+        this.successMessage({
+          'status': 'error',
+          'message': 'Enter Invalid Color Code!'
+        });
+        return;
+      }
 
       this.button_name = "Updating...";
       axios.put(base_url + 'admin/product-color/' + this.form.id, this.form).then(function (response) {
@@ -4137,6 +4353,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
 /* harmony import */ var _EditColor_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./EditColor.vue */ "./resources/js/components/admin/product/color/EditColor.vue");
+//
+//
 //
 //
 //
@@ -6749,6 +6967,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 // module
 exports.push([module.i, "\n.disabled[data-v-7131f7d8] {\n\tcursor: not-allowed;\n}\n.active a[data-v-7131f7d8]{\n\n\tbackground-color: #E3106E !important;\n\tcolor: #fff !important;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-4265cfe8] {\r\n\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
 
 // exports
 
@@ -36320,6 +36557,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/CreateProduct.vue?vue&type=style&index=0&id=5f65dbd8&scoped=true&lang=css&":
 /*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/CreateProduct.vue?vue&type=style&index=0&id=5f65dbd8&scoped=true&lang=css& ***!
@@ -42371,6 +42638,225 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=template&id=4265cfe8&scoped=true&":
+/*!**********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/Color.vue?vue&type=template&id=4265cfe8&scoped=true& ***!
+  \**********************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    { staticClass: "modal fade", attrs: { id: "modal-color" } },
+    [
+      _c("div", { staticClass: "modal-dialog modal-lg modal-custom" }, [
+        _c("div", { staticClass: "modal-content" }, [
+          _vm._m(0),
+          _vm._v(" "),
+          _c("div", { staticClass: "modal-body" }, [
+            _c(
+              "form",
+              {
+                on: {
+                  submit: function($event) {
+                    $event.preventDefault()
+                    return _vm.save()
+                  }
+                }
+              },
+              [
+                _c("div", { staticClass: "row" }, [
+                  _vm.validation_error
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "col-md-12",
+                          staticStyle: { "margin-top": "20px" }
+                        },
+                        [
+                          _c("div", { staticClass: "form-group" }, [
+                            _c("div", [
+                              _c(
+                                "ul",
+                                _vm._l(_vm.validation_error, function(error) {
+                                  return _c(
+                                    "li",
+                                    {
+                                      key: error[0],
+                                      staticClass: "text-danger"
+                                    },
+                                    [_vm._v(_vm._s(error[0]))]
+                                  )
+                                }),
+                                0
+                              )
+                            ])
+                          ])
+                        ]
+                      )
+                    : _vm._e()
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "row" }, [
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color Name*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.form.name,
+                            expression: "form.name"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "text", placeholder: "Color Name" },
+                        domProps: { value: _vm.form.name },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(_vm.form, "name", $event.target.value)
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.form.color_code,
+                            expression: "form.color_code"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "color", placeholder: "Select Color" },
+                        domProps: { value: _vm.form.color_code },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.form,
+                              "color_code",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color Code*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.form.color_code,
+                            expression: "form.color_code"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "text", placeholder: "Color Code" },
+                        domProps: { value: _vm.form.color_code },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.form,
+                              "color_code",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ])
+                ])
+              ]
+            ),
+            _vm._v(" "),
+            _c("div", { staticClass: "row" }, [
+              _c("div", { staticClass: "col-md-12 text-right" }, [
+                _c(
+                  "button",
+                  { staticClass: "btn btn-primary", attrs: { type: "submit" } },
+                  [_vm._v(_vm._s(_vm.button_name))]
+                ),
+                _vm._v(" "),
+                _c(
+                  "button",
+                  {
+                    staticClass: "btn btn-default",
+                    attrs: {
+                      type: "close",
+                      onclick:
+                        "document.getElementById('modal-color').style.display='none'"
+                    }
+                  },
+                  [_vm._v("Close")]
+                )
+              ])
+            ])
+          ])
+        ])
+      ])
+    ]
+  )
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "modal-header " }, [
+      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Color")]),
+      _vm._v(" "),
+      _c(
+        "button",
+        {
+          staticClass: "btn btn-default text-right",
+          attrs: {
+            onclick:
+              "document.getElementById('modal-color').style.display='none'"
+          }
+        },
+        [_vm._v("X")]
+      )
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/CreateProduct.vue?vue&type=template&id=5f65dbd8&scoped=true&":
 /*!******************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/product/CreateProduct.vue?vue&type=template&id=5f65dbd8&scoped=true& ***!
@@ -42391,536 +42877,579 @@ var render = function() {
       _c("div", { staticClass: "modal-content" }, [
         _vm._m(0),
         _vm._v(" "),
-        _c("div", { staticClass: "modal-body" }, [
-          _c(
-            "form",
-            {
-              on: {
-                submit: function($event) {
-                  $event.preventDefault()
-                  return _vm.save()
+        _c(
+          "div",
+          { staticClass: "modal-body" },
+          [
+            _c(
+              "form",
+              {
+                on: {
+                  submit: function($event) {
+                    $event.preventDefault()
+                    return _vm.save()
+                  }
                 }
-              }
-            },
-            [
-              _c("div", { staticClass: "row" }, [
-                _vm.validation_error
-                  ? _c(
-                      "div",
-                      {
-                        staticClass: "col-md-12",
-                        staticStyle: { "margin-top": "20px" }
-                      },
-                      [
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("div", [
-                            _c(
-                              "ul",
-                              _vm._l(_vm.validation_error, function(error) {
-                                return _c(
-                                  "li",
-                                  { staticClass: "text-danger" },
-                                  [_vm._v(_vm._s(error[0]))]
-                                )
-                              }),
-                              0
-                            )
+              },
+              [
+                _c("div", { staticClass: "row" }, [
+                  _vm.validation_error
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "col-md-12",
+                          staticStyle: { "margin-top": "20px" }
+                        },
+                        [
+                          _c("div", { staticClass: "form-group" }, [
+                            _c("div", [
+                              _c(
+                                "ul",
+                                _vm._l(_vm.validation_error, function(error) {
+                                  return _c(
+                                    "li",
+                                    { staticClass: "text-danger" },
+                                    [_vm._v(_vm._s(error[0]))]
+                                  )
+                                }),
+                                0
+                              )
+                            ])
                           ])
-                        ])
-                      ]
-                    )
-                  : _vm._e()
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "row" }, [
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Product Name*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.product.product_name,
-                          expression: "product.product_name"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: { type: "text", placeholder: "Product Name" },
-                      domProps: { value: _vm.product.product_name },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.product,
-                            "product_name",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
+                        ]
+                      )
+                    : _vm._e()
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Product Native Name")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.product.product_native_name,
-                          expression: "product.product_native_name"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: {
-                        type: "text",
-                        placeholder: "Product Native Name"
-                      },
-                      domProps: { value: _vm.product.product_native_name },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.product,
-                            "product_native_name",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Category*")]),
+                _c("div", { staticClass: "row" }, [
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Product Name*")]),
                       _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          "deselect-label": "",
-                          "track-by": "id",
-                          label: "category_name",
-                          searchable: true,
-                          "open-direction": "bottom",
-                          placeholder: "Chose Category",
-                          options: _vm.categories,
-                          disabled: false
-                        },
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.product.product_name,
+                            expression: "product.product_name"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "text", placeholder: "Product Name" },
+                        domProps: { value: _vm.product.product_name },
                         on: {
                           input: function($event) {
-                            return _vm.getSubCategory()
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.product,
+                              "product_name",
+                              $event.target.value
+                            )
                           }
-                        },
-                        model: {
-                          value: _vm.product.category,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "category", $$v)
-                          },
-                          expression: "product.category"
                         }
                       })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Sub Category*")]),
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Product Native Name")]),
                       _vm._v(" "),
-                      _c("multiselect", {
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.product.product_native_name,
+                            expression: "product.product_native_name"
+                          }
+                        ],
+                        staticClass: "form-control",
                         attrs: {
-                          "deselect-label": "",
-                          "track-by": "id",
-                          label: "sub_category_name",
-                          loading: _vm.isCategoryLoading,
-                          searchable: true,
-                          "open-direction": "bottom",
-                          placeholder: "Chose Sub Category",
-                          options: _vm.sub_categories,
-                          disabled: false
+                          type: "text",
+                          placeholder: "Product Native Name"
                         },
+                        domProps: { value: _vm.product.product_native_name },
                         on: {
                           input: function($event) {
-                            return _vm.getSubSubCategories()
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.product,
+                              "product_native_name",
+                              $event.target.value
+                            )
                           }
-                        },
-                        model: {
-                          value: _vm.product.sub_category,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "sub_category", $$v)
-                          },
-                          expression: "product.sub_category"
                         }
                       })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Sub Sub Category")]),
-                      _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          "deselect-label": "",
-                          "track-by": "id",
-                          label: "sub_sub_category_name",
-                          loading: _vm.isSubCategoryLoading,
-                          searchable: true,
-                          "open-direction": "bottom",
-                          placeholder: "Chose Sub Sub Category",
-                          options: _vm.sub_sub_categories,
-                          disabled: false
-                        },
-                        on: {
-                          input: function($event) {
-                            return _vm.getBrand()
-                          }
-                        },
-                        model: {
-                          value: _vm.product.sub_sub_category,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "sub_sub_category", $$v)
-                          },
-                          expression: "product.sub_sub_category"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Brand")]),
-                      _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          "deselect-label": "",
-                          "track-by": "id",
-                          label: "brand_name",
-                          loading: _vm.isBrandLoading,
-                          searchable: true,
-                          "open-direction": "bottom",
-                          placeholder: "Chose a Brand",
-                          options: _vm.brands,
-                          disabled: false
-                        },
-                        model: {
-                          value: _vm.product.brand,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "brand", $$v)
-                          },
-                          expression: "product.brand"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Quantity*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.product.quantity,
-                          expression: "product.quantity"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: {
-                        type: "number",
-                        placeholder: "Product Quantity"
-                      },
-                      domProps: { value: _vm.product.quantity },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(_vm.product, "quantity", $event.target.value)
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Quantity Unit")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.product.quantity_unit,
-                          expression: "product.quantity_unit"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: {
-                        type: "text",
-                        placeholder: "Ex: 1 pieces,1/2 Kg,250gram,1kg per bag"
-                      },
-                      domProps: { value: _vm.product.quantity_unit },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.product,
-                            "quantity_unit",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Cost Price/Quantity*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.product.buying_price,
-                          expression: "product.buying_price"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: {
-                        type: "text",
-                        placeholder: "Cost Price or Buying Price"
-                      },
-                      domProps: { value: _vm.product.buying_price },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.product,
-                            "buying_price",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Sale Price/Quantity*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.product.selling_price,
-                          expression: "product.selling_price"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: {
-                        type: "text",
-                        placeholder: "Sale Price or Saling Price"
-                      },
-                      domProps: { value: _vm.product.selling_price },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.product,
-                            "selling_price",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Product Tags*")]),
-                      _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          "tag-placeholder": "Add this as new tag",
-                          placeholder: "Search or add a tag",
-                          label: "keyword_name",
-                          "track-by": "id",
-                          options: _vm.tags,
-                          multiple: true,
-                          taggable: true
-                        },
-                        on: { tag: _vm.addTag },
-                        model: {
-                          value: _vm.product.product_tag,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "product_tag", $$v)
-                          },
-                          expression: "product.product_tag"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Size")]),
-                      _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          "deselect-label": "",
-                          "track-by": "id",
-                          label: "name",
-                          loading: _vm.isBrandLoading,
-                          searchable: true,
-                          multiple: true,
-                          "open-direction": "bottom",
-                          placeholder: "Chose a Size",
-                          options: _vm.sizes,
-                          disabled: false
-                        },
-                        model: {
-                          value: _vm.product.size,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "size", $$v)
-                          },
-                          expression: "product.size"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Color*")]),
-                      _vm._v(" "),
-                      _c("multiselect", {
-                        attrs: {
-                          "deselect-label": "",
-                          "track-by": "id",
-                          label: "name",
-                          loading: _vm.isCategoryLoading,
-                          searchable: true,
-                          multiple: true,
-                          "open-direction": "bottom",
-                          placeholder: "Chose Color",
-                          options: _vm.colors,
-                          disabled: false
-                        },
-                        model: {
-                          value: _vm.product.color,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "color", $$v)
-                          },
-                          expression: "product.color"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _vm._m(1),
-                    _vm._v(" "),
-                    _c("br"),
-                    _vm._v(" "),
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
                     _c(
                       "div",
-                      {
-                        staticClass: "fileinput fileinput-new",
-                        attrs: { "data-provides": "fileinput" }
-                      },
+                      { staticClass: "form-group" },
                       [
-                        _c(
-                          "span",
-                          { staticClass: "btn btn-block btn-primary btn-file" },
-                          [
-                            _vm._m(2),
-                            _vm._v(" "),
-                            _c("span", { staticClass: "fileinput-exists" }, [
-                              _vm._v("Change Iimage")
-                            ]),
-                            _c("input", {
-                              attrs: { type: "file", name: "..." },
-                              on: { change: _vm.onImageChange }
-                            })
-                          ]
-                        ),
+                        _c("label", [_vm._v("Category*")]),
                         _vm._v(" "),
-                        _vm.product.image
-                          ? _c("img", {
-                              staticStyle: { height: "80px" },
-                              attrs: { src: _vm.product.image }
-                            })
-                          : _vm._e()
-                      ]
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "category_name",
+                            searchable: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose Category",
+                            options: _vm.categories,
+                            disabled: false
+                          },
+                          on: {
+                            input: function($event) {
+                              return _vm.getSubCategory()
+                            }
+                          },
+                          model: {
+                            value: _vm.product.category,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "category", $$v)
+                            },
+                            expression: "product.category"
+                          }
+                        })
+                      ],
+                      1
                     )
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _vm._m(3),
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Sub Category*")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "sub_category_name",
+                            loading: _vm.isCategoryLoading,
+                            searchable: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose Sub Category",
+                            options: _vm.sub_categories,
+                            disabled: false
+                          },
+                          on: {
+                            input: function($event) {
+                              return _vm.getSubSubCategories()
+                            }
+                          },
+                          model: {
+                            value: _vm.product.sub_category,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "sub_category", $$v)
+                            },
+                            expression: "product.sub_category"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Sub Sub Category")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "sub_sub_category_name",
+                            loading: _vm.isSubCategoryLoading,
+                            searchable: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose Sub Sub Category",
+                            options: _vm.sub_sub_categories,
+                            disabled: false
+                          },
+                          on: {
+                            input: function($event) {
+                              return _vm.getBrand()
+                            }
+                          },
+                          model: {
+                            value: _vm.product.sub_sub_category,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "sub_sub_category", $$v)
+                            },
+                            expression: "product.sub_sub_category"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Brand")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "brand_name",
+                            loading: _vm.isBrandLoading,
+                            searchable: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose a Brand",
+                            options: _vm.brands,
+                            disabled: false
+                          },
+                          model: {
+                            value: _vm.product.brand,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "brand", $$v)
+                            },
+                            expression: "product.brand"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Quantity*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.product.quantity,
+                            expression: "product.quantity"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "number",
+                          placeholder: "Product Quantity"
+                        },
+                        domProps: { value: _vm.product.quantity },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.product,
+                              "quantity",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Quantity Unit")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.product.quantity_unit,
+                            expression: "product.quantity_unit"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          placeholder: "Ex: 1 pieces,1/2 Kg,250gram,1kg per bag"
+                        },
+                        domProps: { value: _vm.product.quantity_unit },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.product,
+                              "quantity_unit",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Cost Price/Quantity*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.product.buying_price,
+                            expression: "product.buying_price"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          placeholder: "Cost Price or Buying Price"
+                        },
+                        domProps: { value: _vm.product.buying_price },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.product,
+                              "buying_price",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Sale Price/Quantity*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.product.selling_price,
+                            expression: "product.selling_price"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          placeholder: "Sale Price or Saling Price"
+                        },
+                        domProps: { value: _vm.product.selling_price },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.product,
+                              "selling_price",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Product Tags*")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "tag-placeholder": "Add this as new tag",
+                            placeholder: "Search or add a tag",
+                            label: "keyword_name",
+                            "track-by": "id",
+                            options: _vm.tags,
+                            multiple: true,
+                            taggable: true
+                          },
+                          on: { tag: _vm.addTag },
+                          model: {
+                            value: _vm.product.product_tag,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "product_tag", $$v)
+                            },
+                            expression: "product.product_tag"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Size")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "name",
+                            loading: _vm.isBrandLoading,
+                            searchable: true,
+                            multiple: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose a Size",
+                            options: _vm.sizes,
+                            disabled: false
+                          },
+                          model: {
+                            value: _vm.product.size,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "size", $$v)
+                            },
+                            expression: "product.size"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Color*")]),
+                        _vm._v(" "),
+                        _c("multiselect", {
+                          attrs: {
+                            "deselect-label": "",
+                            "track-by": "id",
+                            label: "name",
+                            loading: _vm.isCategoryLoading,
+                            searchable: true,
+                            multiple: true,
+                            "open-direction": "bottom",
+                            placeholder: "Chose Color",
+                            options: _vm.colors,
+                            disabled: false
+                          },
+                          model: {
+                            value: _vm.product.color,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "color", $$v)
+                            },
+                            expression: "product.color"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-1" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Add Color")]),
+                      _vm._v(" "),
+                      _c("br"),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        {
+                          staticClass: "fileinput fileinput-new",
+                          attrs: { "data-provides": "fileinput" }
+                        },
+                        [
+                          _c(
+                            "span",
+                            {
+                              staticClass: "btn btn-primary",
+                              on: {
+                                click: function($event) {
+                                  return _vm.colorModal()
+                                }
+                              }
+                            },
+                            [_vm._v("Add Color")]
+                          )
+                        ]
+                      )
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-3" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Trialable")]),
+                      _vm._v(" "),
+                      _c(
+                        "select",
+                        {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.product.trialable,
+                              expression: "product.trialable"
+                            }
+                          ],
+                          staticClass: "form-control",
+                          on: {
+                            change: function($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function(o) {
+                                  return o.selected
+                                })
+                                .map(function(o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.$set(
+                                _vm.product,
+                                "trialable",
+                                $event.target.multiple
+                                  ? $$selectedVal
+                                  : $$selectedVal[0]
+                              )
+                            }
+                          }
+                        },
+                        [
+                          _c("option", { attrs: { value: "1" } }, [
+                            _vm._v("ON")
+                          ]),
+                          _vm._v(" "),
+                          _c("option", { attrs: { value: "0" } }, [
+                            _vm._v("OFF")
+                          ])
+                        ]
+                      )
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _vm._m(1),
                       _vm._v(" "),
                       _c("br"),
                       _vm._v(" "),
@@ -42937,120 +43466,182 @@ var render = function() {
                               staticClass: "btn btn-block btn-primary btn-file"
                             },
                             [
-                              _vm._m(4),
+                              _vm._m(2),
                               _vm._v(" "),
                               _c("span", { staticClass: "fileinput-exists" }, [
                                 _vm._v("Change Iimage")
                               ]),
                               _c("input", {
-                                attrs: {
-                                  id: "attachments",
-                                  type: "file",
-                                  multiple: "multiple",
-                                  name: "attachments"
-                                },
-                                on: { change: _vm.uploadFieldChange }
+                                attrs: { type: "file", name: "..." },
+                                on: { change: _vm.onImageChange }
                               })
                             ]
-                          )
+                          ),
+                          _vm._v(" "),
+                          _vm.product.image
+                            ? _c("img", {
+                                staticStyle: { height: "80px" },
+                                attrs: { src: _vm.product.image }
+                              })
+                            : _vm._e()
                         ]
-                      ),
-                      _vm._v(" "),
-                      _vm._l(_vm.product.attachments, function(
-                        attachment,
-                        index
-                      ) {
-                        return _c(
+                      )
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _vm._m(3),
+                        _vm._v(" "),
+                        _c("br"),
+                        _vm._v(" "),
+                        _c(
                           "div",
-                          { staticClass: "attachment-holder animated fadeIn" },
+                          {
+                            staticClass: "fileinput fileinput-new",
+                            attrs: { "data-provides": "fileinput" }
+                          },
                           [
-                            _c("span", { staticClass: "label label-primary" }, [
-                              _vm._v(
-                                _vm._s(
-                                  attachment.name +
-                                    " (" +
-                                    Number(
-                                      (attachment.size / 1024 / 1024).toFixed(1)
-                                    ) +
-                                    "MB)"
-                                )
-                              )
-                            ]),
-                            _vm._v(" "),
                             _c(
                               "span",
                               {
-                                staticStyle: {
-                                  background: "red",
-                                  cursor: "pointer"
-                                },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.removeAttachment(attachment)
-                                  }
-                                }
+                                staticClass:
+                                  "btn btn-block btn-primary btn-file"
                               },
                               [
+                                _vm._m(4),
+                                _vm._v(" "),
                                 _c(
-                                  "button",
-                                  { staticClass: "btn btn-xs btn-danger" },
-                                  [_vm._v("Remove")]
-                                )
+                                  "span",
+                                  { staticClass: "fileinput-exists" },
+                                  [_vm._v("Change Iimage")]
+                                ),
+                                _c("input", {
+                                  attrs: {
+                                    id: "attachments",
+                                    type: "file",
+                                    multiple: "multiple",
+                                    name: "attachments"
+                                  },
+                                  on: { change: _vm.uploadFieldChange }
+                                })
                               ]
                             )
                           ]
-                        )
-                      })
-                    ],
-                    2
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-12" }, [
-                  _c(
-                    "div",
-                    { staticClass: "form-group" },
-                    [
-                      _c("label", [_vm._v("Product Description")]),
-                      _vm._v(" "),
-                      _c("vue-editor", {
-                        model: {
-                          value: _vm.product.description,
-                          callback: function($$v) {
-                            _vm.$set(_vm.product, "description", $$v)
-                          },
-                          expression: "product.description"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-12" }, [
-                  _c(
-                    "button",
-                    {
-                      staticClass: "btn btn-primary",
-                      attrs: { type: "submit", id: "btn-edit" }
-                    },
-                    [_vm._v(_vm._s(_vm.button_name))]
-                  ),
+                        ),
+                        _vm._v(" "),
+                        _vm._l(_vm.product.attachments, function(
+                          attachment,
+                          index
+                        ) {
+                          return _c(
+                            "div",
+                            {
+                              staticClass: "attachment-holder animated fadeIn"
+                            },
+                            [
+                              _c(
+                                "span",
+                                { staticClass: "label label-primary" },
+                                [
+                                  _vm._v(
+                                    _vm._s(
+                                      attachment.name +
+                                        " (" +
+                                        Number(
+                                          (
+                                            attachment.size /
+                                            1024 /
+                                            1024
+                                          ).toFixed(1)
+                                        ) +
+                                        "MB)"
+                                    )
+                                  )
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "span",
+                                {
+                                  staticStyle: {
+                                    background: "red",
+                                    cursor: "pointer"
+                                  },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      return _vm.removeAttachment(attachment)
+                                    }
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "button",
+                                    { staticClass: "btn btn-xs btn-danger" },
+                                    [_vm._v("Remove")]
+                                  )
+                                ]
+                              )
+                            ]
+                          )
+                        })
+                      ],
+                      2
+                    )
+                  ]),
                   _vm._v(" "),
-                  _c(
-                    "button",
-                    {
-                      staticClass: "btn btn-default",
-                      attrs: { type: "close", "data-dismiss": "modal" }
-                    },
-                    [_vm._v("Close")]
-                  )
+                  _c("div", { staticClass: "col-md-12" }, [
+                    _c(
+                      "div",
+                      { staticClass: "form-group" },
+                      [
+                        _c("label", [_vm._v("Product Description")]),
+                        _vm._v(" "),
+                        _c("vue-editor", {
+                          model: {
+                            value: _vm.product.description,
+                            callback: function($$v) {
+                              _vm.$set(_vm.product, "description", $$v)
+                            },
+                            expression: "product.description"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-12" }, [
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn btn-primary",
+                        attrs: { type: "submit", id: "btn-edit" }
+                      },
+                      [_vm._v(_vm._s(_vm.button_name))]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "button",
+                      {
+                        staticClass: "btn btn-default",
+                        attrs: { type: "close", "data-dismiss": "modal" }
+                      },
+                      [_vm._v("Close")]
+                    )
+                  ])
                 ])
-              ])
-            ]
-          )
-        ])
+              ]
+            ),
+            _vm._v(" "),
+            _c("color-form")
+          ],
+          1
+        )
       ])
     ])
   ])
@@ -44862,7 +45453,7 @@ var render = function() {
                               _vm._l(_vm.validation_error, function(error) {
                                 return _c(
                                   "li",
-                                  { staticClass: "text-danger" },
+                                  { key: error[0], staticClass: "text-danger" },
                                   [_vm._v(_vm._s(error[0]))]
                                 )
                               }),
@@ -44876,7 +45467,7 @@ var render = function() {
               ]),
               _vm._v(" "),
               _c("div", { staticClass: "row" }, [
-                _c("div", { staticClass: "col-md-6" }, [
+                _c("div", { staticClass: "col-md-4" }, [
                   _c("div", { staticClass: "form-group" }, [
                     _c("label", [_vm._v("Color Name*")]),
                     _vm._v(" "),
@@ -44904,7 +45495,35 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "col-md-6" }, [
+                _c("div", { staticClass: "col-md-4" }, [
+                  _c("div", { staticClass: "form-group" }, [
+                    _c("label", [_vm._v("Color*")]),
+                    _vm._v(" "),
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.form.color_code,
+                          expression: "form.color_code"
+                        }
+                      ],
+                      staticClass: "form-control",
+                      attrs: { type: "color", placeholder: "Select Color" },
+                      domProps: { value: _vm.form.color_code },
+                      on: {
+                        input: function($event) {
+                          if ($event.target.composing) {
+                            return
+                          }
+                          _vm.$set(_vm.form, "color_code", $event.target.value)
+                        }
+                      }
+                    })
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-4" }, [
                   _c("div", { staticClass: "form-group" }, [
                     _c("label", [_vm._v("Color Code*")]),
                     _vm._v(" "),
@@ -44918,7 +45537,7 @@ var render = function() {
                         }
                       ],
                       staticClass: "form-control",
-                      attrs: { type: "color", placeholder: "Color Code" },
+                      attrs: { type: "text", placeholder: "Color Code" },
                       domProps: { value: _vm.form.color_code },
                       on: {
                         input: function($event) {
@@ -45051,7 +45670,7 @@ var render = function() {
                 ]),
                 _vm._v(" "),
                 _c("div", { staticClass: "row" }, [
-                  _c("div", { staticClass: "col-md-6" }, [
+                  _c("div", { staticClass: "col-md-4" }, [
                     _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Color Name*")]),
                       _vm._v(" "),
@@ -45079,7 +45698,39 @@ var render = function() {
                     ])
                   ]),
                   _vm._v(" "),
-                  _c("div", { staticClass: "col-md-6" }, [
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.form.color_code,
+                            expression: "form.color_code"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "color", placeholder: "Select Color" },
+                        domProps: { value: _vm.form.color_code },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.form,
+                              "color_code",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
                     _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Color Code*")]),
                       _vm._v(" "),
@@ -45093,7 +45744,7 @@ var render = function() {
                           }
                         ],
                         staticClass: "form-control",
-                        attrs: { type: "color", placeholder: "Color Code" },
+                        attrs: { type: "text", placeholder: "Color Code" },
                         domProps: { value: _vm.form.color_code },
                         on: {
                           input: function($event) {
@@ -45243,78 +45894,84 @@ var render = function() {
                   staticStyle: { "margin-top": "15px" }
                 },
                 [
-                  _c("table", { staticClass: "table table-bordered" }, [
-                    _vm._m(1),
-                    _vm._v(" "),
-                    _c(
-                      "tbody",
-                      _vm._l(_vm.colors.data, function(color, index) {
-                        return _c("tr", { key: index }, [
-                          _c("td", [_vm._v(" " + _vm._s(color.name) + " ")]),
-                          _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(color.color_code))]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c(
-                              "svg",
-                              { attrs: { width: "60", height: "25" } },
-                              [
-                                _c("rect", {
-                                  style:
-                                    "stroke-width:3;stroke:rgb(0,0,0);fill:" +
-                                    color.color_code,
-                                  attrs: { width: "60", height: "20" }
-                                })
-                              ]
-                            )
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c(
-                              "a",
-                              {
-                                staticClass: "btn btn-primary",
-                                attrs: { href: "#" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.edit(color)
-                                  }
-                                }
-                              },
-                              [
-                                _c("i", {
-                                  staticClass: "fa fa-edit",
-                                  attrs: { title: "Edit" }
-                                })
-                              ]
-                            ),
+                  _c(
+                    "table",
+                    { staticClass: "table table-bordered text-center" },
+                    [
+                      _vm._m(1),
+                      _vm._v(" "),
+                      _c(
+                        "tbody",
+                        _vm._l(_vm.colors.data, function(color, index) {
+                          return _c("tr", { key: index }, [
+                            _c("td", [_vm._v(" " + _vm._s(index + 1) + " ")]),
                             _vm._v(" "),
-                            _c(
-                              "a",
-                              {
-                                staticClass: "btn btn-danger",
-                                attrs: { href: "#" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.deleteColor(color.id)
+                            _c("td", [_vm._v(" " + _vm._s(color.name) + " ")]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(color.color_code))]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _c(
+                                "svg",
+                                { attrs: { width: "60", height: "25" } },
+                                [
+                                  _c("rect", {
+                                    style:
+                                      "stroke-width:3;stroke:rgb(0,0,0);fill:" +
+                                      color.color_code,
+                                    attrs: { width: "60", height: "20" }
+                                  })
+                                ]
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _c(
+                                "a",
+                                {
+                                  staticClass: "btn btn-primary",
+                                  attrs: { href: "#" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      return _vm.edit(color)
+                                    }
                                   }
-                                }
-                              },
-                              [
-                                _c("i", {
-                                  staticClass: "fa fa-trash",
-                                  attrs: { title: "Delete" }
-                                })
-                              ]
-                            )
+                                },
+                                [
+                                  _c("i", {
+                                    staticClass: "fa fa-edit",
+                                    attrs: { title: "Edit" }
+                                  })
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "a",
+                                {
+                                  staticClass: "btn btn-danger",
+                                  attrs: { href: "#" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      return _vm.deleteColor(color.id)
+                                    }
+                                  }
+                                },
+                                [
+                                  _c("i", {
+                                    staticClass: "fa fa-trash",
+                                    attrs: { title: "Delete" }
+                                  })
+                                ]
+                              )
+                            ])
                           ])
-                        ])
-                      }),
-                      0
-                    )
-                  ])
+                        }),
+                        0
+                      )
+                    ]
+                  )
                 ]
               )
             : _c("div", { staticClass: "col-md-12 text-center" }, [
@@ -45386,6 +46043,8 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("thead", [
       _c("tr", [
+        _c("th", [_vm._v("#")]),
+        _vm._v(" "),
         _c("th", [_vm._v("Name")]),
         _vm._v(" "),
         _c("th", [_vm._v("Code")]),
@@ -59279,6 +59938,93 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Bulkstock_vue_vue_type_template_id_59286a6e___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Bulkstock_vue_vue_type_template_id_59286a6e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/product/Color.vue":
+/*!*********************************************************!*\
+  !*** ./resources/js/components/admin/product/Color.vue ***!
+  \*********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Color_vue_vue_type_template_id_4265cfe8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Color.vue?vue&type=template&id=4265cfe8&scoped=true& */ "./resources/js/components/admin/product/Color.vue?vue&type=template&id=4265cfe8&scoped=true&");
+/* harmony import */ var _Color_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Color.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/product/Color.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css& */ "./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Color_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Color_vue_vue_type_template_id_4265cfe8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Color_vue_vue_type_template_id_4265cfe8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "4265cfe8",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/admin/product/Color.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/product/Color.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************!*\
+  !*** ./resources/js/components/admin/product/Color.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Color.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css&":
+/*!******************************************************************************************************************!*\
+  !*** ./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css& ***!
+  \******************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=style&index=0&id=4265cfe8&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_style_index_0_id_4265cfe8_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/product/Color.vue?vue&type=template&id=4265cfe8&scoped=true&":
+/*!****************************************************************************************************!*\
+  !*** ./resources/js/components/admin/product/Color.vue?vue&type=template&id=4265cfe8&scoped=true& ***!
+  \****************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_template_id_4265cfe8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./Color.vue?vue&type=template&id=4265cfe8&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/product/Color.vue?vue&type=template&id=4265cfe8&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_template_id_4265cfe8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Color_vue_vue_type_template_id_4265cfe8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

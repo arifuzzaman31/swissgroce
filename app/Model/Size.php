@@ -16,6 +16,6 @@ class Size extends Model
 
     public function product()
     {
-        return $this->hasMany('App\Model\Product');
+        return $this->belongsToMany('App\Model\Product','products');
     }
 }
