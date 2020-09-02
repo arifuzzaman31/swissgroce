@@ -119,7 +119,7 @@
         <!--size-->
 
 
-              <div class="cart-product-quantity" v-if="havingProduct" >
+              <div class="cart-product-quantity" v-if="havingProduct && sizes.length <= 0 && colors.length <= 0 " >
                 <div class="quantity">
                   <input
                     title="Remove one"
@@ -349,7 +349,11 @@ export default {
         })
         .then((response) => {
           if (response.data.status === "success") {
-            // this.successMessage(response.data);
+            if(this.sizes.length > 0 && this.colors.length > 0)
+            {
+            this.successMessage(response.data);
+            }
+
             // dispatch a store commit
             this.$store.dispatch("getCart");
           } else {

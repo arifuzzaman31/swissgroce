@@ -12,7 +12,7 @@
  
            <h2>
             <strong v-if="section_active == 'cart'">My Cart(<span class="cart-pro-count">{{ cartCount }}</span>)</strong>
-            <strong v-else>My Trial(<span class="cart-pro-count">0</span>)</strong>
+            <strong v-else>My Trial(<span class="cart-pro-count">{{ trialCount }}</span>)</strong>
            </h2>
           <div class="cart-body">
            <ul class="slider_right_product">
@@ -49,7 +49,7 @@
                <div class="cart-section">
 
                  <div class="cart-item" v-if="section_active == 'cart'">
-                <table class="table-responsive" v-if="cartCount > 0">
+                <table class="table-responsive mt-2" v-if="cartCount > 0">
                    <tbody>
                        <tr v-for="(value,index) in cartItems" :key="index">
                            <td>
@@ -61,7 +61,10 @@
                                <img width="150" v-lazy="value.options.image" alt="product-image" class="img-fluid">
                            </td>
                            <td>
-                               <span class="title">{{ value.name }}</span>
+                               <span class="title">{{ value.name }} 
+                                 <small v-if="value.options.size_name">Size:{{ value.options.size_name }}</small>
+                                 <small v-if="value.options.color_name">Color:{{ value.options.color_name }}</small>
+                               </span>
                                <span class="price">{{ currency.symbol }}{{ value.price | formatPrice }}</span>
 
                                <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
@@ -88,12 +91,45 @@
                  
                  <!-- trial cart system  -->
                  <div class="trial-item" v-else>
-                <div class="cart-empty">
+
+                  <table class="table-responsive mt-2" v-if="trialCount > 0" >
+                   <tbody>
+                       <tr v-for="(trial_value,index) in trialItems" :key="index">
+                           <!-- <td>
+    
+                                <strong> {{ trial_value.qty }} </strong> 
+   
+                           </td> -->
+                           <td>
+                               <img width="150" v-lazy="trial_value.options.image" alt="product-image" class="img-fluid">
+                           </td>
+                           <td>
+                               <span class="title">{{ trial_value.name }} 
+                                 <small v-if="trial_value.options.size_name">Size:{{ trial_value.options.size_name }}</small>
+                                 <small v-if="trial_value.options.color_name">Color:{{ trial_value.options.color_name }}</small>
+                               </span>
+                               <span class="price">{{ currency.symbol }}{{ trial_value.price | formatPrice }}</span>
+
+                               <span class="price discount-price" v-if="trial_value.options.discount > 0">{{ currency.symbol }}{{ trial_value.price + trial_value.options.discount | formatPrice }}</span>
+                           </td>
+                           <td>{{ currency.symbol }}{{ trial_value.qty * trial_value.price | formatPrice }}</td>
+                           <td>
+                             <a @click.prevent="removeTrial(trial_value.rowId)" href="">
+                               <i class='lni lni-close theme-hover-color'></i>
+                               </a>
+                              </td>
+                       </tr>
+
+                   </tbody>
+               </table>
+               <!-- if trial empty  -->
+                <div class="cart-empty" v-else>
                    <div class="icon">
                        <i class="lni lni-tshirt"></i>
                    </div>
-                   <span>You Don't have any product on trial.</span>
+                   <span>You don't have any product on trial.</span>
                </div>
+
                  </div>
                  <!-- trial cart system  -->
 
@@ -179,6 +215,7 @@
    {
 
     this.$store.dispatch("getCart");
+    this.$store.dispatch("getTrial");
     this.getShipping();
 
    },
@@ -204,6 +241,13 @@
       axios.get(base_url+'cart/remove/'+id)
           .then(response => {
             this.$store.dispatch("getCart");
+          })
+    },
+    removeTrial(id)
+    {
+      axios.get(base_url+'trial/remove/'+id)
+          .then(response => {
+            this.$store.dispatch("getTrial");
           })
     },
 
@@ -259,6 +303,28 @@
     cartItems(){
 
       return this.$store.getters.cart_items;
+
+    },
+
+    // get trial item 
+
+    trialCount(){
+
+      return this.$store.getters.trial_count;
+    },    
+
+    trialTotal(){
+
+      return this.$store.getters.trial_total;
+    },
+    isTrialLoading(){
+
+      return this.$store.getters.trial_loading;
+    },    
+
+    trialItems(){
+
+      return this.$store.getters.trial_items;
 
     }
 

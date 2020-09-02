@@ -2081,6 +2081,42 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2100,6 +2136,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     this.$store.dispatch("getCart");
+    this.$store.dispatch("getTrial");
     this.getShipping();
   },
   methods: {
@@ -2120,22 +2157,29 @@ __webpack_require__.r(__webpack_exports__);
         _this.$store.dispatch("getCart");
       });
     },
-    updateCart: function updateCart(id, status) {
+    removeTrial: function removeTrial(id) {
       var _this2 = this;
+
+      axios.get(base_url + 'trial/remove/' + id).then(function (response) {
+        _this2.$store.dispatch("getTrial");
+      });
+    },
+    updateCart: function updateCart(id, status) {
+      var _this3 = this;
 
       axios.get(base_url + 'cart/update/' + id + '/' + status).then(function (response) {
         if (response.data.status === 'success') {
-          _this2.$store.dispatch("getCart");
+          _this3.$store.dispatch("getCart");
         } else {
-          _this2.successMessage(response.data);
+          _this3.successMessage(response.data);
         }
       });
     },
     getShipping: function getShipping() {
-      var _this3 = this;
+      var _this4 = this;
 
       axios.get(base_url + 'get-shipping').then(function (response) {
-        _this3.shipping = response.data;
+        _this4.shipping = response.data;
       });
     },
     formatToPrice: function formatToPrice(value) {
@@ -2157,6 +2201,19 @@ __webpack_require__.r(__webpack_exports__);
     },
     cartItems: function cartItems() {
       return this.$store.getters.cart_items;
+    },
+    // get trial item 
+    trialCount: function trialCount() {
+      return this.$store.getters.trial_count;
+    },
+    trialTotal: function trialTotal() {
+      return this.$store.getters.trial_total;
+    },
+    isTrialLoading: function isTrialLoading() {
+      return this.$store.getters.trial_loading;
+    },
+    trialItems: function trialItems() {
+      return this.$store.getters.trial_items;
     }
   }
 });
@@ -2239,6 +2296,51 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2253,6 +2355,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     this.$store.dispatch("getCart");
+    this.$store.dispatch("getTrial");
     this.getShipping();
   },
   methods: {
@@ -2263,22 +2366,29 @@ __webpack_require__.r(__webpack_exports__);
         _this.$store.dispatch("getCart");
       });
     },
-    updateCart: function updateCart(id, status) {
+    removeTrial: function removeTrial(id) {
       var _this2 = this;
+
+      axios.get(base_url + 'trial/remove/' + id).then(function (response) {
+        _this2.$store.dispatch("getTrial");
+      });
+    },
+    updateCart: function updateCart(id, status) {
+      var _this3 = this;
 
       axios.get(base_url + 'cart/update/' + id + '/' + status).then(function (response) {
         if (response.data.status === 'success') {
-          _this2.$store.dispatch("getCart");
+          _this3.$store.dispatch("getCart");
         } else {
-          _this2.successMessage(response.data);
+          _this3.successMessage(response.data);
         }
       });
     },
     getShipping: function getShipping() {
-      var _this3 = this;
+      var _this4 = this;
 
       axios.get(base_url + 'get-shipping').then(function (response) {
-        _this3.shipping = response.data;
+        _this4.shipping = response.data;
       });
     }
   },
@@ -2294,6 +2404,13 @@ __webpack_require__.r(__webpack_exports__);
     },
     cartItems: function cartItems() {
       return this.$store.getters.cart_items;
+    },
+    // get trial item 
+    trialCount: function trialCount() {
+      return this.$store.getters.trial_count;
+    },
+    trialItems: function trialItems() {
+      return this.$store.getters.trial_items;
     },
     shippingCost: function shippingCost() {
       if (this.shipping.shipping_status == 1) {
@@ -3346,8 +3463,11 @@ __webpack_require__.r(__webpack_exports__);
         color_code: this.cart.color_code
       }).then(function (response) {
         if (response.data.status === "success") {
-          // this.successMessage(response.data);
-          // dispatch a store commit
+          if (_this.sizes.length > 0 && _this.colors.length > 0) {
+            _this.successMessage(response.data);
+          } // dispatch a store commit
+
+
           _this.$store.dispatch("getCart");
         } else {
           _this.successMessage(response.data);
@@ -5129,7 +5249,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\n.btn i.fas[data-v-5f1758f8] {    \t\t\t\r\n\topacity: 0;\n}\n.btn.active i.fas[data-v-5f1758f8] {\t\t\t\t\r\n\topacity: 1;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\n.btn i.fas[data-v-5f1758f8] {    \t\t\t\r\n\topacity: 0;\n}\n.btn.active i.fas[data-v-5f1758f8] {\t\t\t\t\r\n\topacity: 1;\n}\r\n", ""]);
 
 // exports
 
@@ -29641,7 +29761,7 @@ var render = function() {
                   : _c("strong", [
                       _vm._v("My Trial("),
                       _c("span", { staticClass: "cart-pro-count" }, [
-                        _vm._v("0")
+                        _vm._v(_vm._s(_vm.trialCount))
                       ]),
                       _vm._v(")")
                     ])
@@ -29756,137 +29876,174 @@ var render = function() {
                     _vm.section_active == "cart"
                       ? _c("div", { staticClass: "cart-item" }, [
                           _vm.cartCount > 0
-                            ? _c("table", { staticClass: "table-responsive" }, [
-                                _c(
-                                  "tbody",
-                                  _vm._l(_vm.cartItems, function(value, index) {
-                                    return _c("tr", { key: index }, [
-                                      _c("td", [
-                                        _c("i", {
-                                          staticClass: "lni lni-plus",
-                                          attrs: { title: "Add one more" },
-                                          on: {
-                                            click: function($event) {
-                                              return _vm.updateCart(
-                                                value.rowId,
-                                                "increment"
-                                              )
+                            ? _c(
+                                "table",
+                                { staticClass: "table-responsive mt-2" },
+                                [
+                                  _c(
+                                    "tbody",
+                                    _vm._l(_vm.cartItems, function(
+                                      value,
+                                      index
+                                    ) {
+                                      return _c("tr", { key: index }, [
+                                        _c("td", [
+                                          _c("i", {
+                                            staticClass: "lni lni-plus",
+                                            attrs: { title: "Add one more" },
+                                            on: {
+                                              click: function($event) {
+                                                return _vm.updateCart(
+                                                  value.rowId,
+                                                  "increment"
+                                                )
+                                              }
                                             }
-                                          }
-                                        }),
-                                        _vm._v(" "),
-                                        _c("strong", [
-                                          _vm._v(" " + _vm._s(value.qty) + " ")
+                                          }),
+                                          _vm._v(" "),
+                                          _c("strong", [
+                                            _vm._v(
+                                              " " + _vm._s(value.qty) + " "
+                                            )
+                                          ]),
+                                          _vm._v(" "),
+                                          _c("i", {
+                                            staticClass: "lni lni-minus",
+                                            attrs: { title: "Remove one" },
+                                            on: {
+                                              click: function($event) {
+                                                return _vm.updateCart(
+                                                  value.rowId,
+                                                  "decrement"
+                                                )
+                                              }
+                                            }
+                                          })
                                         ]),
                                         _vm._v(" "),
-                                        _c("i", {
-                                          staticClass: "lni lni-minus",
-                                          attrs: { title: "Remove one" },
-                                          on: {
-                                            click: function($event) {
-                                              return _vm.updateCart(
-                                                value.rowId,
-                                                "decrement"
-                                              )
+                                        _c("td", [
+                                          _c("img", {
+                                            directives: [
+                                              {
+                                                name: "lazy",
+                                                rawName: "v-lazy",
+                                                value: value.options.image,
+                                                expression:
+                                                  "value.options.image"
+                                              }
+                                            ],
+                                            staticClass: "img-fluid",
+                                            attrs: {
+                                              width: "150",
+                                              alt: "product-image"
                                             }
-                                          }
-                                        })
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _c("img", {
-                                          directives: [
-                                            {
-                                              name: "lazy",
-                                              rawName: "v-lazy",
-                                              value: value.options.image,
-                                              expression: "value.options.image"
-                                            }
-                                          ],
-                                          staticClass: "img-fluid",
-                                          attrs: {
-                                            width: "150",
-                                            alt: "product-image"
-                                          }
-                                        })
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _c("span", { staticClass: "title" }, [
-                                          _vm._v(_vm._s(value.name))
+                                          })
                                         ]),
                                         _vm._v(" "),
-                                        _c("span", { staticClass: "price" }, [
+                                        _c("td", [
+                                          _c("span", { staticClass: "title" }, [
+                                            _vm._v(
+                                              _vm._s(value.name) +
+                                                " \r\n                                 "
+                                            ),
+                                            value.options.size_name
+                                              ? _c("small", [
+                                                  _vm._v(
+                                                    "Size:" +
+                                                      _vm._s(
+                                                        value.options.size_name
+                                                      )
+                                                  )
+                                                ])
+                                              : _vm._e(),
+                                            _vm._v(" "),
+                                            value.options.color_name
+                                              ? _c("small", [
+                                                  _vm._v(
+                                                    "Color:" +
+                                                      _vm._s(
+                                                        value.options.color_name
+                                                      )
+                                                  )
+                                                ])
+                                              : _vm._e()
+                                          ]),
+                                          _vm._v(" "),
+                                          _c("span", { staticClass: "price" }, [
+                                            _vm._v(
+                                              _vm._s(_vm.currency.symbol) +
+                                                _vm._s(
+                                                  _vm._f("formatPrice")(
+                                                    value.price
+                                                  )
+                                                )
+                                            )
+                                          ]),
+                                          _vm._v(" "),
+                                          value.options.discount > 0
+                                            ? _c(
+                                                "span",
+                                                {
+                                                  staticClass:
+                                                    "price discount-price"
+                                                },
+                                                [
+                                                  _vm._v(
+                                                    _vm._s(
+                                                      _vm.currency.symbol
+                                                    ) +
+                                                      _vm._s(
+                                                        _vm._f("formatPrice")(
+                                                          value.price +
+                                                            value.options
+                                                              .discount
+                                                        )
+                                                      )
+                                                  )
+                                                ]
+                                              )
+                                            : _vm._e()
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("td", [
                                           _vm._v(
                                             _vm._s(_vm.currency.symbol) +
                                               _vm._s(
                                                 _vm._f("formatPrice")(
-                                                  value.price
+                                                  value.qty * value.price
                                                 )
                                               )
                                           )
                                         ]),
                                         _vm._v(" "),
-                                        value.options.discount > 0
-                                          ? _c(
-                                              "span",
-                                              {
-                                                staticClass:
-                                                  "price discount-price"
-                                              },
-                                              [
-                                                _vm._v(
-                                                  _vm._s(_vm.currency.symbol) +
-                                                    _vm._s(
-                                                      _vm._f("formatPrice")(
-                                                        value.price +
-                                                          value.options.discount
-                                                      )
-                                                    )
-                                                )
-                                              ]
-                                            )
-                                          : _vm._e()
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _vm._v(
-                                          _vm._s(_vm.currency.symbol) +
-                                            _vm._s(
-                                              _vm._f("formatPrice")(
-                                                value.qty * value.price
-                                              )
-                                            )
-                                        )
-                                      ]),
-                                      _vm._v(" "),
-                                      _c("td", [
-                                        _c(
-                                          "a",
-                                          {
-                                            attrs: { href: "" },
-                                            on: {
-                                              click: function($event) {
-                                                $event.preventDefault()
-                                                return _vm.removeItem(
-                                                  value.rowId
-                                                )
+                                        _c("td", [
+                                          _c(
+                                            "a",
+                                            {
+                                              attrs: { href: "" },
+                                              on: {
+                                                click: function($event) {
+                                                  $event.preventDefault()
+                                                  return _vm.removeItem(
+                                                    value.rowId
+                                                  )
+                                                }
                                               }
-                                            }
-                                          },
-                                          [
-                                            _c("i", {
-                                              staticClass:
-                                                "lni lni-close theme-hover-color"
-                                            })
-                                          ]
-                                        )
+                                            },
+                                            [
+                                              _c("i", {
+                                                staticClass:
+                                                  "lni lni-close theme-hover-color"
+                                              })
+                                            ]
+                                          )
+                                        ])
                                       ])
-                                    ])
-                                  }),
-                                  0
-                                )
-                              ])
+                                    }),
+                                    0
+                                  )
+                                ]
+                              )
                             : _c("div", { staticClass: "cart-empty" }, [
                                 _vm._m(1),
                                 _vm._v(" "),
@@ -29897,7 +30054,154 @@ var render = function() {
                                 ])
                               ])
                         ])
-                      : _c("div", { staticClass: "trial-item" }, [_vm._m(2)])
+                      : _c("div", { staticClass: "trial-item" }, [
+                          _vm.trialCount > 0
+                            ? _c(
+                                "table",
+                                { staticClass: "table-responsive mt-2" },
+                                [
+                                  _c(
+                                    "tbody",
+                                    _vm._l(_vm.trialItems, function(
+                                      trial_value,
+                                      index
+                                    ) {
+                                      return _c("tr", { key: index }, [
+                                        _c("td", [
+                                          _c("img", {
+                                            directives: [
+                                              {
+                                                name: "lazy",
+                                                rawName: "v-lazy",
+                                                value:
+                                                  trial_value.options.image,
+                                                expression:
+                                                  "trial_value.options.image"
+                                              }
+                                            ],
+                                            staticClass: "img-fluid",
+                                            attrs: {
+                                              width: "150",
+                                              alt: "product-image"
+                                            }
+                                          })
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("td", [
+                                          _c("span", { staticClass: "title" }, [
+                                            _vm._v(
+                                              _vm._s(trial_value.name) +
+                                                " \r\n                                 "
+                                            ),
+                                            trial_value.options.size_name
+                                              ? _c("small", [
+                                                  _vm._v(
+                                                    "Size:" +
+                                                      _vm._s(
+                                                        trial_value.options
+                                                          .size_name
+                                                      )
+                                                  )
+                                                ])
+                                              : _vm._e(),
+                                            _vm._v(" "),
+                                            trial_value.options.color_name
+                                              ? _c("small", [
+                                                  _vm._v(
+                                                    "Color:" +
+                                                      _vm._s(
+                                                        trial_value.options
+                                                          .color_name
+                                                      )
+                                                  )
+                                                ])
+                                              : _vm._e()
+                                          ]),
+                                          _vm._v(" "),
+                                          _c("span", { staticClass: "price" }, [
+                                            _vm._v(
+                                              _vm._s(_vm.currency.symbol) +
+                                                _vm._s(
+                                                  _vm._f("formatPrice")(
+                                                    trial_value.price
+                                                  )
+                                                )
+                                            )
+                                          ]),
+                                          _vm._v(" "),
+                                          trial_value.options.discount > 0
+                                            ? _c(
+                                                "span",
+                                                {
+                                                  staticClass:
+                                                    "price discount-price"
+                                                },
+                                                [
+                                                  _vm._v(
+                                                    _vm._s(
+                                                      _vm.currency.symbol
+                                                    ) +
+                                                      _vm._s(
+                                                        _vm._f("formatPrice")(
+                                                          trial_value.price +
+                                                            trial_value.options
+                                                              .discount
+                                                        )
+                                                      )
+                                                  )
+                                                ]
+                                              )
+                                            : _vm._e()
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("td", [
+                                          _vm._v(
+                                            _vm._s(_vm.currency.symbol) +
+                                              _vm._s(
+                                                _vm._f("formatPrice")(
+                                                  trial_value.qty *
+                                                    trial_value.price
+                                                )
+                                              )
+                                          )
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("td", [
+                                          _c(
+                                            "a",
+                                            {
+                                              attrs: { href: "" },
+                                              on: {
+                                                click: function($event) {
+                                                  $event.preventDefault()
+                                                  return _vm.removeTrial(
+                                                    trial_value.rowId
+                                                  )
+                                                }
+                                              }
+                                            },
+                                            [
+                                              _c("i", {
+                                                staticClass:
+                                                  "lni lni-close theme-hover-color"
+                                              })
+                                            ]
+                                          )
+                                        ])
+                                      ])
+                                    }),
+                                    0
+                                  )
+                                ]
+                              )
+                            : _c("div", { staticClass: "cart-empty" }, [
+                                _vm._m(2),
+                                _vm._v(" "),
+                                _c("span", [
+                                  _vm._v("You don't have any product on trial.")
+                                ])
+                              ])
+                        ])
                   ])
                 ])
               ]),
@@ -30066,12 +30370,8 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "cart-empty" }, [
-      _c("div", { staticClass: "icon" }, [
-        _c("i", { staticClass: "lni lni-tshirt" })
-      ]),
-      _vm._v(" "),
-      _c("span", [_vm._v("You Don't have any product on trial.")])
+    return _c("div", { staticClass: "icon" }, [
+      _c("i", { staticClass: "lni lni-tshirt" })
     ])
   },
   function() {
@@ -30125,6 +30425,7 @@ var render = function() {
           _c("table", { staticClass: "table-condensed" }, [
             _c(
               "tbody",
+              { staticStyle: { "max-height": "200px", "overflow-y": "auto" } },
               [
                 _vm._l(_vm.cartItems, function(value, index) {
                   return _c("tr", { key: index }, [
@@ -30211,7 +30512,23 @@ var render = function() {
                     _vm._v(" "),
                     _c("td", [
                       _c("span", { staticClass: "title" }, [
-                        _vm._v(_vm._s(value.name))
+                        _vm._v(
+                          _vm._s(value.name) +
+                            "\r\n                                  "
+                        ),
+                        value.options.size_name
+                          ? _c("small", [
+                              _vm._v("Size:" + _vm._s(value.options.size_name))
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        value.options.color_name
+                          ? _c("small", [
+                              _vm._v(
+                                "Color:" + _vm._s(value.options.color_name)
+                              )
+                            ])
+                          : _vm._e()
                       ]),
                       _vm._v(" "),
                       _c("span", { staticClass: "price" }, [
@@ -30250,64 +30567,163 @@ var render = function() {
                   ])
                 }),
                 _vm._v(" "),
-                _c("tr", [
-                  _vm._m(1),
-                  _vm._v(" "),
-                  _c("td", [
-                    _c("span", { staticClass: "total" }, [
-                      _vm._v(
-                        _vm._s(_vm.currency.symbol) +
-                          _vm._s(_vm._f("formatPrice")(_vm.cartTotal))
+                _vm.trialCount > 0 ? _c("tr", [_vm._m(1)]) : _vm._e(),
+                _vm._v(" "),
+                _vm._l(_vm.trialItems, function(value, index) {
+                  return _c("tr", { key: index }, [
+                    _c("td", { attrs: { colspan: "2" } }, [
+                      _c(
+                        "a",
+                        {
+                          attrs: { href: "" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.removeTrial(value.rowId)
+                            }
+                          }
+                        },
+                        [
+                          _c("i", {
+                            staticClass:
+                              "lni lni-close remove_cart theme-hover-color"
+                          })
+                        ]
                       )
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("img", {
+                        directives: [
+                          {
+                            name: "lazy",
+                            rawName: "v-lazy",
+                            value: value.options.image,
+                            expression: "value.options.image"
+                          }
+                        ],
+                        staticClass: "img-fluid",
+                        attrs: { alt: "product-image" }
+                      })
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", { staticClass: "title" }, [
+                        _vm._v(
+                          _vm._s(value.name) +
+                            "\r\n                                  "
+                        ),
+                        value.options.size_name
+                          ? _c("small", [
+                              _vm._v("Size:" + _vm._s(value.options.size_name))
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        value.options.color_name
+                          ? _c("small", [
+                              _vm._v(
+                                "Color:" + _vm._s(value.options.color_name)
+                              )
+                            ])
+                          : _vm._e()
+                      ]),
+                      _vm._v(" "),
+                      _c("span", { staticClass: "price" }, [
+                        _vm._v(
+                          _vm._s(value.qty) +
+                            " x " +
+                            _vm._s(_vm.currency.symbol) +
+                            _vm._s(_vm._f("formatPrice")(value.price))
+                        )
+                      ]),
+                      _vm._v(" "),
+                      value.options.discount > 0
+                        ? _c("span", { staticClass: "price discount-price" }, [
+                            _vm._v(
+                              _vm._s(_vm.currency.symbol) +
+                                _vm._s(
+                                  _vm._f("formatPrice")(
+                                    value.price + value.options.discount
+                                  )
+                                )
+                            )
+                          ])
+                        : _vm._e()
+                    ]),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", { staticClass: "total" }, [
+                        _vm._v(
+                          _vm._s(_vm.currency.symbol) +
+                            _vm._s(
+                              _vm._f("formatPrice")(value.qty * value.price)
+                            )
+                        )
+                      ])
                     ])
                   ])
-                ]),
-                _vm._v(" "),
-                _c("tr", [
-                  _vm._m(2),
-                  _vm._v(" "),
-                  _c("td", [
-                    _c("span", { staticClass: "total" }, [
-                      _vm._v(
-                        _vm._s(_vm.currency.symbol) +
-                          " " +
-                          _vm._s(_vm.shippingCost)
-                      )
-                    ])
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("tr", [
-                  _vm._m(3),
-                  _vm._v(" "),
-                  _c("td", [
-                    _c("span", { staticClass: "total" }, [
-                      _vm._v(
-                        _vm._s(_vm.currency.symbol) +
-                          _vm._s(
-                            (_vm.cartTotal | _vm.formatPrice) +
-                              (_vm.shippingCost | _vm.formatPrice)
-                          )
-                      )
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("input", {
-                    attrs: { type: "hidden", name: "delivery_cost" },
-                    domProps: { value: _vm.shippingCost }
-                  }),
-                  _vm._v(" "),
-                  _c("input", {
-                    attrs: { type: "hidden", name: "cart_total" },
-                    domProps: { value: _vm.cartTotal }
-                  })
-                ])
+                })
               ],
               2
-            )
+            ),
+            _vm._v(" "),
+            _c("tfoot", [
+              _c("tr", [
+                _vm._m(2),
+                _vm._v(" "),
+                _c("td", [
+                  _c("span", { staticClass: "total" }, [
+                    _vm._v(
+                      _vm._s(_vm.currency.symbol) +
+                        _vm._s(_vm._f("formatPrice")(_vm.cartTotal))
+                    )
+                  ])
+                ])
+              ]),
+              _vm._v(" "),
+              _c("tr", [
+                _vm._m(3),
+                _vm._v(" "),
+                _c("td", [
+                  _c("span", { staticClass: "total" }, [
+                    _vm._v(
+                      _vm._s(_vm.currency.symbol) +
+                        " " +
+                        _vm._s(_vm.shippingCost)
+                    )
+                  ])
+                ])
+              ]),
+              _vm._v(" "),
+              _c("tr", [
+                _vm._m(4),
+                _vm._v(" "),
+                _c("td", [
+                  _c("span", { staticClass: "total" }, [
+                    _vm._v(
+                      _vm._s(_vm.currency.symbol) +
+                        _vm._s(
+                          (_vm.cartTotal | _vm.formatPrice) +
+                            (_vm.shippingCost | _vm.formatPrice)
+                        )
+                    )
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("input", {
+                  attrs: { type: "hidden", name: "delivery_cost" },
+                  domProps: { value: _vm.shippingCost }
+                }),
+                _vm._v(" "),
+                _c("input", {
+                  attrs: { type: "hidden", name: "cart_total" },
+                  domProps: { value: _vm.cartTotal }
+                })
+              ])
+            ])
           ])
         ])
-      : _c("div", { staticClass: "text-center" }, [_vm._m(4)])
+      : _c("div", { staticClass: "text-center" }, [_vm._m(5)])
   ])
 }
 var staticRenderFns = [
@@ -30318,6 +30734,22 @@ var staticRenderFns = [
     return _c("div", { staticClass: "heading  clearfix p10" }, [
       _c("h4", { staticClass: "color-black" }, [_vm._v("Cart Summary")])
     ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "td",
+      { staticStyle: { "text-align": "center" }, attrs: { colspan: "5" } },
+      [
+        _c("strong", [_vm._v("Trial Items")]),
+        _vm._v(" "),
+        _c("small", { staticClass: "theme-color" }, [
+          _vm._v("(You don't have to pay trial item price untill you buy it)")
+        ])
+      ]
+    )
   },
   function() {
     var _vm = this
@@ -31423,7 +31855,9 @@ var render = function() {
                   ])
                 : _vm._e(),
               _vm._v(" "),
-              _vm.havingProduct
+              _vm.havingProduct &&
+              _vm.sizes.length <= 0 &&
+              _vm.colors.length <= 0
                 ? _c("div", { staticClass: "cart-product-quantity" }, [
                     _c("div", { staticClass: "quantity" }, [
                       _c("input", {
@@ -49359,7 +49793,12 @@ __webpack_require__.r(__webpack_exports__);
     cart_items: [],
     total_cart_item: 0,
     total_cart_amount: 0,
-    isLoading: false
+    isLoading: false,
+    // trial state 
+    trial_items: [],
+    total_trial_item: 0,
+    total_trial_amount: 0,
+    isTrialLoading: false
   },
   getters: {
     cart_items: function cart_items(state) {
@@ -49381,6 +49820,27 @@ __webpack_require__.r(__webpack_exports__);
           return todo.id == id;
         });
       };
+    },
+    // trial commit 
+    trial_items: function trial_items(state) {
+      return state.trial_items;
+    },
+    trial_count: function trial_count(state) {
+      return state.total_trial_item;
+    },
+    trial_total: function trial_total(state) {
+      return state.total_trial_amount;
+    },
+    trial_loading: function trial_loading(state) {
+      return state.isLoading;
+    },
+    trialWithId: function trialWithId(state) {
+      return function (id) {
+        var ob = Object.values(state.trial_items);
+        return ob.find(function (product) {
+          return product.id == id;
+        });
+      };
     }
   },
   actions: {
@@ -49392,9 +49852,19 @@ __webpack_require__.r(__webpack_exports__);
         context.commit('totalCartAmount', response.data.cart_total);
         context.commit('loading_status', false);
       });
+    },
+    getTrial: function getTrial(context) {
+      context.commit('trial_loading', true);
+      axios.get(base_url + 'trial-items').then(function (response) {
+        context.commit('trialItems', response.data.trial_items);
+        context.commit('totalTrialItem', response.data.trial_count);
+        context.commit('totalTrialAmount', response.data.trial_total);
+        context.commit('trial_loading', false);
+      });
     }
   },
   mutations: {
+    // cart mutation 
     cartItems: function cartItems(state, data) {
       return state.cart_items = data;
     },
@@ -49406,6 +49876,19 @@ __webpack_require__.r(__webpack_exports__);
     },
     loading_status: function loading_status(state, payload) {
       return state.isLoading = payload;
+    },
+    // trial mutation 
+    trialItems: function trialItems(state, data) {
+      return state.trial_items = data;
+    },
+    totalTrialItem: function totalTrialItem(state, payload) {
+      return state.total_trial_item = payload;
+    },
+    totalTrialAmount: function totalTrialAmount(state, payload) {
+      return state.total_trial_amount = payload;
+    },
+    trial_loading: function trial_loading(state, payload) {
+      return state.isTrialLoading = payload;
     }
   }
 });

@@ -7,8 +7,8 @@
     <small class="heading heading-solid center-block heading-width-100 border-light"></small>
     <div class="table-responsive" v-if="cartCount > 0">
         <table class="table-condensed">
-            <tbody>
-                <tr v-for="(value,index) in cartItems" :key="index">
+            <tbody style="max-height:200px;overflow-y:auto">
+                <tr v-for="(value,index) in cartItems" :key="index" >
                     <td><a href="" @click.prevent="removeItem(value.rowId)">
                       <i class='lni lni-close remove_cart theme-hover-color'></i></a>
                       </td>
@@ -23,14 +23,55 @@
                         <img v-lazy="value.options.image" alt="product-image" class="img-fluid">
                     </td>
                     <td>
-                        <span class="title">{{ value.name }}</span>
+                        <span class="title">{{ value.name }}
+                                  <small v-if="value.options.size_name">Size:{{ value.options.size_name }}</small>
+                                 <small v-if="value.options.color_name">Color:{{ value.options.color_name }}</small>
+                        </span>
                         <span class="price">{{ value.qty }} x {{ currency.symbol }}{{ value.price | formatPrice }}</span>
                         <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
                     </td>
                     <td><span class="total">{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</span></td>
 
                 </tr>
-                <tr>
+
+                 <tr v-if="trialCount > 0">
+                   <td colspan="5" style="text-align:center">
+                     <strong>Trial Items</strong>
+                     <small class="theme-color">(You don't have to pay trial item price untill you buy it)</small>
+                   </td>
+                 </tr>
+
+              <tr v-for="(value,index) in trialItems" :key="index">
+                    <td colspan="2"><a href="" @click.prevent="removeTrial(value.rowId)">
+                      <i class='lni lni-close remove_cart theme-hover-color'></i></a>
+                      </td>
+                    <!-- <td class="quantity-td">
+                        <div class="quantity">
+                           
+                            <input type="text" :id="index" :value="value.qty" title="Qty" class="qty" size="4">
+                            
+                        </div>
+                    </td> -->
+                    <td>
+                        <img v-lazy="value.options.image" alt="product-image" class="img-fluid">
+                    </td>
+                    <td>
+                        <span class="title">{{ value.name }}
+                                  <small v-if="value.options.size_name">Size:{{ value.options.size_name }}</small>
+                                 <small v-if="value.options.color_name">Color:{{ value.options.color_name }}</small>
+                        </span>
+                        <span class="price">{{ value.qty }} x {{ currency.symbol }}{{ value.price | formatPrice }}</span>
+                        <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
+                    </td>
+                    <td><span class="total">{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</span></td>
+
+                </tr>
+
+                 
+            </tbody>
+
+            <tfoot>
+              <tr>
                     <td colspan="4"><span class="totitle">SubTotal</span></td>
                     <td><span class="total">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span></td>
                 </tr>
@@ -45,7 +86,7 @@
 
                     <input type="hidden" name="cart_total" :value="cartTotal">
                 </tr>
-            </tbody>
+            </tfoot>
         </table>
     </div>
 
@@ -58,6 +99,10 @@
       <a href="" class="shopping-now theme-color">Start shopping now.</a>
  </div>
   </div>
+
+  <!-- trial items  -->
+
+  
 
 </div>
    
@@ -82,6 +127,7 @@
    {
 
     this.$store.dispatch("getCart");
+    this.$store.dispatch("getTrial");
     this.getShipping();
 
    },
@@ -94,7 +140,13 @@
             this.$store.dispatch("getCart");
           })
     },
-
+    removeTrial(id)
+    {
+      axios.get(base_url+'trial/remove/'+id)
+          .then(response => {
+            this.$store.dispatch("getTrial");
+          })
+    },
     updateCart(id,status)
     {
       axios.get(base_url+'cart/update/'+id+'/'+status)
@@ -139,6 +191,19 @@
     cartItems(){
 
       return this.$store.getters.cart_items;
+
+    },
+
+        // get trial item 
+
+    trialCount(){
+
+      return this.$store.getters.trial_count;
+    }, 
+
+    trialItems(){
+
+      return this.$store.getters.trial_items;
 
     },
 
