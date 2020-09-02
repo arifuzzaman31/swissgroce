@@ -1,4 +1,5 @@
 <template>
+<div>
 	<div id="modal-form" class="modal fade" >
 		<div class="modal-dialog modal-custom">
 			<div class="modal-content">
@@ -14,7 +15,7 @@
 
 									<div>
 										<ul>
-											<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+											<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
 										</ul>
 									</div>
 
@@ -221,7 +222,7 @@
 										<span class="fileinput-exists">Change Iimage</span><input id="attachments" type="file" multiple="multiple" name="attachments" @change="uploadFieldChange"/></span>
 									</div>
 
-									<div class="attachment-holder animated fadeIn" v-cloak v-for="(attachment, index) in product.attachments"> 
+									<div class="attachment-holder animated fadeIn" v-cloak v-for="(attachment, index) in product.attachments" :key="index"> 
 
 										<span class="label label-primary">{{ attachment.name + ' (' + Number((attachment.size / 1024 / 1024).toFixed(1)) + 'MB)'}}</span> 
 										<span class="" style="background: red; cursor: pointer;" @click.prevent="removeAttachment(attachment)"><button class="btn btn-xs btn-danger">Remove</button></span>
@@ -240,22 +241,75 @@
 								<button type="submit" id="btn-edit" class="btn btn-primary">{{ button_name }}</button>
 								<button type="close" class="btn btn-default" data-dismiss="modal">Close</button>
 							</div>
-
-
 						</div>
 					</form>
-					<color-form></color-form>
 				</div>
 			</div>
 		</div>
 	</div>
+
+	<div id="modal-color" class="modal fade" >
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header ">
+					<h3 class="m-t-none m-b">Add Color</h3>
+					<button class="btn btn-default text-right" onclick="document.getElementById('modal-color').style.display='none'">X</button>
+				</div>
+				<div class="modal-body">
+					<form>
+						<div class="row">
+							<div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
+								<div class="form-group">
+
+									<div>
+										<ul>
+											<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
+										</ul>
+									</div>
+
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Color Name*</label> 
+									<input type="text" v-model="color_form.name"   class="form-control" placeholder="Color Name">
+								</div>
+						    </div>						
+
+						    <div class="col-md-4">
+								<div class="form-group">
+									<label>Color*</label> 
+									<input type="color" v-model="color_form.color_code"   class="form-control" placeholder="Select Color">
+								</div>
+							</div>	
+						    <div class="col-md-4">
+								<div class="form-group">
+									<label>Color Code*</label> 
+									<input type="text" v-model="color_form.color_code" class="form-control" placeholder="Color Code">
+								</div>
+							</div>	
+						</div>	
+					</form>
+                    <div class="row">								
+                        <div class="col-md-12 text-right">
+                            <button type="submit" class="btn btn-primary"  @click.prevent="addColor()">{{ button_name }}</button>
+                            <button type="close" class="btn btn-default" onclick="document.getElementById('modal-color').style.display='none'">Close</button>
+                        </div>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 </template>
 
 <script>
 	
 	import {EventBus} from  '../../../vue-assets';
 	import Mixin from  '../../../mixin';
-	import ColorForm from './Color'
+
 	import { VueEditor } from "vue2-editor";
 	import Multiselect from 'vue-multiselect'
 
@@ -267,8 +321,7 @@
 
 		components : {
 			VueEditor,
-			Multiselect,
-			ColorForm
+			Multiselect
 		},
 
 		data(){
@@ -289,13 +342,19 @@
 					selling_price : '',
 					product_tag : [], 
 					image : '',
-					size : '',
-					color : '',
+					size : [],
+					color : [],
 					trialable : 0,
 					attachments : [],
 					description : '',  
 					status : 1,   
 
+				},
+
+				color_form : {
+                    from : 'createproduct',
+					name : '',  
+					color_code : ''
 				},
 
 				data : new FormData(),
@@ -569,7 +628,46 @@
             },
 
 			colorModal(){
-				EventBus.$emit('color-added');
+				$('#modal-color').modal('show')
+			},
+
+			addColor(){
+				// this.colorCodeValidation(this.form.color_code)
+				var code = this.color_form.color_code.trim();
+				if((code.indexOf('#') > 0) || (code.indexOf('#') != 0) || (code.length !=7)){
+					this.successMessage({'status' : 'error', 'message' : 'Enter Invalid Color Code!'});
+					return ;
+				}
+            	
+            	axios.post(base_url+'admin/product-color',this.color_form)
+            	.then(response => {
+						$('#modal-color').modal('hide');
+                        this.resetColorForm();
+						console.log(response.data)
+						this.colors.push(response.data)
+						this.product.color.push(response.data)
+            	})
+            	.catch(err => {
+
+            		if (err.response.status == 422) 
+            		{
+            			this.validation_error = err.response.data.errors;
+
+                        this.validationError();
+            		} 
+            		else 
+            		{
+            			this.successMessage(err);
+					}
+				})
+
+			},
+
+			resetColorForm(){
+				this.color_form = {
+					name : '',
+					color_code : ''
+				}
 			},
 
             resetForm(){

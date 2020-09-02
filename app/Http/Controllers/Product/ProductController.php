@@ -196,6 +196,7 @@ class ProductController extends Controller
             $product->stock_quantity       =  $request->quantity;
             $product->current_quantity     =  $request->quantity;
             $product->buying_price         =  $request->buying_price;
+            $product->trialable            =  $request->trialable;
             $product->selling_price        =  $request->selling_price;
             $product->product_description  =  $request->description;
             $product->created_by           =  Auth::guard('admin')->user()->id;

@@ -73,8 +73,9 @@ class ColorController extends Controller
                 $color->color_code = $request->color_code;
                 $color->save();
 
-                if($request->from === 'createproduct'){
-                    return $data = DB::table('colors')->latest()->first();
+                if($request->from == 'createproduct'){
+                    // return "hello";
+                    $data = Color::latest()->first();
                     return $data;
                 }
         

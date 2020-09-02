@@ -186,7 +186,15 @@
 									></multiselect>
 								</div>
 							</div>
-
+							<div class="col-md-3">
+								<div class="form-group">
+									<label>Trialable</label>
+									<select class="form-control" v-model="product.trialable">
+										<option value="1">ON</option>
+										<option value="0">OFF</option>
+									</select>
+								</div>
+							</div>
 							<div class="col-md-4">
 								<div class="form-group">
 									<label>Main/Feature Image (600X600) *</label> <br>
@@ -270,8 +278,9 @@
 					sub_category : '',  
 					sub_sub_category : '',  
 					brand : '',
-					size : '', 
-					color : '', 
+					size : [], 
+					color : [],
+					trialable : '',
 					quantity : '', 
 					quantity_unit : '', 
 					buying_price : '', 
@@ -377,7 +386,8 @@
             	this.data.append('sub_category',this.product.sub_category.id ? this.product.sub_category.id : '' );
             	this.data.append('sub_sub_category',this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '' );
 				this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
-            	this.data.append('quantity',this.product.quantity);
+				this.data.append('quantity',this.product.quantity);
+				this.data.append('trialable',this.product.trialable);
             	this.data.append('quantity_unit',this.product.quantity_unit);
             	this.data.append('buying_price',this.product.buying_price);
             	this.data.append('selling_price',this.product.selling_price);
@@ -439,6 +449,7 @@
 					this.tags               = response.data.product.product_keyword;
 					this.product.size       =  response.data.product.product_size;
                     this.product.color      =  response.data.product.product_color;
+                    this.product.trialable  =  response.data.product.trialable;
                     // returned from product resource 
                     this.product.product_name        =  response.data.product.product_name;
                     this.product.product_native_name =  response.data.product.product_native_name;

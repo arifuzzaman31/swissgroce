@@ -47,6 +47,7 @@ class ProductResource extends JsonResource
             'keyword'             => $this->product_keyword,
             'status'              => $this->status,
             'hot_deal'            => $this->hot_deal,
+            'trialable'           => $this->trialable,
             'status_text'         => $this->status == 1 ? 'active' : 'inactive',
             'category'            => new CategoryResource($this->whenLoaded('category')),
             'sub_category'        => new SubCategoryResource($this->whenLoaded('sub_category')),
