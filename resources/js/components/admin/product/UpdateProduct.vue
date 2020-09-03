@@ -14,7 +14,7 @@
 
 									<div>
 										<ul>
-											<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+											<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
 										</ul>
 									</div>
 
@@ -221,7 +221,7 @@
 										<a @click.prevent="deleteImage(images.id)" href="" class="text-danger"><i class="fa fa-trash"></i></a>
 									</div>
 
-									<div class="attachment-holder animated fadeIn" v-cloak v-for="(attachment, index) in product.attachments"> 
+									<div class="attachment-holder animated fadeIn" v-cloak v-for="(attachment, index) in product.attachments" :key="index"> 
 
 										<span class="label label-primary">{{ attachment.name + ' (' + Number((attachment.size / 1024 / 1024).toFixed(1)) + 'MB)'}}</span> 
 										<span class="" style="background: red; cursor: pointer;" @click.prevent="removeAttachment(attachment)"><button class="btn btn-xs btn-danger">Remove</button></span>

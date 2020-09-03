@@ -43985,7 +43985,10 @@ var render = function() {
                                 _vm._l(_vm.validation_error, function(error) {
                                   return _c(
                                     "li",
-                                    { staticClass: "text-danger" },
+                                    {
+                                      key: error[0],
+                                      staticClass: "text-danger"
+                                    },
                                     [_vm._v(_vm._s(error[0]))]
                                   )
                                 }),
@@ -44644,6 +44647,7 @@ var render = function() {
                           return _c(
                             "div",
                             {
+                              key: index,
                               staticClass: "attachment-holder animated fadeIn"
                             },
                             [
