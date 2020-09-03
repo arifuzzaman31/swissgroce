@@ -20,5 +20,10 @@ class Category extends Model
 	public function product(){
 
 		return $this->hasMany('App\Model\Product');
+    }
+     
+	public function size(){
+
+		return $this->hasOne('App\Model\Size');
 	} 
 }

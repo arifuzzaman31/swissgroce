@@ -15,7 +15,7 @@
      
 
 
-      <div class="item-cart" v-if="havingProduct">
+      <div class="item-cart" v-if="havingProduct && product.product_color.length <= 0 && product.product_size.length <= 0 ">
 
           <a title="Remove On"
            @click.prevent="updateCart(havingProduct.rowId,'decrement')"
@@ -81,6 +81,13 @@
 
     addToCart(id,product_name,qty_unit,qty,current_qty,price,product_image,discount)
     {
+      
+      if (this.product.product_size.length > 0 || this.product.product_color.length > 0) 
+      {
+        EventBus.$emit('open-size-modal',this.product);
+        return false;
+      }
+      
 
       this.cart_button = 'Adding...';
       axios.post(base_url+'add-to-cart',{

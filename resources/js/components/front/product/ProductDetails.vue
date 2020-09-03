@@ -91,10 +91,10 @@
 
 
          <!-- color  -->
-              <div class="pro-item" v-if="colors.length > 0">
+              <div class="pro-item" v-if="product.product_color.length > 0">
                   <span class="item-name">Color</span> <br>
                 <div class="btn-group" data-toggle="buttons">
-                <label v-for="clr in colors" data-toggle="tooltip" data-placement="top" :key="clr.id" :title="clr.name +' color'" class="btn btn-success" 
+                <label v-for="clr in product.product_color" data-toggle="tooltip" data-placement="top" :key="clr.id" :title="clr.name +' color'" class="btn btn-success" 
                 :style="{'background-color' : clr.color_code,'margin-right':'5px' , 'color': clr.name == 'white' ? 'black' : 'white' }" @click="changeColor(clr)">
                   <input type="radio" name="options" class="my-radio" :value="clr.id"  autocomplete="off"  />
                   <i class="fas fa-check" ></i>
@@ -106,10 +106,10 @@
         <!-- color        -->
 
          <!--size-->
-              <div class="pro-item" v-if="sizes.length > 0">
+              <div class="pro-item" v-if="product.product_size.length > 0">
                   <span class="item-name">Size</span> <br>
                 <div class="btn-group " data-toggle="buttons">
-                <label v-for="sz in sizes" :key="sz.id" class="btn btn-outline-danger" style="margin-right:5px;" @click="changeSize(sz)">
+                <label v-for="sz in product.product_size" :key="sz.id" class="btn btn-outline-danger" style="margin-right:5px;" @click="changeSize(sz)">
                   <input type="radio" name="options" class="my-radio" :value="sz.id"  autocomplete="off"  />
                   <i class="fas fa-check" v-if="cart.size_id == sz.id"></i> {{ sz.name }}
                 </label>
@@ -119,7 +119,7 @@
         <!--size-->
 
 
-              <div class="cart-product-quantity" v-if="havingProduct && sizes.length <= 0 && colors.length <= 0 " >
+              <div class="cart-product-quantity" v-if="havingProduct && product.product_size.length <= 0 && product.product_color.length <= 0 " >
                 <div class="quantity">
                   <input
                     title="Remove one"
@@ -261,20 +261,7 @@ export default {
       },
 
       readMoreActive: false,
-
-      sizes: [
-        { id: 1, name: "XL" },
-        { id: 2, name: "XXL" },
-        { id: 3, name: "M" },
-        { id: 4, name: "S" },
-      ],
-
-      colors: [
-        { id: 1, name: "Green",  color_code: "green"   },
-        { id: 2, name: "purple", color_code: "#563d7c" },
-        { id: 3, name: "Black",  color_code: "black"   },
-        { id: 4, name: "white",  color_code: "white"   },
-      ],
+      
     };
   },
 
@@ -318,13 +305,13 @@ export default {
 
     //  ceck color and size checked if color is there 
 
-      if(this.colors.length > 0 && this.cart.color_id == '')
+      if(this.product.product_color.length > 0 && this.cart.color_id == '')
       {
         this.validationError('Please Choose a color');
         return false;
       }
 
-      if(this.sizes.length > 0 && this.cart.size_id == '')
+      if(this.product.product_size.length > 0 && this.cart.size_id == '')
       {
         this.validationError('Please choose a size');
         return false;
@@ -349,7 +336,7 @@ export default {
         })
         .then((response) => {
           if (response.data.status === "success") {
-            if(this.sizes.length > 0 && this.colors.length > 0)
+            if(this.product.product_size.length > 0 && this.product.product_color.length > 0)
             {
             this.successMessage(response.data);
             }
@@ -377,13 +364,13 @@ export default {
 
     //  ceck color and size checked if color is there 
 
-      if(this.colors.length > 0 && this.cart.color_id == '')
+      if(this.product.product_color.length > 0 && this.cart.color_id == '')
       {
         this.validationError('Please Choose a color');
         return false;
       }
 
-      if(this.sizes.length > 0 && this.cart.size_id == '')
+      if(this.product.product_size.length > 0 && this.cart.size_id == '')
       {
         this.validationError('Please choose a size');
         return false;

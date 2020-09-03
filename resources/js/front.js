@@ -30,6 +30,7 @@ Vue.component('level-three-category', require('./components/front/category/Level
 Vue.component('sub-category-product', require('./components/front/product/SubCategoryProduct.vue').default);
 Vue.component('sub-sub-category-product', require('./components/front/product/SubSubCategoryProduct.vue').default);
 Vue.component('product-details', require('./components/front/product/ProductDetails.vue').default);
+Vue.component('add-to-cart-modal', require('./components/front/product/AddToCartModal.vue').default);
 
 
 

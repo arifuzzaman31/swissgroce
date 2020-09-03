@@ -7,7 +7,7 @@ use App\Model\Setting\SocialCreadential;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use App\User;
-use Auth, File;
+use Auth, File, Session;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Socialite;
 
@@ -63,20 +63,26 @@ class LoginController extends Controller
 
     public function handleProviderCallback($provider)
     {
-        $userSocial = Socialite::driver($provider)->stateless()->user();
-        $user = User::where('email', $userSocial->getEmail())->first();
-        if ($user) {
-            Auth::login($user);
-            return redirect()->intended('profile');
-        } else {
+        try {
+            $userSocial = Socialite::driver($provider)->stateless()->user();
+            $user = User::where('email', $userSocial->getEmail())->first();
+            if ($user) {
+                Auth::login($user);
+                return redirect()->intended('profile');
+            } else {
+                
+                $user = User::create([
+                    'name' => $userSocial->getName(),
+                    'email' => $userSocial->getEmail(),
+                ]);
+                Auth::login($user);
+                // return redirect($this->redirectTo);
+                return redirect()->intended('profile');
+            }
             
-            $user = User::create([
-                'name' => $userSocial->getName(),
-                'email' => $userSocial->getEmail(),
-            ]);
-            Auth::login($user);
-            // return redirect($this->redirectTo);
-            return redirect()->intended('profile');
+        } catch (\Exception $e) {
+            Session::flash('error','Something went wrong!');
+            return redirect()->back();
         }
     }
 

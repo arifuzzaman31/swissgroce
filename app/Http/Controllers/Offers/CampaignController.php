@@ -390,7 +390,8 @@ class CampaignController extends Controller
 
     public function getOfferProduct($id)
     {
-        $product = Product::where('campaign_id',$id)
+        $product = Product::with(['size','color'])          
+                           ->where('campaign_id',$id)
                            ->where('discount_status','=',1)
                            ->where('status','=',1)
                            ->get();

@@ -42,6 +42,7 @@ class CreateProductsTable extends Migration
             $table->integer('updated_by')->nullable();
             $table->tinyInteger('home_view')->default(1);
             $table->tinyInteger('hot_deal')->default(0);
+            $table->tinyInteger('trialable')->default(0);
             $table->tinyInteger('status')->default(1);
             $table->timestamps();
         });

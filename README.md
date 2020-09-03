@@ -9,7 +9,7 @@
 </p>
 
 ## About Lacommerz
-
+## this made for Bajar-time
 Lacommerz is Laravel and vue js based ecommerce solution for both grocery and lifestyle.
 
 Licence under  <a href="https://limmexbd.com">limmex automaion</a> 

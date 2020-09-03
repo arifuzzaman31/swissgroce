@@ -16,23 +16,17 @@
    {
      color : {{ $shop_info->theme_color }} !important;
    }
-
    .theme-hover-bg : hover {
     
     background: {{ $shop_info->theme_color }} !important; 
-
    }
-
    .theme-hover-color : hover {
     color : {{ $shop_info->theme_color }} !important;
    }
-
-
    .initially_selected .parent_a
    {
      color : {{ $shop_info->theme_color }} ;
    }
-
    .active_color  > a 
    {
      color : {{ $shop_info->theme_color }} ;
@@ -57,9 +51,7 @@ $google_analytics = googleAnalytics();
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', '{{ $google_analytics->app_id }}');
-
 </script>
 @endif
   <!-- google analytics  -->
@@ -146,10 +138,10 @@ $google_analytics = googleAnalytics();
             @endphp
 <search-product :currency="{{ $currency  }}"></search-product>
 <!-- search result apear  -->
-<div class="message" style="width: 100%; height: 75px;background: #032c44; display: none;">
+<div class="message" style="width: 100%;/*background: #032c44;*/ display: none;">
   @foreach (['warning', 'success', 'error'] as $msg)
     @if(Session::has($msg))
-     <p class="text-center" style="padding-top: 20px; font-size: 22px; color: #fff;">{{ Session::get($msg) }}</p>
+     <p class="text-center" style="padding-top: 20px; padding-bottom:20px; font-size: 22px; color: #fff;">{{ Session::get($msg) }}</p>
     @endif
   @endforeach
 </div>
@@ -161,7 +153,11 @@ $google_analytics = googleAnalytics();
 </section>
 <!--end email subscribe-->
 
-        @include('front.include.footer')
+ <!-- add to cart with color and size   -->
+ <add-to-cart-modal></add-to-cart-modal>
+ <!-- add to cart with color and size   -->
+
+  @include('front.include.footer')
 </div>
 </div>
 
@@ -192,6 +188,16 @@ $google_analytics = googleAnalytics();
 
           @foreach (['warning', 'success', 'error'] as $msg)
             @if(Session::has($msg))
+              @switch($msg)
+                @case('warning')
+                  $('.message').addClass('bg-warning');
+                @break;
+                @case('error')
+                  $('.message').addClass('bg-danger');
+                @break;
+                @default
+                  $('.message').addClass('bg-success');
+              @endswitch
               $('.message').slideDown("slow").delay(4500).slideUp("slow");
             @endif
         @endforeach

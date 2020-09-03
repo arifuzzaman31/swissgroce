@@ -27,9 +27,10 @@ class WebController extends Controller
 
     public function index()
     {
-    //    return frontCategory();
-    
-        return view('front.index');
+
+      
+       return view('front.index');
+       
     }
 
     public function ShowPage($slug)
@@ -62,7 +63,8 @@ class WebController extends Controller
 
     public function hotDeal()
     {
-        $product = Product::orderBy('updated_at', 'desc')
+        $product = Product::with(['size',
+        'color'])->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('hot_deal', '=', AllStatic::$active)
             ->take(20)
@@ -73,7 +75,8 @@ class WebController extends Controller
 
     public function onSale()
     {
-        $product = Product::orderBy('updated_at', 'desc')
+        $product = Product::with(['size',
+        'color'])->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('discount_status', '=', AllStatic::$active)
             ->paginate(8);
@@ -82,7 +85,8 @@ class WebController extends Controller
 
     public function relatedDeal($sub_cat_id,$id)
     {
-        $product = Product::where('sub_category_id','=',$sub_cat_id)
+        $product = Product::with(['size',
+        'color'])->where('sub_category_id','=',$sub_cat_id)
             ->where('id','!=',$id)
             ->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
@@ -96,7 +100,8 @@ class WebController extends Controller
     {
 
         $search_keyword = $request->keyword;
-        $product = Product::where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
+        $product = Product::with(['size',
+        'color'])->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
 
         if ($request->category != '') {
             $product->where('category_id', '=', $request->category);
@@ -153,7 +158,8 @@ class WebController extends Controller
     public function CategoryProductList($id)
     {
 
-        $product = Product::where('status', '=', AllStatic::$active)
+        $product = Product::with(['size',
+        'color'])->where('status', '=', AllStatic::$active)
             ->where('category_id', '=', $id)
             ->paginate(8);
 
@@ -235,7 +241,14 @@ class WebController extends Controller
 
     public function productDetails($id, $slug)
     {
-        $product = Product::with(['category:id,category_name', 'sub_category:id,sub_category_name', 'brand:id,brand_name', 'multiple_image'])->find($id);
+        $product = Product::with([
+            'category:id,category_name', 
+            'sub_category:id,sub_category_name',
+             'brand:id,brand_name',
+             'size',
+             'color',
+              'multiple_image'
+              ])->find($id);
 
         return view('front.product.single_product', ['product' => new ProductResource($product)]);
     }

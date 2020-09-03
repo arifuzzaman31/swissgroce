@@ -9,6 +9,7 @@ use App\Model\Category;
 use App\Model\SubCategory;
 use App\Model\SubSubCategory;
 use App\Model\Product;
+use App\Model\Color;
 use App\AllStatic;
 use App\Http\Resources\Product\SubSubCategoryResource;
 use Illuminate\Http\Request;
@@ -97,8 +98,8 @@ class SubSubCategoryController extends Controller
                {
                 $sub_category->where('status',AllStatic::$active);
                }
-   
-           return $sub_category->get();
+               $sub_category =  $sub_category->get();
+             return $sub_category;
    
        }    
    

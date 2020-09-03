@@ -14,7 +14,7 @@
 
 									<div>
 										<ul>
-											<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+											<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
 										</ul>
 									</div>
 
@@ -54,7 +54,7 @@
 								</div>
 							</div>						
 
-<div class="col-md-4">
+							<div class="col-md-4">
 								<div class="form-group">
 									<label>Sub Category*</label> 
 									<multiselect
@@ -148,8 +148,53 @@
 									<multiselect v-model="product.product_tag" tag-placeholder="Add this as new tag" placeholder="Search or add a tag" label="keyword_name" track-by="id" :options="tags" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
 								</div>
 							</div>						
+							
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Size*</label> 
+									<multiselect
+									v-model="product.size"
+									deselect-label
+									track-by="id"
+									label="name"
+									:loading="isCategoryLoading"
+									:searchable="true"
+									:multiple="true"
+									open-direction="bottom"
+									placeholder="Chose a Size"
+									:options="sizes"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>
 
-
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Color*</label> 
+									<multiselect
+									v-model="product.color"
+									deselect-label
+									track-by="id"
+									label="name"
+									:loading="isSubCategoryLoading"
+									:searchable="true"
+									:multiple="true" 
+									open-direction="bottom"
+									placeholder="Chose Color"
+									:options="colors"
+									:disabled="false"
+									></multiselect>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="form-group">
+									<label>Trialable</label>
+									<select class="form-control" v-model="product.trialable">
+										<option value="1">ON</option>
+										<option value="0">OFF</option>
+									</select>
+								</div>
+							</div>
 							<div class="col-md-4">
 								<div class="form-group">
 									<label>Main/Feature Image (600X600) *</label> <br>
@@ -176,7 +221,7 @@
 										<a @click.prevent="deleteImage(images.id)" href="" class="text-danger"><i class="fa fa-trash"></i></a>
 									</div>
 
-									<div class="attachment-holder animated fadeIn" v-cloak v-for="(attachment, index) in product.attachments"> 
+									<div class="attachment-holder animated fadeIn" v-cloak v-for="(attachment, index) in product.attachments" :key="index"> 
 
 										<span class="label label-primary">{{ attachment.name + ' (' + Number((attachment.size / 1024 / 1024).toFixed(1)) + 'MB)'}}</span> 
 										<span class="" style="background: red; cursor: pointer;" @click.prevent="removeAttachment(attachment)"><button class="btn btn-xs btn-danger">Remove</button></span>
@@ -232,7 +277,10 @@
 					category : '',  
 					sub_category : '',  
 					sub_sub_category : '',  
-					brand : '', 
+					brand : '',
+					size : [], 
+					color : [],
+					trialable : '',
 					quantity : '', 
 					quantity_unit : '', 
 					buying_price : '', 
@@ -256,6 +304,9 @@
 				brands : [],
 				tags : [],
 
+				sizes : [],
+				colors : [],
+
 				multiple_image : [],
 
 				isCategoryLoading : false,
@@ -272,7 +323,7 @@
 		mounted()
 		{
 
-
+		this.getColors()
          var _this = this;
          EventBus.$on('update-product',function(id){
            
@@ -334,8 +385,9 @@
             	this.data.append('category',this.product.category.id ? this.product.category.id : ''  );
             	this.data.append('sub_category',this.product.sub_category.id ? this.product.sub_category.id : '' );
             	this.data.append('sub_sub_category',this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '' );
-            	this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
-            	this.data.append('quantity',this.product.quantity);
+				this.data.append('brand',this.product.brand.id ? this.product.brand.id : '' );
+				this.data.append('quantity',this.product.quantity);
+				this.data.append('trialable',this.product.trialable);
             	this.data.append('quantity_unit',this.product.quantity_unit);
             	this.data.append('buying_price',this.product.buying_price);
             	this.data.append('selling_price',this.product.selling_price);
@@ -345,6 +397,16 @@
             	if (this.product.product_tag.length > 0) {
 
             		this.product.product_tag.forEach((tag, i) => this.data.append(`product_tag[${i}]`, tag.keyword_name));
+
+				}
+				if (this.product.size.length > 0) {
+
+            		this.product.size.forEach((siz, i) => this.data.append(`product_size[${i}]`,siz.id));
+
+            	}
+            	if (this.product.color.length > 0) {
+
+            		this.product.color.forEach((col, i) => this.data.append(`product_color[${i}]`, col.id));
 
             	}
                 // this.data.append('product_tag[]',this.product.product_tag);
@@ -369,18 +431,25 @@
                 document.getElementById("attachments").value = [];
             },
 
-
+			getColors(){
+				axios.get(base_url+'admin/get-color')
+					.then(response => {
+						this.colors = response.data
+					})
+			},
             getProduct(id){
              
              axios.get(base_url+'admin/product/'+id+'/edit')
                   .then(response => {
-
-                    
+					  console.log(response.data)
                   	this.categories         = response.data.categories;
                   	this.sub_categories     = response.data.sub_categories;
                   	this.sub_sub_categories = response.data.sub_sub_categories;
                   	this.brands             = response.data.brands;
-                  	this.tags               = response.data.product.product_keyword;
+					this.tags               = response.data.product.product_keyword;
+					this.product.size       =  response.data.product.product_size;
+                    this.product.color      =  response.data.product.product_color;
+                    this.product.trialable  =  response.data.product.trialable;
                     // returned from product resource 
                     this.product.product_name        =  response.data.product.product_name;
                     this.product.product_native_name =  response.data.product.product_native_name;
@@ -485,7 +554,8 @@
             		this.isCategoryLoading = true;
             		axios.get(base_url+'admin/get-subcategory/'+this.product.category.id)
             		.then(response => {
-            			this.sub_categories = response.data;
+						this.sub_categories = response.data.sub_Categories;
+						this.sizes = response.data.sizes;
             			this.isCategoryLoading = false;
             		});
 
@@ -508,8 +578,8 @@
 					this.isSubCategoryLoading = true;
 					axios.get(base_url+'admin/get-sub-subcategory/'+this.product.sub_category.id)
 					     .then(response => {
-							 this.sub_sub_categories = response.data;
-							 this.isSubCategoryLoading = false;
+							this.sub_sub_categories = response.data;
+							this.isSubCategoryLoading = false;
 						 })
 				}
 

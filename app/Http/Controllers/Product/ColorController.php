@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Product;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Model\Color;
+use DB;
 
 class ColorController extends Controller
 {
@@ -18,17 +19,25 @@ class ColorController extends Controller
         return view('product.color.color');
     }
 
+    public function getColor()
+    {
+        $color = Color::select('id','name','color_code')
+        ->orderBy('name','ASC')
+        ->get();
 
-    public function colorList()
+        return $color;
+    }
+
+    public function colorList(Request $request)
     {
        $color = Color::orderBy('name');
 
-       if($request->name)
+       if($request->keyword)
        {
-         $color->where('name','like','%'.$request->name.'%');
+         $color->where('name','like','%'.$request->keyword.'%');
        }
 
-       $color = $color->pagiante(10);
+       $color = $color->paginate(10);
 
        return  $color;
     }
@@ -63,10 +72,16 @@ class ColorController extends Controller
                 $color->name = $request->name;
                 $color->color_code = $request->color_code;
                 $color->save();
+
+                if($request->from == 'createproduct'){
+                    // return "hello";
+                    $data = Color::latest()->first();
+                    return $data;
+                }
         
                 return response()->json(['status'=>'success','message'=>'Color Added']);
             }
-            catch(Exception $e)
+            catch(\Exception $e)
             {
                 return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
             }
@@ -116,7 +131,7 @@ class ColorController extends Controller
                 $color->color_code = $request->color_code;
                 $color->update();
         
-                return response()->json(['status'=>'success','message'=>'Color Added']);
+                return response()->json(['status'=>'success','message'=>'Color Updated']);
             }
             catch(Exception $e)
             {
