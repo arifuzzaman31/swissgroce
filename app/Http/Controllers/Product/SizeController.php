@@ -61,7 +61,7 @@ class SizeController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'category_id' => 'required|unique:sizes,category_id'
+            'category_id' => 'required'
         ]);
         
         try
@@ -112,7 +112,7 @@ class SizeController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'category_id' => 'required|unique:sizes,category_id,'.$id
+            'category_id' => 'required'
         ]);
         
         try

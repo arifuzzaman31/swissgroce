@@ -547,9 +547,11 @@
             	this.product.sub_category = '';	
             	this.product.sub_sub_category = '';	
             	this.product.brand = '';	
+            	this.product.size = '';	
             	this.sub_categories = [];
             	this.sub_sub_categories = [];
             	this.brands = [];
+            	this.sizes = [];
             	if(this.product.category === ''){
 
             		this.sub_categories = [];

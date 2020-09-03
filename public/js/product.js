@@ -2631,9 +2631,11 @@ __webpack_require__.r(__webpack_exports__);
       this.product.sub_category = '';
       this.product.sub_sub_category = '';
       this.product.brand = '';
+      this.product.size = '';
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
+      this.sizes = [];
 
       if (this.product.category === '') {
         this.sub_categories = [];
@@ -3403,6 +3405,7 @@ __webpack_require__.r(__webpack_exports__);
         _this5.sub_sub_categories = response.data.sub_sub_categories;
         _this5.brands = response.data.brands;
         _this5.tags = response.data.product.product_keyword;
+        _this5.sizes = response.data.sizes;
         _this5.product.size = response.data.product.product_size;
         _this5.product.color = response.data.product.product_color;
         _this5.product.trialable = response.data.product.trialable; // returned from product resource 
@@ -3476,9 +3479,11 @@ __webpack_require__.r(__webpack_exports__);
 
       this.product.sub_category = '';
       this.product.brand = '';
+      this.product.size = '';
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
+      this.sizes = [];
 
       if (this.product.category === '') {
         this.sub_categories = [];

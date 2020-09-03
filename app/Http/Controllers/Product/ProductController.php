@@ -10,6 +10,7 @@ use App\Model\SubSubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Brand;
 use App\Model\Product;
+use App\Model\Size;
 use App\Model\ProductColor;
 use App\Model\ProductSize;
 use App\Model\ProductImage;
@@ -46,6 +47,15 @@ class ProductController extends Controller
                                     ->orderBy('sub_category_name','ASC')
                                     ->get();
         return $sub_category;                            
+    }
+
+    public function getSizeByCategory($id)
+    {
+        $sizes = Size::select('id','name','category_id')
+                        ->where('category_id','=',$id)
+                        ->orderBy('name','ASC')
+                        ->get();
+        return $sizes;                            
     }
 
     public function getSubSubCategoryBySubCategory($id)
@@ -334,6 +344,7 @@ class ProductController extends Controller
             'product' => $product,
             'categories' => $this->getAllCategory('yes'),
             'sub_categories' => $this->getSubCategoryByCategory($product->category->id),
+            'sizes' => $this->getSizeByCategory($product->category->id),
             'sub_sub_categories' => $this->getSubSubCategoryBySubCategory($product->sub_category_id),
             'brands' => $this->brandBySubcategory($product->sub_sub_category_id),
            ]);

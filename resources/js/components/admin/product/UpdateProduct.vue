@@ -447,6 +447,7 @@
                   	this.sub_sub_categories = response.data.sub_sub_categories;
                   	this.brands             = response.data.brands;
 					this.tags               = response.data.product.product_keyword;
+					this.sizes       		=  response.data.sizes;
 					this.product.size       =  response.data.product.product_size;
                     this.product.color      =  response.data.product.product_color;
                     this.product.trialable  =  response.data.product.trialable;
@@ -542,9 +543,11 @@
             {
             	this.product.sub_category = '';	
             	this.product.brand = '';	
+            	this.product.size = '';
             	this.sub_categories = [];
             	this.sub_sub_categories = [];
             	this.brands = [];
+            	this.sizes = [];
             	if(this.product.category === ''){
 
             		this.sub_categories = [];
