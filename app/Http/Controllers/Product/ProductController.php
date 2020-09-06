@@ -359,7 +359,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
-
+        return $request->all();
         $request->validate([
             'product_name'  => 'required',
             'category'      => 'required',
@@ -432,25 +432,25 @@ class ProductController extends Controller
             if ($request->product_size) 
              {
                 ProductSize::where('product_id','=',$id)->delete();
-             foreach ($request->product_size as $value) {
+                foreach ($request->product_size as $value) {
                    $size = new ProductSize;
                    $size->size_id = $value;
                    $size->product_id   = $product->id;
                    $size->status   = 1;
                    $size->save();     
-               }
+                }
 
              }
-             if ($request->product_color) 
+             if ($request->product_color)
              {
                 ProductColor::where('product_id','=',$id)->delete();
-             foreach ($request->product_color as $value) {
+                foreach ($request->product_color as $value) {
                    $color = new ProductColor;
                    $color->color_id = $value;
                    $color->product_id   = $product->id;
                    $color->status   = 1;
                    $color->save();     
-               }
+                }
 
              }
 

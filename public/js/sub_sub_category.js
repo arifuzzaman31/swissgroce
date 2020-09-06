@@ -27005,9 +27005,11 @@ var render = function() {
                           _c(
                             "ul",
                             _vm._l(_vm.validation_error, function(error) {
-                              return _c("li", { staticClass: "text-danger" }, [
-                                _vm._v(_vm._s(error[0]))
-                              ])
+                              return _c(
+                                "li",
+                                { key: error[0], staticClass: "text-danger" },
+                                [_vm._v(_vm._s(error[0]))]
+                              )
                             }),
                             0
                           )
