@@ -87,8 +87,8 @@ $google_analytics = googleAnalytics();
                             <li><a href="{{ route('user.logout') }}"><span>Logout</span></a></li>
                             @endauth
                             @guest
-                            <li><a href="{{ route('login') }}"><span>Login</span></a></li>
-                            <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                            
+                            <li><a href="{{ route('login') }}"><span>Sign in</span></a></li>
+                            <!-- <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                             -->
                             @endguest
                             <li><a href="{{ route('order.track') }}">Track Order</a></li>
                         </ul>
@@ -109,8 +109,8 @@ $google_analytics = googleAnalytics();
                             <li><a href="{{ route('user.logout') }}"><span>Logout</span></a></li>
                             @endauth
                             @guest
-                            <li><a href="{{ route('login') }}"><span>Login</span></a></li>
-                            <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                            
+                            <li><a href="{{ route('login') }}"><span>Sign in</span></a></li>
+                            <!-- <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                             -->
                             @endguest
                             <li><a href="{{ route('order.track') }}">Track Order</a></li>
                         </ul>

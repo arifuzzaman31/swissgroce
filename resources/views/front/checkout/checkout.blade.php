@@ -36,35 +36,41 @@
                 @csrf
             <div class="row">
                 <div class="col-lg-6 col-sm-12">
-                    <div class="bg-white bg-shadow ">
-                        <div class="heading  clearfix p10">
-                            <h4 class=" color-black">Shipping Information</h4>
+                    <div class="bg-white bg-shadow mb-2">
+                        <div class="heading checkout-heading  clearfix p10">
+                            <h4 class=" color-white">Shipping Information</h4>
                         </div>
-
-                        <small class="heading heading-solid center-block heading-width-100 border-light"></small>
-
 
                         <div class="clearfix p20">
 
                                 <div class="form-group">
+                               
+                                <div class="row">                                    
+                                <div class="col-md-6">                                    
                                     <label for="name">Name <span class="text-danger">*
                                     @error('name')
                                     {{ $message }}
                                     @enderror
                                     </span>
                                     </label>
-                                    <input value="{{ Auth::user()->name }}" class="form-control" name="name" placeholder="Name" type="text" id="name">
+                                    <input value="{{ Auth::user()->name }}" class="form-checkout form-control" name="name" placeholder="Name" type="text" id="name">
                                     <p class="ptsan-regular"></p>
                                 </div>
-                                <div class="form-group">
-                                    <label for="name">Phone <span class="text-danger">*
+                                <div class="col-md-6">                                    
+                                <label for="name">Phone <span class="text-danger">*
                                     @error('phone')
                                     {{ $message }}
                                     @enderror
                                     </span></label>
-                                    <input value="{{ Auth::user()->phone }}" class="form-control" name="phone" placeholder="Phone" type="text" id="name">
+                                    <input value="{{ Auth::user()->phone }}" class="form-checkout form-control" name="phone" placeholder="Phone" type="text" id="name">
                                     <p class="ptsan-regular"></p>
                                 </div>
+                                </div>
+
+                                </div>
+
+
+
 
                                 <div class="form-group select-box">
                                     <label>Delivery Area
@@ -74,7 +80,7 @@
                                     @enderror
                                     </span>
                                     </label>
-                                    <select class="form-control" name="delivery_area">
+                                    <select class="form-checkout form-control" name="delivery_area">
                                         <option value="">Select Area</option>
                                         @foreach(getLocationData() as $area)
                                         <option @if(Auth::user()->location_id == $area->id) selected @endif value="{{ $area->id }}">{{ $area->city }}</option>
@@ -82,24 +88,73 @@
                                     </select>
                                 </div>
 
-                               <div class="form-group">
+                                <div class="form-group">
                                     <label for="address">Address <span class="text-danger">*
                                     @error('address')
                                     {{ $message }}
                                     @enderror
                                     </span></label>
-                                    <textarea rows="2" class="form-control" name="address" placeholder="Address" id="address">{{ Auth::user()->address }}</textarea>
+                                    <textarea rows="2" class="form-checkout form-control" name="address" placeholder="Address" id="address">{{ Auth::user()->address }}</textarea>
                                     <p class="ptsan-regular"></p>
                                 </div>
 
-                                <div class="form-group">
-                                    <label for="note">Note (Optional) <span class="text-danger">
-                                    @error('note')
+                                <div class="form-group select-box">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                      
+ 
+                                    <label>Delivery Date
+                                    <span class="text-danger">*
+                                    @error('delivery_date')
                                     {{ $message }}
                                     @enderror
-                                    </span></label>
-                                    <textarea rows="2" class="form-control" name="note" placeholder="Write something if you have order related note." id="note"></textarea>
-                                    <p class="ptsan-regular"></p>
+                                    </span>
+                                    </label>
+                                    <select class="form-checkout form-control" name="date">
+                                        <option value="">Delivery Date</option>
+                                        @foreach(generateDateSlot() as $date)
+                                        <option  value="{{ $date }}">
+                                            @if($date == date('Y-m-d'))
+                                               {{ "Today" }} - {{ date('d, M',strtotime($date)) }}
+                                            @elseif($date == date('Y-m-d', strtotime(date('Y-m-d'). ' + 1 days')))
+                                             {{ "Tomorrow" }} - {{ date('d, M',strtotime($date)) }}
+                                            @else
+                                            
+                                            {{ date('D d, M',strtotime($date)) }}
+
+                                            @endif
+                                        </option>
+                                        @endforeach
+                                    </select>
+                                </div>  
+
+                                    <div class="col-md-6">
+                                        
+
+
+                                    <label>Delivery Time
+                                    <span class="text-danger">*
+                                    @error('delivery_time')
+                                    {{ $message }}
+                                    @enderror
+                                    </span>
+                                    </label>
+                                    <select class="form-checkout form-control" name="date">
+                                        <option value="">Delivery Time</option>
+                       
+                                        <option  value="">2pm - 3pm</option>
+                                        <option  value="">3pm - 4pm</option>
+                                        <option  value="">4pm - 5pm</option>
+                                        <option  value="">5pm - 6pm</option>
+                                        <option  value="">6pm - 7pm</option>
+                                        <option  value="">7pm - 8pm</option>
+                                        <option  value="">8pm - 9pm</option>
+                                        <option  value="">9pm - 10pm</option>
+               
+                                    </select>
+
+                                    </div>
+                                </div>
                                 </div>
 
                                <div class="form-group">
@@ -115,12 +170,36 @@
 
                         </div>
                     </div>
-                    <!--   end user info-->
-                    <div class="form bg-white bg-shadow mt30">
-                        <div class="heading  clearfix p10">
-                            <h4 class="color-black">Payment Method</h4>
+
+                </div>
+                <!--left-->
+                <div class="col-lg-6 col-sm-12">
+                    <!-- cart  -->
+                    <div class="form bg-white bg-shadow">
+                        <div class="heading  checkout-heading clearfix p10">
+                            <h4 class="color-white">Cart Summary</h4>
                         </div>
-                        <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+                        <div class="p20">
+                        @error('cart_total')
+                    <h5 class="text-danger text-center">
+                   {{ $message }}
+                    <h5>
+                @enderror
+                            <div class="payment-form">
+
+                            @php
+            $currency = getCurrentCurrency();
+            @endphp
+                 <checkout-cart :currency="{{ $currency }}"></checkout-cart>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- cart  -->
+                                        <!--   end user info-->
+                    <div class="form bg-white bg-shadow mt-2">
+                        <div class="heading  checkout-heading clearfix p10">
+                            <h4 class="color-white">Payment</h4>
+                        </div>
                         <div class="p20">
                         @error('payment_method')
                         <span class="text-danger">
@@ -208,19 +287,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <!--left-->
-                <div class="col-lg-6 col-sm-12">
-                @error('cart_total')
-                    <h5 class="text-danger text-center">
-                   {{ $message }}
-                    <h5>
-                @enderror
 
-         @php
-            $currency = getCurrentCurrency();
-            @endphp
-                 <checkout-cart :currency="{{ $currency }}"></checkout-cart>
                 </div>
                 <!--left-->
             </div>

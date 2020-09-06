@@ -287,4 +287,30 @@ display : block !important;
    } */
 /* menu active bg  */
 
+/* color radio button design  */
+.btn i.fas {    			
+	opacity: 0;				
+}
+.btn.active i.fas {				
+	opacity: 1;				
+}
+/* color radio button design  */
+
+/* checkout form design  */
+
+.form-checkout {
+
+background-color: #d3d3d3;
+border: none;
+
+}
+
+.checkout-heading {
+background: #0B0B0B;
+height: 100%;
+color: white;
+}
+
+/* checkout form design  */
+
 

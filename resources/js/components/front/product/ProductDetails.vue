@@ -473,10 +473,5 @@ export default {
   font-size: 1.5em;
 }
 
-.btn i.fas {    			
-	opacity: 0;				
-}
-.btn.active i.fas {				
-	opacity: 1;				
-}
+
 </style>

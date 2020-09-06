@@ -1,14 +1,14 @@
 <template>
 
 <div class="form product-info bg-white bg-shadow">
-    <div class="heading  clearfix p10">
+    <!-- <div class="heading  clearfix p10">
         <h4 class="color-black">Cart Summary</h4>
-    </div>
-    <small class="heading heading-solid center-block heading-width-100 border-light"></small>
+    </div> -->
+    <!-- <small class="heading heading-solid center-block heading-width-100 border-light"></small> -->
     <div class="table-responsive" v-if="cartCount > 0">
         <table class="table-condensed">
             <tbody style="max-height:200px;overflow-y:auto">
-                <tr v-for="(value,index) in cartItems" :key="index" >
+                <!-- <tr v-for="(value,index) in cartItems" :key="index" >
                     <td><a href="" @click.prevent="removeItem(value.rowId)">
                       <i class='lni lni-close remove_cart theme-hover-color'></i></a>
                       </td>
@@ -32,26 +32,19 @@
                     </td>
                     <td><span class="total">{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</span></td>
 
-                </tr>
+                </tr> -->
 
-                 <tr v-if="trialCount > 0">
+                 <!-- <tr v-if="trialCount > 0">
                    <td colspan="5" style="text-align:center">
                      <strong>Trial Items</strong>
                      <small class="theme-color">(You don't have to pay trial item price untill you buy it)</small>
                    </td>
-                 </tr>
-
+                 </tr> -->
+<!-- 
               <tr v-for="(value,index) in trialItems" :key="index">
                     <td colspan="2"><a href="" @click.prevent="removeTrial(value.rowId)">
                       <i class='lni lni-close remove_cart theme-hover-color'></i></a>
                       </td>
-                    <!-- <td class="quantity-td">
-                        <div class="quantity">
-                           
-                            <input type="text" :id="index" :value="value.qty" title="Qty" class="qty" size="4">
-                            
-                        </div>
-                    </td> -->
                     <td>
                         <img v-lazy="value.options.image" alt="product-image" class="img-fluid">
                     </td>
@@ -65,7 +58,7 @@
                     </td>
                     <td><span class="total">{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</span></td>
 
-                </tr>
+                </tr> -->
 
                  
             </tbody>

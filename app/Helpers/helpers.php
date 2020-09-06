@@ -175,3 +175,31 @@ function minuteCalculate($from_date_time, $to_date_time)
     $from_time = strtotime($from_date_time);
     return round(abs($to_time - $from_time) / 60, 2);
 }
+
+
+function generateDateSlot()
+{
+ 
+    $date_from = date('Y-m-d');
+   
+    // if today 11 am is over then time will start from tommorrow 
+   if (date('H') > 11) { 
+     
+     $date_from = date('Y-m-d', strtotime(date('Y-m-d'). ' + 1 days'));
+
+    }  
+    
+    
+    $output = [];
+    $from = strtotime($date_from);
+    $date_to = date('Y-m-d', strtotime($date_from. ' + 7 days'));
+
+    do {
+        $date = date('Y-m-d', $from);
+        array_push($output, $date);
+
+        $from = strtotime('+1 days', $from);
+    } while ($date != $date_to);
+
+    return $output;
+}
