@@ -356,9 +356,6 @@
 				sizes : [],
 				colors : [],
 
-				current_size : [],
-				current_color : [],
-
 				recieve_color_id : [],
 				send_color_id : [],
 
@@ -454,18 +451,17 @@
             		this.product.product_tag.forEach((tag, i) => this.data.append(`product_tag[${i}]`, tag.keyword_name));
 
 				}
-				if (this.product.size.length > 0) {
+				// if (this.product.size.length > 0) {
 
             		this.product.size.forEach((siz, i) => this.data.append(`product_size[${i}]`,siz.id));
 
-				}
+				// }
 
-				var arr1 = this.product.color.map(value => value.id).sort((a,b) => a-b)
-            	if ((arr1 === this.current_color.length === false) && (arr1.every(val => this.current_color.includes(val))) === false){
-					console.log(arr1)
+            	// if (this.product.color.length > 0){
+
             		this.product.color.forEach((col, i) => this.data.append(`product_color[${i}]`, col.id));
 
-            	}
+            	// }
                 // this.data.append('product_tag[]',this.product.product_tag);
                 this.data.append('status',this.product.status);
             },
@@ -523,9 +519,6 @@
                     this.product.quantity_unit       =  response.data.product.quantity_unit;
                     this.product.view_image          =  response.data.product.feature_image;
 					this.multiple_image              =  response.data.product.multiple_image;
-
-					this.current_color = response.data.product.product_color.map(value => value.id).sort((a,b) => a-b)
-					console.log(this.current_color)
                   });
 
             },

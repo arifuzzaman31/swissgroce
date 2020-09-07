@@ -359,7 +359,6 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
-        return $request->all();
         $request->validate([
             'product_name'  => 'required',
             'category'      => 'required',
@@ -429,9 +428,9 @@ class ProductController extends Controller
 
             }
 
+            ProductSize::where('product_id','=',$id)->delete();
             if ($request->product_size) 
              {
-                ProductSize::where('product_id','=',$id)->delete();
                 foreach ($request->product_size as $value) {
                    $size = new ProductSize;
                    $size->size_id = $value;
@@ -441,9 +440,9 @@ class ProductController extends Controller
                 }
 
              }
+             ProductColor::where('product_id','=',$id)->delete();
              if ($request->product_color)
              {
-                ProductColor::where('product_id','=',$id)->delete();
                 foreach ($request->product_color as $value) {
                    $color = new ProductColor;
                    $color->color_id = $value;
@@ -514,7 +513,7 @@ class ProductController extends Controller
         }
         catch(\Exception $e)
         {
-            // return $e;
+            return $e->getMessage();
             DB::rollBack();
             return response()->json(['status'=>'error','message'=>'oops! something went wrong']); 
         }
