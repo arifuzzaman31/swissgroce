@@ -53,7 +53,9 @@
                                     @enderror
                                     </span>
                                     </label>
-                                    <input value="{{ Auth::user()->name }}" class="form-checkout form-control" name="name" placeholder="Name" type="text" id="name">
+                                    <input value="{{ old('name') ? old('name') : Auth::user()->name }}"
+                                     class="form-checkout form-control"
+                                      name="name" placeholder="Name" type="text" id="name">
                                     <p class="ptsan-regular"></p>
                                 </div>
                                 <div class="col-md-6">                                    
@@ -62,7 +64,9 @@
                                     {{ $message }}
                                     @enderror
                                     </span></label>
-                                    <input value="{{ Auth::user()->phone }}" class="form-checkout form-control" name="phone" placeholder="Phone" type="text" id="name">
+                                    <input value="{{ old('phone') ? old('phone') : Auth::user()->phone }}" 
+                                    class="form-checkout form-control"
+                                     name="phone" placeholder="Phone" type="text" id="name">
                                     <p class="ptsan-regular"></p>
                                 </div>
                                 </div>
@@ -110,10 +114,10 @@
                                     @enderror
                                     </span>
                                     </label>
-                                    <select class="form-checkout form-control" name="date">
+                                    <select  class="form-checkout form-control" name="delivery_date">
                                         <option value="">Delivery Date</option>
                                         @foreach(generateDateSlot() as $date)
-                                        <option  value="{{ $date }}">
+                                        <option @if($date == old('delivery_date') ) selected @endif value="{{ $date }}">
                                             @if($date == date('Y-m-d'))
                                                {{ "Today" }} - {{ date('d, M',strtotime($date)) }}
                                             @elseif($date == date('Y-m-d', strtotime(date('Y-m-d'). ' + 1 days')))
@@ -139,17 +143,17 @@
                                     @enderror
                                     </span>
                                     </label>
-                                    <select class="form-checkout form-control" name="date">
+                                    <select  class="form-checkout form-control" name="delivery_time">
                                         <option value="">Delivery Time</option>
                        
-                                        <option  value="">2pm - 3pm</option>
-                                        <option  value="">3pm - 4pm</option>
-                                        <option  value="">4pm - 5pm</option>
-                                        <option  value="">5pm - 6pm</option>
-                                        <option  value="">6pm - 7pm</option>
-                                        <option  value="">7pm - 8pm</option>
-                                        <option  value="">8pm - 9pm</option>
-                                        <option  value="">9pm - 10pm</option>
+                                        <option @if(old('delivery_time') == '2pm - 3pm' ) selected @endif value="2pm - 3pm">2pm - 3pm</option>
+                                        <option @if(old('delivery_time') == '3pm - 4pm' ) selected @endif value="3pm - 4pm">3pm - 4pm</option>
+                                        <option @if(old('delivery_time') == '4pm - 5pm' ) selected @endif value="4pm - 5pm">4pm - 5pm</option>
+                                        <option @if(old('delivery_time') == '5pm - 6pm' ) selected @endif value="5pm - 6pm">5pm - 6pm</option>
+                                        <option @if(old('delivery_time') == '6pm - 7pm' ) selected @endif value="6pm - 7pm">6pm - 7pm</option>
+                                        <option @if(old('delivery_time') == '7pm - 8pm' ) selected @endif value="7pm - 8pm">7pm - 8pm</option>
+                                        <option @if(old('delivery_time') == '8pm - 9pm' ) selected @endif value="8pm - 9pm">8pm - 9pm</option>
+                                        <option @if(old('delivery_time') == '9pm - 10pm' ) selected @endif value="9pm - 10pm">9pm - 10pm</option>
                
                                     </select>
 

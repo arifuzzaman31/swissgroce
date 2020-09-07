@@ -42862,7 +42862,7 @@ var render = function() {
                     _c("label", [_vm._v("Slider Image (1350 X 350)")]),
                     _c("small", [
                       _vm._v(
-                        " Image best size is (1350 X 350), all image must be same size."
+                        " Image best size is (1920 X 420), all image must be same size."
                       )
                     ]),
                     _vm._v(" "),
@@ -43118,7 +43118,7 @@ var render = function() {
                       _c("label", [_vm._v("Slider Image (1350 X 350)")]),
                       _c("small", [
                         _vm._v(
-                          " Image best size is (1350 X 350), all image must be same size."
+                          " Image best size is (1920 X 420), all image must be same size."
                         )
                       ]),
                       _vm._v(" "),

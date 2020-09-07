@@ -27,8 +27,7 @@
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <h4 class="pt10 color-dark login-headline">OTP Confirm</h4>
-                                <small class="heading  center-block heading-width-100 border-light  mb-10">Please provide the otp code which we sended on your phone number within 5 minutes</small>
+                                <h4 class="pt10 theme-color login-headline">Confirm OTP</h4>
                             </div>
                             <div class="p30">
                                 <form method="POST" action="{{ route('submit.otp') }}">
@@ -36,7 +35,7 @@
                                     <div class="form-group">
                                         <input type="hidden" value="{{ $phone }}" name="phone">
                                         <input 
-                                        class="sign-up-input form-control @error('code') is-invalid @enderror"
+                                        class="form-checkout sign-up-input form-control @error('code') is-invalid @enderror"
                                          name="code" value="{{ old('code') }}"
                                           required autocomplete="code" placeholder="Provide OTP Code" autofocus>
                                         <p class="ptsan-regular text-danger">
@@ -48,7 +47,8 @@
                                         </p>
                                     </div>
 
-                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Submit OTP & Login</button>
+                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background"
+                                     style="width: 100%">Submit & Login</button>
 
 
                                 </form>

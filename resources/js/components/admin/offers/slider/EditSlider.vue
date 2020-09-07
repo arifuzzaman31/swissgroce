@@ -18,7 +18,7 @@
 
 							<div class="col-md-6">
 								<div class="form-group">
-								<label>Slider Image (1350 X 350)</label><small> Image best size is (1350 X 350), all image must be same size.</small> <br>
+								<label>Slider Image (1350 X 350)</label><small> Image best size is (1920 X 420), all image must be same size.</small> <br>
 									<div class="fileinput fileinput-new" data-provides="fileinput">
 										<span class="btn btn-block btn-primary btn-file"><span class="fileinput-new"><i class="fa fa-camera"></i> Chose Image</span>
 										<span class="fileinput-exists">Change Image</span><input type="file" name="..." @change="onImageChange"/></span>

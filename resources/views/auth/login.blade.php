@@ -27,7 +27,7 @@
                     <div class="col-lg-12 col-sm-12">
                         <div class="form bg-white bg-shadow">
                             <div class="heading text-center clearfix">
-                                <h4 class="pt10 color-dark login-headline">{{ __('Login') }}</h4>
+                                <h4 class="pt10 theme-color login-headline">Sign in</h4>
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
                             <div class="p30">
@@ -91,15 +91,15 @@
                                 </div> -->
 
                         <div class="p-30 text-center">
-                                <p class="login-with-social" >or just login with phone number</p>
+                                <!-- <p class="login-with-social" >or just login with phone number</p> -->
                                 <form action="{{ route('send.otp') }}" method="POST">
                                     @csrf
                                 <div class="form-group">
                                          
                                         <input  
-                                        class="sign-up-input form-control @error('phone') is-invalid @enderror"
+                                        class="form-checkout sign-up-input form-control @error('phone') is-invalid @enderror"
                                          name="phone" value="{{ old('phone') }}"
-                                          required autocomplete="phone" placeholder="Phone: ex-017********" autofocus max="11">
+                                          required autocomplete="phone" placeholder="Phone Number: ex-017********" autofocus max="11">
                                         <p class="ptsan-regular text-danger">
                                             @error('phone')
 
@@ -109,7 +109,8 @@
                                         </p>
                                 </div>
 
-                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background" style="width: 100%">Login With Phone</button>
+                                    <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background"
+                                     style="width: 100%">Sign Up / Sign in</button>
                                 </form>
                                 </div>
                             </div>

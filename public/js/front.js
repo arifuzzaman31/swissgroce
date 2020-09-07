@@ -30777,7 +30777,7 @@ var render = function() {
           "div",
           { staticClass: "row category" },
           _vm._l(_vm.category.sub_category, function(value, index) {
-            return _c("div", { key: index, staticClass: "col-lg-4 col-sm-6" }, [
+            return _c("div", { key: index, staticClass: "col-lg-3 col-sm-4" }, [
               _c(
                 "a",
                 {
@@ -30857,7 +30857,7 @@ var render = function() {
           "div",
           { staticClass: "row category home-category" },
           _vm._l(_vm.categories, function(value, index) {
-            return _c("div", { key: index, staticClass: "col-lg-4 col-sm-6" }, [
+            return _c("div", { key: index, staticClass: "col-lg-3 col-sm-4" }, [
               _c(
                 "a",
                 {
@@ -30950,7 +30950,7 @@ var render = function() {
       "div",
       { staticClass: "row category" },
       _vm._l(_vm.sub_category.sub_sub_category, function(value, index) {
-        return _c("div", { key: index, staticClass: "col-lg-4 col-sm-6" }, [
+        return _c("div", { key: index, staticClass: "col-lg-3 col-sm-4" }, [
           _c(
             "a",
             {

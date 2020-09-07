@@ -6,6 +6,7 @@ use App\AllStatic;
 use App\Http\Controllers\Controller;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use App\Model\Order\TrialProduct;
 use App\Model\Product;
 use App\Model\Setting\PaymentSetting;
 use App\Model\Setting\ShippingCost;
@@ -143,8 +144,10 @@ class CartController extends Controller
         $request->validate(
             [
                 'name'           => 'required',
-                'phone'          => 'required',
+                'phone'          => 'required|regex:/(01)[0-9]{9}/|size:11',
                 'delivery_area'  => 'required',
+                'delivery_date'  => 'required',
+                'delivery_time'  => 'required',
                 'address'        => 'required',
                 'payment_method' => 'required',
                 'cart_total'     => 'required|numeric|gt:0',
@@ -154,6 +157,10 @@ class CartController extends Controller
                 'expire_year'    => 'nullable|required_if:payment_method,3|date_format:Y|size:4',
             ],
             [
+                'name.required'            => 'name required',
+                'phone.required'           => 'required',
+                'phone.regex'              => 'invalid',
+                'phone.size'               => 'invalid size',
                 'payment_method.required'  => 'please chose a payment method',
                 'card_no.required_if'      => 'Please Enter Card No',
                 'cvvNumber.required_if'    => 'Please Enter CVC',
@@ -195,13 +202,15 @@ class CartController extends Controller
                 $details->sub_sub_category_id = $product->sub_sub_category_id;
                 $details->brand_id            = $product->brand_id ? $product->brand_id : 0;
                 $details->product_id          = $value->id;
+                $details->size_id             = $value->options->size_id;
+                $details->color_id            = $value->options->color_id;
                 $details->user_id             = Auth::user()->id;
                 $details->quantity            = $value->qty;
                 $details->selling_price       = $value->price;
                 $details->buying_price        = $product->buying_price;
                 $details->total_buying_price  = $product->buying_price * $value->qty;
                 $details->total_selling_price = $value->price * $value->qty;
-                $details->unit_discount       = $value->options->discount * $value->qty;
+                $details->unit_discount       = $value->options->discount;
                 $details->total_discount      = $value->options->discount * $value->qty;
 
                 $details->save();
@@ -218,26 +227,62 @@ class CartController extends Controller
 
             }
 
-            // Saving invoice infromatio
+            // if trial cart have product  
+
+            if(Cart::instance('trial')->count() > 0) {
+               
+                foreach (Cart::instance('trial')->content() as $trial_value) {
+
+                    $tr_product = Product::find($trial_value->id);
+    
+                    $trial = new TrialProduct;
+    
+                    $trial->order_id            = $order_id;
+                    $trial->category_id         = $tr_product->category_id;
+                    $trial->sub_category_id     = $tr_product->sub_category_id;
+                    $trial->sub_sub_category_id = $tr_product->sub_sub_category_id;
+                    $trial->brand_id            = $tr_product->brand_id ? $tr_product->brand_id : 0;
+                    $trial->product_id          = $trial_value->id;
+                    $trial->size_id             = $trial_value->options->size_id;
+                    $trial->color_id            = $trial_value->options->color_id;
+                    $trial->user_id             = Auth::user()->id;
+                    $trial->quantity            = $trial_value->qty;
+                    $trial->selling_price       = $trial_value->price;
+                    $trial->buying_price        = $tr_product->buying_price;
+                    $trial->total_buying_price  = $tr_product->buying_price * $trial_value->qty;
+                    $trial->total_selling_price = $trial_value->price * $trial_value->qty;
+                    $trial->unit_discount       = $trial_value->options->discount;
+                    $trial->total_discount      = $trial_value->options->discount * $trial_value->qty;
+    
+                    $trial->save();
+    
+                }
+
+
+            }
+
+            // Saving invoice infromation
             $order = new Order;
 
-            $order->id                  = $order_id;
-            $order->user_id             = Auth::user()->id;
-            $order->shipping_area_id    = $request->delivery_area;
-            $order->customer_name       = $request->name;
-            $order->phone               = $request->phone;
-            $order->email               = $request->email;
-            $order->address             = $request->address;
-            $order->note                = $request->note;
-            $order->shipping_amount     = $request->delivery_cost;
-            $order->total_item          = Cart::count();
-            $order->total_amount        = $request->cart_total;
-            $order->discount            = $total_discount;
-            $order->total_buying_amount = $total_buying_amount;
-            $order->payment_status      = 0;
-            $order->payment_method      = 0;
-            $order->order_date          = date('Y-m-d');
-            $order->status              = 0;
+            $order->id                     = $order_id;
+            $order->user_id                = Auth::user()->id;
+            $order->shipping_area_id       = $request->delivery_area;
+            $order->customer_name          = $request->name;
+            $order->phone                  = $request->phone;
+            $order->email                  = $request->email;
+            $order->address                = $request->address;
+            $order->note                   = $request->note;
+            $order->shipping_amount        = $request->delivery_cost;
+            $order->total_item             = Cart::count();
+            $order->total_amount           = $request->cart_total;
+            $order->discount               = $total_discount;
+            $order->total_buying_amount    = $total_buying_amount;
+            $order->payment_status         = 0;
+            $order->payment_method         = 0;
+            $order->order_date             = date('Y-m-d');
+            $order->customer_delivery_date = $request->delivery_date;
+            $order->customer_delivery_time = $request->delivery_time;
+            $order->status                 = 0;
             $order->save();
 
             // if information checked to update for next time in profile
@@ -255,6 +300,7 @@ class CartController extends Controller
             DB::commit();
 
             Cart::destroy();
+            Cart::instance('trial')->destroy();
             if ($request->payment_method == AllStatic::$cash) {
                 return redirect()->route('order.completed', [
                     'flug'    => 1,

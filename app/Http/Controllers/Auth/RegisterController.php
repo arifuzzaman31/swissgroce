@@ -44,6 +44,8 @@ class RegisterController extends Controller
 
     public function showRegistrationForm()
     {
+
+        return redirect('login');
         $social_provider = SocialCreadential::select('id', 'provider')
         ->where('status', '=', 1)
         ->get();

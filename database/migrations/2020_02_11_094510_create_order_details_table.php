@@ -21,6 +21,8 @@ class CreateOrderDetailsTable extends Migration
             $table->integer('sub_sub_category_id')->nullable()->default(0);
             $table->integer('brand_id')->default(0);
             $table->integer('product_id');
+            $table->integer('color_id')->nullable()->default(0);
+            $table->integer('size_id')->nullable()->default(0);
             $table->integer('user_id')->comment = "customer_id";
             $table->integer('quantity');
             $table->double('selling_price');

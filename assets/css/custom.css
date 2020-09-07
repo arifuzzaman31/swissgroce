@@ -300,9 +300,20 @@ display : block !important;
 
 .form-checkout {
 
-background-color: #d3d3d3;
+background-color: #e4e4e4;
 border: none;
+color: #000;
 
+}
+.form-checkout:focus {
+
+background-color: #e4e4e4;
+color: #000;
+
+}
+
+ select.form-checkout {
+  color: #000 !important;
 }
 
 .checkout-heading {

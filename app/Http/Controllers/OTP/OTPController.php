@@ -43,7 +43,11 @@ class OTPController extends Controller
         // store otp code and user
         
         $request->validate([
-            'phone' => 'required|size:11',
+            'phone' => 'required|regex:/(01)[0-9]{9}/|size:11',
+        ],[
+            'phone.required' => 'Phone Number is required',
+            'phone.regex'  => 'Please provide  a valid phone number',
+            'phone.size'  => 'Phone Number must 11 character',
         ]);
 
         try
@@ -72,7 +76,7 @@ class OTPController extends Controller
         //  getting ready the  sms 
         $shop_info = ShopSetting::orderBy('id','desc')->first();
         $shop_name = $shop_info->shop_name;
-        $message = "Dear sir please provide this OTP code : $random_code to login in $shop_name";
+        $message = "OTP code : $random_code for login in $shop_name";
 
         // sending sms using adn sms api 
         AdnSms::send($request->phone,$message,'TEXT');
@@ -112,17 +116,17 @@ class OTPController extends Controller
        	 {
            
           // calculate minute passed since code stored  
-          $minute_passed = minuteCalculate($otp->created_at,date('Y-m-d H:i:s'));
+        //   $minute_passed = minuteCalculate($otp->created_at,date('Y-m-d H:i:s'));
 
-          $time_out_minute = 5;
+        //   $time_out_minute = 5;
 
           // if time expired redirect user to the back 
 
-          if ($minute_passed > $time_out_minute)
-          {
-          	Session::flash('error','the code has been expired try to resend code');
-          	return redirect()->back();
-          }
+        //   if ($minute_passed > $time_out_minute)
+        //   {
+        //   	Session::flash('error','the code has been expired try to resend code');
+        //   	return redirect()->back();
+        //   }
 
           // if not expired check user with phone number and login with phone
 
@@ -159,7 +163,7 @@ class OTPController extends Controller
 
        	 else
        	 {  
-       	 	Session::flash('error','oops! the code does not match with databse');
+       	 	Session::flash('error','oops! Invalid Code');
        	 	return redirect()->back();
        	 }           
 
