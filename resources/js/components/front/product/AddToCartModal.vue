@@ -71,7 +71,10 @@
          product: {
            product_color : [],
            product_size : [],
+           
          },
+        
+         url: base_url,
          
       cart: {
         qty: 1,

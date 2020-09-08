@@ -79,6 +79,7 @@
 
                     <input type="hidden" name="cart_total" :value="cartTotal">
                 </tr>
+                
             </tfoot>
         </table>
     </div>
@@ -91,7 +92,14 @@
      <span class="mt10">Your shopping bag is empty.</span>
       <a href="" class="shopping-now theme-color">Start shopping now.</a>
  </div>
-  </div>
+</div>
+
+
+<div>
+   <div style="padding:10px;">
+      <a href="" class="btn btn-outline-secondary"  style="padding:5px;">Apply Coupon</a>
+   </div>
+</div>
 
   <!-- trial items  -->
 

@@ -1,5 +1,5 @@
 <template>
- <div class="container" id="searchItem" >
+ <div v-if="searchProducts.length > 0" class="container" id="searchItem" style="min-height: 100% !important;">
   <div class="row">
    <div class="col-md-12 offers">
     <div class="title text-center" v-if="searchProducts.length > 0">
@@ -7,7 +7,7 @@
    </div>
  </div>
 </div>
-<div class="row offers">
+<div class="row offers" >
 
   <div class="col-6 col-lg-3 col-sm-6" v-for="value in searchProducts" :key="value.id">
    <single-product :currency="currency" :product="value">  

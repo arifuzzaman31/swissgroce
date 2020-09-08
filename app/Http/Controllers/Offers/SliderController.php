@@ -57,7 +57,10 @@ class SliderController extends Controller
             if($imageData)
             {
                 $fileName = 'slider_banner'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-                Image::make($request->get('slider_banner'))->save('images/slider/'.$fileName);
+
+                Image::make($request->get('slider_banner'))
+                ->resizeCanvas(1920, 420, 'center', false, '#E1E1E1')
+                ->save('images/slider/'.$fileName);
 
                 $slider->slider_image =  $fileName;
             } 
@@ -138,7 +141,10 @@ class SliderController extends Controller
                 }
 
                 $fileName = 'slider_banner'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-                Image::make($request->get('slider_banner'))->save('images/slider/'.$fileName);
+                
+                 Image::make($request->get('slider_banner'))
+                ->resizeCanvas(1920, 420, 'center', false, '#E1E1E1')
+                ->save('images/slider/'.$fileName);
 
                 $slider->slider_image =  $fileName;
             } 

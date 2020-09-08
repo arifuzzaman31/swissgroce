@@ -208,7 +208,13 @@ class ProductController extends Controller
             if ($imageData) {
 
                 $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-                Image::make($request->get('image'))->save('images/product/feature/' . $fileName);
+
+                Image::make($request->get('image'))
+                ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                ->save('images/product/feature/' . $fileName);
+                
+                // this line for adding watermark 
+                // ->insert('images/logo/5eb0f9ea62736.png', 'bottom-right', 5, 5)
 
                 $product->product_image = $fileName;
 
@@ -255,7 +261,10 @@ class ProductController extends Controller
 
                 foreach ($request->file('attachments') as $key => $file) {
                     $name = time() . '_' . rand(1000, 4000) . '.' . $file->getClientOriginalExtension();
-                    $file->move('images/product/image/', $name);
+                    
+                    Image::make($file)
+                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                    ->save('images/product/image/' . $name);
 
                     $product_image             = new ProductImage;
                     $product_image->image_name = $name;
@@ -425,9 +434,11 @@ class ProductController extends Controller
                 if (file_exists('image/product/feature/' . $product->product_image) && !empty($product->product_image)) {
                     unlink('image/product/feature/' . $product->product_image);
                 }
-
+                
                 $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-                Image::make($request->get('image'))->save('images/product/feature/' . $fileName);
+                Image::make($request->get('image'))
+                ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                ->save('images/product/feature/' . $fileName);
 
                 $product->product_image = $fileName;
 
@@ -456,7 +467,10 @@ class ProductController extends Controller
 
                 foreach ($request->file('attachments') as $key => $file) {
                     $name = time() . '_' . rand(1000, 4000) . '.' . $file->getClientOriginalExtension();
-                    $file->move('images/product/image/', $name);
+                    // $file->move('images/product/image/', $name);
+                    Image::make($file)
+                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                    ->save('images/product/image/' . $name);
 
                     $product_image             = new ProductImage;
                     $product_image->image_name = $name;
@@ -468,7 +482,7 @@ class ProductController extends Controller
             DB::commit();
             return response()->json(['status' => 'success', 'message' => 'Product updated !']);
         } catch (\Exception $e) {
-            // return $e;
+            return $e;
             DB::rollBack();
             return response()->json(['status' => 'error', 'message' => 'oops! something went wrong']);
         }

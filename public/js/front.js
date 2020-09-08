@@ -2334,6 +2334,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3108,6 +3116,7 @@ __webpack_require__.r(__webpack_exports__);
         product_color: [],
         product_size: []
       },
+      url: base_url,
       cart: {
         qty: 1,
         size_id: '',
@@ -30622,7 +30631,9 @@ var render = function() {
             ])
           ])
         ])
-      : _c("div", { staticClass: "text-center" }, [_vm._m(3)])
+      : _c("div", { staticClass: "text-center" }, [_vm._m(3)]),
+    _vm._v(" "),
+    _vm._m(4)
   ])
 }
 var staticRenderFns = [
@@ -30668,6 +30679,24 @@ var staticRenderFns = [
         { staticClass: "shopping-now theme-color", attrs: { href: "" } },
         [_vm._v("Start shopping now.")]
       )
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", [
+      _c("div", { staticStyle: { padding: "10px" } }, [
+        _c(
+          "a",
+          {
+            staticClass: "btn btn-outline-secondary",
+            staticStyle: { padding: "5px" },
+            attrs: { href: "" }
+          },
+          [_vm._v("Apply Coupon")]
+        )
+      ])
     ])
   }
 ]
@@ -32286,56 +32315,71 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("div", { staticClass: "container", attrs: { id: "searchItem" } }, [
-    _c("div", { staticClass: "row" }, [
-      _c("div", { staticClass: "col-md-12 offers" }, [
-        _vm.searchProducts.length > 0
-          ? _c("div", { staticClass: "title text-center" }, [
-              _c("h4", [_vm._v("Search Result")])
+  return _vm.searchProducts.length > 0
+    ? _c(
+        "div",
+        {
+          staticClass: "container",
+          staticStyle: { "min-height": "100% !important" },
+          attrs: { id: "searchItem" }
+        },
+        [
+          _c("div", { staticClass: "row" }, [
+            _c("div", { staticClass: "col-md-12 offers" }, [
+              _vm.searchProducts.length > 0
+                ? _c("div", { staticClass: "title text-center" }, [
+                    _c("h4", [_vm._v("Search Result")])
+                  ])
+                : _vm._e()
             ])
-          : _vm._e()
-      ])
-    ]),
-    _vm._v(" "),
-    _c(
-      "div",
-      { staticClass: "row offers" },
-      [
-        _vm._l(_vm.searchProducts, function(value) {
-          return _c(
+          ]),
+          _vm._v(" "),
+          _c(
             "div",
-            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+            { staticClass: "row offers" },
             [
-              _c("single-product", {
-                attrs: { currency: _vm.currency, product: value }
-              })
+              _vm._l(_vm.searchProducts, function(value) {
+                return _c(
+                  "div",
+                  { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+                  [
+                    _c("single-product", {
+                      attrs: { currency: _vm.currency, product: value }
+                    })
+                  ],
+                  1
+                )
+              }),
+              _vm._v(" "),
+              _c(
+                "infinite-loading",
+                {
+                  attrs: { spinner: "bubbles", identifier: _vm.infiniteId },
+                  on: { infinite: _vm.infiniteHandler }
+                },
+                [
+                  _c("div", { attrs: { slot: "spinner" }, slot: "spinner" }, [
+                    _c("div", { staticClass: "col-md-12 text-center" }, [
+                      _c("img", {
+                        attrs: { src: _vm.url + "images/loading.gif" }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { attrs: { slot: "no-more" }, slot: "no-more" }),
+                  _vm._v(" "),
+                  _c("div", {
+                    attrs: { slot: "no-results" },
+                    slot: "no-results"
+                  })
+                ]
+              )
             ],
-            1
+            2
           )
-        }),
-        _vm._v(" "),
-        _c(
-          "infinite-loading",
-          {
-            attrs: { spinner: "bubbles", identifier: _vm.infiniteId },
-            on: { infinite: _vm.infiniteHandler }
-          },
-          [
-            _c("div", { attrs: { slot: "spinner" }, slot: "spinner" }, [
-              _c("div", { staticClass: "col-md-12 text-center" }, [
-                _c("img", { attrs: { src: _vm.url + "images/loading.gif" } })
-              ])
-            ]),
-            _vm._v(" "),
-            _c("div", { attrs: { slot: "no-more" }, slot: "no-more" }),
-            _vm._v(" "),
-            _c("div", { attrs: { slot: "no-results" }, slot: "no-results" })
-          ]
-        )
-      ],
-      2
-    )
-  ])
+        ]
+      )
+    : _vm._e()
 }
 var staticRenderFns = []
 render._withStripped = true
