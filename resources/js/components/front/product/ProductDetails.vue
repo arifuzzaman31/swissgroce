@@ -83,17 +83,9 @@
                             	</a>
                             </span>
                             <div style="margin-bottom:20px" class="short-des" v-if="product.product_description">
-                                <div v-if="!readMoreActive && product.product_description.length > 199">
-                            	<div  v-html="product.product_description.slice(0, 200)">
-                                    </div>
-                                    <a class="more-less theme-color" v-if="!readMoreActive" @click.prevent="activateReadMore" href="">...Read more</a>
-                                </div>
-                                <div  v-else>
-                                    <div v-html="product.product_description">
-                                    </div>
-                                    <a class="more-less theme-color" v-if="readMoreActive" @click.prevent="activateLessText" href="">---Less text</a>
-                               </div>
-                             
+                               
+                            	<div  v-html="product.product_description"></div>
+                                   
                             </div>
 
                             <div class="follow mt10">
