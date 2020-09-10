@@ -48,9 +48,9 @@ class CartController extends Controller
     public function CartItem()
     {
 
-        $cart_items = Cart::content();
-        $cart_total = Cart::subtotal();
-        $cart_count = Cart::count();
+        $cart_items = Cart::instance('shopping')->content();
+        $cart_total = Cart::instance('shopping')->subtotal();
+        $cart_count = Cart::instance('shopping')->count();
 
         return response()->json([
             'cart_items' => $cart_items,
@@ -91,7 +91,7 @@ class CartController extends Controller
                 return 'error';
 
             }
-            $cart = Cart::content()->where('id', $id)->first();
+            $cart = Cart::instance('shopping')->content()->where('id', $id)->first();
 
             // checking if cart have the product alredy
             if ($cart) {
@@ -102,7 +102,7 @@ class CartController extends Controller
 
             }
 
-            Cart::add(['id' => $id,
+            Cart::instance('shopping')->add(['id' => $id,
                 'name'          => $product_name,
                 'qty'           => $qty,
                 'price'         => $price,
@@ -190,7 +190,7 @@ class CartController extends Controller
             $total_discount      = 0;
             $total_buying_amount = 0;
 
-            foreach (Cart::content() as $value) {
+            foreach (Cart::instance('shopping')->content() as $value) {
 
                 $product = Product::find($value->id);
 
@@ -299,8 +299,9 @@ class CartController extends Controller
 
             DB::commit();
 
-            Cart::destroy();
             Cart::instance('trial')->destroy();
+            Cart::instance('shopping')->destroy();
+            
             if ($request->payment_method == AllStatic::$cash) {
                 return redirect()->route('order.completed', [
                     'flug'    => 1,
@@ -379,12 +380,12 @@ class CartController extends Controller
      */
     public function update($id, $status)
     {
-        $cart = Cart::get($id);
+        $cart = Cart::instance('shopping')->get($id);
 
         if ($status == 'decrement') {
             $qty = $cart->qty - 1;
 
-            Cart::update($id, $qty);
+            Cart::instance('shopping')->update($id, $qty);
 
             return response()->json(['status' => 'success', 'message' => 'Item Decreased']);
         } else {
@@ -393,7 +394,7 @@ class CartController extends Controller
                 return response()->json(['status' => 'error', 'message' => 'out of stock']);
             } else {
 
-                Cart::update($id, $cart->qty + 1);
+                Cart::instance('shopping')->update($id, $cart->qty + 1);
                 return response()->json(['status' => 'success', 'message' => 'Item Increased']);
 
             }
@@ -412,7 +413,7 @@ class CartController extends Controller
     {
         try {
 
-            Cart::remove($id);
+            Cart::instance('shopping')->remove($id);
 
             return response()->json(['status' => 'success', 'message' => 'item removed']);
         } catch (\Exception $e) {

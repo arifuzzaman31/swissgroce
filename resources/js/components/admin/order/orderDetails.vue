@@ -99,6 +99,30 @@
                                 </td>
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
+
+                             <tr v-if="order.trial_product.length > 0" class="bg-dark text-white">
+                              <td colspan="7" style="text-align:center;font-size:20px">Trial Items</td>
+                             </tr>
+
+                            <tr v-for="value in order.trial_product" :key="value.id">
+                                <td v-if="order.status != 3 && order.order_details.length > 1"><a class="btn btn-sm btn-danger" @click.prevent="deleteSingleItem(value.id)" href="">
+                                    <i class="fa fa-trash"></i>
+                                    </a></td>
+                                <td>{{ value.product_id }}</td>    
+                                <td><img :src="url+'images/product/feature/'+value.product.product_image" alt="Product Image" height="50" width="50"/></td>
+                                <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
+                                <td>
+                                    <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
+
+                                    {{ value.quantity }}
+
+                                    <!-- <button v-if="order.status != 3" class="btn btn-sm btn-success ml-2" @click.prevent="updateQty('increment',value.id)">+</button> -->
+                                </td>
+                                <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}
+                                    <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }}{{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
+                                </td>
+                                <td><button class="btn btn-success">Add To Invoice</button></td>
+                            </tr>
                             </tbody>
                         </table>
                         <h5 v-if="order.note" class="text-bold text-black">Customer Note: {{ order.note }}</h5>
@@ -162,7 +186,7 @@
                 form : {
                   message : ''
                 },
-				order : { order_details : [] },
+				order : { order_details : [], trial_product : [] },
                 address : {},
 				isLoading : false,
                 output: null,

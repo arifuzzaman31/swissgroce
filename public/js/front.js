@@ -32102,50 +32102,52 @@ var render = function() {
                     ]
                   ),
               _vm._v(" "),
-              _c(
-                "span",
-                {
-                  staticClass: "button-wrapper",
-                  staticStyle: { "margin-top": "-15px" }
-                },
-                [
-                  _c(
-                    "a",
+              _vm.product.triable == 1
+                ? _c(
+                    "span",
                     {
-                      staticClass: "button btn-cart",
-                      attrs: { href: "" },
-                      on: {
-                        click: function($event) {
-                          $event.preventDefault()
-                          return _vm.addToTrial(
-                            _vm.product.id,
-                            _vm.product.product_name,
-                            _vm.product.quantity_unit,
-                            _vm.cart.qty,
-                            _vm.product.current_quantity,
-                            _vm.product.discount_status == 1 &&
-                              _vm.product.discount_amount > 0
-                              ? _vm.product.selling_price -
-                                  _vm.product.discount_amount
-                              : _vm.product.selling_price,
-                            _vm.product.feature_image,
-                            _vm.product.discount_status == 1 &&
-                              _vm.product.discount_amount > 0
-                              ? _vm.product.discount_amount
-                              : 0
-                          )
-                        }
-                      }
+                      staticClass: "button-wrapper",
+                      staticStyle: { "margin-top": "-15px" }
                     },
                     [
-                      _vm._v(
-                        "\n                Add To Trial\n                "
-                      ),
-                      _c("i", { staticClass: "lni-tshirt" })
+                      _c(
+                        "a",
+                        {
+                          staticClass: "button btn-cart",
+                          attrs: { href: "" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.addToTrial(
+                                _vm.product.id,
+                                _vm.product.product_name,
+                                _vm.product.quantity_unit,
+                                _vm.cart.qty,
+                                _vm.product.current_quantity,
+                                _vm.product.discount_status == 1 &&
+                                  _vm.product.discount_amount > 0
+                                  ? _vm.product.selling_price -
+                                      _vm.product.discount_amount
+                                  : _vm.product.selling_price,
+                                _vm.product.feature_image,
+                                _vm.product.discount_status == 1 &&
+                                  _vm.product.discount_amount > 0
+                                  ? _vm.product.discount_amount
+                                  : 0
+                              )
+                            }
+                          }
+                        },
+                        [
+                          _vm._v(
+                            "\n                Add To Trial\n                "
+                          ),
+                          _c("i", { staticClass: "lni-tshirt" })
+                        ]
+                      )
                     ]
                   )
-                ]
-              ),
+                : _vm._e(),
               _vm._v(" "),
               _vm.product.product_description
                 ? _c(

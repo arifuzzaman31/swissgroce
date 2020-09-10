@@ -127,7 +127,7 @@ class UserController extends Controller
             }
             
             $fileName        = str_replace(' ','-', $user->name).'_'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-            Image::make($request->get('image'))->save('images/avatar/'.$fileName);
+            Image::make($request->get('image'))->resize(300, 300)->save('images/avatar/'.$fileName);
             
             $user->avatar    =  $fileName;
 

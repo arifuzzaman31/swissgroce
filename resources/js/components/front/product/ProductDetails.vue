@@ -155,7 +155,7 @@
                   <i class="lni lni-shopping-basket"></i>
                 </a>
               </span>
-              <span class="button-wrapper" style="margin-top:-15px">
+              <span class="button-wrapper" style="margin-top:-15px" v-if="product.triable == 1">
                 <a href="" class="button btn-cart" 
                 @click.prevent="addToTrial(product.id,
                             		product.product_name,

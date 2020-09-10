@@ -6,6 +6,7 @@ use App\AllStatic;
 use App\Http\Controllers\Controller;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use App\Model\Order\TrialProduct;
 use App\Model\Product;
 use App\Model\Setting\ShippingArea;
 use DB;
@@ -74,7 +75,8 @@ class OrderController extends Controller
             $order->where('payment_status', '=', $request->payment);
         }
 
-        if ($request->user_id != '') {
+        if ($request->user_id != '') 
+        {
             $order->where('user_id', '=', $request->user_id);
         }
         // $order = $order->toSql();
@@ -91,7 +93,7 @@ class OrderController extends Controller
 
     public function show($id)
     {
-        $order = Order::with(['user:id,name,email', 'order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email', 'order_details.product','trial_product.product'])->find($id);
 
         return $order;
     }
@@ -155,6 +157,7 @@ class OrderController extends Controller
             }
             $data = Order::find($id)->delete();
             OrderDetails::where('order_id', $id)->delete();
+            TrialProduct::where('order_id', $id)->delete();
 
             DB::commit();
 

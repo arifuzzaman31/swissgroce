@@ -2314,6 +2314,30 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2325,7 +2349,8 @@ __webpack_require__.r(__webpack_exports__);
         message: ''
       },
       order: {
-        order_details: []
+        order_details: [],
+        trial_product: []
       },
       address: {},
       isLoading: false,
@@ -27757,133 +27782,260 @@ var render = function() {
                     _vm._v(" "),
                     _c(
                       "tbody",
-                      _vm._l(_vm.order.order_details, function(value) {
-                        return _c("tr", { key: value.id }, [
-                          _vm.order.status != 3 &&
-                          _vm.order.order_details.length > 1
-                            ? _c("td", [
-                                _c(
-                                  "a",
-                                  {
-                                    staticClass: "btn btn-sm btn-danger",
-                                    attrs: { href: "" },
-                                    on: {
-                                      click: function($event) {
-                                        $event.preventDefault()
-                                        return _vm.deleteSingleItem(value.id)
+                      [
+                        _vm._l(_vm.order.order_details, function(value) {
+                          return _c("tr", { key: value.id }, [
+                            _vm.order.status != 3 &&
+                            _vm.order.order_details.length > 1
+                              ? _c("td", [
+                                  _c(
+                                    "a",
+                                    {
+                                      staticClass: "btn btn-sm btn-danger",
+                                      attrs: { href: "" },
+                                      on: {
+                                        click: function($event) {
+                                          $event.preventDefault()
+                                          return _vm.deleteSingleItem(value.id)
+                                        }
                                       }
-                                    }
-                                  },
-                                  [_c("i", { staticClass: "fa fa-trash" })]
-                                )
-                              ])
-                            : _vm._e(),
-                          _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.product_id))]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _c("img", {
-                              attrs: {
-                                src:
-                                  _vm.url +
-                                  "images/product/feature/" +
-                                  value.product.product_image,
-                                alt: "Product Image",
-                                height: "50",
-                                width: "50"
-                              }
-                            })
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _vm._v(_vm._s(value.product.product_name) + " "),
-                            _c("br"),
-                            _vm._v(" "),
-                            _c("small", [
-                              _vm._v(_vm._s(value.product.quantity_unit))
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _vm.order.status != 3 && value.quantity > 1
-                              ? _c(
-                                  "button",
-                                  {
-                                    staticClass: "btn btn-sm btn-danger mr-2",
-                                    on: {
-                                      click: function($event) {
-                                        $event.preventDefault()
-                                        return _vm.updateQty(
-                                          "decrement",
-                                          value.id
-                                        )
-                                      }
-                                    }
-                                  },
-                                  [_vm._v("-")]
-                                )
-                              : _vm._e(),
-                            _vm._v(
-                              "\n\n                                    " +
-                                _vm._s(value.quantity) +
-                                "\n\n                                    "
-                            ),
-                            _vm.order.status != 3
-                              ? _c(
-                                  "button",
-                                  {
-                                    staticClass: "btn btn-sm btn-success ml-2",
-                                    on: {
-                                      click: function($event) {
-                                        $event.preventDefault()
-                                        return _vm.updateQty(
-                                          "increment",
-                                          value.id
-                                        )
-                                      }
-                                    }
-                                  },
-                                  [_vm._v("+")]
-                                )
-                              : _vm._e()
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _vm._v(
-                              _vm._s(_vm.currency.symbol) +
-                                _vm._s(
-                                  _vm._f("formatPrice")(value.selling_price)
-                                ) +
-                                "\n                                    "
-                            ),
-                            value.unit_discount > 0
-                              ? _c("span", { staticClass: "discount-price" }, [
-                                  _vm._v(
-                                    _vm._s(_vm.currency.symbol) +
-                                      _vm._s(
-                                        _vm._f("formatPrice")(
-                                          Number(value.selling_price) +
-                                            Number(value.unit_discount)
-                                        )
-                                      )
+                                    },
+                                    [_c("i", { staticClass: "fa fa-trash" })]
                                   )
                                 ])
-                              : _vm._e()
-                          ]),
-                          _vm._v(" "),
-                          _c("td", [
-                            _vm._v(
-                              _vm._s(_vm.currency.symbol) +
-                                _vm._s(
-                                  _vm._f("formatPrice")(
-                                    value.quantity * value.selling_price
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(value.product_id))]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _c("img", {
+                                attrs: {
+                                  src:
+                                    _vm.url +
+                                    "images/product/feature/" +
+                                    value.product.product_image,
+                                  alt: "Product Image",
+                                  height: "50",
+                                  width: "50"
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm._v(_vm._s(value.product.product_name) + " "),
+                              _c("br"),
+                              _vm._v(" "),
+                              _c("small", [
+                                _vm._v(_vm._s(value.product.quantity_unit))
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm.order.status != 3 && value.quantity > 1
+                                ? _c(
+                                    "button",
+                                    {
+                                      staticClass: "btn btn-sm btn-danger mr-2",
+                                      on: {
+                                        click: function($event) {
+                                          $event.preventDefault()
+                                          return _vm.updateQty(
+                                            "decrement",
+                                            value.id
+                                          )
+                                        }
+                                      }
+                                    },
+                                    [_vm._v("-")]
                                   )
-                                )
-                            )
+                                : _vm._e(),
+                              _vm._v(
+                                "\n\n                                    " +
+                                  _vm._s(value.quantity) +
+                                  "\n\n                                    "
+                              ),
+                              _vm.order.status != 3
+                                ? _c(
+                                    "button",
+                                    {
+                                      staticClass:
+                                        "btn btn-sm btn-success ml-2",
+                                      on: {
+                                        click: function($event) {
+                                          $event.preventDefault()
+                                          return _vm.updateQty(
+                                            "increment",
+                                            value.id
+                                          )
+                                        }
+                                      }
+                                    },
+                                    [_vm._v("+")]
+                                  )
+                                : _vm._e()
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm._v(
+                                _vm._s(_vm.currency.symbol) +
+                                  _vm._s(
+                                    _vm._f("formatPrice")(value.selling_price)
+                                  ) +
+                                  "\n                                    "
+                              ),
+                              value.unit_discount > 0
+                                ? _c(
+                                    "span",
+                                    { staticClass: "discount-price" },
+                                    [
+                                      _vm._v(
+                                        _vm._s(_vm.currency.symbol) +
+                                          _vm._s(
+                                            _vm._f("formatPrice")(
+                                              Number(value.selling_price) +
+                                                Number(value.unit_discount)
+                                            )
+                                          )
+                                      )
+                                    ]
+                                  )
+                                : _vm._e()
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm._v(
+                                _vm._s(_vm.currency.symbol) +
+                                  _vm._s(
+                                    _vm._f("formatPrice")(
+                                      value.quantity * value.selling_price
+                                    )
+                                  )
+                              )
+                            ])
                           ])
-                        ])
-                      }),
-                      0
+                        }),
+                        _vm._v(" "),
+                        _vm.order.trial_product.length > 0
+                          ? _c("tr", { staticClass: "bg-dark text-white" }, [
+                              _c(
+                                "td",
+                                {
+                                  staticStyle: {
+                                    "text-align": "center",
+                                    "font-size": "20px"
+                                  },
+                                  attrs: { colspan: "7" }
+                                },
+                                [_vm._v("Trial Items")]
+                              )
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm._l(_vm.order.trial_product, function(value) {
+                          return _c("tr", { key: value.id }, [
+                            _vm.order.status != 3 &&
+                            _vm.order.order_details.length > 1
+                              ? _c("td", [
+                                  _c(
+                                    "a",
+                                    {
+                                      staticClass: "btn btn-sm btn-danger",
+                                      attrs: { href: "" },
+                                      on: {
+                                        click: function($event) {
+                                          $event.preventDefault()
+                                          return _vm.deleteSingleItem(value.id)
+                                        }
+                                      }
+                                    },
+                                    [_c("i", { staticClass: "fa fa-trash" })]
+                                  )
+                                ])
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(value.product_id))]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _c("img", {
+                                attrs: {
+                                  src:
+                                    _vm.url +
+                                    "images/product/feature/" +
+                                    value.product.product_image,
+                                  alt: "Product Image",
+                                  height: "50",
+                                  width: "50"
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm._v(_vm._s(value.product.product_name) + " "),
+                              _c("br"),
+                              _vm._v(" "),
+                              _c("small", [
+                                _vm._v(_vm._s(value.product.quantity_unit))
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm.order.status != 3 && value.quantity > 1
+                                ? _c(
+                                    "button",
+                                    {
+                                      staticClass: "btn btn-sm btn-danger mr-2",
+                                      on: {
+                                        click: function($event) {
+                                          $event.preventDefault()
+                                          return _vm.updateQty(
+                                            "decrement",
+                                            value.id
+                                          )
+                                        }
+                                      }
+                                    },
+                                    [_vm._v("-")]
+                                  )
+                                : _vm._e(),
+                              _vm._v(
+                                "\n\n                                    " +
+                                  _vm._s(value.quantity) +
+                                  "\n\n                                    "
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm._v(
+                                _vm._s(_vm.currency.symbol) +
+                                  _vm._s(
+                                    _vm._f("formatPrice")(value.selling_price)
+                                  ) +
+                                  "\n                                    "
+                              ),
+                              value.unit_discount > 0
+                                ? _c(
+                                    "span",
+                                    { staticClass: "discount-price" },
+                                    [
+                                      _vm._v(
+                                        _vm._s(_vm.currency.symbol) +
+                                          _vm._s(
+                                            _vm._f("formatPrice")(
+                                              Number(value.selling_price) +
+                                                Number(value.unit_discount)
+                                            )
+                                          )
+                                      )
+                                    ]
+                                  )
+                                : _vm._e()
+                            ]),
+                            _vm._v(" "),
+                            _vm._m(0, true)
+                          ])
+                        })
+                      ],
+                      2
                     )
                   ]),
                   _vm._v(" "),
@@ -27909,7 +28061,7 @@ var render = function() {
                       },
                       [
                         _c("div", { staticClass: "form-group" }, [
-                          _vm._m(0),
+                          _vm._m(1),
                           _vm._v(" "),
                           _c("textarea", {
                             directives: [
@@ -27956,7 +28108,7 @@ var render = function() {
                     _c("table", { staticClass: "table invoice-total" }, [
                       _c("tbody", [
                         _c("tr", [
-                          _vm._m(1),
+                          _vm._m(2),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -27967,7 +28119,7 @@ var render = function() {
                         ]),
                         _vm._v(" "),
                         _c("tr", [
-                          _vm._m(2),
+                          _vm._m(3),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -27982,7 +28134,7 @@ var render = function() {
                         ]),
                         _vm._v(" "),
                         _c("tr", [
-                          _vm._m(3),
+                          _vm._m(4),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -28045,6 +28197,16 @@ var render = function() {
   )
 }
 var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", [
+      _c("button", { staticClass: "btn btn-success" }, [
+        _vm._v("Add To Invoice")
+      ])
+    ])
+  },
   function() {
     var _vm = this
     var _h = _vm.$createElement
