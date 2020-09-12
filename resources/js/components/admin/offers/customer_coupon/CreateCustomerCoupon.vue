@@ -64,10 +64,10 @@
 						<div class="ibox-content">
 							<div class="row" style="margin-top: 15px;" v-if="!isLoading">
 								<div class="table-responsive text-center">
-									<table class="table table-striped">
+									<table class="table table-striped" v-if="customers.length > 0">
 										<thead>
 										<tr>
-											<th><input type="checkbox" > Check All</th>
+											<th><input type="checkbox" v-model='isCheckAll' @click="selectAll()"> Check All</th>
 											<th>ID</th>
 											<th>Name</th>
 											<th>Location </th>
@@ -76,7 +76,7 @@
 										</thead>
 										<tbody>
 										<tr v-for="value in customers" :key="value.id">
-											<td><input type="checkbox" :value="value.id"></td>
+											<td><input type="checkbox" :value="value.id" v-model='selectedCustomer' @change='updateCheckall()'></td>
 											<td>{{ value.id }}</td>
 											<td>{{ value.name }}</td>
 											<td>{{ value.location_id }}</td>
@@ -152,7 +152,8 @@
                     }
                 }]
             },
-
+				isCheckAll : false,
+				selectedCustomer : [],
 				button_name : "Save",
 				validation_error : null, 
 				isLoading: false,
@@ -209,20 +210,28 @@
 			},
 
 			setCustomer(){
-				// console.log(this.location.map(data => data.id))
-				// console.log(this.getdata)
+
 				const locations = this.getdata.location.map(data => data.id)
-				// this.customers = this.users.filter(result => result.location_id === 3)
+				
 				const users = this.getdata.user.map(data => data.id)
 
 				// console.log(this.customers)
 				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations})
 				.then(response => {
-						// console.log(response.data.user)
-						// console.log(response.data.location)
-						
-						this.customers = [...new Set(response.data.user[0].concat(response.data.location[0]))]
-						console.log(this.customers)
+						var concatdata = [...new Set(response.data.user[0].concat(response.data.location[0]))]
+
+						var noDupeObj = {}
+						for (var i = 0, n = concatdata.length; i < n; i++) {
+							var item = concatdata[i];
+							noDupeObj[item.id] = item; 
+						}
+
+						var i = 0;
+						var nonDuplicatedArray = [];
+						for (var item in noDupeObj) {
+							nonDuplicatedArray[i++] = noDupeObj[item];
+						}
+						this.customers = [...nonDuplicatedArray]
 					})
 				.catch(error => {
 					console.log(error)
@@ -233,19 +242,39 @@
 			},
 			
 			setDate(){
-				// console.log();
 				this.form.valid_date = this.form.coupon_code.valid_date
 			},
+			selectAll(){
+				this.isCheckAll = !this.isCheckAll;
+				this.selectedCustomer = [];
+				if(this.isCheckAll){ // Check all
+					for (var key in this.customers) {
+					this.selectedCustomer.push(this.customers[key]);
+					}
+				}
+			},
+			updateCheckall(){
+				if(this.selectedCustomer.length == this.customers.length){
+					this.isCheckAll = true;
+				}else{
+					this.isCheckAll = false;
+				}
+			},
 
-            resetForm(){
+            clearFilter(){
 
             	this.form = {
-
-					coupon_code : '',  
+					location : [],
+					user : [],
+					coupon_code : '',   
                     valid_date : '',
 					status : 1,
-
 				};
+				this.getdata = {
+					location : [],
+					user : [],
+				};
+				this.customers = [];
 				this.validation_error = null;
 				this.isLoading = false;
 
