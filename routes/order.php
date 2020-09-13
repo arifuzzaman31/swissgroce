@@ -16,6 +16,11 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::post('send-sms-invoice-to-customer','Order\OrderController@sendMail');
 
 	Route::post('order/item-increment/{id}','Order\OrderController@increamentSingleItem');
+	
+	// manage trial 
+	Route::post('trial-to-invoice/{id}','Order\OrderController@trialToInvoice');
+	Route::get('order/delete/trial-item/{id}','Order\OrderController@deleteTrialItem');
+	
 
 	Route::get('area-wise-order',[
 		'as'   => 'areawiseorder.index',
@@ -30,6 +35,7 @@ Route::group(['prefix'=>'admin','middleware'=>['auth:admin','permission']],funct
 	Route::get('change/shipping/status/{id}','Setting\ShippingAreaController@changeStatus');
 	Route::get('area/delete/{id}','Setting\ShippingAreaController@destroy');
 	Route::post('area/store','Setting\ShippingAreaController@store');
+	
 
 });
 

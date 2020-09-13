@@ -13,13 +13,13 @@ class Order extends Model
 
     public function user()
     {
-
-        return $this->belongsTo('App\User')->withDefault([
+ 
+       return $this->belongsTo('App\User')->withDefault([
             'id'    => 0,
             'email' => 'No email',
             'phone' => 'No Number',
             'name'  => 'Unknown customer',
-        ]);
+        ]);       
     }
 
     // relation with order details

@@ -67,7 +67,7 @@
                     </div>
 
                     <div class="table-responsive mt-5">
-                        <table class="table invoice-table">
+                        <table class="table invoice-table table-bordered">
                             <thead>
                             <tr>
                                 <th v-if="order.status != 3 && order.order_details.length > 1" style="width:10%">Delete</th>
@@ -86,7 +86,13 @@
                                     </a></td>
                                 <td>{{ value.product_id }}</td>    
                                 <td><img :src="url+'images/product/feature/'+value.product.product_image" alt="Product Image" height="50" width="50"/></td>
-                                <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
+                                <td>{{ value.product.product_name }} {{ value.product.quantity_unit }}
+                                    <br v-if="value.color || value.size">
+                                <span v-if="value.color">,Color:
+                                      <button class="color-button" 
+                                :style="{'background-color':value.color.color_code}" :title="value.color.name"></button>
+                                    </span> 
+                                <span v-if="value.size">,Size: {{ value.size.name }}</span></td>
                                 <td>
                                     <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
 
@@ -100,17 +106,27 @@
                                 <td>{{ currency.symbol }}{{ value.quantity*value.selling_price | formatPrice }}</td>
                             </tr>
 
+                             <!-- trial item  -->
                              <tr v-if="order.trial_product.length > 0" class="bg-dark text-white">
                               <td colspan="7" style="text-align:center;font-size:20px">Trial Items</td>
                              </tr>
 
                             <tr v-for="value in order.trial_product" :key="value.id">
-                                <td v-if="order.status != 3 && order.order_details.length > 1"><a class="btn btn-sm btn-danger" @click.prevent="deleteSingleItem(value.id)" href="">
+                                <td v-if="order.status != 3 && order.order_details.length > 1">
+                                    <a class="btn btn-sm btn-danger" @click.prevent="deleteTrialItem(value.id)" href="">
                                     <i class="fa fa-trash"></i>
                                     </a></td>
                                 <td>{{ value.product_id }}</td>    
                                 <td><img :src="url+'images/product/feature/'+value.product.product_image" alt="Product Image" height="50" width="50"/></td>
-                                <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
+                                <td>{{ value.product.product_name }} {{ value.product.quantity_unit }}
+                                      <br v-if="value.color || value.size">
+                                <span v-if="value.color">Color: 
+                                <button class="color-button" 
+                                :style="{'background-color':value.color.color_code}" :title="value.color.name"></button>
+                                </span> 
+                                <span v-if="value.size">,Size: {{ value.size.name }}</span> 
+                                <br>
+                                </td>
                                 <td>
                                     <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
 
@@ -121,8 +137,14 @@
                                 <td>{{ currency.symbol }}{{ value.selling_price | formatPrice }}
                                     <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }}{{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
                                 </td>
-                                <td><button class="btn btn-success">Add To Invoice</button></td>
+                                <td>
+                                    <button v-if="order.status != 3 && value.invoiced == 0" class="btn btn-success" @click="addToInvoice(value.id)">Add To Invoice</button>
+                                    <span class="badge badge-info" v-if="value.invoiced == 1">Added To Invoice</span>
+                                </td>
                             </tr>
+
+                            <!-- end trila item part  -->
+
                             </tbody>
                         </table>
                         <h5 v-if="order.note" class="text-bold text-black">Customer Note: {{ order.note }}</h5>
@@ -307,6 +329,39 @@
             },
 
 
+            deleteTrialItem(id)
+            {
+               Swal.fire({
+                title: 'Are you sure ?',
+                text: "This item will be deleted from trial!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            },() => {
+
+            }).then((result) => {
+                if (result.value) {
+
+                    axios.get(base_url+'admin/order/delete/trial-item/'+id)
+                    .then(res => {
+                        if(res.data.status === 'success'){
+                        this.successMessage(res.data);
+                        this.orderDetails(this.order.id);
+                        }
+                        else
+                        {
+                         this.successMessage(res.data);
+                        }
+
+                    })
+                }
+            })
+             
+            },
+
+
             updateQty(action_type,id)
             {
                Swal.fire({
@@ -366,31 +421,56 @@
           message : '',
         }
       },
+     deleteOrder(id){
+            Swal.fire({
+            title: 'Are you sure ?',
+            text: "The Whole Order Will Be Deleted!",
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        },() => {
 
+        }).then((result) => {
+            if (result.value) {
 
-            deleteOrder(id){
-                Swal.fire({
+                axios.get(base_url+'admin/order/delete/'+id)
+                .then(res => {
+                    this.successMessage(res.data);
+                    $('#order_details').modal('hide');
+                    EventBus.$emit('order-created');
+                })
+            }
+        })
+        },
+
+        addToInvoice(id)
+        {
+            Swal.fire({
                 title: 'Are you sure ?',
-                text: "The Whole Order Will Be Deleted!",
+                text: "Add To Invoice!",
                 type: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
+                confirmButtonText: 'Yes, Add!'
             },() => {
 
             }).then((result) => {
                 if (result.value) {
 
-                    axios.get(base_url+'admin/order/delete/'+id)
-                    .then(res => {
-                        this.successMessage(res.data);
-                        $('#order_details').modal('hide');
-                        EventBus.$emit('order-created');
-                    })
+                axios.post(base_url+'admin/trial-to-invoice/'+id)
+                .then(response => {
+                this.successMessage(response.data);
+                this.orderDetails(this.order.id);
+
+                });
                 }
-            })
-            }
+            })    
+
+        },
+
         }
 
     }
@@ -407,10 +487,20 @@
 }
 @media screen and (max-width: 573px)
 {
-	.modal-custom {
-		max-width: 100% !important;
-		background-color: #000 !important;
-	}
 
+.modal-custom 
+{
+
+ max-width: 100% !important;
+ background-color: #000 !important;
+
+}
+
+}
+
+.color-button
+{
+    border: 1 px solid #000;
+    padding: 7px;
 }
 </style>

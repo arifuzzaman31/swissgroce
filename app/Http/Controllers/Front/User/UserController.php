@@ -8,6 +8,7 @@ use Auth, Session, Hash, Image, PDF;
 use App\User;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
+use App\Model\Order\TrialProduct;
 use App\Model\Setting\ShopSetting;
 use \Mail;
 
@@ -62,7 +63,8 @@ class UserController extends Controller
     {
 
         $orderdetails = OrderDetails::with('product:id,product_name,product_image,quantity_unit')->where('order_id','=',$id)->get();
-        return $orderdetails;
+        $trial_product = TrialProduct::with('product:id,product_name,product_image,quantity_unit')->where('order_id','=',$id)->get();
+        return response()->json(['order_details'=>$orderdetails,'trial_product'=>$trial_product]);
     }
 
     public function OrderDetailsPdf($id)

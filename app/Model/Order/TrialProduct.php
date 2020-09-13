@@ -6,8 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class TrialProduct extends Model
 {
-    // relation with order
+    
+    protected $with = ['color','size'];
 
+    // relation with order
+    
     public function order()
     {
     	return $this->belongsTo('App\Model\Order\Order');
@@ -51,5 +54,16 @@ class TrialProduct extends Model
           'sub_sub_category_native_name' =>  'N/A',
           // 'icon'                         =>  'N/A'
         ]);
+    }
+
+    public function size()
+    {
+        return $this->belongsTo('App\Model\Size');
+    }
+
+
+    public function color()
+    {
+        return $this->belongsTo('App\Model\Color');
     }
 }

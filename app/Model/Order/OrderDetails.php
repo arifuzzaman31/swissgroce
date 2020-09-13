@@ -8,6 +8,8 @@ class OrderDetails extends Model
 {
     protected $table = 'order_details';
 
+    protected $with = ['color','size'];
+
     public function order()
     {
     	return $this->belongsTo('App\Model\Order\Order');
@@ -52,4 +54,16 @@ class OrderDetails extends Model
           // 'icon'                         =>  'N/A'
         ]);
     }
+
+    public function size()
+    {
+        return $this->belongsTo('App\Model\Size');
+    }
+
+
+    public function color()
+    {
+        return $this->belongsTo('App\Model\Color');
+    }
 }
+

@@ -52,7 +52,13 @@
 					            <tbody>
 					                <tr v-for="value in detials_info" :key="value.id">
 					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>					                	
-					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small></td>
+					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small>
+									<br v-if="value.color || value.size">
+                                    <span v-if="value.color">Color:
+                                      <button class="color-button" 
+                                    :style="{'background-color':value.color.color_code}" :title="value.color.name"></button>
+                                    </span> 
+										</td>
 					                    <td>{{ value.quantity }}</td>
 					                    <td>
 					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
@@ -60,6 +66,30 @@
 					                    </td>
 					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
 					                </tr>
+
+									                             <!-- trial item  -->
+                             <tr v-if="trial_product.length > 0" class="bg-dark text-white">
+                              <td colspan="5" style="text-align:center;font-size:20px">Trial Items</td>
+                             </tr>
+
+                            <tr v-for="value in trial_product" :key="value.id">
+					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>					                	
+					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small>
+									<br v-if="value.color || value.size">
+                                    <span v-if="value.color">Color:
+                                      <button class="color-button" 
+                                    :style="{'background-color':value.color.color_code}" :title="value.color.name"></button>
+                                    </span> 
+										</td>
+					                    <td>{{ value.quantity }}</td>
+					                    <td>
+					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
+                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
+					                    </td>
+					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
+                            </tr>
+
+                            <!-- end trila item part  -->
 
 					             <tr>
     								<td class="thick-line"></td>
@@ -86,6 +116,10 @@
 					        </table>
 
 					    </div>
+
+						<div>
+							<a v-if="trial_product.length > 0" @click.prevent="ShowTrial()" href="" class="btn btn-info">Show Trial Items</a>
+						</div>
 					</div>
 				</div>
 			    
@@ -124,6 +158,7 @@
 			return {
 				order : {},
 				detials_info : [],
+				trial_product : [],
 				order_no : null,
 				url : base_url,
 				isLoading : false
@@ -150,7 +185,8 @@
              axios.get(base_url+'user/order/'+this.order_no+'/details')
                 .then(response => {
                 	// console.log(response.data)
-  					this.detials_info = response.data
+  					this.detials_info = response.data.order_details;
+  					this.trial_product = response.data.trial_product;
                 	this.isLoading = false
                 })
                 .catch(err => console.log(err))
@@ -176,5 +212,11 @@
 		background-color: #000 !important;
 	}
 
+}
+
+.color-button
+{
+    border: 1 px solid #000;
+    padding: 7px;
 }
 </style>
