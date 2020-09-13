@@ -48,4 +48,9 @@ class SendCouponController extends Controller
        return response()->json(['user' => $user_by_id, 'location' => $user_by_location]);
    
     }
+
+    public function store(Request $request)
+    {
+        return $request->all();
+    }
 }

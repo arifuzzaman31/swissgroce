@@ -63,8 +63,8 @@
 						</div>
 						<div class="ibox-content">
 							<div class="row" style="margin-top: 15px;" v-if="!isLoading">
-								<div class="table-responsive text-center">
-									<table class="table table-striped" v-if="customers.length > 0">
+								<div class="table-responsive text-center" v-if="customers.length > 0">
+									<table class="table table-striped">
 										<thead>
 										<tr>
 											<th><input type="checkbox" v-model='isCheckAll' @click="selectAll()"> Check All</th>
@@ -79,11 +79,12 @@
 											<td><input type="checkbox" :value="value.id" v-model='selectedCustomer' @change='updateCheckall()'></td>
 											<td>{{ value.id }}</td>
 											<td>{{ value.name }}</td>
-											<td>{{ value.location_id }}</td>
+											<td>{{ value.city }}</td>
 											<td>{{ value.phone }}</td>
 										</tr>
 										</tbody>
 									</table>
+									<button class="btn btn-primary float-right" @click="save()">Send</button>
 								</div>   
 							</div>
 
@@ -166,46 +167,43 @@
 		methods : {
 
             save(){
-				console.log(this.users)
-				
+            	this.button_name = "Saving...";
+            	axios.post(base_url+'admin/send-coupon',{'select_id' : this.selectedCustomer,'coupon' : this.form.coupon_code,'valid_date' : this.form.valid_date})
+            	.then(response => {
+            		if(response.data.status === 'success'){
+            			$('#modal-form').modal('hide');
+            			this.resetForm();
+            			EventBus.$emit('customer-coupon-created');
+            			this.successMessage(response.data);
+            			this.button_name = "Save";
+					}
+				   else
+				   {
+					  this.successMessage(response.data);	
+					  this.button_name = "Save";
+					}
 
-            	// this.button_name = "Saving...";
-            	// axios.post(base_url+'admin/send-coupon',this.form)
-            	// .then(response => {
-            	// 	if(response.data.status === 'success'){
-            	// 		$('#modal-form').modal('hide');
-            	// 		this.resetForm();
-            	// 		EventBus.$emit('customer-coupon-created');
-            	// 		this.successMessage(response.data);
-            	// 		this.button_name = "Save";
-				// 	}
-				//    else
-				//    {
-				// 	  this.successMessage(response.data);	
-				// 	  this.button_name = "Save";
-				// 	}
+            	})
+            	.catch(err => {
 
-            	// })
-            	// .catch(err => {
+            		if (err.response.status == 422) 
+            		{
 
-            	// 	if (err.response.status == 422) 
-            	// 	{
+            			this.validation_error = err.response.data.errors;
 
-            	// 		this.validation_error = err.response.data.errors;
+                        this.validationError();
 
-                //         this.validationError();
+            			this.button_name = "Save";
+            		} 
+            		else 
+            		{
 
-            	// 		this.button_name = "Save";
-            	// 	} 
-            	// 	else 
-            	// 	{
-
-            	// 		this.successMessage(err);
+            			this.successMessage(err);
                         
-				// 		// this.isloading = false;
-				// 		this.button_name = "Save";
-				// 	}
-				// })
+						// this.isloading = false;
+						this.button_name = "Save";
+					}
+				})
 
 			},
 
@@ -247,11 +245,14 @@
 			selectAll(){
 				this.isCheckAll = !this.isCheckAll;
 				this.selectedCustomer = [];
+				var filterData = [];
 				if(this.isCheckAll){ // Check all
 					for (var key in this.customers) {
-					this.selectedCustomer.push(this.customers[key]);
+						filterData.push(this.customers[key]);
 					}
 				}
+				this.selectedCustomer = filterData.map(data => data.id)
+					// console.log(this.selectedCustomer)
 			},
 			updateCheckall(){
 				if(this.selectedCustomer.length == this.customers.length){
