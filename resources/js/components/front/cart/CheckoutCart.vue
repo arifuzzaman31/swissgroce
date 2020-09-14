@@ -96,15 +96,26 @@
 
 
 <div>
-   <div style="padding:10px;">
- <div class="row">
+   <div style="padding:10px;" >
+
+ <div class="row" v-if="!is_coupon">
      <div class="col-md-7 col-7">
-       <input type="text" class="form-control" placeholder="Enter Coupon Code">
+       <input type="text" v-model="coupon_form.coupon_code" class="form-control" placeholder="Enter Coupon Code">
      </div>
      <div class="col-md-5 col-5">
-       <button class="btn btn-outline-secondary">Apply Coupon</button>
+       <button class="btn btn-outline-secondary" @click.prevent="applyCoupon()">Apply Coupon</button>
      </div>
    </div>
+
+   <div class="row" v-else>
+       <div class="col-md-12">
+         <p>Coupon  {{ applied_coupon.coupon_code }} Applied For {{ applied_coupon.amount }}
+           <span v-if="applied_coupon.amount_type ==1">{{ currency.symbol }}</span>
+           <span v-else>% Up To {{  applied_coupon.max_amount_limit }}{{ currency.symbol }}</span> Discount
+            </p>
+       </div>
+   </div>
+
    </div>
 </div>
 
@@ -128,12 +139,25 @@
      // search_keyword : {}
      url : base_url,
      shipping : {},
+     is_coupon : false,
+
+     coupon_form : {
+       coupon_code : ''
+     },
+     coupon_errors : null,
+     applied_coupon : {
+      amount:0,
+      amount_type:1,
+      coupon_code:"",
+      max_amount_limit:0,
+     },
     }
    },
 
    mounted()
    {
-
+     
+    this.getAppliedCoupon();
     this.$store.dispatch("getCart");
     this.$store.dispatch("getTrial");
     this.getShipping();
@@ -176,7 +200,44 @@
            .then(response => {
             this.shipping = response.data;
            });
+    },
+
+    applyCoupon()
+    {
+      axios.post(base_url+'apply-coupon',this.coupon_form)
+           .then(response => {
+             if (response.data.status === 'success') 
+             {  
+              // call success message  
+              this.successMessage(response.data);
+              this.getAppliedCoupon();
+
+             }
+             else
+             {
+              //  this.successMessage();
+               this.validationError(response.data.message);
+             }
+           });
+            
+    },
+
+    getAppliedCoupon()
+    {
+       axios.get(base_url+'user-coupon')
+            .then(response => {
+              if (response.data.status === 'error')
+              {
+                this.is_coupon = false
+              }
+              else{
+                this.is_coupon = true
+                this.applied_coupon = response.data;
+              }
+           
+            })
     }
+
    },
 
    computed : 

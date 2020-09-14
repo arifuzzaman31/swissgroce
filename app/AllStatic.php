@@ -17,7 +17,7 @@ class AllStatic
  
  // delivery status 
  public static $pending     =  0;
- public static $prcessing   =  1;
+ public static $processing   =  1;
  public static $on_delivery =  2;
  public static $delivered   =  3;
 

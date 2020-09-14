@@ -49,7 +49,10 @@ class User extends Authenticatable
         return $this->hasMany('App\Model\Setting\ShippingArea');
     } 
 
-
+    public function user_coupon()
+    {
+        return $this->hasOne('App\Model\Coupon\UserCoupon');
+    }
 
     
 }

@@ -1,4 +1,5 @@
 <template>
+<div>
 	<div id="modal-update" class="modal fade" >
 		<div class="modal-dialog modal-custom">
 			<div class="modal-content">
@@ -148,44 +149,31 @@
 									<multiselect v-model="product.product_tag" tag-placeholder="Add this as new tag" placeholder="Search or add a tag" label="keyword_name" track-by="id" :options="tags" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
 								</div>
 							</div>						
-							
 							<div class="col-md-4">
-								<div class="form-group">
-									<label>Size*</label> 
-									<multiselect
-									v-model="product.size"
-									deselect-label
-									track-by="id"
-									label="name"
-									:loading="isCategoryLoading"
-									:searchable="true"
-									:multiple="true"
-									open-direction="bottom"
-									placeholder="Chose a Size"
-									:options="sizes"
-									:disabled="false"
-									></multiselect>
-								</div>
+							<div class="form-group">
+								<label>Chose Size</label> 
+								<multiselect v-model="product.size" id="ajax" label="name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="sizes" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
+
+									<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag"><span >{{ option.name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
+									<template slot="clear" slot-scope="props">
+										<div class="multiselect__clear" v-if="product.size.length" @mousedown.prevent.stop="clearAll(props.search)"></div>
+									</template><span slot="noResult">Oops! No elements found. Consider changing the search query.</span>
+								</multiselect>
+							</div>
+							</div>
+							<div class="col-md-4">
+							<div class="form-group">
+								<label>Chose Color</label> <span @click="colorModalUpdate()" class="btn btn-primary btn-sm">Add Color</span>
+								<multiselect v-model="product.color" id="ajax" label="name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="colors" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
+
+									<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag" :style="{'color':'#fff','background-color':option.color_code}"><span >{{ option.name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
+									<template slot="clear" slot-scope="props">
+										<div class="multiselect__clear" v-if="product.color.length" @mousedown.prevent.stop="clearAll(props.search)"></div>
+									</template><span slot="noResult">Oops! No elements found. Consider changing the search query.</span>
+								</multiselect>
+							</div>
 							</div>
 
-							<div class="col-md-4">
-								<div class="form-group">
-									<label>Color*</label> 
-									<multiselect
-									v-model="product.color"
-									deselect-label
-									track-by="id"
-									label="name"
-									:loading="isSubCategoryLoading"
-									:searchable="true"
-									:multiple="true" 
-									open-direction="bottom"
-									placeholder="Chose Color"
-									:options="colors"
-									:disabled="false"
-									></multiselect>
-								</div>
-							</div>
 							<div class="col-md-3">
 								<div class="form-group">
 									<label>Trialable</label>
@@ -249,6 +237,61 @@
 			</div>
 		</div>
 	</div>
+	<div id="modal-color-update" class="modal fade" >
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header ">
+					<h3 class="m-t-none m-b">Add Color</h3>
+					<button class="btn btn-default text-right" onclick="document.getElementById('modal-color').style.display='none'">X</button>
+				</div>
+				<div class="modal-body">
+					<form>
+						<div class="row">
+							<div class="col-md-12" v-if="validation_error" style="margin-top: 20px">
+								<div class="form-group">
+
+									<div>
+										<ul>
+											<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
+										</ul>
+									</div>
+
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-4">
+								<div class="form-group">
+									<label>Color Name*</label> 
+									<input type="text" v-model="color_form.name"   class="form-control" placeholder="Color Name">
+								</div>
+						    </div>						
+
+						    <div class="col-md-4">
+								<div class="form-group">
+									<label>Color*</label> 
+									<input type="color" v-model="color_form.color_code"   class="form-control" placeholder="Select Color">
+								</div>
+							</div>	
+						    <div class="col-md-4">
+								<div class="form-group">
+									<label>Color Code*</label> 
+									<input type="text" v-model="color_form.color_code" class="form-control" placeholder="Color Code">
+								</div>
+							</div>	
+						</div>	
+					</form>
+                    <div class="row">								
+                        <div class="col-md-12 text-right">
+                            <button type="submit" class="btn btn-primary"  @click.prevent="colorAddInUpdate()">Add Color</button>
+                            <button type="close" class="btn btn-default" onclick="document.getElementById('modal-color').style.display='none'">Close</button>
+                        </div>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 </template>
 
 <script>
@@ -294,6 +337,12 @@
 
 				},
 
+				color_form : {
+                    from : 'createproduct',
+					name : '',  
+					color_code : ''
+				},
+
 				data : new FormData(),
 
 				categories : [],
@@ -306,6 +355,9 @@
 
 				sizes : [],
 				colors : [],
+
+				recieve_color_id : [],
+				send_color_id : [],
 
 				multiple_image : [],
 
@@ -336,7 +388,7 @@
           _this.resetForm();
          });
 
-
+			
 
 		},
 
@@ -399,16 +451,17 @@
             		this.product.product_tag.forEach((tag, i) => this.data.append(`product_tag[${i}]`, tag.keyword_name));
 
 				}
-				if (this.product.size.length > 0) {
+				// if (this.product.size.length > 0) {
 
             		this.product.size.forEach((siz, i) => this.data.append(`product_size[${i}]`,siz.id));
 
-            	}
-            	if (this.product.color.length > 0) {
+				// }
+
+            	// if (this.product.color.length > 0){
 
             		this.product.color.forEach((col, i) => this.data.append(`product_color[${i}]`, col.id));
 
-            	}
+            	// }
                 // this.data.append('product_tag[]',this.product.product_tag);
                 this.data.append('status',this.product.status);
             },
@@ -441,12 +494,13 @@
              
              axios.get(base_url+'admin/product/'+id+'/edit')
                   .then(response => {
-					  console.log(response.data)
+					//   console.log(response.data)
                   	this.categories         = response.data.categories;
                   	this.sub_categories     = response.data.sub_categories;
                   	this.sub_sub_categories = response.data.sub_sub_categories;
                   	this.brands             = response.data.brands;
 					this.tags               = response.data.product.product_keyword;
+					this.sizes       		=  response.data.sizes;
 					this.product.size       =  response.data.product.product_size;
                     this.product.color      =  response.data.product.product_color;
                     this.product.trialable  =  response.data.product.trialable;
@@ -464,8 +518,7 @@
                     this.product.quantity            =  response.data.product.current_quantity;
                     this.product.quantity_unit       =  response.data.product.quantity_unit;
                     this.product.view_image          =  response.data.product.feature_image;
-                    this.multiple_image              =  response.data.product.multiple_image;
-                
+					this.multiple_image              =  response.data.product.multiple_image;
                   });
 
             },
@@ -498,14 +551,14 @@
             			this.successMessage(response.data);
             			EventBus.$emit('product-created');
 
-            			this.button_name = "Save";
+            			this.button_name = "Update";
 
 
 					}
 				   else
 				    {
 					  this.successMessage(response.data);	
-					  this.button_name = "Save";
+					  this.button_name = "Update";
 					}							
 					
 
@@ -542,9 +595,11 @@
             {
             	this.product.sub_category = '';	
             	this.product.brand = '';	
+            	this.product.size = '';
             	this.sub_categories = [];
             	this.sub_sub_categories = [];
             	this.brands = [];
+            	this.sizes = [];
             	if(this.product.category === ''){
 
             		this.sub_categories = [];
@@ -613,7 +668,49 @@
             	}
             	this.tags.push(tag)
             	this.product.product_tag.push(tag)
-            },
+			},
+			
+			colorModalUpdate(){
+				$('#modal-color-update').modal('show')
+			},
+
+			colorAddInUpdate(){
+				// this.colorCodeValidation(this.form.color_code)
+				var code = this.color_form.color_code.trim();
+				if((code.indexOf('#') > 0) || (code.indexOf('#') != 0) || (code.length !=7)){
+					this.successMessage({'status' : 'error', 'message' : 'Enter Invalid Color Code!'});
+					return ;
+				}
+            	
+            	axios.post(base_url+'admin/product-color',this.color_form)
+            	.then(response => {
+						$('#modal-color-update').modal('hide');
+                        this.resetColorForm();
+						console.log(response.data)
+						this.colors.push(response.data)
+						this.product.color.push(response.data)
+            	})
+            	.catch(err => {
+
+            		if (err.response.status == 422) 
+            		{
+            			this.validation_error = err.response.data.errors;
+
+                        this.validationError();
+            		} 
+            		else 
+            		{
+            			this.successMessage(err);
+					}
+				})
+
+			},
+			resetColorForm(){
+				this.color_form = {
+					name : '',
+					color_code : ''
+				}
+			},
 
 
             resetForm(){

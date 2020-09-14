@@ -147,52 +147,31 @@
 									<multiselect v-model="product.product_tag" tag-placeholder="Add this as new tag" placeholder="Search or add a tag" label="keyword_name" track-by="id" :options="tags" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
 								</div>
 							</div>						
-
 							<div class="col-md-4">
-								<div class="form-group">
-									<label>Size</label> 
-									<multiselect
-									v-model="product.size"
-									deselect-label
-									track-by="id"
-									label="name"
-									:loading="isBrandLoading"
-									:searchable="true"
-									:multiple="true"
-									open-direction="bottom"
-									placeholder="Chose a Size"
-									:options="sizes"
-									:disabled="false"
-									></multiselect>
-								</div>
+							<div class="form-group">
+								<label>Chose Size</label> 
+								<multiselect v-model="product.size" id="ajax" label="name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="sizes" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
+
+									<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag"><span >{{ option.name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
+									<template slot="clear" slot-scope="props">
+										<div class="multiselect__clear" v-if="product.size.length" @mousedown.prevent.stop="clearAll(props.search)"></div>
+									</template><span slot="noResult">Oops! No elements found. Consider changing the search query.</span>
+								</multiselect>
+							</div>
+							</div>
+							<div class="col-md-4">
+							<div class="form-group">
+								<label>Chose Color</label> <span @click="colorModal()" class="btn btn-primary btn-sm">Add Color</span>
+								<multiselect v-model="product.color" id="ajax" label="name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="colors" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
+
+									<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag" :style="{'color':'#fff','background-color':option.color_code}"><span >{{ option.name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
+									<template slot="clear" slot-scope="props">
+										<div class="multiselect__clear" v-if="product.color.length" @mousedown.prevent.stop="clearAll(props.search)"></div>
+									</template><span slot="noResult">Oops! No elements found. Consider changing the search query.</span>
+								</multiselect>
+							</div>
 							</div>
 
-							<div class="col-md-4">
-								<div class="form-group">
-									<label>Color*</label> 
-									<multiselect
-									v-model="product.color"
-									deselect-label
-									track-by="id"
-									label="name"
-									:loading="isCategoryLoading"
-									:searchable="true"
-									:multiple="true"
-									open-direction="bottom"
-									placeholder="Chose Color"
-									:options="colors"
-									:disabled="false"
-									></multiselect>
-								</div>
-							</div>
-							<div class="col-md-1">
-								<div class="form-group">
-								<label>Add Color</label> <br>
-									<div class="fileinput fileinput-new" data-provides="fileinput">
-										<span @click="colorModal()" class="btn btn-primary">Add Color</span>
-									</div>
-								</div>
-							</div>
 							<div class="col-md-3">
 								<div class="form-group">
 									<label>Trialable</label>
@@ -547,9 +526,11 @@
             	this.product.sub_category = '';	
             	this.product.sub_sub_category = '';	
             	this.product.brand = '';	
+            	this.product.size = '';	
             	this.sub_categories = [];
             	this.sub_sub_categories = [];
             	this.brands = [];
+            	this.sizes = [];
             	if(this.product.category === ''){
 
             		this.sub_categories = [];
@@ -559,7 +540,7 @@
             		this.isCategoryLoading = true;
             		axios.get(base_url+'admin/get-subcategory/'+this.product.category.id)
             		.then(response => {
-            			this.sub_categories = response.data.sub_Categories;
+            			this.sub_categories = response.data.sub_categories;
             			this.sizes = response.data.sizes;
             			this.isCategoryLoading = false;
             		});

@@ -2349,6 +2349,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2358,10 +2369,22 @@ __webpack_require__.r(__webpack_exports__);
     return {
       // search_keyword : {}
       url: base_url,
-      shipping: {}
+      shipping: {},
+      is_coupon: false,
+      coupon_form: {
+        coupon_code: ''
+      },
+      coupon_errors: null,
+      applied_coupon: {
+        amount: 0,
+        amount_type: 1,
+        coupon_code: "",
+        max_amount_limit: 0
+      }
     };
   },
   mounted: function mounted() {
+    this.getAppliedCoupon();
     this.$store.dispatch("getCart");
     this.$store.dispatch("getTrial");
     this.getShipping();
@@ -2397,6 +2420,33 @@ __webpack_require__.r(__webpack_exports__);
 
       axios.get(base_url + 'get-shipping').then(function (response) {
         _this4.shipping = response.data;
+      });
+    },
+    applyCoupon: function applyCoupon() {
+      var _this5 = this;
+
+      axios.post(base_url + 'apply-coupon', this.coupon_form).then(function (response) {
+        if (response.data.status === 'success') {
+          // call success message  
+          _this5.successMessage(response.data);
+
+          _this5.getAppliedCoupon();
+        } else {
+          //  this.successMessage();
+          _this5.validationError(response.data.message);
+        }
+      });
+    },
+    getAppliedCoupon: function getAppliedCoupon() {
+      var _this6 = this;
+
+      axios.get(base_url + 'user-coupon').then(function (response) {
+        if (response.data.status === 'error') {
+          _this6.is_coupon = false;
+        } else {
+          _this6.is_coupon = true;
+          _this6.applied_coupon = response.data;
+        }
       });
     }
   },
@@ -30690,7 +30740,79 @@ var render = function() {
         ])
       : _c("div", { staticClass: "text-center" }, [_vm._m(3)]),
     _vm._v(" "),
-    _vm._m(4)
+    _c("div", [
+      _c("div", { staticStyle: { padding: "10px" } }, [
+        !_vm.is_coupon
+          ? _c("div", { staticClass: "row" }, [
+              _c("div", { staticClass: "col-md-7 col-7" }, [
+                _c("input", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.coupon_form.coupon_code,
+                      expression: "coupon_form.coupon_code"
+                    }
+                  ],
+                  staticClass: "form-control",
+                  attrs: { type: "text", placeholder: "Enter Coupon Code" },
+                  domProps: { value: _vm.coupon_form.coupon_code },
+                  on: {
+                    input: function($event) {
+                      if ($event.target.composing) {
+                        return
+                      }
+                      _vm.$set(
+                        _vm.coupon_form,
+                        "coupon_code",
+                        $event.target.value
+                      )
+                    }
+                  }
+                })
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "col-md-5 col-5" }, [
+                _c(
+                  "button",
+                  {
+                    staticClass: "btn btn-outline-secondary",
+                    on: {
+                      click: function($event) {
+                        $event.preventDefault()
+                        return _vm.applyCoupon()
+                      }
+                    }
+                  },
+                  [_vm._v("Apply Coupon")]
+                )
+              ])
+            ])
+          : _c("div", { staticClass: "row" }, [
+              _c("div", { staticClass: "col-md-12" }, [
+                _c("p", [
+                  _vm._v(
+                    "Coupon  " +
+                      _vm._s(_vm.applied_coupon.coupon_code) +
+                      " Applied For " +
+                      _vm._s(_vm.applied_coupon.amount) +
+                      "\r\n           "
+                  ),
+                  _vm.applied_coupon.amount_type == 1
+                    ? _c("span", [_vm._v(_vm._s(_vm.currency.symbol))])
+                    : _c("span", [
+                        _vm._v(
+                          "% Up To " +
+                            _vm._s(_vm.applied_coupon.max_amount_limit) +
+                            _vm._s(_vm.currency.symbol)
+                        )
+                      ]),
+                  _vm._v(" Discount\r\n            ")
+                ])
+              ])
+            ])
+      ])
+    ])
   ])
 }
 var staticRenderFns = [
@@ -30736,29 +30858,6 @@ var staticRenderFns = [
         { staticClass: "shopping-now theme-color", attrs: { href: "" } },
         [_vm._v("Start shopping now.")]
       )
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", [
-      _c("div", { staticStyle: { padding: "10px" } }, [
-        _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-md-7 col-7" }, [
-            _c("input", {
-              staticClass: "form-control",
-              attrs: { type: "text", placeholder: "Enter Coupon Code" }
-            })
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "col-md-5 col-5" }, [
-            _c("button", { staticClass: "btn btn-outline-secondary" }, [
-              _vm._v("Apply Coupon")
-            ])
-          ])
-        ])
-      ])
     ])
   }
 ]

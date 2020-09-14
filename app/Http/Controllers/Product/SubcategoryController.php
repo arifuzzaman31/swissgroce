@@ -89,7 +89,7 @@ class SubCategoryController extends Controller
             ->orderBy('name','ASC')
             ->get();
 
-        return response()->json(['sub_Categories' => $sub_category, 'sizes' => $size]);
+        return response()->json(['sub_categories' => $sub_category, 'sizes' => $size]);
 
     }    
 

@@ -9,6 +9,7 @@ use App\Model\Brand;
 use App\Model\Category;
 use App\Model\Order\OrderDetails;
 use App\Model\Product;
+use App\Model\Size;
 use App\Model\ProductColor;
 use App\Model\ProductImage;
 use App\Model\ProductKeyword;
@@ -19,6 +20,7 @@ use App\Model\SubSubCategory;
 use Auth;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB as FacadesDB;
 use Image;
 
 class ProductController extends Controller
@@ -47,6 +49,15 @@ class ProductController extends Controller
             ->orderBy('sub_category_name', 'ASC')
             ->get();
         return $sub_category;
+    }
+
+    public function getSizeByCategory($id)
+    {
+        $sizes = Size::select('id','name','category_id')
+                        ->where('category_id','=',$id)
+                        ->orderBy('name','ASC')
+                        ->get();
+        return $sizes;                            
     }
 
     public function getSubSubCategoryBySubCategory($id)
@@ -320,9 +331,10 @@ class ProductController extends Controller
         // return $product;
 
         return response()->json([
-            'product'            => $product,
-            'categories'         => $this->getAllCategory('yes'),
-            'sub_categories'     => $this->getSubCategoryByCategory($product->category->id),
+            'product' => $product,
+            'categories' => $this->getAllCategory('yes'),
+            'sub_categories' => $this->getSubCategoryByCategory($product->category->id),
+            'sizes' => $this->getSizeByCategory($product->category->id),
             'sub_sub_categories' => $this->getSubSubCategoryBySubCategory($product->sub_category_id),
             'brands'             => $this->brandBySubcategory($product->sub_sub_category_id),
         ]);
@@ -337,7 +349,6 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
-
         $request->validate([
             'product_name'  => 'required',
             'category'      => 'required',
@@ -404,15 +415,35 @@ class ProductController extends Controller
 
             }
 
-            if ($request->product_size) {
-                ProductSize::where('product_id', '=', $id)->delete();
+            ProductSize::where('product_id','=',$id)->delete();
+            if ($request->product_size) 
+             {
                 foreach ($request->product_size as $value) {
-                    $size             = new ProductSize;
-                    $size->size_id    = $value;
-                    $size->product_id = $product->id;
-                    $size->status     = 1;
-                    $size->save();
+                   $size = new ProductSize;
+                   $size->size_id = $value;
+                   $size->product_id   = $product->id;
+                   $size->status   = 1;
+                   $size->save();     
                 }
+
+             }
+             ProductColor::where('product_id','=',$id)->delete();
+             if ($request->product_color)
+             {
+                foreach ($request->product_color as $value) {
+                   $color = new ProductColor;
+                   $color->color_id = $value;
+                   $color->product_id   = $product->id;
+                   $color->status   = 1;
+                   $color->save();     
+                }
+
+             }
+
+            $imageData = $request->get('image');
+            
+            if($imageData)
+            {
 
             }
             if ($request->product_color) {
@@ -479,6 +510,7 @@ class ProductController extends Controller
                 }
 
             }
+            
             DB::commit();
             return response()->json(['status' => 'success', 'message' => 'Product updated !']);
         } catch (\Exception $e) {

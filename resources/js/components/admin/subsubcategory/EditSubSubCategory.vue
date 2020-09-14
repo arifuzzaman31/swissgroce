@@ -97,7 +97,7 @@
 
 											<div >
 												<ul>
-													<li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+													<li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
 												</ul>
 											</div>
 

@@ -2409,27 +2409,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -2631,16 +2610,18 @@ __webpack_require__.r(__webpack_exports__);
       this.product.sub_category = '';
       this.product.sub_sub_category = '';
       this.product.brand = '';
+      this.product.size = '';
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
+      this.sizes = [];
 
       if (this.product.category === '') {
         this.sub_categories = [];
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this4.sub_categories = response.data.sub_Categories;
+          _this4.sub_categories = response.data.sub_categories;
           _this4.sizes = response.data.sizes;
           _this4.isCategoryLoading = false;
         });
@@ -3230,6 +3211,49 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3264,6 +3288,11 @@ __webpack_require__.r(__webpack_exports__);
         description: '',
         status: 1
       },
+      color_form: {
+        from: 'createproduct',
+        name: '',
+        color_code: ''
+      },
       data: new FormData(),
       categories: [],
       sub_categories: [],
@@ -3272,6 +3301,8 @@ __webpack_require__.r(__webpack_exports__);
       tags: [],
       sizes: [],
       colors: [],
+      recieve_color_id: [],
+      send_color_id: [],
       multiple_image: [],
       isCategoryLoading: false,
       isSubCategoryLoading: false,
@@ -3353,20 +3384,18 @@ __webpack_require__.r(__webpack_exports__);
         this.product.product_tag.forEach(function (tag, i) {
           return _this3.data.append("product_tag[".concat(i, "]"), tag.keyword_name);
         });
-      }
+      } // if (this.product.size.length > 0) {
 
-      if (this.product.size.length > 0) {
-        this.product.size.forEach(function (siz, i) {
-          return _this3.data.append("product_size[".concat(i, "]"), siz.id);
-        });
-      }
 
-      if (this.product.color.length > 0) {
-        this.product.color.forEach(function (col, i) {
-          return _this3.data.append("product_color[".concat(i, "]"), col.id);
-        });
-      } // this.data.append('product_tag[]',this.product.product_tag);
+      this.product.size.forEach(function (siz, i) {
+        return _this3.data.append("product_size[".concat(i, "]"), siz.id);
+      }); // }
+      // if (this.product.color.length > 0){
 
+      this.product.color.forEach(function (col, i) {
+        return _this3.data.append("product_color[".concat(i, "]"), col.id);
+      }); // }
+      // this.data.append('product_tag[]',this.product.product_tag);
 
       this.data.append('status', this.product.status);
     },
@@ -3397,12 +3426,13 @@ __webpack_require__.r(__webpack_exports__);
       var _this5 = this;
 
       axios.get(base_url + 'admin/product/' + id + '/edit').then(function (response) {
-        console.log(response.data);
+        //   console.log(response.data)
         _this5.categories = response.data.categories;
         _this5.sub_categories = response.data.sub_categories;
         _this5.sub_sub_categories = response.data.sub_sub_categories;
         _this5.brands = response.data.brands;
         _this5.tags = response.data.product.product_keyword;
+        _this5.sizes = response.data.sizes;
         _this5.product.size = response.data.product.product_size;
         _this5.product.color = response.data.product.product_color;
         _this5.product.trialable = response.data.product.trialable; // returned from product resource 
@@ -3446,11 +3476,11 @@ __webpack_require__.r(__webpack_exports__);
           _this6.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
-          _this6.button_name = "Save";
+          _this6.button_name = "Update";
         } else {
           _this6.successMessage(response.data);
 
-          _this6.button_name = "Save";
+          _this6.button_name = "Update";
         }
 
         _this6.data = new FormData();
@@ -3476,9 +3506,11 @@ __webpack_require__.r(__webpack_exports__);
 
       this.product.sub_category = '';
       this.product.brand = '';
+      this.product.size = '';
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
+      this.sizes = [];
 
       if (this.product.category === '') {
         this.sub_categories = [];
@@ -3533,6 +3565,49 @@ __webpack_require__.r(__webpack_exports__);
       this.tags.push(tag);
       this.product.product_tag.push(tag);
     },
+    colorModalUpdate: function colorModalUpdate() {
+      $('#modal-color-update').modal('show');
+    },
+    colorAddInUpdate: function colorAddInUpdate() {
+      var _this10 = this;
+
+      // this.colorCodeValidation(this.form.color_code)
+      var code = this.color_form.color_code.trim();
+
+      if (code.indexOf('#') > 0 || code.indexOf('#') != 0 || code.length != 7) {
+        this.successMessage({
+          'status': 'error',
+          'message': 'Enter Invalid Color Code!'
+        });
+        return;
+      }
+
+      axios.post(base_url + 'admin/product-color', this.color_form).then(function (response) {
+        $('#modal-color-update').modal('hide');
+
+        _this10.resetColorForm();
+
+        console.log(response.data);
+
+        _this10.colors.push(response.data);
+
+        _this10.product.color.push(response.data);
+      })["catch"](function (err) {
+        if (err.response.status == 422) {
+          _this10.validation_error = err.response.data.errors;
+
+          _this10.validationError();
+        } else {
+          _this10.successMessage(err);
+        }
+      });
+    },
+    resetColorForm: function resetColorForm() {
+      this.color_form = {
+        name: '',
+        color_code: ''
+      };
+    },
     resetForm: function resetForm() {
       this.data = new FormData();
       this.product = {
@@ -3562,7 +3637,7 @@ __webpack_require__.r(__webpack_exports__);
       this.tags = [];
     },
     deleteImage: function deleteImage(image_id) {
-      var _this10 = this;
+      var _this11 = this;
 
       // 'product/image/{id}/delete'
       Swal.fire({
@@ -3576,9 +3651,9 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/product/image/' + image_id + '/delete').then(function (res) {
-            _this10.successMessage(res.data);
+            _this11.successMessage(res.data);
 
-            _this10.getProduct(_this10.product.id);
+            _this11.getProduct(_this11.product.id);
           });
         }
       });
@@ -3918,7 +3993,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this5.sub_categories = response.data;
+          _this5.sub_categories = response.data.sub_categories; // console.log(response.data.sub_Categories)
+
           _this5.isCategoryLoading = false;
         });
       }
@@ -44013,29 +44089,95 @@ var render = function() {
                       "div",
                       { staticClass: "form-group" },
                       [
-                        _c("label", [_vm._v("Size")]),
+                        _c("label", [_vm._v("Chose Size")]),
                         _vm._v(" "),
-                        _c("multiselect", {
-                          attrs: {
-                            "deselect-label": "",
-                            "track-by": "id",
-                            label: "name",
-                            loading: _vm.isBrandLoading,
-                            searchable: true,
-                            multiple: true,
-                            "open-direction": "bottom",
-                            placeholder: "Chose a Size",
-                            options: _vm.sizes,
-                            disabled: false
-                          },
-                          model: {
-                            value: _vm.product.size,
-                            callback: function($$v) {
-                              _vm.$set(_vm.product, "size", $$v)
+                        _c(
+                          "multiselect",
+                          {
+                            attrs: {
+                              id: "ajax",
+                              label: "name",
+                              "track-by": "id",
+                              placeholder: "Type to search",
+                              "open-direction": "bottom",
+                              options: _vm.sizes,
+                              multiple: true,
+                              searchable: true,
+                              "internal-search": true,
+                              "clear-on-select": false,
+                              "close-on-select": false,
+                              "options-limit": 300,
+                              limit: 6,
+                              "max-height": 600,
+                              "show-no-results": false,
+                              "hide-selected": true
                             },
-                            expression: "product.size"
-                          }
-                        })
+                            scopedSlots: _vm._u([
+                              {
+                                key: "tag",
+                                fn: function(ref) {
+                                  var option = ref.option
+                                  var remove = ref.remove
+                                  return [
+                                    _c("span", { staticClass: "custom__tag" }, [
+                                      _c("span", [_vm._v(_vm._s(option.name))]),
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "custom__remove",
+                                          on: {
+                                            click: function($event) {
+                                              return remove(option)
+                                            }
+                                          }
+                                        },
+                                        [_vm._v(" ❌")]
+                                      )
+                                    ])
+                                  ]
+                                }
+                              },
+                              {
+                                key: "clear",
+                                fn: function(props) {
+                                  return [
+                                    _vm.product.size.length
+                                      ? _c("div", {
+                                          staticClass: "multiselect__clear",
+                                          on: {
+                                            mousedown: function($event) {
+                                              $event.preventDefault()
+                                              $event.stopPropagation()
+                                              return _vm.clearAll(props.search)
+                                            }
+                                          }
+                                        })
+                                      : _vm._e()
+                                  ]
+                                }
+                              }
+                            ]),
+                            model: {
+                              value: _vm.product.size,
+                              callback: function($$v) {
+                                _vm.$set(_vm.product, "size", $$v)
+                              },
+                              expression: "product.size"
+                            }
+                          },
+                          [
+                            _vm._v(" "),
+                            _c(
+                              "span",
+                              { attrs: { slot: "noResult" }, slot: "noResult" },
+                              [
+                                _vm._v(
+                                  "Oops! No elements found. Consider changing the search query."
+                                )
+                              ]
+                            )
+                          ]
+                        )
                       ],
                       1
                     )
@@ -44046,62 +44188,123 @@ var render = function() {
                       "div",
                       { staticClass: "form-group" },
                       [
-                        _c("label", [_vm._v("Color*")]),
+                        _c("label", [_vm._v("Chose Color")]),
                         _vm._v(" "),
-                        _c("multiselect", {
-                          attrs: {
-                            "deselect-label": "",
-                            "track-by": "id",
-                            label: "name",
-                            loading: _vm.isCategoryLoading,
-                            searchable: true,
-                            multiple: true,
-                            "open-direction": "bottom",
-                            placeholder: "Chose Color",
-                            options: _vm.colors,
-                            disabled: false
+                        _c(
+                          "span",
+                          {
+                            staticClass: "btn btn-primary btn-sm",
+                            on: {
+                              click: function($event) {
+                                return _vm.colorModal()
+                              }
+                            }
                           },
-                          model: {
-                            value: _vm.product.color,
-                            callback: function($$v) {
-                              _vm.$set(_vm.product, "color", $$v)
+                          [_vm._v("Add Color")]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "multiselect",
+                          {
+                            attrs: {
+                              id: "ajax",
+                              label: "name",
+                              "track-by": "id",
+                              placeholder: "Type to search",
+                              "open-direction": "bottom",
+                              options: _vm.colors,
+                              multiple: true,
+                              searchable: true,
+                              "internal-search": true,
+                              "clear-on-select": false,
+                              "close-on-select": false,
+                              "options-limit": 300,
+                              limit: 6,
+                              "max-height": 600,
+                              "show-no-results": false,
+                              "hide-selected": true
                             },
-                            expression: "product.color"
-                          }
-                        })
+                            scopedSlots: _vm._u([
+                              {
+                                key: "tag",
+                                fn: function(ref) {
+                                  var option = ref.option
+                                  var remove = ref.remove
+                                  return [
+                                    _c(
+                                      "span",
+                                      {
+                                        staticClass: "custom__tag",
+                                        style: {
+                                          color: "#fff",
+                                          "background-color": option.color_code
+                                        }
+                                      },
+                                      [
+                                        _c("span", [
+                                          _vm._v(_vm._s(option.name))
+                                        ]),
+                                        _c(
+                                          "span",
+                                          {
+                                            staticClass: "custom__remove",
+                                            on: {
+                                              click: function($event) {
+                                                return remove(option)
+                                              }
+                                            }
+                                          },
+                                          [_vm._v(" ❌")]
+                                        )
+                                      ]
+                                    )
+                                  ]
+                                }
+                              },
+                              {
+                                key: "clear",
+                                fn: function(props) {
+                                  return [
+                                    _vm.product.color.length
+                                      ? _c("div", {
+                                          staticClass: "multiselect__clear",
+                                          on: {
+                                            mousedown: function($event) {
+                                              $event.preventDefault()
+                                              $event.stopPropagation()
+                                              return _vm.clearAll(props.search)
+                                            }
+                                          }
+                                        })
+                                      : _vm._e()
+                                  ]
+                                }
+                              }
+                            ]),
+                            model: {
+                              value: _vm.product.color,
+                              callback: function($$v) {
+                                _vm.$set(_vm.product, "color", $$v)
+                              },
+                              expression: "product.color"
+                            }
+                          },
+                          [
+                            _vm._v(" "),
+                            _c(
+                              "span",
+                              { attrs: { slot: "noResult" }, slot: "noResult" },
+                              [
+                                _vm._v(
+                                  "Oops! No elements found. Consider changing the search query."
+                                )
+                              ]
+                            )
+                          ]
+                        )
                       ],
                       1
                     )
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "col-md-1" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Add Color")]),
-                      _vm._v(" "),
-                      _c("br"),
-                      _vm._v(" "),
-                      _c(
-                        "div",
-                        {
-                          staticClass: "fileinput fileinput-new",
-                          attrs: { "data-provides": "fileinput" }
-                        },
-                        [
-                          _c(
-                            "span",
-                            {
-                              staticClass: "btn btn-primary",
-                              on: {
-                                click: function($event) {
-                                  return _vm.colorModal()
-                                }
-                              }
-                            },
-                            [_vm._v("Add Color")]
-                          )
-                        ]
-                      )
-                    ])
                   ]),
                   _vm._v(" "),
                   _c("div", { staticClass: "col-md-3" }, [
@@ -44962,10 +45165,8 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    { staticClass: "modal fade", attrs: { id: "modal-update" } },
-    [
+  return _c("div", [
+    _c("div", { staticClass: "modal fade", attrs: { id: "modal-update" } }, [
       _c("div", { staticClass: "modal-dialog modal-custom" }, [
         _c("div", { staticClass: "modal-content" }, [
           _vm._m(0),
@@ -45400,29 +45601,95 @@ var render = function() {
                       "div",
                       { staticClass: "form-group" },
                       [
-                        _c("label", [_vm._v("Size*")]),
+                        _c("label", [_vm._v("Chose Size")]),
                         _vm._v(" "),
-                        _c("multiselect", {
-                          attrs: {
-                            "deselect-label": "",
-                            "track-by": "id",
-                            label: "name",
-                            loading: _vm.isCategoryLoading,
-                            searchable: true,
-                            multiple: true,
-                            "open-direction": "bottom",
-                            placeholder: "Chose a Size",
-                            options: _vm.sizes,
-                            disabled: false
-                          },
-                          model: {
-                            value: _vm.product.size,
-                            callback: function($$v) {
-                              _vm.$set(_vm.product, "size", $$v)
+                        _c(
+                          "multiselect",
+                          {
+                            attrs: {
+                              id: "ajax",
+                              label: "name",
+                              "track-by": "id",
+                              placeholder: "Type to search",
+                              "open-direction": "bottom",
+                              options: _vm.sizes,
+                              multiple: true,
+                              searchable: true,
+                              "internal-search": true,
+                              "clear-on-select": false,
+                              "close-on-select": false,
+                              "options-limit": 300,
+                              limit: 6,
+                              "max-height": 600,
+                              "show-no-results": false,
+                              "hide-selected": true
                             },
-                            expression: "product.size"
-                          }
-                        })
+                            scopedSlots: _vm._u([
+                              {
+                                key: "tag",
+                                fn: function(ref) {
+                                  var option = ref.option
+                                  var remove = ref.remove
+                                  return [
+                                    _c("span", { staticClass: "custom__tag" }, [
+                                      _c("span", [_vm._v(_vm._s(option.name))]),
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "custom__remove",
+                                          on: {
+                                            click: function($event) {
+                                              return remove(option)
+                                            }
+                                          }
+                                        },
+                                        [_vm._v(" ❌")]
+                                      )
+                                    ])
+                                  ]
+                                }
+                              },
+                              {
+                                key: "clear",
+                                fn: function(props) {
+                                  return [
+                                    _vm.product.size.length
+                                      ? _c("div", {
+                                          staticClass: "multiselect__clear",
+                                          on: {
+                                            mousedown: function($event) {
+                                              $event.preventDefault()
+                                              $event.stopPropagation()
+                                              return _vm.clearAll(props.search)
+                                            }
+                                          }
+                                        })
+                                      : _vm._e()
+                                  ]
+                                }
+                              }
+                            ]),
+                            model: {
+                              value: _vm.product.size,
+                              callback: function($$v) {
+                                _vm.$set(_vm.product, "size", $$v)
+                              },
+                              expression: "product.size"
+                            }
+                          },
+                          [
+                            _vm._v(" "),
+                            _c(
+                              "span",
+                              { attrs: { slot: "noResult" }, slot: "noResult" },
+                              [
+                                _vm._v(
+                                  "Oops! No elements found. Consider changing the search query."
+                                )
+                              ]
+                            )
+                          ]
+                        )
                       ],
                       1
                     )
@@ -45433,29 +45700,120 @@ var render = function() {
                       "div",
                       { staticClass: "form-group" },
                       [
-                        _c("label", [_vm._v("Color*")]),
+                        _c("label", [_vm._v("Chose Color")]),
                         _vm._v(" "),
-                        _c("multiselect", {
-                          attrs: {
-                            "deselect-label": "",
-                            "track-by": "id",
-                            label: "name",
-                            loading: _vm.isSubCategoryLoading,
-                            searchable: true,
-                            multiple: true,
-                            "open-direction": "bottom",
-                            placeholder: "Chose Color",
-                            options: _vm.colors,
-                            disabled: false
+                        _c(
+                          "span",
+                          {
+                            staticClass: "btn btn-primary btn-sm",
+                            on: {
+                              click: function($event) {
+                                return _vm.colorModalUpdate()
+                              }
+                            }
                           },
-                          model: {
-                            value: _vm.product.color,
-                            callback: function($$v) {
-                              _vm.$set(_vm.product, "color", $$v)
+                          [_vm._v("Add Color")]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "multiselect",
+                          {
+                            attrs: {
+                              id: "ajax",
+                              label: "name",
+                              "track-by": "id",
+                              placeholder: "Type to search",
+                              "open-direction": "bottom",
+                              options: _vm.colors,
+                              multiple: true,
+                              searchable: true,
+                              "internal-search": true,
+                              "clear-on-select": false,
+                              "close-on-select": false,
+                              "options-limit": 300,
+                              limit: 6,
+                              "max-height": 600,
+                              "show-no-results": false,
+                              "hide-selected": true
                             },
-                            expression: "product.color"
-                          }
-                        })
+                            scopedSlots: _vm._u([
+                              {
+                                key: "tag",
+                                fn: function(ref) {
+                                  var option = ref.option
+                                  var remove = ref.remove
+                                  return [
+                                    _c(
+                                      "span",
+                                      {
+                                        staticClass: "custom__tag",
+                                        style: {
+                                          color: "#fff",
+                                          "background-color": option.color_code
+                                        }
+                                      },
+                                      [
+                                        _c("span", [
+                                          _vm._v(_vm._s(option.name))
+                                        ]),
+                                        _c(
+                                          "span",
+                                          {
+                                            staticClass: "custom__remove",
+                                            on: {
+                                              click: function($event) {
+                                                return remove(option)
+                                              }
+                                            }
+                                          },
+                                          [_vm._v(" ❌")]
+                                        )
+                                      ]
+                                    )
+                                  ]
+                                }
+                              },
+                              {
+                                key: "clear",
+                                fn: function(props) {
+                                  return [
+                                    _vm.product.color.length
+                                      ? _c("div", {
+                                          staticClass: "multiselect__clear",
+                                          on: {
+                                            mousedown: function($event) {
+                                              $event.preventDefault()
+                                              $event.stopPropagation()
+                                              return _vm.clearAll(props.search)
+                                            }
+                                          }
+                                        })
+                                      : _vm._e()
+                                  ]
+                                }
+                              }
+                            ]),
+                            model: {
+                              value: _vm.product.color,
+                              callback: function($$v) {
+                                _vm.$set(_vm.product, "color", $$v)
+                              },
+                              expression: "product.color"
+                            }
+                          },
+                          [
+                            _vm._v(" "),
+                            _c(
+                              "span",
+                              { attrs: { slot: "noResult" }, slot: "noResult" },
+                              [
+                                _vm._v(
+                                  "Oops! No elements found. Consider changing the search query."
+                                )
+                              ]
+                            )
+                          ]
+                        )
                       ],
                       1
                     )
@@ -45761,8 +46119,186 @@ var render = function() {
           ])
         ])
       ])
-    ]
-  )
+    ]),
+    _vm._v(" "),
+    _c(
+      "div",
+      { staticClass: "modal fade", attrs: { id: "modal-color-update" } },
+      [
+        _c("div", { staticClass: "modal-dialog modal-lg" }, [
+          _c("div", { staticClass: "modal-content" }, [
+            _vm._m(3),
+            _vm._v(" "),
+            _c("div", { staticClass: "modal-body" }, [
+              _c("form", [
+                _c("div", { staticClass: "row" }, [
+                  _vm.validation_error
+                    ? _c(
+                        "div",
+                        {
+                          staticClass: "col-md-12",
+                          staticStyle: { "margin-top": "20px" }
+                        },
+                        [
+                          _c("div", { staticClass: "form-group" }, [
+                            _c("div", [
+                              _c(
+                                "ul",
+                                _vm._l(_vm.validation_error, function(error) {
+                                  return _c(
+                                    "li",
+                                    {
+                                      key: error[0],
+                                      staticClass: "text-danger"
+                                    },
+                                    [_vm._v(_vm._s(error[0]))]
+                                  )
+                                }),
+                                0
+                              )
+                            ])
+                          ])
+                        ]
+                      )
+                    : _vm._e()
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "row" }, [
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color Name*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.color_form.name,
+                            expression: "color_form.name"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "text", placeholder: "Color Name" },
+                        domProps: { value: _vm.color_form.name },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.color_form,
+                              "name",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.color_form.color_code,
+                            expression: "color_form.color_code"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "color", placeholder: "Select Color" },
+                        domProps: { value: _vm.color_form.color_code },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.color_form,
+                              "color_code",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c("div", { staticClass: "col-md-4" }, [
+                    _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Color Code*")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.color_form.color_code,
+                            expression: "color_form.color_code"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: { type: "text", placeholder: "Color Code" },
+                        domProps: { value: _vm.color_form.color_code },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.color_form,
+                              "color_code",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ])
+                  ])
+                ])
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "row" }, [
+                _c("div", { staticClass: "col-md-12 text-right" }, [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary",
+                      attrs: { type: "submit" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.colorAddInUpdate()
+                        }
+                      }
+                    },
+                    [_vm._v("Add Color")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-default",
+                      attrs: {
+                        type: "close",
+                        onclick:
+                          "document.getElementById('modal-color').style.display='none'"
+                      }
+                    },
+                    [_vm._v("Close")]
+                  )
+                ])
+              ])
+            ])
+          ])
+        ])
+      ]
+    )
+  ])
 }
 var staticRenderFns = [
   function() {
@@ -45798,6 +46334,26 @@ var staticRenderFns = [
     return _c("span", { staticClass: "fileinput-new" }, [
       _c("i", { staticClass: "fa fa-camera" }),
       _vm._v(" Chose Image")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "modal-header " }, [
+      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Color")]),
+      _vm._v(" "),
+      _c(
+        "button",
+        {
+          staticClass: "btn btn-default text-right",
+          attrs: {
+            onclick:
+              "document.getElementById('modal-color').style.display='none'"
+          }
+        },
+        [_vm._v("X")]
+      )
     ])
   }
 ]
