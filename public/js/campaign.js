@@ -3491,7 +3491,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
         if (response.data.status === 'success') {
           $('#modal-form').modal('hide');
 
-          _this.resetForm();
+          _this.clearFilter();
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('customer-coupon-created');
 
@@ -3532,26 +3532,32 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
         'user': users,
         'location': locations
       }).then(function (response) {
-        var concatdata = _toConsumableArray(new Set(response.data.user[0].concat(response.data.location[0])));
+        if (response.data.user[0] && response.data.location[0]) {
+          var concatdata = _toConsumableArray(new Set(response.data.user[0].concat(response.data.location[0])));
 
-        var noDupeObj = {};
+          var noDupeObj = {};
 
-        for (var i = 0, n = concatdata.length; i < n; i++) {
-          var item = concatdata[i];
-          noDupeObj[item.id] = item;
+          for (var i = 0, n = concatdata.length; i < n; i++) {
+            var item = concatdata[i];
+            noDupeObj[item.id] = item;
+          }
+
+          var i = 0;
+          var nonDuplicatedArray = [];
+
+          for (var item in noDupeObj) {
+            nonDuplicatedArray[i++] = noDupeObj[item];
+          }
+
+          _this2.customers = [].concat(nonDuplicatedArray);
+        } else if (response.data.location[0]) {
+          _this2.customers = response.data.location[0];
+        } else {
+          _this2.customers = response.data.user[0];
         }
-
-        var i = 0;
-        var nonDuplicatedArray = [];
-
-        for (var item in noDupeObj) {
-          nonDuplicatedArray[i++] = noDupeObj[item];
-        }
-
-        _this2.customers = [].concat(nonDuplicatedArray);
       })["catch"](function (error) {
         console.log(error);
-      })["finally"]({});
+      });
     },
     setDate: function setDate() {
       this.form.valid_date = this.form.coupon_code.valid_date;
@@ -3592,7 +3598,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
         user: []
       };
       this.customers = [];
-      this.validation_error = null;
+      this.isCheckAll = false, this.selectedCustomer = [], this.validation_error = null;
       this.isLoading = false;
     }
   },
@@ -3806,6 +3812,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
 /* harmony import */ var _EditCustomerCoupon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./EditCustomerCoupon */ "./resources/js/components/admin/offers/customer_coupon/EditCustomerCoupon.vue");
+//
+//
 //
 //
 //
@@ -47830,7 +47838,7 @@ var render = function() {
                                           ]),
                                           _vm._v(" "),
                                           _c("td", [
-                                            _vm._v(_vm._s(value.city))
+                                            _vm._v(_vm._s(value.location_id))
                                           ]),
                                           _vm._v(" "),
                                           _c("td", [
@@ -48234,15 +48242,29 @@ var render = function() {
                       "tbody",
                       _vm._l(_vm.coupons.data, function(value, index) {
                         return _c("tr", { key: index }, [
-                          _c("td", [_vm._v(_vm._s(value.user_id))]),
-                          _vm._v(" "),
                           _c("td", [_vm._v(_vm._s(value.coupon_code))]),
+                          _vm._v(" "),
+                          _c("td", [_vm._v(_vm._s(value.user.name))]),
                           _vm._v(" "),
                           _c("td", [_vm._v(_vm._s(value.valid_date))]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.is_used))]),
+                          _c("td", [
+                            value.is_used === 0
+                              ? _c("span", [_vm._v("No")])
+                              : _c("span", [_vm._v("YES")])
+                          ]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.created_at))]),
+                          _c("td", [
+                            value.is_applied === 0
+                              ? _c("span", [_vm._v("No")])
+                              : _c("span", [_vm._v("YES")])
+                          ]),
+                          _vm._v(" "),
+                          _c("td", [
+                            _vm._v(
+                              _vm._s(_vm._f("dateToString")(value.created_at))
+                            )
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             _c(
@@ -48363,13 +48385,15 @@ var staticRenderFns = [
       _c("tr", [
         _c("th", [_vm._v("Coupon")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Type")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Amount")]),
-        _vm._v(" "),
-        _c("th", [_vm._v("Amount Limit")]),
+        _c("th", [_vm._v("User")]),
         _vm._v(" "),
         _c("th", [_vm._v("Valid date")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("is_Used")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("is_Applied")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Created_at")]),
         _vm._v(" "),
         _c("th", [_vm._v("Action")])
       ])

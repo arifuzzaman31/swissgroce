@@ -22,7 +22,7 @@ class SendCouponController extends Controller
 
     public function customerCouponList(Request $request)
     {
-        $coupon = UserCoupon::orderBy('updated_at','desc');
+        $coupon = UserCoupon::with('user')->orderBy('updated_at','desc');
 
          if ($request->keyword != '')
          {
@@ -51,6 +51,25 @@ class SendCouponController extends Controller
 
     public function store(Request $request)
     {
-        return $request->all();
+        // return $request->coupon['coupon_code'];
+        if(count($request->select_id) > 0){
+            foreach($request->select_id as $member)
+            {
+               $user = new UserCoupon;
+               $user->user_id = $member;
+               $user->coupon_code = $request->coupon['coupon_code'];
+               $user->valid_date  = $request->coupon['valid_date'];
+               $user->is_used     = 0;
+               $user->is_applied  = 0;
+               $user->save();
+            }
+            return response()->json(['status' => 'success','message' => 'Coupon Set Successfully !']);
+        } 
+        else {
+            return response()->json(['status' => 'error','message' => 'No member Selected !']);
+        }
+       
     }
+
+    // public function 
 }

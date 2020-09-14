@@ -2621,7 +2621,7 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this4.sub_categories = response.data.sub_Categories;
+          _this4.sub_categories = response.data.sub_categories;
           _this4.sizes = response.data.sizes;
           _this4.isCategoryLoading = false;
         });
@@ -3993,7 +3993,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this5.sub_categories = response.data;
+          _this5.sub_categories = response.data.sub_categories; // console.log(response.data.sub_Categories)
+
           _this5.isCategoryLoading = false;
         });
       }

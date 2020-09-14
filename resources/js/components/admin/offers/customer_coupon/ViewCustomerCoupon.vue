@@ -47,20 +47,22 @@
                             <thead>
                                 <tr>
                                     <th>Coupon</th>
-                                    <th>Type</th>
-                                    <th>Amount</th>
-                                    <th>Amount Limit</th>
+                                    <th>User</th>
                                     <th>Valid date</th>
+                                    <th>is_Used</th>
+                                    <th>is_Applied</th>
+                                    <th>Created_at</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr v-for="(value,index) in coupons.data" :key="index">
-                                    <td>{{ value.user_id }}</td>
                                     <td>{{ value.coupon_code }}</td>
+                                    <td>{{ value.user.name }}</td>
                                     <td>{{ value.valid_date }}</td>
-                                    <td>{{ value.is_used }}</td>
-                                    <td>{{ value.created_at }}</td>
+                                    <td><span v-if="value.is_used === 0">No</span><span v-else>YES</span></td>
+                                    <td><span v-if="value.is_applied === 0">No</span><span v-else>YES</span></td>
+                                    <td>{{ value.created_at | dateToString }}</td>
                                 <td>
                                     <a @click.prevent="edit(value)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 
                                     <a @click.prevent="deleteCoupon(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>

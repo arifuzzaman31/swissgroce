@@ -79,7 +79,7 @@
 											<td><input type="checkbox" :value="value.id" v-model='selectedCustomer' @change='updateCheckall()'></td>
 											<td>{{ value.id }}</td>
 											<td>{{ value.name }}</td>
-											<td>{{ value.city }}</td>
+											<td>{{ value.location_id }}</td>
 											<td>{{ value.phone }}</td>
 										</tr>
 										</tbody>
@@ -172,7 +172,7 @@
             	.then(response => {
             		if(response.data.status === 'success'){
             			$('#modal-form').modal('hide');
-            			this.resetForm();
+            			this.clearFilter();
             			EventBus.$emit('customer-coupon-created');
             			this.successMessage(response.data);
             			this.button_name = "Save";
@@ -216,6 +216,7 @@
 				// console.log(this.customers)
 				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations})
 				.then(response => {
+					if(response.data.user[0] && response.data.location[0]){
 						var concatdata = [...new Set(response.data.user[0].concat(response.data.location[0]))]
 
 						var noDupeObj = {}
@@ -230,12 +231,16 @@
 							nonDuplicatedArray[i++] = noDupeObj[item];
 						}
 						this.customers = [...nonDuplicatedArray]
-					})
+					}
+					else if (response.data.location[0]) {
+						this.customers = response.data.location[0]
+					} else {
+						this.customers = response.data.user[0]
+					}
+						
+				})
 				.catch(error => {
 					console.log(error)
-				})
-				.finally({
-					
 				})
 			},
 			
@@ -276,6 +281,8 @@
 					user : [],
 				};
 				this.customers = [];
+				this.isCheckAll = false,
+				this.selectedCustomer = [],
 				this.validation_error = null;
 				this.isLoading = false;
 

@@ -540,7 +540,7 @@
             		this.isCategoryLoading = true;
             		axios.get(base_url+'admin/get-subcategory/'+this.product.category.id)
             		.then(response => {
-            			this.sub_categories = response.data.sub_Categories;
+            			this.sub_categories = response.data.sub_categories;
             			this.sizes = response.data.sizes;
             			this.isCategoryLoading = false;
             		});
