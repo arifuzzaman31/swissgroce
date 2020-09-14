@@ -19,6 +19,7 @@ class CreateUserCouponTable extends Migration
             $table->string('coupon_code');
             $table->string('valid_date');
             $table->tinyInteger('is_used')->default(0);
+            $table->tinyInteger('is_applied')->default(0);
             $table->timestamps();
         });
     }
