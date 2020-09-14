@@ -97,7 +97,14 @@
 
 <div>
    <div style="padding:10px;">
-      <a href="" class="btn btn-outline-secondary"  style="padding:5px;">Apply Coupon</a>
+ <div class="row">
+     <div class="col-md-7 col-7">
+       <input type="text" class="form-control" placeholder="Enter Coupon Code">
+     </div>
+     <div class="col-md-5 col-5">
+       <button class="btn btn-outline-secondary">Apply Coupon</button>
+     </div>
+   </div>
    </div>
 </div>
 

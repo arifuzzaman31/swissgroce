@@ -67,30 +67,6 @@
 					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
 					                </tr>
 
-									                             <!-- trial item  -->
-                             <tr v-if="trial_product.length > 0" class="bg-dark text-white">
-                              <td colspan="5" style="text-align:center;font-size:20px">Trial Items</td>
-                             </tr>
-
-                            <tr v-for="value in trial_product" :key="value.id">
-					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>					                	
-					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small>
-									<br v-if="value.color || value.size">
-                                    <span v-if="value.color">Color:
-                                      <button class="color-button" 
-                                    :style="{'background-color':value.color.color_code}" :title="value.color.name"></button>
-                                    </span> 
-										</td>
-					                    <td>{{ value.quantity }}</td>
-					                    <td>
-					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
-                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
-					                    </td>
-					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
-                            </tr>
-
-                            <!-- end trila item part  -->
-
 					             <tr>
     								<td class="thick-line"></td>
     								<td class="thick-line"></td>
@@ -117,8 +93,45 @@
 
 					    </div>
 
-						<div>
-							<a v-if="trial_product.length > 0" @click.prevent="ShowTrial()" href="" class="btn btn-info">Show Trial Items</a>
+						<div class="table-responsive" v-if="order.status != 3">
+							<table class="table" v-if="trial_product.length > 0 && showTrial">
+							
+							<tr>
+								<th scope="col">Image</th>
+								<th scope="col">Name</th>
+								<th scope="col">Qty</th>
+								<th scope="col">Unit Price</th>
+								<th scope="col">Total Price</th>
+							</tr>		
+																						                             <!-- trial item  -->
+                             <tr v-if="trial_product.length > 0 && showTrial" class="bg-dark color-white">
+                              <td colspan="5" style="text-align:center;font-size:20px;color:#fff">Trial Items</td>
+                             </tr>
+
+                            <tr  v-for="value in trial_product" :key="value.id">
+					                    <td><img v-lazy="url+'images/product/feature/'+value.product.product_image" alt=".webp not supported in safari" height="40" width="50"></td>					                	
+					                    <td>{{ value.product.product_name }} <br> <small>{{ value.product.quantity_unit }}</small>
+									<br v-if="value.color || value.size">
+                                    <span v-if="value.color">Color:
+                                      <button class="color-button" 
+                                    :style="{'background-color':value.color.color_code}" :title="value.color.name"></button>
+                                    </span> 
+										</td>
+					                    <td>{{ value.quantity }}</td>
+					                    <td>
+					                    	{{ currency.symbol }} {{ value.selling_price | formatPrice }}
+                                         <span class="discount-price" v-if="value.unit_discount > 0">{{ currency.symbol }} {{ Number(value.selling_price) + Number(value.unit_discount) | formatPrice }}</span>
+					                    </td>
+					                    <td>{{ currency.symbol }} {{ value.total_selling_price | formatPrice }}</td>
+                            </tr>
+                         
+
+
+                            <!-- end trila item part  -->
+							</table>
+							<a v-if="trial_product.length > 0" @click.prevent="showTrial = !showTrial" href="" class="btn theme-background color-white">
+								<span v-if="showTrial">Hide</span> <span v-else>Show</span> Trial Items
+							</a>
 						</div>
 					</div>
 				</div>
@@ -161,7 +174,8 @@
 				trial_product : [],
 				order_no : null,
 				url : base_url,
-				isLoading : false
+				isLoading : false,
+				showTrial : false,
 			}
 		},
 
@@ -191,7 +205,7 @@
                 })
                 .catch(err => console.log(err))
 
-        	},
+			},
      	}
  }
 

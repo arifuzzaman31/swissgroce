@@ -316,8 +316,8 @@ class OrderController extends Controller
             $details->sub_sub_category_id = $trial_item->sub_sub_category_id;
             $details->brand_id            = $trial_item->brand_id ? $trial_item->brand_id : 0;
             $details->product_id          = $trial_item->product_id;
-            $details->size_id             = $trial_item->color_id;
-            $details->color_id            = $trial_item->size_id;
+            $details->size_id             = $trial_item->size_id;
+            $details->color_id            = $trial_item->color_id;
             $details->user_id             = $trial_item->user_id;
             $details->quantity            = 1;
             $details->selling_price       = $trial_item->selling_price;
