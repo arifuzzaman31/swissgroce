@@ -88,12 +88,12 @@ class PaypalController extends Controller
 		$itemList->setItems($all_item);
 
         $details = new Details();
-        $details->setSubtotal((float)$subtotal)
+        $details->setSubtotal((float) $subtotal - $order_data->coupon_discount)
                 // ->setTax(5)
                 ->setShipping((float) $order_data->shipping_amount);
                 
 		// Set payment amount
-        $total = $order_data->total_amount+$order_data->shipping_amount;
+        $total = ($order_data->total_amount + $order_data->shipping_amount ) - $order_data->coupon_discount;
 		$amount = new Amount();
 		$amount->setCurrency($currency->code)
 		  ->setTotal((float) $total)

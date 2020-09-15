@@ -134,7 +134,7 @@ class CouponController extends Controller
             }
 
              $update_coupon = UserCoupon::find($coupon->id);
-             $update_coupon->applied = 1;
+             $update_coupon->is_applied = 1;
              $update_coupon->update();
              return response()->json(['status'=>'success','message'=>'Coupon Applied']);
           }

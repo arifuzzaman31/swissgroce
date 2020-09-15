@@ -7,81 +7,39 @@
     <!-- <small class="heading heading-solid center-block heading-width-100 border-light"></small> -->
     <div class="table-responsive" v-if="cartCount > 0">
         <table class="table-condensed">
-            <tbody style="max-height:200px;overflow-y:auto">
-                <!-- <tr v-for="(value,index) in cartItems" :key="index" >
-                    <td><a href="" @click.prevent="removeItem(value.rowId)">
-                      <i class='lni lni-close remove_cart theme-hover-color'></i></a>
-                      </td>
-                    <td class="quantity-td">
-                        <div class="quantity">
-                            <input title="Remove one" @click.prevent="updateCart(value.rowId,'decrement')"  type="button" value="-" class="minus">
-                            <input type="text" :id="index" :value="value.qty" title="Qty" class="qty" size="4">
-                            <input title="Add one more" @click.prevent="updateCart(value.rowId,'increment')" type="button" value="+" class="plus">
-                        </div>
-                    </td>
-                    <td>
-                        <img v-lazy="value.options.image" alt="product-image" class="img-fluid">
-                    </td>
-                    <td>
-                        <span class="title">{{ value.name }}
-                                  <small v-if="value.options.size_name">Size:{{ value.options.size_name }}</small>
-                                 <small v-if="value.options.color_name">Color:{{ value.options.color_name }}</small>
-                        </span>
-                        <span class="price">{{ value.qty }} x {{ currency.symbol }}{{ value.price | formatPrice }}</span>
-                        <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
-                    </td>
-                    <td><span class="total">{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</span></td>
-
-                </tr> -->
-
-                 <!-- <tr v-if="trialCount > 0">
-                   <td colspan="5" style="text-align:center">
-                     <strong>Trial Items</strong>
-                     <small class="theme-color">(You don't have to pay trial item price untill you buy it)</small>
-                   </td>
-                 </tr> -->
-<!-- 
-              <tr v-for="(value,index) in trialItems" :key="index">
-                    <td colspan="2"><a href="" @click.prevent="removeTrial(value.rowId)">
-                      <i class='lni lni-close remove_cart theme-hover-color'></i></a>
-                      </td>
-                    <td>
-                        <img v-lazy="value.options.image" alt="product-image" class="img-fluid">
-                    </td>
-                    <td>
-                        <span class="title">{{ value.name }}
-                                  <small v-if="value.options.size_name">Size:{{ value.options.size_name }}</small>
-                                 <small v-if="value.options.color_name">Color:{{ value.options.color_name }}</small>
-                        </span>
-                        <span class="price">{{ value.qty }} x {{ currency.symbol }}{{ value.price | formatPrice }}</span>
-                        <span class="price discount-price" v-if="value.options.discount > 0">{{ currency.symbol }}{{ value.price + value.options.discount | formatPrice }}</span>
-                    </td>
-                    <td><span class="total">{{ currency.symbol }}{{ value.qty * value.price | formatPrice }}</span></td>
-
-                </tr> -->
-
-                 
-            </tbody>
-
-            <tfoot>
-              <tr>
+           <tfoot>
+                <tr>
                     <td colspan="4"><span class="totitle">SubTotal</span></td>
                     <td><span class="total">{{ currency.symbol }}{{ cartTotal | formatPrice }}</span></td>
                 </tr>
+
                 <tr>
-                    <td colspan="4"><span class="totitle"> Delivery Charge</span></td>
+                    <td colspan="4"><span class="totitle">(+) Delivery Charge</span></td>
                     <td><span class="total">{{ currency.symbol }} {{ shippingCost }}</span></td>
                 </tr>
-                <tr>
-                    <td colspan="4"><span class="totitle">Total</span></td>
-                    <td><span class="total">{{ currency.symbol }}{{ (cartTotal| formatPrice )+( shippingCost | formatPrice )  }}</span></td>
-                    <input type="hidden" name="delivery_cost" :value="shippingCost">                    
 
-                    <input type="hidden" name="cart_total" :value="cartTotal">
+                <tr v-if="is_coupon">
+                  <td colspan="4" class="text-right"><span class="totitle theme-color">Total : </span></td>
+                    <td><span class="total">{{ currency.symbol }}{{ ((cartTotal| formatPrice )+( shippingCost | formatPrice ))  }}</span></td>
+                </tr>
+                
+                <tr v-if="is_coupon">
+                    <td colspan="4"><span class="totitle">(-) Coupon Discount</span></td>
+                    <td><span class="total">{{ currency.symbol }}{{ couponDiscount }}</span></td>
+                </tr>
+                <tr>
+                    <td colspan="4" class="text-right "><span class="totitle theme-color">Grand Total : </span></td>
+                    <td><span class="total">{{ currency.symbol }}{{ ((cartTotal| formatPrice )+( shippingCost | formatPrice ) - couponDiscount)  }}</span></td>
                 </tr>
                 
             </tfoot>
         </table>
+
+        
+                    <input type="hidden" name="coupon_discount" :value="couponDiscount">                    
+                    <input type="hidden" name="coupon_code" :value="applied_coupon.coupon_code">                    
+                    <input type="hidden" name="delivery_cost" :value="shippingCost">                    
+                    <input type="hidden" name="cart_total" :value="cartTotal">
     </div>
 
 <div class="text-center" v-else>
@@ -298,7 +256,39 @@
      }
 
       
-    }
+    },
+
+    couponDiscount()
+    {
+      if(this.is_coupon) 
+      {
+       
+      //  if discount type is amount 
+        if (this.applied_coupon.amount_type == 1 ) 
+        {
+          return this.applied_coupon.amount;
+        }
+        else
+        {
+          //  discount type is percentage 
+
+          let percentageAmount = ((this.cartTotal*this.applied_coupon.amount)/100);
+
+          // if percentage greater then maiximum amount 
+          if (percentageAmount > this.applied_coupon.max_amount_limit) 
+          {
+            return this.applied_coupon.max_amount_limit;
+          }
+          
+          return percentageAmount;
+         
+        }
+       
+      }
+      
+      return 0;
+
+    },
 
    }
 

@@ -38,7 +38,7 @@ class RazorpayController extends Controller
         // In razorpay you have to convert rupees into paise we multiply by 100
         // Currency will be INR
         // Creating order
-        $final_amount = $order_data->total_amount + $order_data->shipping_amount;
+        $final_amount = ($order_data->total_amount + $order_data->shipping_amount ) - $order_data->coupon_discount;
 
         $order = $api->order->create(array(
             'receipt' => $receiptId,

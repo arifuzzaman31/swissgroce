@@ -27,7 +27,7 @@ class PaymentController extends Controller
         $post_data = array();
         $post_data['store_id'] = $payment_gateway->client_id;
         $post_data['store_passwd'] = $payment_gateway->client_secret;
-        $post_data['total_amount'] = $order->total_amount + $order->shipping_amount;
+        $post_data['total_amount'] = ($order->total_amount + $order->shipping_amount ) - $order->coupon_discount;
         $post_data['currency'] = $currency->code;
         $post_data['tran_id'] = $order_id;
         $post_data['success_url'] = route('ssl.success');
@@ -83,10 +83,10 @@ class PaymentController extends Controller
 
         $post_data['product_category'] = "online shop";
         $post_data['product_profile'] = "general";
-        $post_data['product_amount'] = $order->total_amount + $order->shipping_amount;
-        $post_data['vat'] = "5";
-        $post_data['discount_amount'] = "5";
-        $post_data['convenience_fee'] = "3";
+        $post_data['product_amount'] = ($order->total_amount + $order->shipping_amount ) - $order->coupon_discount;
+        $post_data['vat'] = "0";
+        $post_data['discount_amount'] = "0";
+        $post_data['convenience_fee'] = "0";
         if($payment_gateway->live_status == 1 )
         {
         $direct_api_url = "https://securepay.sslcommerz.com/gwprocess/v4/api.php";

@@ -27,7 +27,8 @@ public function postPaymentStripe(Request $request,$order_id)
      $cred = PaymentSetting::where(['provider' => 'stripe','status' => 1])->first();
      $currency = Currency::where('currency_status',1)->first();
      $order_data  = Order::find($order_id);
-
+	 
+	 $total_payable_amount = ($order_data->total_amount + $order_data->shipping_amount ) - $order_data->coupon_discount;
      $stripe = Stripe::setApiKey("$cred->client_secret");
 
 	 try {
@@ -47,7 +48,7 @@ public function postPaymentStripe(Request $request,$order_id)
 	 $charge = $stripe->charges()->create([
 		'card' => $token['id'],
 		'currency' => $currency->code,
-		'amount' => (float) $order_data->total_amount,
+		'amount' => (float) $total_payable_amount,
 		'description' => 'wallet',
 	 ]);
 	 

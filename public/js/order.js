@@ -2360,6 +2360,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -28284,8 +28292,47 @@ var render = function() {
                           ])
                         ]),
                         _vm._v(" "),
+                        _vm.order.coupon_discount > 0
+                          ? _c("tr", [
+                              _vm._m(3),
+                              _vm._v(" "),
+                              _c("td", { staticClass: "text-right" }, [
+                                _vm._v(
+                                  _vm._s(_vm.currency.symbol) +
+                                    _vm._s(
+                                      (_vm.order.shipping_amount |
+                                        _vm.formatPrice) +
+                                        (_vm.order.total_amount |
+                                          _vm.formatPrice)
+                                    )
+                                )
+                              ])
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm.order.coupon_discount > 0
+                          ? _c("tr", [
+                              _c("td", [
+                                _c("strong", [
+                                  _vm._v(
+                                    "(-) Coupon Discount (" +
+                                      _vm._s(_vm.order.cupon) +
+                                      ")  :"
+                                  )
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c("td", { staticClass: "text-right" }, [
+                                _vm._v(
+                                  _vm._s(_vm.currency.symbol) +
+                                    _vm._s(_vm.order.coupon_discount)
+                                )
+                              ])
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
                         _c("tr", [
-                          _vm._m(3),
+                          _vm._m(4),
                           _vm._v(" "),
                           _c("td", { staticClass: "text-right" }, [
                             _vm._v(
@@ -28293,7 +28340,8 @@ var render = function() {
                                 _vm._s(
                                   (_vm.order.shipping_amount |
                                     _vm.formatPrice) +
-                                    (_vm.order.total_amount | _vm.formatPrice)
+                                    (_vm.order.total_amount | _vm.formatPrice) -
+                                    _vm.order.coupon_discount
                                 )
                             )
                           ])
@@ -28375,7 +28423,13 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("td", [_c("strong", [_vm._v("TOTAL :")])])
+    return _c("td", [_c("strong", [_vm._v("Total :")])])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", [_c("strong", [_vm._v("Grand Total :")])])
   }
 ]
 render._withStripped = true

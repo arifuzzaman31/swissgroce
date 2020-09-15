@@ -29,6 +29,7 @@ class CreateOrdersTable extends Migration
             $table->string('cupon')->nullable();
             $table->double('cash_back')->nullable();
             $table->double('discount')->default(0);
+            $table->double('coupon_discount')->default(0);
             $table->text('payment_id')->nullable();
             $table->text('payer_id')->nullable();
             $table->tinyInteger('payment_status')->default(0)->comment = "0 not paid 1 = paid";

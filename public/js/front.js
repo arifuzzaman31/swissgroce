@@ -2318,48 +2318,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2480,6 +2438,25 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         return 0;
       }
+    },
+    couponDiscount: function couponDiscount() {
+      if (this.is_coupon) {
+        //  if discount type is amount 
+        if (this.applied_coupon.amount_type == 1) {
+          return this.applied_coupon.amount;
+        } else {
+          //  discount type is percentage 
+          var percentageAmount = this.cartTotal * this.applied_coupon.amount / 100; // if percentage greater then maiximum amount 
+
+          if (percentageAmount > this.applied_coupon.max_amount_limit) {
+            return this.applied_coupon.max_amount_limit;
+          }
+
+          return percentageAmount;
+        }
+      }
+
+      return 0;
     }
   }
 });
@@ -4834,6 +4811,20 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -30064,10 +30055,10 @@ var render = function() {
                               { staticClass: "shipping-discount bg-success" },
                               [
                                 _vm._v(
-                                  "You have saved " +
+                                  "You have saved  " +
                                     _vm._s(_vm.currency.symbol) +
                                     _vm._s(_vm.shipping.discount_amount) +
-                                    " fee"
+                                    " delivery cost"
                                 )
                               ]
                             )
@@ -30678,10 +30669,6 @@ var render = function() {
     _vm.cartCount > 0
       ? _c("div", { staticClass: "table-responsive" }, [
           _c("table", { staticClass: "table-condensed" }, [
-            _c("tbody", {
-              staticStyle: { "max-height": "200px", "overflow-y": "auto" }
-            }),
-            _vm._v(" "),
             _c("tfoot", [
               _c("tr", [
                 _vm._m(0),
@@ -30710,8 +30697,41 @@ var render = function() {
                 ])
               ]),
               _vm._v(" "),
+              _vm.is_coupon
+                ? _c("tr", [
+                    _vm._m(2),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", { staticClass: "total" }, [
+                        _vm._v(
+                          _vm._s(_vm.currency.symbol) +
+                            _vm._s(
+                              (_vm.cartTotal | _vm.formatPrice) +
+                                (_vm.shippingCost | _vm.formatPrice)
+                            )
+                        )
+                      ])
+                    ])
+                  ])
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.is_coupon
+                ? _c("tr", [
+                    _vm._m(3),
+                    _vm._v(" "),
+                    _c("td", [
+                      _c("span", { staticClass: "total" }, [
+                        _vm._v(
+                          _vm._s(_vm.currency.symbol) +
+                            _vm._s(_vm.couponDiscount)
+                        )
+                      ])
+                    ])
+                  ])
+                : _vm._e(),
+              _vm._v(" "),
               _c("tr", [
-                _vm._m(2),
+                _vm._m(4),
                 _vm._v(" "),
                 _c("td", [
                   _c("span", { staticClass: "total" }, [
@@ -30719,26 +30739,37 @@ var render = function() {
                       _vm._s(_vm.currency.symbol) +
                         _vm._s(
                           (_vm.cartTotal | _vm.formatPrice) +
-                            (_vm.shippingCost | _vm.formatPrice)
+                            (_vm.shippingCost | _vm.formatPrice) -
+                            _vm.couponDiscount
                         )
                     )
                   ])
-                ]),
-                _vm._v(" "),
-                _c("input", {
-                  attrs: { type: "hidden", name: "delivery_cost" },
-                  domProps: { value: _vm.shippingCost }
-                }),
-                _vm._v(" "),
-                _c("input", {
-                  attrs: { type: "hidden", name: "cart_total" },
-                  domProps: { value: _vm.cartTotal }
-                })
+                ])
               ])
             ])
-          ])
+          ]),
+          _vm._v(" "),
+          _c("input", {
+            attrs: { type: "hidden", name: "coupon_discount" },
+            domProps: { value: _vm.couponDiscount }
+          }),
+          _vm._v(" "),
+          _c("input", {
+            attrs: { type: "hidden", name: "coupon_code" },
+            domProps: { value: _vm.applied_coupon.coupon_code }
+          }),
+          _vm._v(" "),
+          _c("input", {
+            attrs: { type: "hidden", name: "delivery_cost" },
+            domProps: { value: _vm.shippingCost }
+          }),
+          _vm._v(" "),
+          _c("input", {
+            attrs: { type: "hidden", name: "cart_total" },
+            domProps: { value: _vm.cartTotal }
+          })
         ])
-      : _c("div", { staticClass: "text-center" }, [_vm._m(3)]),
+      : _c("div", { staticClass: "text-center" }, [_vm._m(5)]),
     _vm._v(" "),
     _c("div", [
       _c("div", { staticStyle: { padding: "10px" } }, [
@@ -30829,7 +30860,15 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("td", { attrs: { colspan: "4" } }, [
-      _c("span", { staticClass: "totitle" }, [_vm._v(" Delivery Charge")])
+      _c("span", { staticClass: "totitle" }, [_vm._v("(+) Delivery Charge")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "text-right", attrs: { colspan: "4" } }, [
+      _c("span", { staticClass: "totitle theme-color" }, [_vm._v("Total : ")])
     ])
   },
   function() {
@@ -30837,7 +30876,17 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("td", { attrs: { colspan: "4" } }, [
-      _c("span", { staticClass: "totitle" }, [_vm._v("Total")])
+      _c("span", { staticClass: "totitle" }, [_vm._v("(-) Coupon Discount")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "text-right ", attrs: { colspan: "4" } }, [
+      _c("span", { staticClass: "totitle theme-color" }, [
+        _vm._v("Grand Total : ")
+      ])
     ])
   },
   function() {
@@ -33792,6 +33841,59 @@ var render = function() {
                               ])
                             ]),
                             _vm._v(" "),
+                            _vm.order.coupon_discount > 0
+                              ? _c("tr", [
+                                  _c("td", { staticClass: "no-line" }),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }),
+                                  _vm._v(" "),
+                                  _vm._m(3),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }, [
+                                    _vm._v(
+                                      _vm._s(_vm.currency.symbol) +
+                                        " " +
+                                        _vm._s(
+                                          (_vm.order.shipping_amount |
+                                            _vm.formatPrice) +
+                                            (_vm.order.total_amount |
+                                              _vm.formatPrice)
+                                        )
+                                    )
+                                  ])
+                                ])
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _vm.order.coupon_discount > 0
+                              ? _c("tr", [
+                                  _c("td", { staticClass: "no-line" }),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }, [
+                                    _c("strong", [
+                                      _vm._v(
+                                        "Discount : (" +
+                                          _vm._s(_vm.order.cupon) +
+                                          ")"
+                                      )
+                                    ])
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", { staticClass: "no-line" }, [
+                                    _vm._v(
+                                      _vm._s(_vm.currency.symbol) +
+                                        " " +
+                                        _vm._s(_vm.order.coupon_discount)
+                                    )
+                                  ])
+                                ])
+                              : _vm._e(),
+                            _vm._v(" "),
                             _c("tr", [
                               _c("td", { staticClass: "no-line" }),
                               _vm._v(" "),
@@ -33799,7 +33901,7 @@ var render = function() {
                               _vm._v(" "),
                               _c("td", { staticClass: "no-line" }),
                               _vm._v(" "),
-                              _vm._m(3),
+                              _vm._m(4),
                               _vm._v(" "),
                               _c("td", { staticClass: "no-line" }, [
                                 _vm._v(
@@ -33809,7 +33911,8 @@ var render = function() {
                                       (_vm.order.shipping_amount |
                                         _vm.formatPrice) +
                                         (_vm.order.total_amount |
-                                          _vm.formatPrice)
+                                          _vm.formatPrice) -
+                                        _vm.order.coupon_discount
                                     )
                                 )
                               ])
@@ -33827,7 +33930,7 @@ var render = function() {
                                 "table",
                                 { staticClass: "table" },
                                 [
-                                  _vm._m(4),
+                                  _vm._m(5),
                                   _vm._v(" "),
                                   _vm.trial_product.length > 0 && _vm.showTrial
                                     ? _c(
@@ -34066,6 +34169,14 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("td", { staticClass: "no-line" }, [
       _c("strong", [_vm._v("Total")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "no-line" }, [
+      _c("strong", [_vm._v("Grand Total")])
     ])
   },
   function() {

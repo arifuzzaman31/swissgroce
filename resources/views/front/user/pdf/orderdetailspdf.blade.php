@@ -69,15 +69,28 @@
             <td colspan="4" class="unit">SHIPPING</td>
             <td class="total">{{ $order->shipping_amount }}</td>
           </tr>
+          @if($order->coupon_discount > 0 )
+          <tr>
+            <td colspan="4" class="unit">TOTAL</td>
+            <td class="total"> {{ $order->total_amount + $order->shipping_amount }}</td>
+          </tr>
+
+          <tr>
+            <td colspan="4" class="unit">(-) DISCOUNT ({{ $order->cupon }})</td>
+            <td class="total"> {{ $order->coupon_discount }}</td>
+          </tr>
+
+          @endif
+
           <tr>
             <td colspan="4" class="grand total unit">GRAND TOTAL</td>
-            <td class="grand total">{{ getCurrentCurrency()->code }} {{ $order->total_amount + $order->shipping_amount }}</td>
+            <td class="grand total">{{ getCurrentCurrency()->code }} {{ $order->total_amount + $order->shipping_amount - $order->coupon_discount }}</td>
           </tr>
         </tbody>
       </table>
     </main>
-    <footer>
-      Invoice was created on a computer and is valid without the signature and seal.
-    </footer>
+    <!-- <footer>
+      Thanks For Shopping
+    </footer> -->
   </body>
 </html>

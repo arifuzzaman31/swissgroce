@@ -62,6 +62,8 @@ Route::post('profile/change-password',
 Route::get('authenticate-user','Front\User\UserController@authenticateUser');
 Route::post('update-profile','Front\User\UserController@storeUpdateProfile');
 
+Route::get('my-coupon','Front\User\UserController@myCoupon')->name('my.coupon');
+
 
 });
 

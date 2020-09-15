@@ -20,7 +20,7 @@
            <div v-if="shipping.shipping_status == 1">
              <span class="shipping-discount theme-background" v-if="shipping.discount_status == 1 && cartTotal < shipping.order_amount">Shop {{ currency.symbol }}{{ shipping.order_amount - cartTotal | formatPrice  }} more and save {{ currency.symbol }}{{ shipping.discount_amount  }}</span>             
 
-             <span class="shipping-discount bg-success" v-else-if="shipping.discount_status == 1 && cartTotal > shipping.order_amount">You have saved {{ currency.symbol }}{{ shipping.discount_amount  }} fee</span>
+             <span class="shipping-discount bg-success" v-else-if="shipping.discount_status == 1 && cartTotal > shipping.order_amount">You have saved  {{ currency.symbol }}{{ shipping.discount_amount  }} delivery cost</span>
 
              <span class="shipping-discount theme-background" v-else>Shipping Cost {{ currency.symbol }}{{ shipping.shipping_amount  }}</span>
            </div>          

@@ -172,9 +172,17 @@
                                     <td><strong>Shipping :</strong></td>
                                     <td class="text-right">{{ currency.symbol }}{{ order.shipping_amount | formatPrice }}</td>
                                 </tr>
-                                <tr>
-                                    <td><strong>TOTAL :</strong></td>
+                                <tr v-if="order.coupon_discount > 0">
+                                    <td><strong>Total :</strong></td>
                                     <td class="text-right">{{ currency.symbol }}{{ (order.shipping_amount | formatPrice) + (order.total_amount | formatPrice) }}</td>
+                                </tr>
+                                <tr v-if="order.coupon_discount > 0">
+                                    <td><strong>(-) Coupon Discount ({{ order.cupon }})  :</strong></td>
+                                    <td class="text-right">{{ currency.symbol }}{{ order.coupon_discount }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Grand Total :</strong></td>
+                                    <td class="text-right">{{ currency.symbol }}{{ ((order.shipping_amount | formatPrice) + (order.total_amount | formatPrice)) - order.coupon_discount }}</td>
                                 </tr>
                                 </tbody>
                             </table>

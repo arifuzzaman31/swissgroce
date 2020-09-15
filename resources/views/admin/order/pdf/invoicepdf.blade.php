@@ -32,9 +32,9 @@
       </div>
     </header>
     <main>
-      <table>
+      <table >
         <thead>
-          <tr>
+          <tr >
             <th>IMAGE</th>
             <th>ITEM</th>
             <th>QTY</th>
@@ -46,7 +46,7 @@
         @foreach($order->order_details as $detail)
           <tr>
             <td>
-              <img src="{{ url('images/product/feature/'.$detail->product->product_image)}}" alt="Product Image" height="40" width="50" />
+              <img src="{{ url('images/product/feature/'.$detail->product->product_image)}}"  height="40" width="50" />
             </td>
             <td>{{ $detail->product->product_name }}<br> <small>{{ $detail->product->quantity_unit }}</small></td>
             <td>{{ $detail->quantity }}</td>
@@ -55,25 +55,35 @@
           </tr>
         @endforeach
         </tbody>
+
+        <tfoot style="font-weight: bolder;border-top:2px solid #999">
+            <tr>
+            <td colspan="4" class="text-right">SUBTOTAL</td>
+            <td>{{ $order->total_amount }}</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="text-right">SHIPPING</td>
+            <td>{{ $order->shipping_amount }}</td>
+          </tr>
+          @if($order->coupon_discount > 0 )
+              <tr>
+                <td colspan="4" class="text-right">TOTAL</td>
+                <td class="total"> {{ $order->total_amount + $order->shipping_amount }}</td>
+              </tr>
+
+              <tr>
+                <td colspan="4" class="text-right">(-) DISCOUNT ({{ $order->cupon }})</td>
+                <td class="total"> {{ $order->coupon_discount }}</td>
+              </tr>
+
+          @endif
+          <tr>
+            <td colspan="4"  class="text-right" >GRAND TOTAL</td>
+            <td>{{ $currency->code }} {{ $order->total_amount + $order->shipping_amount }}</td>
+          </tr>
+        </tfoot>
       </table>
-<div style="width: 20%; float: right;margin:2% 5%;font-size: 1.1em;font-weight: 600">
-  <table>
-    <tbody>
-      <tr>
-        <td>SUBTOTAL</td>
-        <td>{{ $order->total_amount }}</td>
-      </tr>
-      <tr>
-        <td>SHIPPING</td>
-        <td>{{ $order->shipping_amount }}</td>
-      </tr>
-      <tr>
-        <td>GRAND TOTAL</td>
-        <td>{{ $currency->code }} {{ $order->total_amount + $order->shipping_amount }}</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+
     </main>
   </body>
 </html>
