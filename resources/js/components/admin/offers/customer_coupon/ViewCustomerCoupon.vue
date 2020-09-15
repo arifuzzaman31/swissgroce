@@ -46,8 +46,10 @@
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
+                                    <th>SL</th>
                                     <th>Coupon</th>
                                     <th>User</th>
+                                    <th>Phone</th>
                                     <th>Valid date</th>
                                     <th>is_Used</th>
                                     <th>is_Applied</th>
@@ -57,8 +59,10 @@
                             </thead>
                             <tbody>
                                 <tr v-for="(value,index) in coupons.data" :key="index">
+                                    <td>{{ index+1 }}</td>
                                     <td>{{ value.coupon_code }}</td>
                                     <td>{{ value.user.name }}</td>
+                                    <td>{{ value.user.phone }}</td>
                                     <td>{{ value.valid_date }}</td>
                                     <td><span v-if="value.is_used === 0">No</span><span v-else>YES</span></td>
                                     <td><span v-if="value.is_applied === 0">No</span><span v-else>YES</span></td>

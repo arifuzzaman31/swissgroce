@@ -10,7 +10,7 @@
 					<div class="ibox animated fadeInRightBig">
 						<div class="ibox-content">
 							<div class="row">
-								<div class="col-sm-3 m-b-xs">
+								<div class="col-sm-2 m-b-xs">
 									<multiselect
 									v-model="form.coupon_code"
 									deselect-label
@@ -24,7 +24,7 @@
 									@input="setDate()"
 									></multiselect>
 								</div>
-								<div class="col-sm-3 m-b-xs">
+								<div class="col-sm-2 m-b-xs">
 									<multiselect
 									v-model="getdata.user"
 									deselect-label
@@ -38,7 +38,8 @@
 									:multiple="true"
 									></multiselect>
 								</div>
-								<div class="col-sm-3 m-b-xs">
+								
+								<div class="col-sm-2 m-b-xs">
 									<multiselect
 									v-model="getdata.location"
 									deselect-label
@@ -52,7 +53,13 @@
 									:multiple="true"
 									></multiselect>
 								</div>
-							<div class="col-sm-3 m-b-xs">
+								<div class="col-sm-2 m-b-xs">
+									<select class="form-control" v-model="form.order">
+										<option value="">Select One</option>
+										<option value="most_order">Most Order</option>
+									</select>
+								</div>
+							<div class="col-sm-2 m-b-xs">
 								<v2-datepicker lang="en" style="padding-top:3px" format="yyyy-MM-DD" v-model="form.valid_date" :picker-options="pickerOptions2"></v2-datepicker>
 							</div>
 
@@ -70,6 +77,7 @@
 											<th><input type="checkbox" v-model='isCheckAll' @click="selectAll()"> Check All</th>
 											<th>ID</th>
 											<th>Name</th>
+											<th>Email</th>
 											<th>Location </th>
 											<th>Phone</th>
 										</tr>
@@ -79,12 +87,15 @@
 											<td><input type="checkbox" :value="value.id" v-model='selectedCustomer' @change='updateCheckall()'></td>
 											<td>{{ value.id }}</td>
 											<td>{{ value.name }}</td>
-											<td>{{ value.location_id }}</td>
+											<td>{{ value.email }}</td>
+											<td>{{ value.location.city }}</td>
 											<td>{{ value.phone }}</td>
 										</tr>
 										</tbody>
 									</table>
+									
 									<button class="btn btn-primary float-right" @click="save()">Send</button>
+									<button class="float-right mx-1 py-1"><input type="checkbox" v-model="send_sms"> Send SMS</button>
 								</div>   
 							</div>
 
@@ -124,6 +135,7 @@
 					user : [],
 					coupon_code : '',   
                     valid_date : '',
+                    order : '',
 					status : 1,
 				},
 				customers : [],
@@ -155,6 +167,7 @@
             },
 				isCheckAll : false,
 				selectedCustomer : [],
+				send_sms : false,
 				button_name : "Save",
 				validation_error : null, 
 				isLoading: false,
@@ -168,8 +181,9 @@
 
             save(){
             	this.button_name = "Saving...";
-            	axios.post(base_url+'admin/send-coupon',{'select_id' : this.selectedCustomer,'coupon' : this.form.coupon_code,'valid_date' : this.form.valid_date})
+				axios.post(base_url+'admin/send-coupon',{'select_id' : this.selectedCustomer,'coupon' : this.form.coupon_code, 'valid_date' : this.form.valid_date})
             	.then(response => {
+					// console.log(response.data)
             		if(response.data.status === 'success'){
             			$('#modal-form').modal('hide');
             			this.clearFilter();
@@ -213,12 +227,12 @@
 				
 				const users = this.getdata.user.map(data => data.id)
 
-				// console.log(this.customers)
-				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations})
+				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations,'order_by' : this.form.order})
 				.then(response => {
+					console.log(response.data)
 					if(response.data.user[0] && response.data.location[0]){
-						var concatdata = [...new Set(response.data.user[0].concat(response.data.location[0]))]
-
+						var combine = [...new Set(response.data.user[0].concat(response.data.location[0]))]
+						var concatdata = [...combine,response.data.user_by_order[0]]
 						var noDupeObj = {}
 						for (var i = 0, n = concatdata.length; i < n; i++) {
 							var item = concatdata[i];
@@ -234,6 +248,8 @@
 					}
 					else if (response.data.location[0]) {
 						this.customers = response.data.location[0]
+					} else if (response.data.user_by_order[0]){
+						this.customers = response.data.user_by_order[0]
 					} else {
 						this.customers = response.data.user[0]
 					}
@@ -259,6 +275,7 @@
 				this.selectedCustomer = filterData.map(data => data.id)
 					// console.log(this.selectedCustomer)
 			},
+			
 			updateCheckall(){
 				if(this.selectedCustomer.length == this.customers.length){
 					this.isCheckAll = true;

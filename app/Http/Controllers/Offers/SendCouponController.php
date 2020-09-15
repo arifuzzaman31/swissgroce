@@ -36,16 +36,28 @@ class SendCouponController extends Controller
 
     public function getCustomer(Request $request)
     {
+        // return User::withSum('order')->groupBy('user_id')->get();
         $user_by_location = [];
         $user_by_id = [];
+        $user_order = [];
 
         if(count($request->user) > 0){
-           $user_by_id[] = User::orderBy('name','asc')->whereIn('id',$request->user)->get();
-       }
-       if(count($request->location) > 0){
-         $user_by_location[] = User::orderBy('name','asc')->whereIn('location_id',$request->location)->get();
-       }
-       return response()->json(['user' => $user_by_id, 'location' => $user_by_location]);
+           $user_by_id[] = User::with('location')->whereIn('id',$request->user)->get();
+        }
+        if(count($request->location) > 0){
+          $user_by_location[] = User::with('location')->whereIn('location_id',$request->location)->get();
+        }
+
+        if($request->order_by == 'most_order' && $request->order_by != ''){
+            $last_one_month = date('Y-m-d H:i:s',strtotime("-1 month"));
+            $user_order[] = User::with('location')->withCount('order')->where('created_at','>=',$last_one_month)->orderBy('order_count','desc')->get();
+        }
+
+        // if($request->order_by == 'most_order_amount' && $request->order_by != ''){
+        //     $user_by_id[] = User::withCount('order')->orderBy('order_count','desc')->get();
+        // }
+
+       return response()->json(['user' => $user_by_id, 'location' => $user_by_location,'user_by_order' => $user_order]);
    
     }
 
@@ -57,7 +69,7 @@ class SendCouponController extends Controller
             {
                $user = new UserCoupon;
                $user->user_id = $member;
-               $user->coupon_code = $request->coupon['coupon_code'];
+               $user->coupon_code = strtoupper(str_replace(' ','',$request->coupon['coupon_code']));
                $user->valid_date  = $request->coupon['valid_date'];
                $user->is_used     = 0;
                $user->is_applied  = 0;
@@ -71,5 +83,9 @@ class SendCouponController extends Controller
        
     }
 
-    // public function 
+    public function destroy($id)
+    {
+        UserCoupon::find($id)->delete();
+        return response()->json(['status' => 'success','message' => 'Coupon Deleted Successfully!']);
+    }
 }

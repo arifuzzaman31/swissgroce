@@ -46,7 +46,10 @@ class User extends Authenticatable
 
     public function location()
     {
-        return $this->hasMany('App\Model\Setting\ShippingArea');
+        return $this->belongsTo('App\Model\Setting\ShippingArea')->withDefault([
+            'id' => 0,
+            'city' => 'Not Found'
+        ]);
     } 
 
     public function user_coupon()
