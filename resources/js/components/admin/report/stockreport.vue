@@ -291,7 +291,7 @@
                 this.isCategoryLoading = true;
                 axios.get(base_url+'admin/get-subcategory/'+this.category.id)
                 .then(response => {
-                    this.sub_categories = response.data.sub_categories;
+                    this.sub_categories = response.data;
                     this.isCategoryLoading = false;
                 });
 

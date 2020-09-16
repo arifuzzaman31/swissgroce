@@ -2419,7 +2419,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true; // console.log(this.range)
 
-      axios.get(base_url + 'admin/product-invoice-report?range=' + this.rangeDate + '&city=' + this.city.id).then(function (response) {
+      axios.get(base_url + 'admin/product-invoice-report?page=' + page + '&range=' + this.rangeDate + '&city=' + this.city.id).then(function (response) {
         _this2.products = response.data;
         _this2.isLoading = false;
       });
@@ -2727,7 +2727,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this4.sub_categories = response.data.sub_categories;
+          _this4.sub_categories = response.data;
           _this4.isCategoryLoading = false;
 
           _this4.getProduct();
@@ -3064,7 +3064,7 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this4.sub_categories = response.data.sub_categories;
+          _this4.sub_categories = response.data;
           _this4.isCategoryLoading = false;
         });
       }
@@ -30665,8 +30665,8 @@ var render = function() {
             "div",
             { staticClass: "col-md-9" },
             [
-              _vm.products.meta
-                ? _c("pagination", { attrs: { pageData: _vm.products.meta } })
+              _vm.products
+                ? _c("pagination", { attrs: { pageData: _vm.products } })
                 : _vm._e()
             ],
             1
@@ -31123,8 +31123,8 @@ var render = function() {
             "div",
             { staticClass: "col-md-9" },
             [
-              _vm.products.data
-                ? _c("pagination", { attrs: { pageData: _vm.products.data } })
+              _vm.products
+                ? _c("pagination", { attrs: { pageData: _vm.products } })
                 : _vm._e()
             ],
             1

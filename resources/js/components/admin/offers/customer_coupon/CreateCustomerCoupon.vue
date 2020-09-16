@@ -310,6 +310,8 @@
 				};
 				this.customers = [];
 				this.isCheckAll = false,
+				this.send_sms = false,
+				this.send_email = false,
 				this.selectedCustomer = [],
 				this.validation_error = null;
 				this.isLoading = false;

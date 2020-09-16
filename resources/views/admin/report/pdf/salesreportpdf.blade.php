@@ -63,10 +63,10 @@
             <td><strong>{{ $total_sales_amount - $total_buying_amount }} {{ getCurrentCurrency()->code }}</td>
           </tr>
         </tbody>
+        <tfoot>
+          Report was created on a computer and is valid without the signature and seal.
+          </tfoot>
       </table>
     </main>
-    <footer>
-      Invoice was created on a computer and is valid without the signature and seal.
-    </footer>
   </body>
 </html>

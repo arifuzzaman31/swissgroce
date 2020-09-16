@@ -101,6 +101,15 @@ class SizeController extends Controller
         //
     }
 
+    public function getSizeByCategory($category_id)
+    {
+      $size = Size::select('id','name','category_id')
+          ->where('category_id','=',$category_id)
+          ->orderBy('name','ASC')
+          ->get();
+      return $size;
+    }
+
     /**
      * Update the specified resource in storage.
      *

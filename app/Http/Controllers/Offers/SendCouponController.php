@@ -96,7 +96,7 @@ class SendCouponController extends Controller
                     }
                 
                     
-                    if($request->send_to_sms == 'true'){
+                    if(($request->send_to_sms == 'true') && $result){
                             if($customer->phone){
                                 $currency = Currency::where('currency_status', 1)->first();
                                 $type = $coupon->amount_type == 1 ? '' : '% Up to '.$coupon->max_amount_limit;

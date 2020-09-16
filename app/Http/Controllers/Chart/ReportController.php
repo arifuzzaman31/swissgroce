@@ -231,7 +231,7 @@ class ReportController extends Controller
 
     public function productInvoiceList(Request $request)
     {
-        $order = Order::orderBy('id');
+        $order = Order::orderBy('id','desc');
 
         if ($request->range != '') 
          {

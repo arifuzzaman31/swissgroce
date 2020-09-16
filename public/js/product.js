@@ -2621,14 +2621,32 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this4.sub_categories = response.data.sub_categories;
-          _this4.sizes = response.data.sizes;
+          _this4.sub_categories = response.data;
+
+          _this4.getSizeByCategory();
+
           _this4.isCategoryLoading = false;
         });
       }
     },
-    getSubSubCategories: function getSubSubCategories() {
+    getSizeByCategory: function getSizeByCategory() {
       var _this5 = this;
+
+      this.product.size = '';
+      this.sizes = [];
+
+      if (this.product.category === '') {
+        this.sizes = [];
+      } else {
+        this.isCategoryLoading = true;
+        axios.get(base_url + 'admin/get-sizes/' + this.product.category.id).then(function (response) {
+          _this5.sizes = response.data;
+          _this5.isCategoryLoading = false;
+        });
+      }
+    },
+    getSubSubCategories: function getSubSubCategories() {
+      var _this6 = this;
 
       this.product.sub_sub_category = '';
       this.product.brand = '';
@@ -2640,20 +2658,20 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isSubCategoryLoading = true;
         axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
-          _this5.sub_sub_categories = response.data;
-          _this5.isSubCategoryLoading = false;
+          _this6.sub_sub_categories = response.data;
+          _this6.isSubCategoryLoading = false;
         });
       }
     },
     getColors: function getColors() {
-      var _this6 = this;
+      var _this7 = this;
 
       axios.get(base_url + 'admin/get-color').then(function (response) {
-        _this6.colors = response.data;
+        _this7.colors = response.data;
       });
     },
     getBrand: function getBrand() {
-      var _this7 = this;
+      var _this8 = this;
 
       this.product.brand = '';
       this.brands = [];
@@ -2663,8 +2681,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isBrandLoading = true;
         axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
-          _this7.brands = response.data;
-          _this7.isBrandLoading = false;
+          _this8.brands = response.data;
+          _this8.isBrandLoading = false;
         });
       }
     },
@@ -2680,7 +2698,7 @@ __webpack_require__.r(__webpack_exports__);
       $('#modal-color').modal('show');
     },
     addColor: function addColor() {
-      var _this8 = this;
+      var _this9 = this;
 
       // this.colorCodeValidation(this.form.color_code)
       var code = this.color_form.color_code.trim();
@@ -2696,20 +2714,20 @@ __webpack_require__.r(__webpack_exports__);
       axios.post(base_url + 'admin/product-color', this.color_form).then(function (response) {
         $('#modal-color').modal('hide');
 
-        _this8.resetColorForm();
+        _this9.resetColorForm();
 
         console.log(response.data);
 
-        _this8.colors.push(response.data);
+        _this9.colors.push(response.data);
 
-        _this8.product.color.push(response.data);
+        _this9.product.color.push(response.data);
       })["catch"](function (err) {
         if (err.response.status == 422) {
-          _this8.validation_error = err.response.data.errors;
+          _this9.validation_error = err.response.data.errors;
 
-          _this8.validationError();
+          _this9.validationError();
         } else {
-          _this8.successMessage(err);
+          _this9.successMessage(err);
         }
       });
     },
@@ -3517,14 +3535,32 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
-          _this7.sub_categories = response.data.sub_Categories;
-          _this7.sizes = response.data.sizes;
+          _this7.sub_categories = response.data;
+
+          _this7.getSizeByCategory();
+
           _this7.isCategoryLoading = false;
         });
       }
     },
-    getSubSubCategories: function getSubSubCategories() {
+    getSizeByCategory: function getSizeByCategory() {
       var _this8 = this;
+
+      this.product.size = '';
+      this.sizes = [];
+
+      if (this.product.category === '') {
+        this.sizes = [];
+      } else {
+        this.isCategoryLoading = true;
+        axios.get(base_url + 'admin/get-sizes/' + this.product.category.id).then(function (response) {
+          _this8.sizes = response.data;
+          _this8.isCategoryLoading = false;
+        });
+      }
+    },
+    getSubSubCategories: function getSubSubCategories() {
+      var _this9 = this;
 
       this.product.sub_sub_category = '';
       this.product.brand = '';
@@ -3536,13 +3572,13 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isSubCategoryLoading = true;
         axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
-          _this8.sub_sub_categories = response.data;
-          _this8.isSubCategoryLoading = false;
+          _this9.sub_sub_categories = response.data;
+          _this9.isSubCategoryLoading = false;
         });
       }
     },
     getBrand: function getBrand() {
-      var _this9 = this;
+      var _this10 = this;
 
       this.product.brand = '';
       this.brands = [];
@@ -3552,8 +3588,8 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isBrandLoading = true;
         axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
-          _this9.brands = response.data;
-          _this9.isBrandLoading = false;
+          _this10.brands = response.data;
+          _this10.isBrandLoading = false;
         });
       }
     },
@@ -3569,7 +3605,7 @@ __webpack_require__.r(__webpack_exports__);
       $('#modal-color-update').modal('show');
     },
     colorAddInUpdate: function colorAddInUpdate() {
-      var _this10 = this;
+      var _this11 = this;
 
       // this.colorCodeValidation(this.form.color_code)
       var code = this.color_form.color_code.trim();
@@ -3585,20 +3621,20 @@ __webpack_require__.r(__webpack_exports__);
       axios.post(base_url + 'admin/product-color', this.color_form).then(function (response) {
         $('#modal-color-update').modal('hide');
 
-        _this10.resetColorForm();
+        _this11.resetColorForm();
 
         console.log(response.data);
 
-        _this10.colors.push(response.data);
+        _this11.colors.push(response.data);
 
-        _this10.product.color.push(response.data);
+        _this11.product.color.push(response.data);
       })["catch"](function (err) {
         if (err.response.status == 422) {
-          _this10.validation_error = err.response.data.errors;
+          _this11.validation_error = err.response.data.errors;
 
-          _this10.validationError();
+          _this11.validationError();
         } else {
-          _this10.successMessage(err);
+          _this11.successMessage(err);
         }
       });
     },
@@ -3637,7 +3673,7 @@ __webpack_require__.r(__webpack_exports__);
       this.tags = [];
     },
     deleteImage: function deleteImage(image_id) {
-      var _this11 = this;
+      var _this12 = this;
 
       // 'product/image/{id}/delete'
       Swal.fire({
@@ -3651,9 +3687,9 @@ __webpack_require__.r(__webpack_exports__);
       }, function () {}).then(function (result) {
         if (result.value) {
           axios.get(base_url + 'admin/product/image/' + image_id + '/delete').then(function (res) {
-            _this11.successMessage(res.data);
+            _this12.successMessage(res.data);
 
-            _this11.getProduct(_this11.product.id);
+            _this12.getProduct(_this12.product.id);
           });
         }
       });
@@ -3993,7 +4029,7 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this5.sub_categories = response.data.sub_categories; // console.log(response.data.sub_Categories)
+          _this5.sub_categories = response.data; // console.log(response.data.sub_Categories)
 
           _this5.isCategoryLoading = false;
         });

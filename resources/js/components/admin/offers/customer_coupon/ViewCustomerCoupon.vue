@@ -86,10 +86,6 @@
         <div class="ibox animated fadeInRightBig">
          <pagination v-if="coupons.meta" :pageData="coupons.meta"></pagination> 
      </div>
-
-     <div class="ibox">
-        <customer-coupon></customer-coupon>
-    </div>
 </div>
 
 </div>
@@ -103,16 +99,13 @@
 
     import Pagination from  '../../pagination/Pagination';
 
-    import CustomerCoupon from './EditCustomerCoupon';
-    
     export default {
 
         mixins : [Mixin],
 
         components : {
            
-           'pagination' : Pagination,
-            CustomerCoupon,
+           'pagination' : Pagination
 
        },
 
