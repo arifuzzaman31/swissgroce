@@ -4985,6 +4985,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -5045,6 +5047,20 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -32312,7 +32328,7 @@ var render = function() {
                     ]
                   ),
               _vm._v(" "),
-              _vm.product.triable == 1
+              _vm.product.trialable == 1
                 ? _c(
                     "span",
                     {
@@ -33668,6 +33684,25 @@ var render = function() {
                   )
                 ]),
                 _vm._v(" "),
+                _c("p", [
+                  _vm.order.customer_delivery_date != ""
+                    ? _c("span", [
+                        _c("strong", [_vm._v("Expected Delivery Slot : ")]),
+                        _vm._v(
+                          _vm._s(
+                            _vm._f("dateToString")(
+                              _vm.order.customer_delivery_date
+                            )
+                          ) +
+                            " (" +
+                            _vm._s(_vm.order.customer_delivery_time) +
+                            ")"
+                        )
+                      ])
+                    : _vm._e(),
+                  _c("br")
+                ]),
+                _vm._v(" "),
                 _vm.order.status == 3
                   ? _c("p", [
                       _c("span", { staticClass: "text-muted" }, [
@@ -34497,6 +34532,57 @@ var render = function() {
                                 ])
                               ]),
                               _vm._v(" "),
+                              _vm.order.coupon_discount > 0
+                                ? _c("tr", [
+                                    _c("td", { staticClass: "no-line" }),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }),
+                                    _vm._v(" "),
+                                    _vm._m(4),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }, [
+                                      _vm._v(
+                                        _vm._s(_vm.currency.symbol) +
+                                          _vm._s(
+                                            (_vm.order.shipping_amount |
+                                              _vm.formatPrice) +
+                                              (_vm.order.total_amount |
+                                                _vm.formatPrice)
+                                          )
+                                      )
+                                    ])
+                                  ])
+                                : _vm._e(),
+                              _vm._v(" "),
+                              _vm.order.coupon_discount > 0
+                                ? _c("tr", [
+                                    _c("td", { staticClass: "no-line" }),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }, [
+                                      _c("strong", [
+                                        _vm._v(
+                                          "(-) Coupon Discount (" +
+                                            _vm._s(_vm.order.cupon) +
+                                            ")  :"
+                                        )
+                                      ])
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", { staticClass: "no-line" }, [
+                                      _vm._v(
+                                        _vm._s(_vm.currency.symbol) +
+                                          _vm._s(_vm.order.coupon_discount)
+                                      )
+                                    ])
+                                  ])
+                                : _vm._e(),
+                              _vm._v(" "),
                               _c("tr", { staticClass: "no-border" }, [
                                 _c("td", { staticClass: "no-line" }),
                                 _vm._v(" "),
@@ -34504,17 +34590,18 @@ var render = function() {
                                 _vm._v(" "),
                                 _c("td", { staticClass: "no-line" }),
                                 _vm._v(" "),
-                                _vm._m(4),
+                                _vm._m(5),
                                 _vm._v(" "),
                                 _c("td", { staticClass: "no-line" }, [
                                   _vm._v(
                                     _vm._s(_vm.currency.symbol) +
                                       " " +
                                       _vm._s(
-                                        _vm._f("formatPrice")(
-                                          _vm.order.shipping_amount +
-                                            _vm.order.total_amount
-                                        )
+                                        (_vm.order.shipping_amount |
+                                          _vm.formatPrice) +
+                                          (_vm.order.total_amount |
+                                            _vm.formatPrice) -
+                                          _vm.order.coupon_discount
                                       )
                                   )
                                 ])
@@ -34580,7 +34667,15 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("td", { staticClass: "no-line" }, [
-      _c("strong", [_vm._v("Total")])
+      _c("strong", [_vm._v("Total :")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("td", { staticClass: "no-line" }, [
+      _c("strong", [_vm._v("Grand Total")])
     ])
   }
 ]

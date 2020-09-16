@@ -2368,6 +2368,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2390,12 +2393,12 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   mounted: function mounted() {
-    this.shopAddress();
-
     var _this = this;
 
     _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('order-details', function (id) {
       _this.orderDetails(id);
+
+      _this.shopAddress();
 
       $('#order_details').modal('show');
     });
@@ -27426,7 +27429,9 @@ var render = function() {
                           _c("td", [
                             _vm._v(
                               _vm._s(_vm.currency.symbol) +
-                                _vm._s(value.total_amount)
+                                _vm._s(
+                                  value.total_amount - value.coupon_discount
+                                )
                             )
                           ]),
                           _vm._v(" "),
@@ -27807,6 +27812,26 @@ var render = function() {
                         ]),
                         _c("br"),
                         _vm._v(" "),
+                        _vm.order.customer_delivery_date != ""
+                          ? _c("span", [
+                              _c("strong", [
+                                _vm._v("Expected Delivery Slot : ")
+                              ]),
+                              _vm._v(
+                                _vm._s(
+                                  _vm._f("dateToString")(
+                                    _vm.order.customer_delivery_date
+                                  )
+                                ) +
+                                  " (" +
+                                  _vm._s(_vm.order.customer_delivery_time) +
+                                  ")"
+                              )
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _c("br"),
+                        _vm._v(" "),
                         _vm.order.payment_status == 1
                           ? _c("span", [
                               _c("strong", [_vm._v("Paid By:")]),
@@ -28113,25 +28138,6 @@ var render = function() {
                               ]),
                               _vm._v(" "),
                               _c("td", [
-                                _vm.order.status != 3 && value.quantity > 1
-                                  ? _c(
-                                      "button",
-                                      {
-                                        staticClass:
-                                          "btn btn-sm btn-danger mr-2",
-                                        on: {
-                                          click: function($event) {
-                                            $event.preventDefault()
-                                            return _vm.updateQty(
-                                              "decrement",
-                                              value.id
-                                            )
-                                          }
-                                        }
-                                      },
-                                      [_vm._v("-")]
-                                    )
-                                  : _vm._e(),
                                 _vm._v(
                                   "\n\n                                    " +
                                     _vm._s(value.quantity) +

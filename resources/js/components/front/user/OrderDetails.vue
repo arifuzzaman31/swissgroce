@@ -33,6 +33,8 @@
                                  <span v-else>Cash on Delivery</span>
                             </p>
                             <p ><span class="text-muted">Order Placed: </span> {{ order.order_date | dateToString }}</p>
+                            <p ><span v-if="order.customer_delivery_date != ''"><strong>Expected Delivery Slot : </strong>{{ order.customer_delivery_date | dateToString }} ({{ order.customer_delivery_time }})</span><br/>
+                                   </p>
                             <p v-if="order.status == 3"><span class="text-muted">Delivery Date: </span> {{ order.delivery_date | dateToString }}</p>
                         </div>
                     </div>

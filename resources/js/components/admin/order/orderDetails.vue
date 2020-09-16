@@ -52,6 +52,8 @@
                                 </address>
                                 <p>
                                     <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
+                                    <span v-if="order.customer_delivery_date != ''"><strong>Expected Delivery Slot : </strong>{{ order.customer_delivery_date | dateToString }} ({{ order.customer_delivery_time }})</span>
+                                    <br/>
                                    
                                     <span v-if="order.payment_status == 1"><strong>Paid By:</strong> 
                                         <span v-if="order.payment_method == 1">Cash</span>
@@ -128,7 +130,8 @@
                                 <br>
                                 </td>
                                 <td>
-                                    <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
+                                    <!-- <button v-if="order.status != 3 && value.quantity > 1"
+                                         class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button> -->
 
                                     {{ value.quantity }}
 
@@ -228,10 +231,11 @@
 
 		mounted()
 		{
-            this.shopAddress();
+            
 			var _this = this;
 			EventBus.$on('order-details',function(id){
                 _this.orderDetails(id);
+                _this.shopAddress();
 				$('#order_details').modal('show');
 			})
 

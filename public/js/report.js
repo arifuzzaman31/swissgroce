@@ -2420,9 +2420,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.isLoading = true; // console.log(this.range)
 
       axios.get(base_url + 'admin/product-invoice-report?range=' + this.rangeDate + '&city=' + this.city.id).then(function (response) {
-        console.log(response.data);
         _this2.products = response.data;
-        console.log(response.data);
         _this2.isLoading = false;
       });
     },
@@ -31652,7 +31650,13 @@ var render = function() {
                               _vm._v(" "),
                               _c("td", [_vm._v(_vm._s(value.total_item))]),
                               _vm._v(" "),
-                              _c("td", [_vm._v(_vm._s(value.total_amount))])
+                              _c("td", [
+                                _vm._v(
+                                  _vm._s(
+                                    value.total_amount - value.coupon_discount
+                                  )
+                                )
+                              ])
                             ])
                           }),
                           0

@@ -283,7 +283,7 @@ class CartController extends Controller
             $order->address                = $request->address;
             $order->note                   = $request->note;
             $order->shipping_amount        = $request->delivery_cost;
-            $order->total_item             = Cart::count();
+            $order->total_item             = Cart::instance('shopping')->count();
             $order->total_amount           = $request->cart_total;
             $order->coupon_discount        = $request->coupon_discount;
             $order->cupon                  = $request->coupon_code;

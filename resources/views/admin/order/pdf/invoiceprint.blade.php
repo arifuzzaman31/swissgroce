@@ -29,7 +29,10 @@
         <div><span>ADDRESS</span> {{ $order->address }}</div>
         <div><span>EMAIL</span>{{ $order->user->email }}</div>
         <div><span>PHONE</span> {{ $order->phone }}</div>
-        <div><span>DATE</span> {{ $order->order_date }}</div>
+        <div><span>ORDER DATE</span> {{ $order->order_date }}</div>
+        @if($order->customer_delivery_date)
+        <div><span>EXPECTED DELIVERY TIME</span> <br> {{ $order->customer_delivery_date }} {{ $order->customer_delivery_time }}</div>
+        @endif
       </div>
     </header>
     <main>
@@ -49,12 +52,38 @@
             <td>
               <img src="{{ url('images/product/feature/'.$detail->product->product_image)}}" alt="Product Image" height="40" width="50" />
             </td>
-            <td>{{ $detail->product->product_name }}</td>
+            <td>{{ $detail->product->product_name }} <small>@if($detail->quantity_unit)  ( {{  $detail->quantity_unit }} ) @endif</small>
+              {{ $detail->size ? 'size:'.$detail->size->name : '' }}
+              {{ $detail->color ? 'color:'.$detail->color->name : '' }}
+            </td>
             <td>{{ $detail->quantity }}</td>
             <td>{{ $detail->selling_price }}@if($detail->unit_discount > 0)<span class="discount-price">{{ $detail->selling_price + $detail->unit_discount }}</span>@endif</td>
             <td>{{ $detail->quantity * $detail->selling_price }}</td>
           </tr>
         @endforeach
+
+        @if($order->status != 3 && count($order->trial_product) > 0) 
+
+        <tr>
+          <td colspan="5" class="text-center">Trial Items</td>
+        </tr>
+        @foreach($order->trial_product as $trial)
+        @if($trial->invoiced == 0)
+          <tr>
+            <td>
+              <img src="{{ url('images/product/feature/'.$trial->product->product_image)}}" alt="Product Image" height="40" width="50" />
+            </td>
+            <td>{{ $trial->product->product_name }} <small>@if($trial->quantity_unit)  ( {{  $trial->quantity_unit }} ) @endif</small>
+              {{ $trial->size ? 'size:'.$trial->size->name : '' }}
+              {{ $trial->color ? 'color:'.$trial->color->name : '' }}
+            </td>
+            <td>{{ $trial->quantity }}</td>
+            <td>{{ $trial->selling_price }}@if($trial->unit_discount > 0)<span class="discount-price">{{ $trial->selling_price + $trial->unit_discount }}</span>@endif</td>
+            <td>Mark as invoice <input type="checkbox"></td>
+          </tr>
+        @endif
+        @endforeach
+        @endif
         </tbody>
         
         <tfoot style="font-weight: bolder;border-top:2px solid #999">

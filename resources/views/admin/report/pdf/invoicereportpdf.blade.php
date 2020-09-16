@@ -50,7 +50,7 @@
               @else <span>Delivery</span>@endif
             </td>
             <td>{{ $value->total_item }}</td>
-            <td>{{ $value->total_amount }}</td>
+            <td>{{ $value->total_amount - $value->coupon_discount }}</td>
           </tr>
         @endforeach
         </tbody>
