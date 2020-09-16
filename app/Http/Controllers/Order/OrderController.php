@@ -37,7 +37,7 @@ class OrderController extends Controller
     public function pdfLoad($id)
     {
 
-        $order = Order::with(['user:id,name,email', 'order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email', 'order_details.product', 'trial_product.product'])->find($id);
 
         // return view('admin.order.pdf.invoicepdf',['order' => $order]);
         $pdf = PDF::loadView('admin.order.pdf.invoicepdf', ['order' => $order]);
@@ -49,7 +49,7 @@ class OrderController extends Controller
     public function printLoad($id)
     {
 
-        $order = Order::with(['user:id,name,email', 'order_details.product'])->find($id);
+        $order = Order::with(['user:id,name,email', 'order_details.product', 'trial_product.product'])->find($id);
         return view('admin.order.pdf.invoiceprint', ['order' => $order]);
     }
 
@@ -287,8 +287,7 @@ class OrderController extends Controller
 
     }
 
-
-    // add to invoice from trial 
+    // add to invoice from trial
 
     public function trialToInvoice(Request $request, $id)
     {
@@ -297,19 +296,19 @@ class OrderController extends Controller
             // the trial item which will be added to order details
             $trial_item = TrialProduct::find($id);
 
-            // stock out new item 
+            // stock out new item
             $product = Product::find($trial_item->product_id);
             $product->current_quantity -= 1;
             $product->update();
 
-            // confirm this trial item is invoiced 
+            // confirm this trial item is invoiced
 
             $trial_item->invoiced = 1;
             $trial_item->update();
 
-            // add new item into order details table 
+            // add new item into order details table
 
-            $details = new OrderDetails;
+            $details                      = new OrderDetails;
             $details->order_id            = $trial_item->order_id;
             $details->category_id         = $trial_item->category_id;
             $details->sub_category_id     = $trial_item->sub_category_id;
@@ -328,41 +327,36 @@ class OrderController extends Controller
             $details->total_discount      = $trial_item->total_discount;
             $details->save();
 
-            // update order table with latest price 
+            // update order table with latest price
 
             $order = Order::find($trial_item->order_id);
-            $order->total_item          += 1;
-            $order->total_amount        += $trial_item->total_selling_price;
+            $order->total_item += 1;
+            $order->total_amount += $trial_item->total_selling_price;
             $order->total_buying_amount += $trial_item->total_buying_price;
-            $order->discount            += $trial_item->discount;
+            $order->discount += $trial_item->discount;
             $order->update();
-
 
             DB::commit();
             return response()->json(['status' => 'success', 'message' => 'Product Added To Invoice']);
-        } 
-        catch (\Exception $e) 
-        {
+        } catch (\Exception $e) {
             DB::rollBack();
             return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
 
     }
 
-    // delete single trial item 
+    // delete single trial item
 
     public function deleteTrialItem($id)
     {
-        try{
+        try {
 
-          $trial_item = TrialProduct::find($id);
-          $trial_item->delete();
-          return response()->json(['status'=>'success','message'=>'Item Deleted']);
+            $trial_item = TrialProduct::find($id);
+            $trial_item->delete();
+            return response()->json(['status' => 'success', 'message' => 'Item Deleted']);
 
-        }
-        catch(\Exception $e)
-        {
-            return response()->json(['status'=>'error','message'=>$e->getMessage()]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
     }
 
@@ -408,7 +402,7 @@ class OrderController extends Controller
     }
 
     public function sendMail(Request $request)
-    { 
+    {
         $data = Order::with('user')->find($request->order_id);
         $to   = $data->user['email'];
         if (!$to) {

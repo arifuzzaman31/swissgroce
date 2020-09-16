@@ -33,6 +33,8 @@
                                  <span v-else>Cash on Delivery</span>
                             </p>
                             <p ><span class="text-muted">Order Placed: </span> {{ order.order_date | dateToString }}</p>
+                            <p ><span v-if="order.customer_delivery_date != ''"><strong>Expected Delivery Slot : </strong>{{ order.customer_delivery_date | dateToString }} ({{ order.customer_delivery_time }})</span><br/>
+                                   </p>
                             <p v-if="order.status == 3"><span class="text-muted">Delivery Date: </span> {{ order.delivery_date | dateToString }}</p>
                         </div>
                     </div>
@@ -81,12 +83,26 @@
     								<td class="no-line"><strong>Shipping</strong></td>
     								<td class="no-line">{{ currency.symbol }} {{ order.shipping_amount | formatPrice }}</td>
     							</tr>
-    							<tr>
+    							<tr v-if="order.coupon_discount > 0 ">
     								<td class="no-line"></td>
     								<td class="no-line"></td>
     								<td class="no-line"></td>
     								<td class="no-line"><strong>Total</strong></td>
     								<td class="no-line">{{ currency.symbol }} {{ (order.shipping_amount | formatPrice) + (order.total_amount | formatPrice) }}</td>
+    							</tr>
+    							<tr v-if="order.coupon_discount > 0 ">
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"><strong>Discount : ({{ order.cupon }})</strong></td>
+    								<td class="no-line">{{ currency.symbol }} {{ order.coupon_discount }}</td>
+    							</tr>
+    							<tr>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"></td>
+    								<td class="no-line"><strong>Grand Total</strong></td>
+    								<td class="no-line">{{ currency.symbol }} {{ ((order.shipping_amount | formatPrice) + (order.total_amount | formatPrice)) - order.coupon_discount }}</td>
     							</tr>
 					            </tbody>
 					        </table>

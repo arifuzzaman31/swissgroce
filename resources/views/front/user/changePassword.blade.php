@@ -1,7 +1,7 @@
 @extends('front.master.master')
 
 @section('title')
-{{ $shop_info->shop_name }} | Signup
+{{ $shop_info->shop_name }} | Change Password
 @endsection
 
 @section('meta')

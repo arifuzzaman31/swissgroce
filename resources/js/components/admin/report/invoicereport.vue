@@ -78,7 +78,7 @@
                             <span v-if="value.status == 3">Delivered</span>
                         </td>
                         <td>{{ value.total_item }}</td>
-                        <td>{{ value.total_amount }}</td>
+                        <td>{{ value.total_amount - value.coupon_discount }}</td>
                     </tr>
                     </tbody>
                 </table>
@@ -181,9 +181,7 @@
          axios.get(base_url+'admin/product-invoice-report?range='+this.rangeDate+'&city='+this.city.id
             )
          .then(response => {
-            console.log(response.data)
              this.products = response.data;
-             console.log(response.data)
              this.isLoading = false;
          });
      },

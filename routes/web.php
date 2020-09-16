@@ -1,5 +1,6 @@
 <?php
 
+
 Route::get('/','Front\WebController@index');
 Route::get('page/{slug}','Front\WebController@ShowPage');
 Route::get('category-list','Front\WebController@categoryList');
@@ -18,31 +19,31 @@ Route::post('user/subscribe','Front\WebController@subscribe');
 
 Route::get('offered-product/{id}','Offers\CampaignController@getOfferProduct');
 
-Route::get('product/category/{id}/{slug}','Front\WebController@categoryProduct')->name('category.product');
+Route::get('product/category/{id}/{slug}','Front\WebController@categoryProduct')->name('category.product')->where('slug', '.*');
 
 Route::get('category-product-list/{id}','Front\WebController@CategoryProductList');
 
 // product details 
 
 // category product 
-Route::get('product/category/{id}/{slug?}','Front\WebController@categoryProduct')->name('category.product');
+Route::get('product/category/{id}/{slug?}','Front\WebController@categoryProduct')->name('category.product')->where('slug', '.*');
 
 Route::get('category-product-list/{id}','Front\WebController@CategoryProductList');
 
 // sub category product 
-Route::get('product/sub-category/{id}/{slug?}','Front\WebController@subCategory')->name('subcategory.product');
+Route::get('product/sub-category/{id}/{slug?}','Front\WebController@subCategory')->name('subcategory.product')->where('slug', '.*');
 
 Route::get('sub-category-product-list/{id}','Front\WebController@subCategoryProductList');
 
 
 // sub category product 
-Route::get('product/sub-sub-category/{id}/{slug?}','Front\WebController@subSubCategory')->name('subsubcategory.product');
+Route::get('product/sub-sub-category/{id}/{slug?}','Front\WebController@subSubCategory')->name('subsubcategory.product')->where('slug', '.*');
 
 Route::get('sub-sub-category-product-list/{id}','Front\WebController@subSubCategoryProductList');
 
 // product details 
 
-Route::get('product/{id}/{slug}','Front\WebController@productDetails')->name('product.details');
+Route::get('product/{id}/{slug}','Front\WebController@productDetails')->name('product.details')->where('slug', '.*');
 
 
 Auth::routes();

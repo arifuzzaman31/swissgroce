@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Front\User;
 
 use App\Http\Controllers\Controller;
+use App\Model\Coupon\Coupon;
+use App\Model\Coupon\UserCoupon;
 use Illuminate\Http\Request;
 use Auth, Session, Hash, Image, PDF;
 use App\User;
@@ -227,5 +229,22 @@ class UserController extends Controller
         Auth::logout();
         Session::flash('success','You are Logout!');
         return redirect()->to('/');
+    }
+
+    public function myCoupon()
+    {
+        $current_date = date('Y-m-d');
+        $user_code =  UserCoupon::where('is_applied','=',0)
+                      ->where('is_used','=',0)
+                      ->where('valid_date','>=',$current_date)
+                      ->where('user_id','=',Auth::user()->id)
+                      ->pluck('coupon_code');
+       
+        $coupon = Coupon::whereIn('coupon_code',$user_code)->get();
+
+        $coupon;
+
+        return view('front.user.coupon',['coupon' => $coupon]);
+                    
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Cart;
 
 use App\AllStatic;
 use App\Http\Controllers\Controller;
+use App\Model\Coupon\UserCoupon;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Order\TrialProduct;
@@ -183,6 +184,15 @@ class CartController extends Controller
 
             }
 
+            // if discount amount greater than shopping amount 
+            
+            if ($request->cart_total < $shipping_cost->coupon_discount) {
+
+                \Session::flash('error', 'Opps! discount can\'t be greater than shopping amount');
+                return redirect()->back();
+
+              }
+
             $order_id = generate_order_no();
 
             DB::beginTransaction();
@@ -273,8 +283,10 @@ class CartController extends Controller
             $order->address                = $request->address;
             $order->note                   = $request->note;
             $order->shipping_amount        = $request->delivery_cost;
-            $order->total_item             = Cart::count();
+            $order->total_item             = Cart::instance('shopping')->count();
             $order->total_amount           = $request->cart_total;
+            $order->coupon_discount        = $request->coupon_discount;
+            $order->cupon                  = $request->coupon_code;
             $order->discount               = $total_discount;
             $order->total_buying_amount    = $total_buying_amount;
             $order->payment_status         = 0;
@@ -284,6 +296,14 @@ class CartController extends Controller
             $order->customer_delivery_time = $request->delivery_time;
             $order->status                 = 0;
             $order->save();
+            
+            // if any coupon code used then update user coupon 
+            if($request->coupon_code != '')
+            {
+              UserCoupon::where('user_id','=',Auth::user()->id)
+                          ->where('coupon_code','=',$request->coupon_code)
+                          ->update(['is_used' => 1]);
+            }
 
             // if information checked to update for next time in profile
 

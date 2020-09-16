@@ -52,6 +52,8 @@
                                 </address>
                                 <p>
                                     <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
+                                    <span v-if="order.customer_delivery_date != ''"><strong>Expected Delivery Slot : </strong>{{ order.customer_delivery_date | dateToString }} ({{ order.customer_delivery_time }})</span>
+                                    <br/>
                                    
                                     <span v-if="order.payment_status == 1"><strong>Paid By:</strong> 
                                         <span v-if="order.payment_method == 1">Cash</span>
@@ -128,7 +130,8 @@
                                 <br>
                                 </td>
                                 <td>
-                                    <button v-if="order.status != 3 && value.quantity > 1" class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button>
+                                    <!-- <button v-if="order.status != 3 && value.quantity > 1"
+                                         class="btn btn-sm btn-danger mr-2" @click.prevent="updateQty('decrement',value.id)">-</button> -->
 
                                     {{ value.quantity }}
 
@@ -172,9 +175,17 @@
                                     <td><strong>Shipping :</strong></td>
                                     <td class="text-right">{{ currency.symbol }}{{ order.shipping_amount | formatPrice }}</td>
                                 </tr>
-                                <tr>
-                                    <td><strong>TOTAL :</strong></td>
+                                <tr v-if="order.coupon_discount > 0">
+                                    <td><strong>Total :</strong></td>
                                     <td class="text-right">{{ currency.symbol }}{{ (order.shipping_amount | formatPrice) + (order.total_amount | formatPrice) }}</td>
+                                </tr>
+                                <tr v-if="order.coupon_discount > 0">
+                                    <td><strong>(-) Coupon Discount ({{ order.cupon }})  :</strong></td>
+                                    <td class="text-right">{{ currency.symbol }}{{ order.coupon_discount }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Grand Total :</strong></td>
+                                    <td class="text-right">{{ currency.symbol }}{{ ((order.shipping_amount | formatPrice) + (order.total_amount | formatPrice)) - order.coupon_discount }}</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -220,10 +231,11 @@
 
 		mounted()
 		{
-            this.shopAddress();
+            
 			var _this = this;
 			EventBus.$on('order-details',function(id){
                 _this.orderDetails(id);
+                _this.shopAddress();
 				$('#order_details').modal('show');
 			})
 
