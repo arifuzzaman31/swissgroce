@@ -69,3 +69,7 @@ Route::get('Razorpay/{order_id}','Payment\RazorpayController@Initiate')->name('R
 
 // for Payment complete
 Route::post('payment-complete','Payment\RazorpayController@Complete');
+
+
+Route::get('flutter-wave/{order_id}','Payment\FlutterWavePaymentController@getPayment')->name('flutter.payment');
+Route::get('flutter-success','Payment\FlutterWavePaymentController@successUrl');

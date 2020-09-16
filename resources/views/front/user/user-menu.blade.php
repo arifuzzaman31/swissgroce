@@ -19,7 +19,7 @@
               <li @if(Route::is('user.order')) class="active" @endif><a href="{{ route('user.order') }}"> <i class='lni lni-menu'></i> Order History</a></li>
 
 
-              <li @if(Route::is('my.coupon')) class="active" @endif><a href="{{ route('my.coupon') }}"> <i class='lni lni-menu'></i>Coupon Code</a></li>
+              <li @if(Route::is('my.coupon')) class="active" @endif><a href="{{ route('my.coupon') }}"> <i class="lni lni-coin"></i> Coupon Code</a></li>
 
 <!--                         <li><a href="#"><i class='lni lni-wallet'></i> Wallet</a></li>
 

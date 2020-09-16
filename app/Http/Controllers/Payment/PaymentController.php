@@ -73,8 +73,8 @@ class PaymentController extends Controller
 
         foreach ($order_details as $value) {
             $arr = [];
-            $arr['product'] = $value->product->product_name;
-            $arr['amount'] = $value->total_selling_amount;
+            $arr['product']  =  $value->product->product_name;
+            $arr['amount']   =  $value->total_selling_amount;
 
             array_push($product_name, $arr);
         }
@@ -122,7 +122,12 @@ class PaymentController extends Controller
         $sslcz = json_decode($sslcommerzResponse, true);
 
         if (isset($sslcz['GatewayPageURL']) && $sslcz['GatewayPageURL'] != "") {
-            echo "<meta http-equiv='refresh' content='0;url=" . $sslcz['GatewayPageURL'] . "'>";
+
+            // redirect to the ssl commerz generated url for taking payment
+
+            return redirect($sslcz['GatewayPageURL']);
+
+
             exit;
         } else {
 

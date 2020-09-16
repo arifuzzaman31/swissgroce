@@ -41,6 +41,10 @@ Vue.component('order-tracking', require('./components/front/user/OrderTrack.vue'
 Vue.component('profile-update',require('./components/front/profile/ProfileUpdate.vue').default);
 Vue.component('user-dashboard',require('./components/front/profile/UserDashboard.vue').default);
 
+// flutter wave payment 
+
+Vue.component('flutter-wave-payment',require('./components/front/payment/FlutterWavePayment.vue').default);
+
 import VueLazyload from 'vue-lazyload';
  
 Vue.use(VueLazyload,{
