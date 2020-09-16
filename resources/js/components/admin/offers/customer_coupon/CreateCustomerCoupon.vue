@@ -93,9 +93,18 @@
 										</tr>
 										</tbody>
 									</table>
-									
-									<button class="btn btn-primary float-right" @click="save()">Send</button>
-									<button class="float-right mx-1 py-1"><input type="checkbox" v-model="send_sms"> Send SMS</button>
+									<div class="float-right">
+									<div class="form-check form-check-inline">
+										<input class="form-check-input" type="checkbox" v-model="send_email" id="inlineCheckbox1" >
+										<label class="form-check-label" for="inlineCheckbox1">Send Email</label>
+									</div>
+									<div class="form-check form-check-inline">
+										<input class="form-check-input" v-model="send_sms" type="checkbox" id="inlineCheckbox2">
+										<label class="form-check-label" for="inlineCheckbox2">Send SMS</label>
+									</div>
+										
+										<button class="btn btn-primary" @click="save()">Send</button>
+									</div>
 								</div>   
 							</div>
 
@@ -168,6 +177,7 @@
 				isCheckAll : false,
 				selectedCustomer : [],
 				send_sms : false,
+				send_email : false,
 				button_name : "Save",
 				validation_error : null, 
 				isLoading: false,
@@ -181,7 +191,8 @@
 
             save(){
             	this.button_name = "Saving...";
-				axios.post(base_url+'admin/send-coupon',{'select_id' : this.selectedCustomer,'coupon' : this.form.coupon_code, 'valid_date' : this.form.valid_date})
+				axios.post(base_url+'admin/send-coupon',{'select_id' : this.selectedCustomer,'coupon' : this.form.coupon_code,
+				'valid_date' : this.form.valid_date,'send_to_sms' : this.send_sms,'send_to_email' : this.send_email})
             	.then(response => {
 					// console.log(response.data)
             		if(response.data.status === 'success'){
@@ -229,10 +240,10 @@
 
 				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations,'order_by' : this.form.order})
 				.then(response => {
-					console.log(response.data)
+					// console.log(response.data)
 					if(response.data.user[0] && response.data.location[0]){
 						var combine = [...new Set(response.data.user[0].concat(response.data.location[0]))]
-						var concatdata = [...combine,response.data.user_by_order[0]]
+						var concatdata = [...new Set(combine,response.data.user_by_order[0])]
 						var noDupeObj = {}
 						for (var i = 0, n = concatdata.length; i < n; i++) {
 							var item = concatdata[i];

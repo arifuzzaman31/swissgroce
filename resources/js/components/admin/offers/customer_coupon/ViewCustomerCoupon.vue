@@ -68,7 +68,6 @@
                                     <td><span v-if="value.is_applied === 0">No</span><span v-else>YES</span></td>
                                     <td>{{ value.created_at | dateToString }}</td>
                                 <td>
-                                    <a @click.prevent="edit(value)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 
                                     <a @click.prevent="deleteCoupon(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
                                 </td>
                             </tr>

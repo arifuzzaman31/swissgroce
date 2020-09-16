@@ -2729,7 +2729,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this4.sub_categories = response.data;
+          _this4.sub_categories = response.data.sub_categories;
           _this4.isCategoryLoading = false;
 
           _this4.getProduct();
@@ -3066,7 +3066,7 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         this.isCategoryLoading = true;
         axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
-          _this4.sub_categories = response.data;
+          _this4.sub_categories = response.data.sub_categories;
           _this4.isCategoryLoading = false;
         });
       }

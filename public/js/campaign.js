@@ -3436,6 +3436,15 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -3485,6 +3494,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
       isCheckAll: false,
       selectedCustomer: [],
       send_sms: false,
+      send_email: false,
       button_name: "Save",
       validation_error: null,
       isLoading: false,
@@ -3499,7 +3509,9 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
       axios.post(base_url + 'admin/send-coupon', {
         'select_id': this.selectedCustomer,
         'coupon': this.form.coupon_code,
-        'valid_date': this.form.valid_date
+        'valid_date': this.form.valid_date,
+        'send_to_sms': this.send_sms,
+        'send_to_email': this.send_email
       }).then(function (response) {
         // console.log(response.data)
         if (response.data.status === 'success') {
@@ -3546,12 +3558,12 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
         'location': locations,
         'order_by': this.form.order
       }).then(function (response) {
-        console.log(response.data);
-
+        // console.log(response.data)
         if (response.data.user[0] && response.data.location[0]) {
           var combine = _toConsumableArray(new Set(response.data.user[0].concat(response.data.location[0])));
 
-          var concatdata = [].concat(_toConsumableArray(combine), [response.data.user_by_order[0]]);
+          var concatdata = _toConsumableArray(new Set(combine, response.data.user_by_order[0]));
+
           var noDupeObj = {};
 
           for (var i = 0, n = concatdata.length; i < n; i++) {
@@ -3831,7 +3843,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../pagination/Pagination */ "./resources/js/components/admin/pagination/Pagination.vue");
 /* harmony import */ var _EditCustomerCoupon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./EditCustomerCoupon */ "./resources/js/components/admin/offers/customer_coupon/EditCustomerCoupon.vue");
-//
 //
 //
 //
@@ -47925,66 +47936,146 @@ var render = function() {
                                   ]
                                 ),
                                 _vm._v(" "),
-                                _c(
-                                  "button",
-                                  {
-                                    staticClass: "btn btn-primary float-right",
-                                    on: {
-                                      click: function($event) {
-                                        return _vm.save()
-                                      }
-                                    }
-                                  },
-                                  [_vm._v("Send")]
-                                ),
-                                _vm._v(" "),
-                                _c(
-                                  "button",
-                                  { staticClass: "float-right mx-1 py-1" },
-                                  [
-                                    _c("input", {
-                                      directives: [
-                                        {
-                                          name: "model",
-                                          rawName: "v-model",
-                                          value: _vm.send_sms,
-                                          expression: "send_sms"
-                                        }
-                                      ],
-                                      attrs: { type: "checkbox" },
-                                      domProps: {
-                                        checked: Array.isArray(_vm.send_sms)
-                                          ? _vm._i(_vm.send_sms, null) > -1
-                                          : _vm.send_sms
-                                      },
-                                      on: {
-                                        change: function($event) {
-                                          var $$a = _vm.send_sms,
-                                            $$el = $event.target,
-                                            $$c = $$el.checked ? true : false
-                                          if (Array.isArray($$a)) {
-                                            var $$v = null,
-                                              $$i = _vm._i($$a, $$v)
-                                            if ($$el.checked) {
-                                              $$i < 0 &&
-                                                (_vm.send_sms = $$a.concat([
-                                                  $$v
-                                                ]))
+                                _c("div", { staticClass: "float-right" }, [
+                                  _c(
+                                    "div",
+                                    {
+                                      staticClass:
+                                        "form-check form-check-inline"
+                                    },
+                                    [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.send_email,
+                                            expression: "send_email"
+                                          }
+                                        ],
+                                        staticClass: "form-check-input",
+                                        attrs: {
+                                          type: "checkbox",
+                                          id: "inlineCheckbox1"
+                                        },
+                                        domProps: {
+                                          checked: Array.isArray(_vm.send_email)
+                                            ? _vm._i(_vm.send_email, null) > -1
+                                            : _vm.send_email
+                                        },
+                                        on: {
+                                          change: function($event) {
+                                            var $$a = _vm.send_email,
+                                              $$el = $event.target,
+                                              $$c = $$el.checked ? true : false
+                                            if (Array.isArray($$a)) {
+                                              var $$v = null,
+                                                $$i = _vm._i($$a, $$v)
+                                              if ($$el.checked) {
+                                                $$i < 0 &&
+                                                  (_vm.send_email = $$a.concat([
+                                                    $$v
+                                                  ]))
+                                              } else {
+                                                $$i > -1 &&
+                                                  (_vm.send_email = $$a
+                                                    .slice(0, $$i)
+                                                    .concat($$a.slice($$i + 1)))
+                                              }
                                             } else {
-                                              $$i > -1 &&
-                                                (_vm.send_sms = $$a
-                                                  .slice(0, $$i)
-                                                  .concat($$a.slice($$i + 1)))
+                                              _vm.send_email = $$c
                                             }
-                                          } else {
-                                            _vm.send_sms = $$c
                                           }
                                         }
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "label",
+                                        {
+                                          staticClass: "form-check-label",
+                                          attrs: { for: "inlineCheckbox1" }
+                                        },
+                                        [_vm._v("Send Email")]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "div",
+                                    {
+                                      staticClass:
+                                        "form-check form-check-inline"
+                                    },
+                                    [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.send_sms,
+                                            expression: "send_sms"
+                                          }
+                                        ],
+                                        staticClass: "form-check-input",
+                                        attrs: {
+                                          type: "checkbox",
+                                          id: "inlineCheckbox2"
+                                        },
+                                        domProps: {
+                                          checked: Array.isArray(_vm.send_sms)
+                                            ? _vm._i(_vm.send_sms, null) > -1
+                                            : _vm.send_sms
+                                        },
+                                        on: {
+                                          change: function($event) {
+                                            var $$a = _vm.send_sms,
+                                              $$el = $event.target,
+                                              $$c = $$el.checked ? true : false
+                                            if (Array.isArray($$a)) {
+                                              var $$v = null,
+                                                $$i = _vm._i($$a, $$v)
+                                              if ($$el.checked) {
+                                                $$i < 0 &&
+                                                  (_vm.send_sms = $$a.concat([
+                                                    $$v
+                                                  ]))
+                                              } else {
+                                                $$i > -1 &&
+                                                  (_vm.send_sms = $$a
+                                                    .slice(0, $$i)
+                                                    .concat($$a.slice($$i + 1)))
+                                              }
+                                            } else {
+                                              _vm.send_sms = $$c
+                                            }
+                                          }
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "label",
+                                        {
+                                          staticClass: "form-check-label",
+                                          attrs: { for: "inlineCheckbox2" }
+                                        },
+                                        [_vm._v("Send SMS")]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "button",
+                                    {
+                                      staticClass: "btn btn-primary",
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.save()
+                                        }
                                       }
-                                    }),
-                                    _vm._v(" Send SMS")
-                                  ]
-                                )
+                                    },
+                                    [_vm._v("Send")]
+                                  )
+                                ])
                               ]
                             )
                           : _vm._e()
@@ -48393,26 +48484,6 @@ var render = function() {
                           ]),
                           _vm._v(" "),
                           _c("td", [
-                            _c(
-                              "a",
-                              {
-                                staticClass: "btn btn-primary",
-                                attrs: { href: "#" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.edit(value)
-                                  }
-                                }
-                              },
-                              [
-                                _c("i", {
-                                  staticClass: "fa fa-edit",
-                                  attrs: { title: "Edit" }
-                                })
-                              ]
-                            ),
-                            _vm._v(" "),
                             _c(
                               "a",
                               {
