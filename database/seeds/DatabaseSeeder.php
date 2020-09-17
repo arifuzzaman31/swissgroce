@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         // role seed 
 
         DB::table('roles')->insert([
-            'role_name' => 'super_admin'
+            'role_name' => 'Super Admin'
         ]);
 
 
