@@ -3104,7 +3104,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['order', 'currency', 'shop_info'],
+  props: ['order', 'currency', 'shop_info', 'payment_info'],
   data: function data() {
     return {
       url: base_url
@@ -3118,7 +3118,7 @@ __webpack_require__.r(__webpack_exports__);
       var user_email = this.order.user.email != '' ? this.order.user.email : this.order.email;
       var user_phone = this.order.user.phone != '' ? this.order.user.phone : this.order.phone;
       FlutterwaveCheckout({
-        public_key: "FLWPUBK_TEST-3796e2f4e0ada89eb3583850b4017924-X",
+        public_key: this.payment_info.public_key,
         tx_ref: this.order.id,
         amount: this.order.total_amount - this.order.coupon_discount,
         currency: this.currency.code,
@@ -4467,7 +4467,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   mounted: function mounted() {
     this.getProduct();
-    this.makePayment();
   },
   methods: {
     fetchProduct: function fetchProduct() {

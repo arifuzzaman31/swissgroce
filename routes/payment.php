@@ -8,9 +8,6 @@ Route::group(['middleware'=>'auth'],function(){
 			'as'   => 'payment.ssl',
 			'uses' => 'Payment\PaymentController@sslCommerz'
 		]);
-
-
-
 });
 
 
@@ -73,3 +70,4 @@ Route::post('payment-complete','Payment\RazorpayController@Complete');
 
 Route::get('flutter-wave/{order_id}','Payment\FlutterWavePaymentController@getPayment')->name('flutter.payment');
 Route::get('flutter-success','Payment\FlutterWavePaymentController@successUrl');
+Route::get('flutter-setting','Payment\FlutterWavePaymentController@flutterSetting');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Payment;
 use App\AllStatic;
 use App\Http\Controllers\Controller;
 use App\Model\Order\Order;
+use App\Model\Setting\PaymentSetting;
 use Illuminate\Http\Request;
 
 class FlutterWavePaymentController extends Controller
@@ -15,7 +16,8 @@ class FlutterWavePaymentController extends Controller
      
      $order = Order::with('user')->find($order_id);
      $currency = getCurrentCurrency();
-     return view('front.checkout.flutter',['order'=>$order,'currency' => $currency]);
+     $payment_info =  PaymentSetting::find(6);
+     return view('front.checkout.flutter',[ 'order'=>$order,'currency' => $currency,'payment_info' => $payment_info ]);
 
     }
 
@@ -52,4 +54,6 @@ class FlutterWavePaymentController extends Controller
     ]);
 
     }
+
+
 }

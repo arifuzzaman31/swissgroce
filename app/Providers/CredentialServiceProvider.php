@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Model\Setting\SocialCreadential;
+use Illuminate\Support\Facades\Schema;
 
 class CredentialServiceProvider extends ServiceProvider
 {
@@ -24,8 +25,9 @@ class CredentialServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+      if(Schema::hasTable('social_creadentials')){
         $social_provider = SocialCreadential::where('status','1')->get();
-
+      
         $provider_array =  [];    
      
         foreach($social_provider as $value)
@@ -39,6 +41,8 @@ class CredentialServiceProvider extends ServiceProvider
 
         }
 
-        $this->app['config']['services'] = $provider_array;
+         $this->app['config']['services'] = $provider_array;
+      }
+
     }
 }

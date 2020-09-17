@@ -58,7 +58,7 @@
         mounted()
         {
           this.getProduct();
-          this.makePayment();
+      
         },
 
       methods : {

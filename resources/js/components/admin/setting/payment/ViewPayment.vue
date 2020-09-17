@@ -28,7 +28,7 @@
                         <thead>
                         <tr>
                             <th>Provider</th>
-                            <th>Client ID/KEY</th>
+                            <th>Client ID/KEY | PUBLIC_KEY</th>
                             <th>Secret</th>
                             <th>Status</th>
                             <th>Platform</th>
@@ -38,8 +38,9 @@
                         <tbody>
                         <tr v-for="(value,index) in payments" :key="index">
                             <td>{{ value.provider }}</td>
-                            <td>{{ value.client_id }}</td>
-                            <td>{{ value.client_secret }}</td>
+                            <td><span class="text-info" v-if="value.id == 6">Encryption Key:  </span>{{ value.client_id }}</td>
+                            <td><span class="text-info" v-if="value.id == 6">SECRET Key:  </span> {{ value.client_secret }} <br>
+                            <span class="text-info" v-if="value.id == 6">Public Key : {{ value.public_key }}</span></td>
                             <td>
                               <span v-if="value.status == 0" class="text-danger">Inactive</span>
                               <span v-else class="text-success">Active</span>

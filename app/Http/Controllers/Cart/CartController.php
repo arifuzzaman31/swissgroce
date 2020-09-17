@@ -104,11 +104,11 @@ class CartController extends Controller
             }
 
             Cart::instance('shopping')->add(['id' => $id,
-                'name'          => $product_name,
-                'qty'           => $qty,
-                'price'         => $price,
-                'weight'        => 0,
-                'options'       =>
+                'name'                                => $product_name,
+                'qty'                                 => $qty,
+                'price'                               => $price,
+                'weight'                              => 0,
+                'options'                             =>
                 [
                     'image'      => $image,
                     'stock'      => $current_qty,
@@ -184,14 +184,14 @@ class CartController extends Controller
 
             }
 
-            // if discount amount greater than shopping amount 
-            
+            // if discount amount greater than shopping amount
+
             if ($request->cart_total < $shipping_cost->coupon_discount) {
 
                 \Session::flash('error', 'Opps! discount can\'t be greater than shopping amount');
                 return redirect()->back();
 
-              }
+            }
 
             $order_id = generate_order_no();
 
@@ -237,16 +237,16 @@ class CartController extends Controller
 
             }
 
-            // if trial cart have product  
+            // if trial cart have product
 
-            if(Cart::instance('trial')->count() > 0) {
-               
+            if (Cart::instance('trial')->count() > 0) {
+
                 foreach (Cart::instance('trial')->content() as $trial_value) {
 
                     $tr_product = Product::find($trial_value->id);
-    
+
                     $trial = new TrialProduct;
-    
+
                     $trial->order_id            = $order_id;
                     $trial->category_id         = $tr_product->category_id;
                     $trial->sub_category_id     = $tr_product->sub_category_id;
@@ -263,11 +263,10 @@ class CartController extends Controller
                     $trial->total_selling_price = $trial_value->price * $trial_value->qty;
                     $trial->unit_discount       = $trial_value->options->discount;
                     $trial->total_discount      = $trial_value->options->discount * $trial_value->qty;
-    
-                    $trial->save();
-    
-                }
 
+                    $trial->save();
+
+                }
 
             }
 
@@ -296,13 +295,12 @@ class CartController extends Controller
             $order->customer_delivery_time = $request->delivery_time;
             $order->status                 = 0;
             $order->save();
-            
-            // if any coupon code used then update user coupon 
-            if($request->coupon_code != '')
-            {
-              UserCoupon::where('user_id','=',Auth::user()->id)
-                          ->where('coupon_code','=',$request->coupon_code)
-                          ->update(['is_used' => 1]);
+
+            // if any coupon code used then update user coupon
+            if ($request->coupon_code != '') {
+                UserCoupon::where('user_id', '=', Auth::user()->id)
+                    ->where('coupon_code', '=', $request->coupon_code)
+                    ->update(['is_used' => 1]);
             }
 
             // if information checked to update for next time in profile
@@ -321,7 +319,7 @@ class CartController extends Controller
 
             Cart::instance('trial')->destroy();
             Cart::instance('shopping')->destroy();
-            
+
             if ($request->payment_method == AllStatic::$cash) {
                 return redirect()->route('order.completed', [
                     'flug'    => 1,
@@ -345,9 +343,16 @@ class CartController extends Controller
                     ]);
             } elseif ($request->payment_method == AllStatic::$ssl) {
                 return redirect()->route('payment.ssl', $order_id);
-            } elseif ($request->payment_method == AllStatic::$razor) {
+            } 
+            elseif ($request->payment_method == AllStatic::$razor) 
+            {
                 return redirect()->route('Razorpay', $order_id);
-            } else {
+            }
+            elseif ($request->payment_method == AllStatic::$flutterwave) 
+            {
+                return redirect()->route('flutter.payment', $order_id);
+            }
+             else {
 
                 // default order will save as cash on delivery
 
