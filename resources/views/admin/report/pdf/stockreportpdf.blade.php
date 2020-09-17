@@ -40,9 +40,6 @@
           </tr>
         @endforeach
         </tbody>
-        <tfoot>
-          Report was created on a computer and is valid without the signature and seal.
-          </tfoot>
       </table>
     </main>
   </body>
