@@ -75,8 +75,8 @@
                         </div>
 
                         @else
-                        <div class="form bg-white text-center">
-                             <h3>No coupons available, please shop with us to get coupons</h3>
+                        <div class="form bg-white text-center" style="color:gray;margin-top:30px;">
+                             <h3>No coupons available 🥺  , please shop with us to get coupons</h3>
                         </div>
                         @endif
                     </div>

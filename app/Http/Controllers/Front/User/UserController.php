@@ -31,12 +31,13 @@ class UserController extends Controller
      
      $order   = Order::where('user_id','=',Auth::user()->id)->count();
      $total_discount = Order::where('user_id','=',Auth::user()->id)->sum('discount');
+     $coupon_discount = Order::where('user_id','=',Auth::user()->id)->sum('coupon_discount');
      $product = OrderDetails::where('user_id','=',Auth::user()->id)->sum('quantity');
 
      return response()->json([
         'total_order'    => $order,
         'total_product'  => $product,
-        'total_discount' => $total_discount,
+        'total_discount' => $total_discount+$coupon_discount,
        ]);
 
     }

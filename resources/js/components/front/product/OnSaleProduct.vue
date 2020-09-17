@@ -50,17 +50,18 @@
             page: 1,
             lastPage: 0,
 
+
            }
 
         },
 
         mounted()
         {
-        	this.getProduct();
+          this.getProduct();
+          this.makePayment();
         },
 
-        methods : {
-
+      methods : {
       fetchProduct: function() {
       
       return axios.get(base_url+'on-sale?page='+this.page);

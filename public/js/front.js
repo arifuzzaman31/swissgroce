@@ -3063,6 +3063,88 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['order', 'currency', 'shop_info'],
+  data: function data() {
+    return {
+      url: base_url
+    };
+  },
+  mounted: function mounted() {
+    this.makePayment();
+  },
+  methods: {
+    makePayment: function makePayment() {
+      var user_email = this.order.user.email != '' ? this.order.user.email : this.order.email;
+      var user_phone = this.order.user.phone != '' ? this.order.user.phone : this.order.phone;
+      FlutterwaveCheckout({
+        public_key: "FLWPUBK_TEST-3796e2f4e0ada89eb3583850b4017924-X",
+        tx_ref: this.order.id,
+        amount: this.order.total_amount - this.order.coupon_discount,
+        currency: this.currency.code,
+        payment_options: "card, mobilemoneyghana, ussd",
+        redirect_url: this.url + 'flutter-success',
+        meta: {
+          consumer_id: this.order.user.id,
+          consumer_mac: "92a3-912ba-1192a"
+        },
+        customer: {
+          email: user_email,
+          phone_number: user_phone,
+          name: this.order.customer_name
+        },
+        callback: function callback(data) {//   console.log(data);
+        },
+        onclose: function onclose() {// close modal
+        },
+        customizations: {
+          title: this.shop_info.shop_name,
+          description: "Payment for shopping",
+          logo: this.url + 'images/logo/' + this.shop_info.logo_footer
+        }
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/AddToCartModal.vue?vue&type=script&lang=js&":
 /*!***************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/product/AddToCartModal.vue?vue&type=script&lang=js& ***!
@@ -4365,6 +4447,7 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
   },
   mounted: function mounted() {
     this.getProduct();
+    this.makePayment();
   },
   methods: {
     fetchProduct: function fetchProduct() {
@@ -30581,6 +30664,65 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=template&id=96c23c6a&":
+/*!***********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=template&id=96c23c6a& ***!
+  \***********************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "row order_box" }, [
+    _c("div", { staticClass: "col-md-6 ml-auto mr-auto text-center" }, [
+      _c("div", { staticClass: "box bg-shadow" }, [
+        _c("div", { staticClass: "order-heading" }, [
+          _c("img", {
+            staticClass: "img-fluid",
+            attrs: { src: _vm.url + "images/static/success_red.png" }
+          })
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "order-body" }, [
+          _c("p", [
+            _vm._v(
+              "\n            your order  #" +
+                _vm._s(_vm.order.id) +
+                " is taken and payment is  under processing if payment popup get cancel for any reason please \n            click try again method from bellow\n          "
+            )
+          ]),
+          _vm._v(" "),
+          _c(
+            "button",
+            {
+              staticClass: "btn theme-background color-white",
+              staticStyle: { "margin-top": "20px" },
+              on: {
+                click: function($event) {
+                  return _vm.makePayment()
+                }
+              }
+            },
+            [_vm._v("Try Again")]
+          )
+        ])
+      ])
+    ])
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/product/AddToCartModal.vue?vue&type=template&id=18fbbbfc&":
 /*!*******************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/front/product/AddToCartModal.vue?vue&type=template&id=18fbbbfc& ***!
@@ -48056,6 +48198,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/front/payment/FlutterWavePayment.vue":
+/*!**********************************************************************!*\
+  !*** ./resources/js/components/front/payment/FlutterWavePayment.vue ***!
+  \**********************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FlutterWavePayment_vue_vue_type_template_id_96c23c6a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FlutterWavePayment.vue?vue&type=template&id=96c23c6a& */ "./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=template&id=96c23c6a&");
+/* harmony import */ var _FlutterWavePayment_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FlutterWavePayment.vue?vue&type=script&lang=js& */ "./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _FlutterWavePayment_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FlutterWavePayment_vue_vue_type_template_id_96c23c6a___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FlutterWavePayment_vue_vue_type_template_id_96c23c6a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/front/payment/FlutterWavePayment.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************!*\
+  !*** ./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FlutterWavePayment_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./FlutterWavePayment.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FlutterWavePayment_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=template&id=96c23c6a&":
+/*!*****************************************************************************************************!*\
+  !*** ./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=template&id=96c23c6a& ***!
+  \*****************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FlutterWavePayment_vue_vue_type_template_id_96c23c6a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./FlutterWavePayment.vue?vue&type=template&id=96c23c6a& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/front/payment/FlutterWavePayment.vue?vue&type=template&id=96c23c6a&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FlutterWavePayment_vue_vue_type_template_id_96c23c6a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FlutterWavePayment_vue_vue_type_template_id_96c23c6a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/front/product/AddToCartModal.vue":
 /*!******************************************************************!*\
   !*** ./resources/js/components/front/product/AddToCartModal.vue ***!
@@ -49293,7 +49504,9 @@ Vue.component('add-to-cart-modal', __webpack_require__(/*! ./components/front/pr
 Vue.component('order-history', __webpack_require__(/*! ./components/front/user/Orders.vue */ "./resources/js/components/front/user/Orders.vue")["default"]);
 Vue.component('order-tracking', __webpack_require__(/*! ./components/front/user/OrderTrack.vue */ "./resources/js/components/front/user/OrderTrack.vue")["default"]);
 Vue.component('profile-update', __webpack_require__(/*! ./components/front/profile/ProfileUpdate.vue */ "./resources/js/components/front/profile/ProfileUpdate.vue")["default"]);
-Vue.component('user-dashboard', __webpack_require__(/*! ./components/front/profile/UserDashboard.vue */ "./resources/js/components/front/profile/UserDashboard.vue")["default"]);
+Vue.component('user-dashboard', __webpack_require__(/*! ./components/front/profile/UserDashboard.vue */ "./resources/js/components/front/profile/UserDashboard.vue")["default"]); // flutter wave payment 
+
+Vue.component('flutter-wave-payment', __webpack_require__(/*! ./components/front/payment/FlutterWavePayment.vue */ "./resources/js/components/front/payment/FlutterWavePayment.vue")["default"]);
 
 Vue.use(vue_lazyload__WEBPACK_IMPORTED_MODULE_2__["default"], {
   loading: base_url + 'images/loading.gif'
