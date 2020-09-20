@@ -108,22 +108,22 @@ function date_convert($data)
 
 function allPages()
 {
-    return cache()->rememberForever('static-page',function(){
-      return App\Model\Setting\PageSetting::where('publish', 1)->get();
+    return cache()->rememberForever('static-page', function () {
+        return App\Model\Setting\PageSetting::where('publish', 1)->get();
     });
 }
 
 function facebookChat()
 {
-    return cache()->rememberForever('facebook-setting',function(){
-          return App\Model\Setting\Messenger::orderBy('id', 'desc')->first();
+    return cache()->rememberForever('facebook-setting', function () {
+        return App\Model\Setting\Messenger::orderBy('id', 'desc')->first();
     });
 }
 
 function googleAnalytics()
 {
-    return cache()->rememberForever('google-setting',function(){
-      return App\Model\Setting\GoogleAnalytic::orderBy('id', 'desc')->first();
+    return cache()->rememberForever('google-setting', function () {
+        return App\Model\Setting\GoogleAnalytic::orderBy('id', 'desc')->first();
     });
 }
 
@@ -176,23 +176,21 @@ function minuteCalculate($from_date_time, $to_date_time)
     return round(abs($to_time - $from_time) / 60, 2);
 }
 
-
 function generateDateSlot()
 {
- 
-    $date_from = date('Y-m-d');
-   
-    // if today 11 am is over then time will start from tommorrow 
-   if (date('H') > 11) { 
-     
-     $date_from = date('Y-m-d', strtotime(date('Y-m-d'). ' + 1 days'));
 
-    }  
-    
-    
-    $output = [];
-    $from = strtotime($date_from);
-    $date_to = date('Y-m-d', strtotime($date_from. ' + 7 days'));
+    $date_from = date('Y-m-d');
+
+    // if today 11 am is over then time will start from tommorrow
+    if (date('H') > 11) {
+
+        $date_from = date('Y-m-d', strtotime(date('Y-m-d') . ' + 1 days'));
+
+    }
+
+    $output  = [];
+    $from    = strtotime($date_from);
+    $date_to = date('Y-m-d', strtotime($date_from . ' + 7 days'));
 
     do {
         $date = date('Y-m-d', $from);
