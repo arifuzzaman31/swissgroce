@@ -22,7 +22,8 @@ class brandController extends Controller
     }
 
 
-    public function brandList(Request $request){
+    public function brandList(Request $request)
+    {
         
         $brand = brand::orderBy('updated_at','desc');
 

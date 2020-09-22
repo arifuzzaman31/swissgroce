@@ -15,14 +15,20 @@
 							</div>								
 
 							<div class="form-group">
-								<label>Client Id / Key *</label> 
+								<label v-if="payment.id == 6">Encryption Key:  </label><label v-else>Client Id / Key *</label> 
 								<input v-model="payment.client_id" type="text" placeholder="Client Key" class="form-control">
 							</div>									
 
 
 							<div class="form-group">
-								<label>Secret *</label> 
+								<label v-if="payment.id == 6">Secret Key:  </label><label v-else>Secret *</label> 
 								<input v-model="payment.client_secret" type="text" placeholder="Client Secret" class="form-control">
+							</div>
+
+
+							<div class="form-group" v-if="payment.id == 6">
+								<label>Public Key *</label> 
+								<input v-model="payment.public_key" type="text" placeholder="Public Key" class="form-control">
 							</div>									
 
 							<div class="form-group">
@@ -84,6 +90,7 @@
 					'provider' : '',  
 					'client_id' : '',  
 					'client_secret' : '',  
+					'public_key' : '',  
 					'status' : 1,
 					'live_status' : null
 

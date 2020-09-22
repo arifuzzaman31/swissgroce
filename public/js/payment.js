@@ -1976,6 +1976,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -1987,6 +1993,7 @@ __webpack_require__.r(__webpack_exports__);
         'provider': '',
         'client_id': '',
         'client_secret': '',
+        'public_key': '',
         'status': 1,
         'live_status': null
       },
@@ -2066,6 +2073,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _UpdatePayment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./UpdatePayment */ "./resources/js/components/admin/setting/payment/UpdatePayment.vue");
+//
 //
 //
 //
@@ -22978,7 +22986,9 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Client Id / Key *")]),
+                      _vm.payment.id == 6
+                        ? _c("label", [_vm._v("Encryption Key:  ")])
+                        : _c("label", [_vm._v("Client Id / Key *")]),
                       _vm._v(" "),
                       _c("input", {
                         directives: [
@@ -23008,7 +23018,9 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Secret *")]),
+                      _vm.payment.id == 6
+                        ? _c("label", [_vm._v("Secret Key:  ")])
+                        : _c("label", [_vm._v("Secret *")]),
                       _vm._v(" "),
                       _c("input", {
                         directives: [
@@ -23036,6 +23048,38 @@ var render = function() {
                         }
                       })
                     ]),
+                    _vm._v(" "),
+                    _vm.payment.id == 6
+                      ? _c("div", { staticClass: "form-group" }, [
+                          _c("label", [_vm._v("Public Key *")]),
+                          _vm._v(" "),
+                          _c("input", {
+                            directives: [
+                              {
+                                name: "model",
+                                rawName: "v-model",
+                                value: _vm.payment.public_key,
+                                expression: "payment.public_key"
+                              }
+                            ],
+                            staticClass: "form-control",
+                            attrs: { type: "text", placeholder: "Public Key" },
+                            domProps: { value: _vm.payment.public_key },
+                            on: {
+                              input: function($event) {
+                                if ($event.target.composing) {
+                                  return
+                                }
+                                _vm.$set(
+                                  _vm.payment,
+                                  "public_key",
+                                  $event.target.value
+                                )
+                              }
+                            }
+                          })
+                        ])
+                      : _vm._e(),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Status *")]),
@@ -23234,9 +23278,32 @@ var render = function() {
                         return _c("tr", { key: index }, [
                           _c("td", [_vm._v(_vm._s(value.provider))]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.client_id))]),
+                          _c("td", [
+                            value.id == 6
+                              ? _c("span", { staticClass: "text-info" }, [
+                                  _vm._v("Encryption Key:  ")
+                                ])
+                              : _vm._e(),
+                            _vm._v(_vm._s(value.client_id))
+                          ]),
                           _vm._v(" "),
-                          _c("td", [_vm._v(_vm._s(value.client_secret))]),
+                          _c("td", [
+                            value.id == 6
+                              ? _c("span", { staticClass: "text-info" }, [
+                                  _vm._v("SECRET Key:  ")
+                                ])
+                              : _vm._e(),
+                            _vm._v(" " + _vm._s(value.client_secret) + " "),
+                            _c("br"),
+                            _vm._v(" "),
+                            value.id == 6
+                              ? _c("span", { staticClass: "text-info" }, [
+                                  _vm._v(
+                                    "Public Key : " + _vm._s(value.public_key)
+                                  )
+                                ])
+                              : _vm._e()
+                          ]),
                           _vm._v(" "),
                           _c("td", [
                             value.status == 0
@@ -23346,7 +23413,7 @@ var staticRenderFns = [
       _c("tr", [
         _c("th", [_vm._v("Provider")]),
         _vm._v(" "),
-        _c("th", [_vm._v("Client ID/KEY")]),
+        _c("th", [_vm._v("Client ID/KEY | PUBLIC_KEY")]),
         _vm._v(" "),
         _c("th", [_vm._v("Secret")]),
         _vm._v(" "),

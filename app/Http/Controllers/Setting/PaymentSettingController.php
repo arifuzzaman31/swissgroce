@@ -63,11 +63,12 @@ class PaymentSettingController extends Controller
 
         try
         {
-
+        
             $payment = new PaymentSetting;
             $payment->provider = $request->provider;
             $payment->client_id = $request->client_id;
             $payment->client_secret = $request->client_secret;
+            $payment->public_key = $request->public_key;
             $payment->save();
             return response()->json(['status' => 'success', 'message' => 'Payment Credential Created']);
 
@@ -119,6 +120,7 @@ class PaymentSettingController extends Controller
             $payment = PaymentSetting::find($id);
             $payment->client_id = $request->client_id;
             $payment->client_secret = $request->client_secret;
+            $payment->public_key = $request->public_key;
             $payment->status = $request->status;
             $payment->live_status = $request->live_status;
             $payment->update();

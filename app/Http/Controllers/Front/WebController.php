@@ -186,7 +186,7 @@ class WebController extends Controller
     public function subCategoryProductList(Request $request, $id)
     {
 
-        $product = Product::where('status', '=', AllStatic::$active)
+        $product = Product::with(['size','color'])->where('status', '=', AllStatic::$active)
             ->where('sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {
@@ -226,7 +226,7 @@ class WebController extends Controller
     public function subSubCategoryProductList(Request $request, $id)
     {
 
-        $product = Product::where('status', '=', AllStatic::$active)
+        $product = Product::with(['size','color'])->where('status', '=', AllStatic::$active)
             ->where('sub_sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {

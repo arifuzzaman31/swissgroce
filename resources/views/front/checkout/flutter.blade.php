@@ -21,7 +21,8 @@
 @section('content')
 
 <div class="container">
-  <flutter-wave-payment :order="{{ $order }}" :currency="{{ $currency }}" :shop_info="{{ $shop_info }}"></flutter-wave-payment>
+  <flutter-wave-payment  :order="{{ $order }}" :currency="{{ $currency }}"
+   :shop_info="{{ $shop_info }}" :payment_info="{{ $payment_info }}"></flutter-wave-payment>
 </div>
 @endsection
 @push('script')

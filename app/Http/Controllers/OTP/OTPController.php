@@ -86,6 +86,7 @@ class OTPController extends Controller
             return redirect()->route('otp.form', ['phone' => $request->phone]);
         } 
         catch (\Exception $e) {
+            return $e;
             DB::rollback();
             \Session::flash('error', 'something went wrong');
             return redirect()->back();
