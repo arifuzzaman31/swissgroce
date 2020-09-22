@@ -4443,19 +4443,16 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
-//
-//
-//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currency'],
+  props: ["currency"],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
-    'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
-    'infinite-loading': vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
+    "single-product": _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "infinite-loading": vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
   },
   data: function data() {
     return {
@@ -4470,7 +4467,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + 'on-sale?page=' + this.page);
+      return axios.get(base_url + "on-sale?page=" + this.page);
     },
     getProduct: function getProduct() {
       var _this = this;
@@ -4480,7 +4477,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
           _this.saleProducts = response.data.data;
           _this.page += 1;
         } else {
-          console.log('Product not available');
+          console.log("Product not available");
         }
       })["catch"](function (e) {
         return console.log(e);

@@ -161,8 +161,8 @@ class DatabaseSeeder extends Seeder
 
     DB::insert("INSERT INTO `currency` (`id`, `country`, `currency`, `code`, `symbol`, `currency_status`, `status`, `created_at`, `updated_at`) VALUES
     (1, 'Albania', 'Leke', 'ALL', 'Lek', 0, 1, NULL, NULL),
-    (2, 'America', 'Dollars', 'USD', '$', 0, 1, NULL, NULL),
-    (3, 'Afghanistan', 'Afghanis', 'AFN', '؋', 0, 1, NULL, NULL),
+    (2, 'America', 'Dollars', 'USD', '$', 1, 1, NULL, NULL),
+    (3, 'Afghanistan', 'Afghanis', 'AFN', 'AFN', 0, 1, NULL, NULL),
     (4, 'Argentina', 'Pesos', 'ARS', '$', 0, 1, NULL, NULL),
     (5, 'Aruba', 'Guilders', 'AWG', 'ƒ', 0, 1, NULL, NULL),
     (6, 'Australia', 'Dollars', 'AUD', '$', 0, 1, NULL, NULL),
