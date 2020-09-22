@@ -66,14 +66,10 @@
         </tbody>
       </table>
     </main>
-    <footer>
-      Invoice was created on a computer and is valid without the signature and seal.
-    </footer>
 <script>
-  $(document).ready(function(){
+
     window.print();
-    window.close();
-  })
+ 
 </script>
   </body>
 </html>

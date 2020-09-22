@@ -592,6 +592,7 @@ class ReportController extends Controller
             foreach ($value as $k => $v) {
                 if(is_int($v[0]) && is_int($v[7])){
                     $product = Product::find($v[0]);
+                    $product->current_quantity += $v[7];
                     $product->stock_quantity += $v[7];
                     $product->update();
                 }

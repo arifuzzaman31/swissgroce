@@ -2961,8 +2961,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 
 
@@ -2988,35 +2986,7 @@ __webpack_require__.r(__webpack_exports__);
       isCategoryLoading: false,
       isSubCategoryLoading: false,
       keyword: '',
-      url: base_url,
-      rangeDate: '',
-      pickerOptions: {
-        shortcuts: [{
-          text: 'Last Week',
-          onClick: function onClick(picker) {
-            var end = new Date();
-            var start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-            picker.$emit('pick', [start, end]);
-          }
-        }, {
-          text: 'Last Month',
-          onClick: function onClick(picker) {
-            var end = new Date();
-            var start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-            picker.$emit('pick', [start, end]);
-          }
-        }, {
-          text: 'Last 3 Month',
-          onClick: function onClick(picker) {
-            var end = new Date();
-            var start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-            picker.$emit('pick', [start, end]);
-          }
-        }]
-      }
+      url: base_url
     };
   },
   mounted: function mounted() {
@@ -3033,7 +3003,7 @@ __webpack_require__.r(__webpack_exports__);
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true; //this route is in the product.php
 
-      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_sub_category=' + this.sub_sub_category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id + '&range=' + this.rangeDate).then(function (response) {
+      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_sub_category=' + this.sub_sub_category.id + '&sub_category=' + this.sub_category.id + '&brand=' + this.brand.id).then(function (response) {
         _this2.products = response.data;
         _this2.isLoading = false;
       });
@@ -3115,7 +3085,6 @@ __webpack_require__.r(__webpack_exports__);
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
-      this.rangeDate = '';
       this.getProduct();
     }
   }
@@ -31450,33 +31419,6 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _c(
-              "div",
-              { staticClass: "col-sm-3 m-b-xs pb-1" },
-              [
-                _c("v2-datepicker-range", {
-                  attrs: {
-                    lang: "en",
-                    format: "yyyy-MM-DD",
-                    "picker-options": _vm.pickerOptions
-                  },
-                  on: {
-                    change: function($event) {
-                      return _vm.getProduct()
-                    }
-                  },
-                  model: {
-                    value: _vm.rangeDate,
-                    callback: function($$v) {
-                      _vm.rangeDate = $$v
-                    },
-                    expression: "rangeDate"
-                  }
-                })
-              ],
-              1
-            ),
-            _vm._v(" "),
             _c("div", { staticClass: "col-sm-3 m-b-xs pb-1" }, [
               _c("div", { staticClass: "input-group" }, [
                 _c("input", {
@@ -44278,14 +44220,15 @@ __webpack_require__.r(__webpack_exports__);
 /*!**************************************************************!*\
   !*** ./resources/js/components/admin/report/stockreport.vue ***!
   \**************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _stockreport_vue_vue_type_template_id_6fde29fa_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./stockreport.vue?vue&type=template&id=6fde29fa&scoped=true& */ "./resources/js/components/admin/report/stockreport.vue?vue&type=template&id=6fde29fa&scoped=true&");
 /* harmony import */ var _stockreport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./stockreport.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/report/stockreport.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _stockreport_vue_vue_type_style_index_0_id_6fde29fa_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./stockreport.vue?vue&type=style&index=0&id=6fde29fa&scoped=true&lang=css& */ "./resources/js/components/admin/report/stockreport.vue?vue&type=style&index=0&id=6fde29fa&scoped=true&lang=css&");
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _stockreport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _stockreport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _stockreport_vue_vue_type_style_index_0_id_6fde29fa_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./stockreport.vue?vue&type=style&index=0&id=6fde29fa&scoped=true&lang=css& */ "./resources/js/components/admin/report/stockreport.vue?vue&type=style&index=0&id=6fde29fa&scoped=true&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -44317,7 +44260,7 @@ component.options.__file = "resources/js/components/admin/report/stockreport.vue
 /*!***************************************************************************************!*\
   !*** ./resources/js/components/admin/report/stockreport.vue?vue&type=script&lang=js& ***!
   \***************************************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

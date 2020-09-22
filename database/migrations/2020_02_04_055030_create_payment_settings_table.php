@@ -18,6 +18,7 @@ class CreatePaymentSettingsTable extends Migration
             $table->string('provider');
             $table->text('client_id');
             $table->text('client_secret');
+            $table->text('public_key')->nullable()->comment('flutter public key');
             $table->tinyInteger('status')->default(1);
             $table->tinyInteger('live_status')->default(1);
             $table->timestamps();

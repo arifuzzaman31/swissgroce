@@ -3314,14 +3314,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-multiselect */ "./node_modules/vue-multiselect/dist/vue-multiselect.min.js");
 /* harmony import */ var vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(vue_multiselect__WEBPACK_IMPORTED_MODULE_2__);
-function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _nonIterableSpread(); }
-
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance"); }
-
-function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.prototype.toString.call(iter) === "[object Arguments]") return Array.from(iter); }
-
-function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = new Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } }
-
 //
 //
 //
@@ -3558,34 +3550,37 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) { for (var i = 0, arr
         'location': locations,
         'order_by': this.form.order
       }).then(function (response) {
-        // console.log(response.data)
-        if (response.data.user[0] && response.data.location[0]) {
-          var combine = _toConsumableArray(new Set(response.data.user[0].concat(response.data.location[0])));
-
-          var concatdata = _toConsumableArray(new Set(combine, response.data.user_by_order[0]));
-
-          var noDupeObj = {};
-
-          for (var i = 0, n = concatdata.length; i < n; i++) {
-            var item = concatdata[i];
-            noDupeObj[item.id] = item;
-          }
-
-          var i = 0;
-          var nonDuplicatedArray = [];
-
-          for (var item in noDupeObj) {
-            nonDuplicatedArray[i++] = noDupeObj[item];
-          }
-
-          _this2.customers = [].concat(nonDuplicatedArray);
+        if (response.data.user[0] && response.data.location[0] && response.data.user_by_order[0]) {
+          var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0], response.data.user_by_order[0]]);
+        } else if (response.data.user[0] && response.data.location[0]) {
+          var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0]]);
+        } else if (response.data.user[0] && response.data.user_by_order[0]) {
+          var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.user_by_order[0]]);
+        } else if (response.data.location[0] && response.data.user_by_order[0]) {
+          var concatdata = Array.prototype.concat.apply([], [response.data.location[0], response.data.user_by_order[0]]);
         } else if (response.data.location[0]) {
-          _this2.customers = response.data.location[0];
-        } else if (response.data.user_by_order[0]) {
-          _this2.customers = response.data.user_by_order[0];
+          var concatdata = response.data.location[0];
+        } else if (response.data.user[0]) {
+          var concatdata = response.data.user[0];
         } else {
-          _this2.customers = response.data.user[0];
+          var concatdata = response.data.user_by_order[0];
         }
+
+        var noDupeObj = {};
+
+        for (var i = 0, n = concatdata.length; i < n; i++) {
+          var item = concatdata[i];
+          noDupeObj[item.id] = item;
+        }
+
+        var i = 0;
+        var nonDuplicatedArray = [];
+
+        for (var item in noDupeObj) {
+          nonDuplicatedArray[i++] = noDupeObj[item];
+        }
+
+        _this2.customers = [].concat(nonDuplicatedArray);
       })["catch"](function (error) {
         console.log(error);
       });

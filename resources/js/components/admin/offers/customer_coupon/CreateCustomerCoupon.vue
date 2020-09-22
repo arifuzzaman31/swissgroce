@@ -240,10 +240,28 @@
 
 				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations,'order_by' : this.form.order})
 				.then(response => {
-					// console.log(response.data)
-					if(response.data.user[0] && response.data.location[0]){
-						var combine = [...new Set(response.data.user[0].concat(response.data.location[0]))]
-						var concatdata = [...new Set(combine,response.data.user_by_order[0])]
+					if(response.data.user[0] && response.data.location[0] && response.data.user_by_order[0]){
+						var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0], response.data.user_by_order[0]]);
+					}
+					else if(response.data.user[0] && response.data.location[0]){
+						var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0]]);
+					}
+					else if(response.data.user[0] && response.data.user_by_order[0]){
+						var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.user_by_order[0]]);
+					}
+					else if(response.data.location[0] && response.data.user_by_order[0]){
+						var concatdata = Array.prototype.concat.apply([], [response.data.location[0], response.data.user_by_order[0]]);
+					}
+					else if(response.data.location[0]){
+						var concatdata = response.data.location[0]
+					}
+					else if(response.data.user[0]){
+						var concatdata = response.data.user[0]
+					}
+					else{
+						var concatdata = response.data.user_by_order[0];
+					}
+
 						var noDupeObj = {}
 						for (var i = 0, n = concatdata.length; i < n; i++) {
 							var item = concatdata[i];
@@ -256,15 +274,6 @@
 							nonDuplicatedArray[i++] = noDupeObj[item];
 						}
 						this.customers = [...nonDuplicatedArray]
-					}
-					else if (response.data.location[0]) {
-						this.customers = response.data.location[0]
-					} else if (response.data.user_by_order[0]){
-						this.customers = response.data.user_by_order[0]
-					} else {
-						this.customers = response.data.user[0]
-					}
-						
 				})
 				.catch(error => {
 					console.log(error)
