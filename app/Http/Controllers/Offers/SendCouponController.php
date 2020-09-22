@@ -18,18 +18,17 @@ class SendCouponController extends Controller
     public function index()
     {
         $coupons = Coupon::select('id','coupon_code','valid_date')->get();
-        $users = User::all();
         $locations = ShippingArea::select('id','city')->get();
-        return view('admin.offers.coupon.send_coupon',['user' => $users, 'coupon' => $coupons, 'location' => $locations]);
+        return view('admin.offers.coupon.send_coupon',['coupon' => $coupons, 'location' => $locations]);
     }
 
     public function customerCouponList(Request $request)
     {
-        $coupon = UserCoupon::with('user')->orderBy('updated_at','desc');
+        $coupon = UserCoupon::with('user')->orderBy('created_at','desc');
 
          if ($request->keyword != '')
          {
-             $coupon->where('coupon_code','LIKE','%'.$request->keyword.'%');
+             $coupon->Where('coupon_code','LIKE','%'.$request->keyword.'%');
              $coupon->orWhere('user_id','LIKE','%'.$request->keyword.'%');
          }
         $coupon = $coupon->paginate(10);
@@ -40,12 +39,8 @@ class SendCouponController extends Controller
     public function getCustomer(Request $request)
     {
         $user_by_location = [];
-        $user_by_id = [];
         $user_order = [];
 
-        if(count($request->user) > 0){
-           $user_by_id[] = User::with('location')->whereIn('id',$request->user)->get();
-        }
         if(count($request->location) > 0){
           $user_by_location[] = User::with('location')->whereIn('location_id',$request->location)->get();
         }
@@ -57,7 +52,7 @@ class SendCouponController extends Controller
             })->withCount('order')->orderBy('order_count','desc')->get();
         }
 
-       return response()->json(['user' => $user_by_id, 'location' => $user_by_location,'user_by_order' => $user_order]);
+       return response()->json(['location' => $user_by_location,'user_by_order' => $user_order]);
    
     }
 

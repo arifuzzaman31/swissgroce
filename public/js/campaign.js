@@ -3423,25 +3423,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['users', 'coupons', 'locations'],
+  props: ['coupons', 'locations'],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_2___default.a
@@ -3450,7 +3436,6 @@ __webpack_require__.r(__webpack_exports__);
     return {
       form: {
         location: [],
-        user: [],
         coupon_code: '',
         valid_date: '',
         order: '',
@@ -3458,8 +3443,7 @@ __webpack_require__.r(__webpack_exports__);
       },
       customers: [],
       getdata: {
-        location: [],
-        user: []
+        location: []
       },
       pickerOptions2: {
         shortcuts: [{
@@ -3542,26 +3526,14 @@ __webpack_require__.r(__webpack_exports__);
       var locations = this.getdata.location.map(function (data) {
         return data.id;
       });
-      var users = this.getdata.user.map(function (data) {
-        return data.id;
-      });
       axios.post(base_url + 'admin/get-customer-for-coupon', {
-        'user': users,
         'location': locations,
         'order_by': this.form.order
       }).then(function (response) {
-        if (response.data.user[0] && response.data.location[0] && response.data.user_by_order[0]) {
-          var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0], response.data.user_by_order[0]]);
-        } else if (response.data.user[0] && response.data.location[0]) {
-          var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0]]);
-        } else if (response.data.user[0] && response.data.user_by_order[0]) {
-          var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.user_by_order[0]]);
-        } else if (response.data.location[0] && response.data.user_by_order[0]) {
+        if (response.data.location[0] && response.data.user_by_order[0]) {
           var concatdata = Array.prototype.concat.apply([], [response.data.location[0], response.data.user_by_order[0]]);
         } else if (response.data.location[0]) {
           var concatdata = response.data.location[0];
-        } else if (response.data.user[0]) {
-          var concatdata = response.data.user[0];
         } else {
           var concatdata = response.data.user_by_order[0];
         }
@@ -3614,14 +3586,12 @@ __webpack_require__.r(__webpack_exports__);
     clearFilter: function clearFilter() {
       this.form = {
         location: [],
-        user: [],
         coupon_code: '',
         valid_date: '',
         status: 1
       };
       this.getdata = {
-        location: [],
-        user: []
+        location: []
       };
       this.customers = [];
       this.isCheckAll = false, this.send_sms = false, this.send_email = false, this.selectedCustomer = [], this.validation_error = null;
@@ -47365,34 +47335,6 @@ var render = function() {
                       attrs: {
                         "deselect-label": "",
                         "track-by": "id",
-                        label: "name",
-                        searchable: true,
-                        "open-direction": "bottom",
-                        placeholder: "Filter By Customer",
-                        options: _vm.users,
-                        disabled: false,
-                        multiple: true
-                      },
-                      model: {
-                        value: _vm.getdata.user,
-                        callback: function($$v) {
-                          _vm.$set(_vm.getdata, "user", $$v)
-                        },
-                        expression: "getdata.user"
-                      }
-                    })
-                  ],
-                  1
-                ),
-                _vm._v(" "),
-                _c(
-                  "div",
-                  { staticClass: "col-sm-2 m-b-xs" },
-                  [
-                    _c("multiselect", {
-                      attrs: {
-                        "deselect-label": "",
-                        "track-by": "id",
                         label: "city",
                         searchable: true,
                         "open-direction": "bottom",
@@ -48007,8 +47949,8 @@ var render = function() {
         "div",
         { staticClass: "ibox animated fadeInRightBig" },
         [
-          _vm.coupons.meta
-            ? _c("pagination", { attrs: { pageData: _vm.coupons.meta } })
+          _vm.coupons
+            ? _c("pagination", { attrs: { pageData: _vm.coupons } })
             : _vm._e()
         ],
         1

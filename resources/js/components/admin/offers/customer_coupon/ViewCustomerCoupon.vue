@@ -84,7 +84,7 @@
         </div>
 
         <div class="ibox animated fadeInRightBig">
-         <pagination v-if="coupons.meta" :pageData="coupons.meta"></pagination> 
+         <pagination v-if="coupons" :pageData="coupons"></pagination> 
      </div>
 </div>
 
