@@ -147,7 +147,7 @@
 <div class="ibox animated fadeInRightBig">
         <div class="row">
             <div class="col-md-9">
-                <pagination v-if="products.data" :pageData="products.data"></pagination>
+                <pagination v-if="products" :pageData="products"></pagination>
             </div>
             <div class="col-md-3">
                 <a :href="url+'admin/export?req=sales&category='+this.category.id + '&sub_category='+this.sub_category.id+'&sub_sub_category='+this.sub_sub_category.id+'&brand='+this.brand.id+'&range='+this.rangeDate" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>

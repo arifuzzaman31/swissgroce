@@ -81,7 +81,7 @@ class OTPController extends Controller
             $message   = "OTP code : $random_code for login in $shop_name";
 
             // sending sms using adn sms api
-            AdnSms::send($request->phone, $message, 'TEXT');
+            // AdnSms::send($request->phone, $message, 'TEXT');
             DB::commit();
             return redirect()->route('otp.form', ['phone' => $request->phone]);
         } 

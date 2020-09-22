@@ -84,16 +84,9 @@ class SubCategoryController extends Controller
             }
           $sub_category =  $sub_category->get();
 
-          $size = Size::select('id','name','category_id')
-            ->where('category_id','=',$id)
-            ->orderBy('name','ASC')
-            ->get();
+        return $sub_category;
 
-        return response()->json(['sub_categories' => $sub_category, 'sizes' => $size]);
-
-    }    
-
-
+    }
 
     /**
      * Show the form for creating a new resource.

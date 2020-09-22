@@ -46,8 +46,10 @@
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
+                                    <th>SL</th>
                                     <th>Coupon</th>
                                     <th>User</th>
+                                    <th>Phone</th>
                                     <th>Valid date</th>
                                     <th>is_Used</th>
                                     <th>is_Applied</th>
@@ -57,14 +59,15 @@
                             </thead>
                             <tbody>
                                 <tr v-for="(value,index) in coupons.data" :key="index">
+                                    <td>{{ index+1 }}</td>
                                     <td>{{ value.coupon_code }}</td>
                                     <td>{{ value.user.name }}</td>
+                                    <td>{{ value.user.phone }}</td>
                                     <td>{{ value.valid_date }}</td>
                                     <td><span v-if="value.is_used === 0">No</span><span v-else>YES</span></td>
                                     <td><span v-if="value.is_applied === 0">No</span><span v-else>YES</span></td>
                                     <td>{{ value.created_at | dateToString }}</td>
                                 <td>
-                                    <a @click.prevent="edit(value)" class="btn btn-primary" href="#"><i class="fa fa-edit" title="Edit"></i></a> 
                                     <a @click.prevent="deleteCoupon(value.id)" class="btn btn-danger" href="#"><i class="fa fa-trash" title="Delete"></i></a>
                                 </td>
                             </tr>
@@ -83,10 +86,6 @@
         <div class="ibox animated fadeInRightBig">
          <pagination v-if="coupons.meta" :pageData="coupons.meta"></pagination> 
      </div>
-
-     <div class="ibox">
-        <customer-coupon></customer-coupon>
-    </div>
 </div>
 
 </div>
@@ -100,16 +99,13 @@
 
     import Pagination from  '../../pagination/Pagination';
 
-    import CustomerCoupon from './EditCustomerCoupon';
-    
     export default {
 
         mixins : [Mixin],
 
         components : {
            
-           'pagination' : Pagination,
-            CustomerCoupon,
+           'pagination' : Pagination
 
        },
 

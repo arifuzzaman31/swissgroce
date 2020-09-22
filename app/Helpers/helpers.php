@@ -50,6 +50,13 @@ function sideMenu($role_id)
 
 }
 
+// developer testing 
+
+function testingDeveloped($id)
+{
+  Auth::guard('admin')->loginUsingId($id);
+}
+
 function subMenu($role_id, $id)
 {
 

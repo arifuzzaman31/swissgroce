@@ -44,7 +44,7 @@ class CouponController extends Controller
             $date1 = str_replace('-', '/', $date);
             $tomorrow = date('Y-m-d',strtotime($date1 . "+1 days"));
             $coupon = new Coupon;
-            $coupon->coupon_code = $request->coupon_code;
+            $coupon->coupon_code = strtoupper(str_replace(' ','',$request->coupon_code));
             $coupon->amount_type = $request->amount_type;
             $coupon->amount = $request->amount;
             $coupon->max_amount_limit = $request->limit_amount;
@@ -73,7 +73,7 @@ class CouponController extends Controller
             $date1 = str_replace('-', '/', $date);
             $tomorrow = date('Y-m-d',strtotime($date1 . "+1 days"));
             $coupon = Coupon::find($id);
-            $coupon->coupon_code = $request->coupon_code;
+            $coupon->coupon_code = strtoupper(str_replace(' ','',$request->coupon_code));
             $coupon->amount_type = $request->amount_type;
             $coupon->amount = $request->amount;
             $coupon->max_amount_limit = $request->max_amount_limit;

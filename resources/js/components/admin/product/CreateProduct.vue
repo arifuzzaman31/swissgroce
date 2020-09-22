@@ -540,8 +540,28 @@
             		this.isCategoryLoading = true;
             		axios.get(base_url+'admin/get-subcategory/'+this.product.category.id)
             		.then(response => {
-            			this.sub_categories = response.data.sub_categories;
-            			this.sizes = response.data.sizes;
+						this.sub_categories = response.data;
+						this.getSizeByCategory()
+            			this.isCategoryLoading = false;
+            		});
+
+            	}
+
+			},
+            getSizeByCategory()
+            {
+            	this.product.size = '';	
+            	this.sizes = [];
+            	if(this.product.category === ''){
+
+            		this.sizes = [];
+
+            	}
+            	else{
+            		this.isCategoryLoading = true;
+            		axios.get(base_url+'admin/get-sizes/'+this.product.category.id)
+            		.then(response => {
+            			this.sizes = response.data;
             			this.isCategoryLoading = false;
             		});
 

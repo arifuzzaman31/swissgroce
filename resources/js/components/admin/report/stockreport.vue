@@ -84,9 +84,7 @@
                             @input="getProduct()"
                             ></multiselect>
                         </div>
-                        <div class="col-sm-3 m-b-xs pb-1">
-                          <v2-datepicker-range lang="en" format="yyyy-MM-DD" v-model="rangeDate" :picker-options="pickerOptions" @change="getProduct()"></v2-datepicker-range>
-                        </div>
+                        
                         <div class="col-sm-3 m-b-xs pb-1">
                             <div class="input-group">
                                 <input placeholder="Search By Keyword" type="text" class="form-control" 
@@ -199,37 +197,7 @@
             isSubCategoryLoading : false,
             keyword : '',
             url : base_url,
-
-            rangeDate: '',
-                pickerOptions: {
-                    shortcuts: [{
-                        text: 'Last Week',
-                        onClick (picker) {
-                            const end = new Date();
-                            const start = new Date();
-                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-                            picker.$emit('pick', [start, end]);
-                        }
-                    }, {
-                        text: 'Last Month',
-                        onClick (picker) {
-                            const end = new Date();
-                            const start = new Date();
-                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-                            picker.$emit('pick', [start, end]);
-                        }
-                    }, {
-                        text: 'Last 3 Month',
-                        onClick (picker) {
-                            const end = new Date();
-                            const start = new Date();
-                            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-                            picker.$emit('pick', [start, end]);
-                        }
-                    }]
-                },
         }
-
     },
 
     mounted(){
@@ -249,7 +217,7 @@
             '&category='+this.category.id + 
             '&sub_sub_category='+this.sub_sub_category.id+
             '&sub_category='+this.sub_category.id+ 
-            '&brand='+this.brand.id+'&range='+this.rangeDate
+            '&brand='+this.brand.id
             )
          .then(response => {
 
@@ -356,7 +324,6 @@
            this.sub_categories = [];
            this.sub_sub_categories = [];
            this.brands         = [];
-           this.rangeDate      = '';
 
            this.getProduct();
 

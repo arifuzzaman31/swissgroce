@@ -28,6 +28,9 @@
           </tr>
         </thead>
         <tbody>
+        @php
+              $total_qty = 0;
+          @endphp
         @foreach($product as $value)
           <tr>
             <td>{{ $value->id }}</td>
@@ -38,12 +41,16 @@
             <td>{{ $value->sub_sub_category->sub_sub_category_name }}</td>
             <td>{{ $value->current_quantity }}</td>
           </tr>
+          @php
+              $total_qty += $value->current_quantity;
+          @endphp
         @endforeach
+        <tr style="font-style: bold; border-top: 1px solid #000;">
+            <td colspan="6" style="text-align: right;"><strong>Total =</strong></td>
+            <td><strong>{{ $total_qty }}</strong></td>
+          </tr>
         </tbody>
       </table>
     </main>
-    <footer>
-      Invoice was created on a computer and is valid without the signature and seal.
-    </footer>
   </body>
 </html>

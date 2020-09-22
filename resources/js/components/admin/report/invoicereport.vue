@@ -96,7 +96,7 @@
 <div class="ibox animated fadeInRightBig">
         <div class="row">
             <div class="col-md-9">
-                <pagination v-if="products.meta" :pageData="products.meta"></pagination>
+                <pagination v-if="products" :pageData="products"></pagination>
             </div>
             <div class="col-md-3">
                 <a :href="url+'admin/export?req=invoice&range='+this.rangeDate+'&city='+this.city.id" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Excel</a>
@@ -178,7 +178,7 @@
         getProduct(page = 1){
          this.isLoading = true;
          // console.log(this.range)
-         axios.get(base_url+'admin/product-invoice-report?range='+this.rangeDate+'&city='+this.city.id
+         axios.get(base_url+'admin/product-invoice-report?page='+page+'&range='+this.rangeDate+'&city='+this.city.id
             )
          .then(response => {
              this.products = response.data;
