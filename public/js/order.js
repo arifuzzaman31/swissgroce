@@ -2371,6 +2371,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -27830,6 +27832,20 @@ var render = function() {
                             ])
                           : _vm._e(),
                         _vm._v(" "),
+                        _c("br"),
+                        _vm._v(" "),
+                        _vm.order.status == 3
+                          ? _c("span", [
+                              _c("strong", [_vm._v("Delivered at: ")]),
+                              _vm._v(
+                                _vm._s(
+                                  _vm._f("dateToString")(
+                                    _vm.order.delivery_date
+                                  )
+                                )
+                              )
+                            ])
+                          : _vm._e(),
                         _c("br"),
                         _vm._v(" "),
                         _vm.order.payment_status == 1
