@@ -27,7 +27,7 @@ class CreateProductsTable extends Migration
             $table->text('product_keyword')->nullable();
             $table->integer('stock_quantity')->default(0);
             $table->integer('current_quantity')->default(0);
-            $table->integer('quantity_unit')->default(0);
+            $table->string('quantity_unit')->nullable();
             $table->double('buying_price');
             $table->double('selling_price');
             $table->integer('total_view')->default(0);
