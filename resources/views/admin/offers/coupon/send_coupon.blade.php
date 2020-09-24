@@ -21,7 +21,7 @@
     </div>
 </div>
 
-<create-customer-coupon :users="{{ $user }}" :coupons="{{ $coupon }}" :locations="{{ $location }}"></create-customer-coupon>
+<create-customer-coupon :coupons="{{ $coupon }}" :locations="{{ $location }}"></create-customer-coupon>
 
 <div class="wrapper wrapper-content">
    <view-customer-coupon></view-customer-coupon>

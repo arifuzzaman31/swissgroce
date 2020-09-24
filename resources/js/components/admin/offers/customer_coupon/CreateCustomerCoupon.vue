@@ -24,20 +24,6 @@
 									@input="setDate()"
 									></multiselect>
 								</div>
-								<div class="col-sm-2 m-b-xs">
-									<multiselect
-									v-model="getdata.user"
-									deselect-label
-									track-by="id"
-									label="name"
-									:searchable="true" 
-									open-direction="bottom"
-									placeholder="Filter By Customer"
-									:options="users"
-									:disabled="false"
-									:multiple="true"
-									></multiselect>
-								</div>
 								
 								<div class="col-sm-2 m-b-xs">
 									<multiselect
@@ -128,7 +114,7 @@
 	import Multiselect from 'vue-multiselect'
 
 	export default {
-		props : ['users','coupons','locations'],
+		props : ['coupons','locations'],
 		mixins : [Mixin],
 		components : {
 			Multiselect
@@ -141,7 +127,6 @@
 
 				form : {
 					location : [],
-					user : [],
 					coupon_code : '',   
                     valid_date : '',
                     order : '',
@@ -149,8 +134,7 @@
 				},
 				customers : [],
 				getdata : {
-					location : [],
-					user : [],
+					location : []
 				},
 				pickerOptions2: {
                 shortcuts: [{
@@ -236,27 +220,13 @@
 
 				const locations = this.getdata.location.map(data => data.id)
 				
-				const users = this.getdata.user.map(data => data.id)
-
-				axios.post(base_url+'admin/get-customer-for-coupon',{'user' : users, 'location' : locations,'order_by' : this.form.order})
+				axios.post(base_url+'admin/get-customer-for-coupon',{'location' : locations,'order_by' : this.form.order})
 				.then(response => {
-					if(response.data.user[0] && response.data.location[0] && response.data.user_by_order[0]){
-						var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0], response.data.user_by_order[0]]);
-					}
-					else if(response.data.user[0] && response.data.location[0]){
-						var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.location[0]]);
-					}
-					else if(response.data.user[0] && response.data.user_by_order[0]){
-						var concatdata = Array.prototype.concat.apply([], [response.data.user[0], response.data.user_by_order[0]]);
-					}
-					else if(response.data.location[0] && response.data.user_by_order[0]){
+					if(response.data.location[0] && response.data.user_by_order[0]){
 						var concatdata = Array.prototype.concat.apply([], [response.data.location[0], response.data.user_by_order[0]]);
 					}
 					else if(response.data.location[0]){
 						var concatdata = response.data.location[0]
-					}
-					else if(response.data.user[0]){
-						var concatdata = response.data.user[0]
 					}
 					else{
 						var concatdata = response.data.user_by_order[0];
@@ -308,14 +278,12 @@
 
             	this.form = {
 					location : [],
-					user : [],
 					coupon_code : '',   
                     valid_date : '',
 					status : 1,
 				};
 				this.getdata = {
-					location : [],
-					user : [],
+					location : []
 				};
 				this.customers = [];
 				this.isCheckAll = false,
