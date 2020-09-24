@@ -84,8 +84,7 @@ class OTPController extends Controller
             AdnSms::send($request->phone, $message, 'TEXT');
             DB::commit();
             return redirect()->route('otp.form', ['phone' => $request->phone]);
-        } 
-        catch (\Exception $e) {
+        } catch (\Exception $e) {
             return $e;
             DB::rollback();
             \Session::flash('error', 'something went wrong');
