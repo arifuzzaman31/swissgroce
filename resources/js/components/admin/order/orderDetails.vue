@@ -53,7 +53,9 @@
                                 <p>
                                     <span><strong>Order Date: </strong>{{ order.order_date | dateToString }}</span><br/>
                                     <span v-if="order.customer_delivery_date != ''"><strong>Expected Delivery Slot : </strong>{{ order.customer_delivery_date | dateToString }} ({{ order.customer_delivery_time }})</span>
-                                    <br/>
+                                     <br>
+                                    <span v-if="order.status == 3"><strong>Delivered at: </strong>{{ order.delivery_date | dateToString }}</span><br/>
+                                    
                                    
                                     <span v-if="order.payment_status == 1"><strong>Paid By:</strong> 
                                         <span v-if="order.payment_method == 1">Cash</span>
