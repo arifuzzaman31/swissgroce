@@ -101,6 +101,11 @@ Route::group(['prefix'=>'admin/setting','middleware'=>['auth:admin','permission'
     'uses' => 'Setting\PageSettingController@destroy',
   ]);
 
+  //Trial Setting
+  Route::get('trial',['as'=>'trial.index','uses'=>'Setting\TrialController@index']);
+  Route::get('trial/{id}/edit','Setting\TrialController@edit');
+  Route::post('trial','Setting\TrialController@update');
+
 // Email Setting
   Route::get('email/setting',['as' => 'email-setting.index', 'uses' => 'Email\EmailController@showSettingPage']);
 

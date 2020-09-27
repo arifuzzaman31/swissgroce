@@ -94,7 +94,16 @@
                     <option value="0">Don't Show on Sale Section</option>
                 </select>
 
-            </div>   
+            </div>
+            <div class="form-group">
+                <label>Trial (<small>you can on or  off showing trial on shopping Cart</small>)</label> 
+
+                <select class="form-control" v-model="form.onsale_status">
+                    <option value="1">Show Trial</option>
+                    <option value="0">Don't Show Trial</option>
+                </select>
+
+            </div>
 
                 <div style="margin-bottom: 20px;">
                     <button style="margin-bottom: 20px;"  class="btn btn-lg  btn-primary float-right " type="submit"><strong>{{ button_name }}</strong></button>
@@ -139,7 +148,7 @@
 
                         <div >
                             <ul>
-                                <li class="text-danger" v-for="error in validation_error">{{ error[0] }}</li>
+                                <li class="text-danger" v-for="error in validation_error" :key="error[0]">{{ error[0] }}</li>
                             </ul>
                         </div>
 

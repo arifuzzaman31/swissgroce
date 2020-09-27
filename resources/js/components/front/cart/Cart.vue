@@ -30,12 +30,12 @@
            </div>
 
            <!-- cart button  -->
-          <div class="mt-2 mb-1 flex text-center">
+          <div class="mt-2 mb-1 flex text-center" v-if="shop_info.trial == 1">
             <button @click="changeSection('cart')"
             :class="section_active == 'cart' ? 'btn btn-sm btn-outline-secondary theme-background  active' : 'btn btn-outline-secondary btn-sm'">
               <i class='lni lni-shopping-basket'></i> Cart
               </button>
-            <button @click="changeSection('trial')"
+            <button @click="changeSection('trial')" 
             :class="section_active == 'trial' ? 'btn  btn-sm btn-outline-secondary theme-background  active' : 'btn btn-outline-secondary  btn-sm '">
                <i class='lni lni-tshirt'></i> Trial
               </button>
@@ -198,7 +198,7 @@
 
   export default {
     mixins : [Mixin],
-    props : ['currency'],
+    props : ['currency','shop_info'],
     components: {
     AnimatedNumber
   },

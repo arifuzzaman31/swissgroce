@@ -65,7 +65,7 @@
         </div>
         <!--        end breadcrumbs-->
  
-      <product-details :product='@json($product)' :currency='@json($currency)' ></product-details>
+      <product-details :product='@json($product)' :currency='@json($currency)' :shop_info="{{ $shop_info }}"></product-details>
    <!-- home category from js  -->
     <!-- <product-details :product='@json($product)'></product-details> -->
    <!-- home category from js  -->

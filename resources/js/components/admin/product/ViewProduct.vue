@@ -178,7 +178,7 @@
     </div>
 
  <div class="ibox">
-    <update-product :categories="categories"></update-product>
+    <update-product :categories="categories" :shop_info="shop_setting"></update-product>
 </div>
 <div class="ibox">
     <discount-product :categories="categories"></discount-product>
@@ -212,7 +212,7 @@
 
         mixins : [Mixin],
 
-        props : ['currency'],
+        props : ['currency','shop_setting'],
 
         components : {
 

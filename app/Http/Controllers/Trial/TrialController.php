@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Trial;
+namespace App\Http\Controllers\Setting;
 
 use App\Http\Controllers\Controller;
 use Cart;
