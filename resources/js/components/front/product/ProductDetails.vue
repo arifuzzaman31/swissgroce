@@ -442,7 +442,7 @@ export default {
           if (response.data.data.length > 0) {
             this.hotProducts = response.data.data;
           } else {
-            console.log("Product not available");
+
           }
         })
         .catch((e) => console.log(e));

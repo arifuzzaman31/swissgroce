@@ -22,6 +22,7 @@ class CreateUsersTable extends Migration
             $table->string('address')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password')->nullable();
+            $table->integer('location_id')->default(0)->nullable();
             $table->double('points')->default(0)->comment = "according points user will get bonus";
             $table->tinyInteger('status')->default(1);
             $table->rememberToken();

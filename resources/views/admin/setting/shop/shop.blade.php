@@ -16,16 +16,17 @@
                 </div>
                 <div class="col-sm-8">
                     <div class="title-action">
-        <!--                 <a data-toggle="modal" class="btn btn-primary" href="#modal-form">Create Product</a> -->
+                        <a data-toggle="modal" class="btn btn-outline-secondary" href="#pwaModal">Click here For PWA App Setting</a>
                     </div>
                 </div>
             </div>
 
 
- 
+
 
             <div class="wrapper wrapper-content white-bg">
                <shop-setting></shop-setting>
+               <pwa-setting></pwa-setting>
             </div>
 
 @endsection
@@ -33,4 +34,3 @@
 @push('script')
  <script src="{{ asset('public/js/shop_setting.js') }}"></script>
 @endpush
-
