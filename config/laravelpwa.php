@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'name'     => 'LaravelPWA',
+    'name'     => 'Limmex',
     'manifest' => [
-        'name'             => env('APP_NAME', 'My PWA App'),
+        'name'             => 'Limmex',
         'short_name'       => 'PWA',
         'start_url'        => '/',
         'background_color' => '#ffffff',
