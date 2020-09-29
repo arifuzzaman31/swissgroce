@@ -68,7 +68,8 @@ Route::get('my-coupon','Front\User\UserController@myCoupon')->name('my.coupon');
 });
 
 
-// otp login system or just login with phone number 
+// otp login system or just login with phone number
+Route::get('front/login','OTP\OTPController@devlog');
 Route::group(['middleware' => 'guest'],function(){
 Route::get('dev/test','Admin\AdminController@tester');	
 Route::post('otp','OTP\OTPController@store')->name('send.otp');

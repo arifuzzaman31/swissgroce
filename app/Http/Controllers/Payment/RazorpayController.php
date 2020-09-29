@@ -27,6 +27,7 @@ class RazorpayController extends Controller
 
     public function Initiate(Request $request,$order_id)
     {
+        // return $this->razorpayId.'------>-----'.$this->razorpayKey;
         // Let's see the documentation for creating the order
     	$order_data    = Order::find($order_id);
         // Generate random receipt id
