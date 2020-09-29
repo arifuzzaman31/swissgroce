@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="{{ $shop_info->theme_color }}">
     @yield('meta')
     <link rel="shortcut icon" href="{{ asset('images/logo/'.$shop_info->favicon) }}" />
     <title>@yield('title',$shop_info->shop_name)</title>
@@ -27,3 +28,5 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/custom.css') }}">
     <!--google font css-->
     <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+
+    @laravelPWA

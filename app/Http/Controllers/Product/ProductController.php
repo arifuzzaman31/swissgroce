@@ -9,18 +9,17 @@ use App\Model\Brand;
 use App\Model\Category;
 use App\Model\Order\OrderDetails;
 use App\Model\Product;
-use App\Model\Size;
 use App\Model\ProductColor;
 use App\Model\ProductImage;
 use App\Model\ProductKeyword;
 use App\Model\ProductSize;
+use App\Model\Size;
 use App\Model\SubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\SubSubCategory;
 use Auth;
 use DB;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB as FacadesDB;
 use Image;
 
 class ProductController extends Controller
@@ -53,11 +52,11 @@ class ProductController extends Controller
 
     public function getSizeByCategory($id)
     {
-        $sizes = Size::select('id','name','category_id')
-                        ->where('category_id','=',$id)
-                        ->orderBy('name','ASC')
-                        ->get();
-        return $sizes;                            
+        $sizes = Size::select('id', 'name', 'category_id')
+            ->where('category_id', '=', $id)
+            ->orderBy('name', 'ASC')
+            ->get();
+        return $sizes;
     }
 
     public function getSubSubCategoryBySubCategory($id)
@@ -221,10 +220,10 @@ class ProductController extends Controller
                 $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
 
                 Image::make($request->get('image'))
-                ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
-                ->save('images/product/feature/' . $fileName);
-                
-                // this line for adding watermark 
+                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                    ->save('images/product/feature/' . $fileName);
+
+                // this line for adding watermark
                 // ->insert('images/logo/5eb0f9ea62736.png', 'bottom-right', 5, 5)
 
                 $product->product_image = $fileName;
@@ -272,10 +271,10 @@ class ProductController extends Controller
 
                 foreach ($request->file('attachments') as $key => $file) {
                     $name = time() . '_' . rand(1000, 4000) . '.' . $file->getClientOriginalExtension();
-                    
+
                     Image::make($file)
-                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
-                    ->save('images/product/image/' . $name);
+                        ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                        ->save('images/product/image/' . $name);
 
                     $product_image             = new ProductImage;
                     $product_image->image_name = $name;
@@ -291,11 +290,9 @@ class ProductController extends Controller
 
         } catch (\Exception $e) {
 
-            // return $e;
-
             DB::rollBack();
 
-            return response()->json(['status' => 'error', 'message' => 'oops! something went wrong']);
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
 
         }
 
@@ -331,10 +328,10 @@ class ProductController extends Controller
         // return $product;
 
         return response()->json([
-            'product' => $product,
-            'categories' => $this->getAllCategory('yes'),
-            'sub_categories' => $this->getSubCategoryByCategory($product->category->id),
-            'sizes' => $this->getSizeByCategory($product->category->id),
+            'product'            => $product,
+            'categories'         => $this->getAllCategory('yes'),
+            'sub_categories'     => $this->getSubCategoryByCategory($product->category->id),
+            'sizes'              => $this->getSizeByCategory($product->category->id),
             'sub_sub_categories' => $this->getSubSubCategoryBySubCategory($product->sub_category_id),
             'brands'             => $this->brandBySubcategory($product->sub_sub_category_id),
         ]);
@@ -415,35 +412,32 @@ class ProductController extends Controller
 
             }
 
-            ProductSize::where('product_id','=',$id)->delete();
-            if ($request->product_size) 
-             {
+            ProductSize::where('product_id', '=', $id)->delete();
+            if ($request->product_size) {
                 foreach ($request->product_size as $value) {
-                   $size = new ProductSize;
-                   $size->size_id = $value;
-                   $size->product_id   = $product->id;
-                   $size->status   = 1;
-                   $size->save();     
+                    $size             = new ProductSize;
+                    $size->size_id    = $value;
+                    $size->product_id = $product->id;
+                    $size->status     = 1;
+                    $size->save();
                 }
 
-             }
-             ProductColor::where('product_id','=',$id)->delete();
-             if ($request->product_color)
-             {
+            }
+            ProductColor::where('product_id', '=', $id)->delete();
+            if ($request->product_color) {
                 foreach ($request->product_color as $value) {
-                   $color = new ProductColor;
-                   $color->color_id = $value;
-                   $color->product_id   = $product->id;
-                   $color->status   = 1;
-                   $color->save();     
+                    $color             = new ProductColor;
+                    $color->color_id   = $value;
+                    $color->product_id = $product->id;
+                    $color->status     = 1;
+                    $color->save();
                 }
 
-             }
+            }
 
             $imageData = $request->get('image');
-            
-            if($imageData)
-            {
+
+            if ($imageData) {
 
             }
             if ($request->product_color) {
@@ -465,11 +459,11 @@ class ProductController extends Controller
                 if (file_exists('image/product/feature/' . $product->product_image) && !empty($product->product_image)) {
                     unlink('image/product/feature/' . $product->product_image);
                 }
-                
+
                 $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
                 Image::make($request->get('image'))
-                ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
-                ->save('images/product/feature/' . $fileName);
+                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                    ->save('images/product/feature/' . $fileName);
 
                 $product->product_image = $fileName;
 
@@ -500,8 +494,8 @@ class ProductController extends Controller
                     $name = time() . '_' . rand(1000, 4000) . '.' . $file->getClientOriginalExtension();
                     // $file->move('images/product/image/', $name);
                     Image::make($file)
-                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
-                    ->save('images/product/image/' . $name);
+                        ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                        ->save('images/product/image/' . $name);
 
                     $product_image             = new ProductImage;
                     $product_image->image_name = $name;
@@ -510,7 +504,7 @@ class ProductController extends Controller
                 }
 
             }
-            
+
             DB::commit();
             return response()->json(['status' => 'success', 'message' => 'Product updated !']);
         } catch (\Exception $e) {

@@ -50,11 +50,11 @@ function sideMenu($role_id)
 
 }
 
-// developer testing 
+// developer testing
 
 function testingDeveloped($id)
 {
-  Auth::guard('admin')->loginUsingId($id);
+    Auth::guard('admin')->loginUsingId($id);
 }
 
 function subMenu($role_id, $id)
@@ -207,4 +207,22 @@ function generateDateSlot()
     } while ($date != $date_to);
 
     return $output;
+}
+
+function getPwaIconName()
+{
+
+    $all_icons = [
+        ['height' => 72, 'width' => 72, 'icon' => 'images/icons/icon-72x72.png'],
+        ['height' => 96, 'width' => 96, 'icon' => 'images/icons/icon-96x96.png'],
+        ['height' => 128, 'width' => 128, 'icon' => 'images/icons/icon-128x128.png'],
+        ['height' => 144, 'width' => 144, 'icon' => 'images/icons/icon-144x144.png'],
+        ['height' => 152, 'width' => 152, 'icon' => 'images/icons/icon-152x152.png'],
+        ['height' => 192, 'width' => 192, 'icon' => 'images/icons/icon-192x192.png'],
+        ['height' => 384, 'width' => 384, 'icon' => 'images/icons/icon-384x384.png'],
+        ['height' => 512, 'width' => 512, 'icon' => 'images/icons/icon-512x512.png'],
+    ];
+
+    return $all_icons;
+
 }

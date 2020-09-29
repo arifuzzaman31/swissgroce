@@ -17,6 +17,7 @@ class CreateOrdersTable extends Migration
             $table->integer('id')->unsigned();
             $table->primary('id');
             $table->integer('user_id')->comment = "customer id";
+            $table->integer('location_id')->nullable()->default(0)->comment = "location id";
             $table->string('customer_name')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
@@ -43,6 +44,7 @@ class CreateOrdersTable extends Migration
             $table->string('delivery_date')->nullable();
             $table->integer('delivered_by')->default(0);
             $table->integer('confirmed_by')->default(0);
+            $table->text('note')->nullable();
             $table->tinyInteger('status')->default(0)->comment = "0 pending,1=on process,2=on delivery,3 = delivered";
             $table->timestamps();
         });
