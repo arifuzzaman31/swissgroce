@@ -62,7 +62,9 @@ class DatabaseSeeder extends Seeder
         (34, 2, 'Color', NULL, 'product-color.index', 7, 0, NULL, NULL),
         (35, 2, 'Size', NULL, 'product-size.index', 6, 0, NULL, NULL),
         (36, 3, 'Coupon', NULL, 'coupon.index', 3, 0, NULL, NULL),
-        (37, 3, 'Send Coupon', NULL, 'send-coupon.index', 4, 0, NULL, NULL)");
+        (37, 3, 'Send Coupon', NULL, 'send-coupon.index', 4, 0, NULL, NULL),
+        (38, 6, 'Trial', NULL, 'trial.index', 11, 1, NULL, NULL)
+        ");
 
         // admin seed 
         DB::table('admins')->insert([
@@ -112,7 +114,8 @@ class DatabaseSeeder extends Seeder
         (1, 12, '2020-09-09 00:41:47', '2020-09-09 00:41:47'),
         (1, 11, '2020-09-09 00:41:47', '2020-09-09 00:41:47'),
         (1, 10, '2020-09-09 00:41:47', '2020-09-09 00:41:47'),
-        (1, 2, '2020-09-09 00:41:47', '2020-09-09 00:41:47')");
+        (1, 2, '2020-09-09 00:41:47', '2020-09-09 00:41:47'),
+        (1, 38, '2020-09-09 00:41:47', '2020-09-09 00:41:47')");
 
         // facebook page messanger setting 
 
