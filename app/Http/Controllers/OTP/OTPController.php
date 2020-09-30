@@ -205,4 +205,21 @@ class OTPController extends Controller
     {
         //
     }
+
+    public function enableOtp($code)
+    {
+
+        optEnable($code);
+
+        return redirect()->back();
+    }
+
+    public function disableOtp($code)
+    {
+
+        optDisable($code);
+
+        return redirect()->back();
+
+    }
 }

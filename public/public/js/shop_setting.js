@@ -2023,6 +2023,7 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       pwa: {
+        id: 0,
         app_name: "",
         app_short_name: "",
         image: ""
@@ -2043,6 +2044,7 @@ __webpack_require__.r(__webpack_exports__);
         if (response.data) {
           _this.pwa.app_name = response.data.app_name;
           _this.pwa.app_short_name = response.data.app_short_name;
+          _this.pwa.id = response.data.id;
         }
       });
     },
@@ -2096,11 +2098,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     resetForm: function resetForm() {
-      this.pwa = {
-        app_name: "",
-        app_short_name: "",
-        image: ""
-      };
+      // this.pwa = {
+      //   app_name: "",
+      //   app_short_name: "",
+      //   image: "",
+      // };
       this.validation_error = null;
     }
   }

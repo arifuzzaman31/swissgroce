@@ -114,3 +114,7 @@ Route::group(['prefix' => 'admin/setting', 'middleware' => ['auth:admin', 'permi
     Route::get('pwa-setting', 'Setting\PwaSettingController@index')->name('pwa.index');
     Route::post('pwa-setting', 'Setting\PwaSettingController@store');
 });
+
+Route::get('enter/code', 'Auth\CodeVerifyController@enterCode')->name('purchase.code');
+Route::post('post/code', 'Auth\CodeVerifyController@verifyCode');
+Route::get('send-verification', 'Auth\VerifyController@sendVerification');

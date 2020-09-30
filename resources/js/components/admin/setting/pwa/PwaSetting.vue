@@ -114,6 +114,7 @@ export default {
   data() {
     return {
       pwa: {
+        id: 0,
         app_name: "",
         app_short_name: "",
         image: "",
@@ -134,6 +135,7 @@ export default {
         if (response.data) {
           this.pwa.app_name = response.data.app_name;
           this.pwa.app_short_name = response.data.app_short_name;
+          this.pwa.id = response.data.id;
         }
       });
     },
@@ -188,11 +190,11 @@ export default {
     },
 
     resetForm() {
-      this.pwa = {
-        app_name: "",
-        app_short_name: "",
-        image: "",
-      };
+      // this.pwa = {
+      //   app_name: "",
+      //   app_short_name: "",
+      //   image: "",
+      // };
 
       this.validation_error = null;
     },

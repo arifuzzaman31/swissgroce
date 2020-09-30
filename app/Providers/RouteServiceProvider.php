@@ -59,61 +59,61 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
 
-        // general route 
-        Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/web.php'));
+        // general route
+        Route::middleware(['web', 'code'])
+            ->namespace($this->namespace)
+            ->group(base_path('routes/web.php'));
 
-             // product route 
+        // product route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/product.php'));             
+            ->namespace($this->namespace)
+            ->group(base_path('routes/product.php'));
 
-             // offer route 
+        // offer route
 
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/offers.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/offers.php'));
 
-            // settings  route 
+        // settings  route don't apply code middleware here
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/settings.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/settings.php'));
 
-            // admin  route 
+        // admin  route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/admin.php')); 
+            ->namespace($this->namespace)
+            ->group(base_path('routes/admin.php'));
 
-           // order  route 
+        // order  route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/order.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/order.php'));
 
-           // cart  route 
+        // cart  route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/cart.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/cart.php'));
 
-           // customer  route 
+        // customer  route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/customer.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/customer.php'));
 
-        // Report  route 
+        // Report  route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/report.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/report.php'));
 
-       // user profile  route 
+        // user profile  route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/user.php'));   
+            ->namespace($this->namespace)
+            ->group(base_path('routes/user.php'));
 
-       // payment related route  
+        // payment related route
         Route::middleware('web')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/payment.php'));
+            ->namespace($this->namespace)
+            ->group(base_path('routes/payment.php'));
     }
 
     /**
@@ -126,8 +126,8 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapApiRoutes()
     {
         Route::prefix('api')
-             ->middleware('api')
-             ->namespace($this->namespace)
-             ->group(base_path('routes/api.php'));
+            ->middleware('api')
+            ->namespace($this->namespace)
+            ->group(base_path('routes/api.php'));
     }
 }
