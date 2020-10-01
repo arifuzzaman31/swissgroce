@@ -1,5 +1,5 @@
 @extends('admin.master')
-@section('title','Trial')
+@section('title','Trail Setting')
 @section('content')
 
    <div class="row wrapper border-bottom white-bg page-heading">
@@ -16,12 +16,12 @@
         </div>
         <div class="col-sm-8">
             <div class="title-action">
-                <a data-toggle="modal" class="btn btn-primary" href="#modal-form">Create New</a>
+                <!-- <a data-toggle="modal" class="btn btn-primary" href="#modal-form">Create New</a> -->
             </div>
         </div>
     </div>
 
-    <create-page></create-page>
+    <!-- <create-page></create-page> -->
 
     <div class="wrapper wrapper-content">
        <trial-setting></trial-setting>
@@ -31,5 +31,5 @@
 
 @push('script')
  <script src="{{ asset('public/js/shop_setting.js') }}"></script>
- 
+
 @endpush

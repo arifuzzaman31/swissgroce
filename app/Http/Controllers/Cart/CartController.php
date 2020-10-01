@@ -343,16 +343,11 @@ class CartController extends Controller
                     ]);
             } elseif ($request->payment_method == AllStatic::$ssl) {
                 return redirect()->route('payment.ssl', $order_id);
-            } 
-            elseif ($request->payment_method == AllStatic::$razor) 
-            {
+            } elseif ($request->payment_method == AllStatic::$razor) {
                 return redirect()->route('Razorpay', $order_id);
-            }
-            elseif ($request->payment_method == AllStatic::$flutterwave) 
-            {
+            } elseif ($request->payment_method == AllStatic::$flutterwave) {
                 return redirect()->route('flutter.payment', $order_id);
-            }
-             else {
+            } else {
 
                 // default order will save as cash on delivery
 

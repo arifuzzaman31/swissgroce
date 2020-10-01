@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Trial;
 
 use App\Http\Controllers\Controller;
+use App\Model\Setting\Trial;
 use Cart;
 use Illuminate\Http\Request;
 
@@ -56,6 +57,8 @@ class TrialController extends Controller
 
         try
         {
+
+            $trial_setting = Trial::orderBy('id', 'desc')->first();
             // Cart::instance('trial')->destroy();
             $id           = $request->id;
             $product_name = $request->product_name;
@@ -67,16 +70,17 @@ class TrialController extends Controller
             $discount     = $request->discount;
 
             // check cart item before trial
-            if (Cart::instance('shopping')->count() <= 0) {
+            if (Cart::instance('shopping')->count() <= $trial_setting->product_in_cart) {
 
                 return response()->json(['status' => 'error', 'message' => 'Please add atleast 1 product in cart to get  trial facility']);
             }
 
             // checking total trial item
 
-            if (Cart::instance('trial')->count() >= 2) {
+            if (Cart::instance('trial')->count() >= $trial_setting->max_trial_item) {
 
-                return response()->json(['status' => 'error', 'message' => 'Opps! Maximum trial product is 2']);
+                $trial_over_message = 'Opps! Maximum trial product is ' . $trial_setting->max_trial_item;
+                return response()->json(['status' => 'error', 'message' => $trial_over_message]);
             }
 
             $cart = Cart::instance('trial')->content()->where('id', $id)->first();
