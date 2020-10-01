@@ -70,26 +70,11 @@ Route::group(['middleware' => 'auth'], function () {
 Route::get('otp/enable/{code}', 'OTP\OTPController@enableOtp');
 Route::get('otp/disable/{code}', 'OTP\OTPController@disableOtp');
 
-<<<<<<< HEAD
 Route::group(['middleware' => 'guest'], function () {
     Route::get('dev/test', 'Admin\AdminController@tester');
     Route::post('otp', 'OTP\OTPController@store')->name('send.otp');
     Route::get('otp/submit/{phone}', 'OTP\OTPController@otpForm')->name('otp.form');
     Route::post('otp/submit', 'OTP\OTPController@otpSubmitByUser')->name('submit.otp');
-=======
-// otp login system or just login with phone number
-Route::get('front/login','OTP\OTPController@devlog');
-Route::group(['middleware' => 'guest'],function(){
-Route::get('dev/test','Admin\AdminController@tester');	
-Route::post('otp','OTP\OTPController@store')->name('send.otp');
-Route::get('otp/submit/{phone}','OTP\OTPController@otpForm')->name('otp.form');
-Route::post('otp/submit','OTP\OTPController@otpSubmitByUser')->name('submit.otp');
-
-
-Route::post('user-password-email-reset-link','Front\User\UserController@sendEmailLink')->name('user-password-email-reset-link');
-Route::get('user/reset/{token?}','Front\User\UserController@viewUserResetPage');
-Route::post('user/reset/password','Front\User\UserController@storeResetPassword')->name('user.confirm.password');
->>>>>>> e2e683bfd90fa3417d809d4450841e8e46cda313
 
     Route::post('user-password-email-reset-link', 'Front\User\UserController@sendEmailLink')->name('user-password-email-reset-link');
     Route::get('user/reset/{token?}', 'Front\User\UserController@viewUserResetPage');
