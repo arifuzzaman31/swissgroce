@@ -1,6 +1,7 @@
 @extends('front.master.master')
    @php 
     $currency = getCurrentCurrency();
+    $trial_setting = trialSetting();
    @endphp  
 @section('title')
 {{ $product->product_name }}
@@ -65,7 +66,7 @@
         </div>
         <!--        end breadcrumbs-->
  
-      <product-details :product='@json($product)' :currency='@json($currency)' :shop_info="{{ $shop_info }}"></product-details>
+      <product-details :product='@json($product)' :currency='@json($currency)' :trial_setting='@json($trial_setting)'></product-details>
    <!-- home category from js  -->
     <!-- <product-details :product='@json($product)'></product-details> -->
    <!-- home category from js  -->
