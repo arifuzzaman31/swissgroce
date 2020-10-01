@@ -22,7 +22,12 @@
                 max="11"
                 v-model="form_data.code"
               />
-              <p class="ptsan-regular text-danger"></p>
+              <p
+                class="ptsan-regular text-danger"
+                v-if="validation_error.hasOwnProperty('code')"
+              >
+                {{ validation_error.code[0] }}
+              </p>
             </div>
 
             <button
@@ -30,7 +35,8 @@
               class="button button-md bg-dark2 color-white mb20 theme-background"
               style="width: 100%"
             >
-              Verify
+              <span v-if="!isLoading">Verify</span>
+              <span v-else>Verifying....</span>
             </button>
           </form>
         </div>
@@ -60,17 +66,16 @@ export default {
     getVerified() {
       this.isLoading = true;
       axios
-        .post(base_url + "post/code")
+        .post(base_url + "post/code", this.form_data)
         .then((response) => {
-          if (response.data.success) {
-            //   another axios call
+          if (response.data.status == "success") {
             this.verificationConfirm();
           } else {
             this.validationError("Invalid Purchase Code");
             this.isLoading = false;
           }
         })
-        .catch((error) => {
+        .catch((err) => {
           if (err.response.status == 422) {
             this.validation_error = err.response.data.errors;
 
@@ -86,7 +91,9 @@ export default {
 
     verificationConfirm() {
       axios.get(base_url + "send-verification").then((response) => {
-        //   redirect user to home
+        this.isLoading = false;
+        this.successMessage({ status: "success", message: "Successful" });
+        window.location.replace(base_url);
       });
     },
   },

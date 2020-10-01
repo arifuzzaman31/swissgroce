@@ -1,5 +1,6 @@
 <?php
 use App\AllStatic;
+use App\Model\Setting\InstalltionSetting;
 use App\Model\Slider;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -196,6 +197,37 @@ function homeSlider()
     return cache()->rememberForever('home-slider', function () {
         return Slider::where('status', '=', AllStatic::$active)->get();
     });
+}
+
+function codeCheker()
+{
+    return $check = InstalltionSetting::orderBy('id', 'desc')->first();
+}
+
+function verifyCustomer()
+{
+
+    $code = codeCheker();
+
+    $curl = curl_init();
+
+    curl_setopt_array($curl, array(
+        CURLOPT_URL            => "192.168.0.9/laravel/public/api/verify",
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING       => "",
+        CURLOPT_MAXREDIRS      => 10,
+        CURLOPT_TIMEOUT        => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST  => "POST",
+        CURLOPT_POSTFIELDS     => array(
+            'purchase_code' => $code->purchase_code,
+            'url'           => url('/'),
+            'client_ip'     => request()->ip()),
+    ));
+
+    $response = curl_exec($curl);
+
 }
 
 // calculating minute difference between to date time

@@ -8,14 +8,18 @@
       </div>
     </div>
     <div class="row offers">
-      <div class="col-6 col-lg-3 col-sm-6" v-for="value in saleProducts" :key="value.id">
+      <div
+        class="col-6 col-lg-3 col-sm-6"
+        v-for="value in saleProducts"
+        :key="value.id"
+      >
         <single-product :currency="currency" :product="value"></single-product>
       </div>
 
       <infinite-loading spinner="bubbles" @infinite="infiniteHandler">
         <div slot="spinner">
           <div class="col-md-12 text-center">
-            <img :src="url+'images/loading.gif'" />
+            <img :src="url + 'images/loading.gif'" />
           </div>
         </div>
         <div slot="no-more"></div>
@@ -63,7 +67,7 @@ export default {
             this.saleProducts = response.data.data;
             this.page += 1;
           } else {
-            console.log("Product not available");
+            // console.log("Product not available");
           }
         })
         .catch((e) => console.log(e));

@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Model\Setting\InstalltionSetting;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -17,7 +16,7 @@ class CodecanyonMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        $setting = InstalltionSetting::orderBy('id', 'desc')->first();
+        $setting = codeCheker();
 
         if ($setting) {
             return $next($request);

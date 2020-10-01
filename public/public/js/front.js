@@ -2519,16 +2519,17 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
+//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currency', 'category_id', 'category_name'],
+  props: ["currency", "category_id", "category_name"],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
-    'single-product': _product_SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
-    'infinite-loading': vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
+    "single-product": _product_SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "infinite-loading": vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
   },
   data: function data() {
     return {
@@ -2545,8 +2546,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       if (response.data.data.length > 0) {
         _this.categoryProducts = response.data.data;
         _this.page += 1;
-      } else {
-        console.log('No users found.');
+      } else {// console.log('No users found.');
       }
     })["catch"](function (e) {
       return console.log(e);
@@ -2554,7 +2554,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + 'category-product-list/' + this.category_id + '?page=' + this.page);
+      return axios.get(base_url + "category-product-list/" + this.category_id + "?page=" + this.page);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
@@ -2937,13 +2937,20 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['campaignid', 'currency'],
+  props: ["campaignid", "currency"],
   components: {
-    'single-product': _product_SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
+    "single-product": _product_SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     return {
@@ -2961,8 +2968,8 @@ __webpack_require__.r(__webpack_exports__);
 
       // console.log(this.campaignid)
       this.isLoading = true;
-      axios.get(base_url + 'offered-product/' + this.campaignid.id).then(function (response) {
-        console.log(response.data);
+      axios.get(base_url + "offered-product/" + this.campaignid.id).then(function (response) {
+        //  console.log(response.data)
         _this.offerProduct = response.data.data;
         _this.isLoading = false;
       });
@@ -3365,16 +3372,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 
-;
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currency'],
+  props: ["currency"],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
-    'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "single-product": _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
     Carousel: vue_carousel__WEBPACK_IMPORTED_MODULE_3__["Carousel"],
     Slide: vue_carousel__WEBPACK_IMPORTED_MODULE_3__["Slide"]
   },
@@ -3391,8 +3401,8 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      // will pull last 20 hod deal item 
-      return axios.get(base_url + 'hot-deal');
+      // will pull last 20 hod deal item
+      return axios.get(base_url + "hot-deal");
     },
     getDeals: function getDeals() {
       var _this = this;
@@ -4443,6 +4453,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -4476,8 +4490,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         if (response.data.data.length > 0) {
           _this.saleProducts = response.data.data;
           _this.page += 1;
-        } else {
-          console.log("Product not available");
+        } else {// console.log("Product not available");
         }
       })["catch"](function (e) {
         return console.log(e);
@@ -4842,6 +4855,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -4862,16 +4881,15 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.isLoading = true;
-      axios.post(base_url + "post/code").then(function (response) {
-        if (response.data.success) {
-          //   another axios call
+      axios.post(base_url + "post/code", this.form_data).then(function (response) {
+        if (response.data.status == "success") {
           _this.verificationConfirm();
         } else {
           _this.validationError("Invalid Purchase Code");
 
           _this.isLoading = false;
         }
-      })["catch"](function (error) {
+      })["catch"](function (err) {
         if (err.response.status == 422) {
           _this.validation_error = err.response.data.errors;
 
@@ -4886,7 +4904,17 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     verificationConfirm: function verificationConfirm() {
-      axios.get(base_url + "send-verification").then(function (response) {//   redirect user to home
+      var _this2 = this;
+
+      axios.get(base_url + "send-verification").then(function (response) {
+        _this2.isLoading = false;
+
+        _this2.successMessage({
+          status: "success",
+          message: "Successful"
+        });
+
+        window.location.replace(base_url);
       });
     }
   }
@@ -31614,7 +31642,8 @@ var render = function() {
                       _vm.url +
                       "images/campaign/banner/" +
                       _vm.campaignid.image,
-                    expression: "url+'images/campaign/banner/'+campaignid.image"
+                    expression:
+                      "url + 'images/campaign/banner/' + campaignid.image"
                   }
                 ],
                 staticClass: "img-fluid",
@@ -33772,7 +33801,15 @@ var render = function() {
                   }
                 }),
                 _vm._v(" "),
-                _c("p", { staticClass: "ptsan-regular text-danger" })
+                _vm.validation_error.hasOwnProperty("code")
+                  ? _c("p", { staticClass: "ptsan-regular text-danger" }, [
+                      _vm._v(
+                        "\n              " +
+                          _vm._s(_vm.validation_error.code[0]) +
+                          "\n            "
+                      )
+                    ])
+                  : _vm._e()
               ]),
               _vm._v(" "),
               _c(
@@ -33783,7 +33820,11 @@ var render = function() {
                   staticStyle: { width: "100%" },
                   attrs: { type: "submit" }
                 },
-                [_vm._v("\n            Verify\n          ")]
+                [
+                  !_vm.isLoading
+                    ? _c("span", [_vm._v("Verify")])
+                    : _c("span", [_vm._v("Verifying....")])
+                ]
               )
             ]
           )
