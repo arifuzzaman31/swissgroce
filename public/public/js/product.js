@@ -2415,7 +2415,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['categories'],
+  props: ['categories', 'shop_setting'],
   components: {
     VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_2__["VueEditor"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
@@ -2720,7 +2720,8 @@ __webpack_require__.r(__webpack_exports__);
 
         _this9.colors.push(response.data);
 
-        _this9.product.color.push(response.data);
+        _this9.product.color.push(response.data); // $('#modal-form').modal('show')
+
       })["catch"](function (err) {
         if (err.response.status == 422) {
           _this9.validation_error = err.response.data.errors;
@@ -3278,6 +3279,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
+  props: ['shop_info'],
   components: {
     VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_2__["VueEditor"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
@@ -3922,7 +3924,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['currency'],
+  props: ['currency', 'shop_setting'],
   components: {
     'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
     'update-product': _UpdateProduct__WEBPACK_IMPORTED_MODULE_4__["default"],
@@ -44229,7 +44231,7 @@ var render = function() {
                         _c(
                           "span",
                           {
-                            staticClass: "btn btn-primary btn-sm",
+                            staticClass: "float-right",
                             on: {
                               click: function($event) {
                                 return _vm.colorModal()
@@ -44343,54 +44345,57 @@ var render = function() {
                     )
                   ]),
                   _vm._v(" "),
-                  _c("div", { staticClass: "col-md-3" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Trialable")]),
-                      _vm._v(" "),
-                      _c(
-                        "select",
-                        {
-                          directives: [
-                            {
-                              name: "model",
-                              rawName: "v-model",
-                              value: _vm.product.trialable,
-                              expression: "product.trialable"
-                            }
-                          ],
-                          staticClass: "form-control",
-                          on: {
-                            change: function($event) {
-                              var $$selectedVal = Array.prototype.filter
-                                .call($event.target.options, function(o) {
-                                  return o.selected
-                                })
-                                .map(function(o) {
-                                  var val = "_value" in o ? o._value : o.value
-                                  return val
-                                })
-                              _vm.$set(
-                                _vm.product,
-                                "trialable",
-                                $event.target.multiple
-                                  ? $$selectedVal
-                                  : $$selectedVal[0]
-                              )
-                            }
-                          }
-                        },
-                        [
-                          _c("option", { attrs: { value: "1" } }, [
-                            _vm._v("ON")
-                          ]),
+                  _vm.shop_setting.trial == 1
+                    ? _c("div", { staticClass: "col-md-3" }, [
+                        _c("div", { staticClass: "form-group" }, [
+                          _c("label", [_vm._v("Trialable")]),
                           _vm._v(" "),
-                          _c("option", { attrs: { value: "0" } }, [
-                            _vm._v("OFF")
-                          ])
-                        ]
-                      )
-                    ])
-                  ]),
+                          _c(
+                            "select",
+                            {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.product.trialable,
+                                  expression: "product.trialable"
+                                }
+                              ],
+                              staticClass: "form-control",
+                              on: {
+                                change: function($event) {
+                                  var $$selectedVal = Array.prototype.filter
+                                    .call($event.target.options, function(o) {
+                                      return o.selected
+                                    })
+                                    .map(function(o) {
+                                      var val =
+                                        "_value" in o ? o._value : o.value
+                                      return val
+                                    })
+                                  _vm.$set(
+                                    _vm.product,
+                                    "trialable",
+                                    $event.target.multiple
+                                      ? $$selectedVal
+                                      : $$selectedVal[0]
+                                  )
+                                }
+                              }
+                            },
+                            [
+                              _c("option", { attrs: { value: "1" } }, [
+                                _vm._v("ON")
+                              ]),
+                              _vm._v(" "),
+                              _c("option", { attrs: { value: "0" } }, [
+                                _vm._v("OFF")
+                              ])
+                            ]
+                          )
+                        ])
+                      ])
+                    : _vm._e(),
                   _vm._v(" "),
                   _c("div", { staticClass: "col-md-4" }, [
                     _c("div", { staticClass: "form-group" }, [
@@ -45741,7 +45746,7 @@ var render = function() {
                         _c(
                           "span",
                           {
-                            staticClass: "btn btn-primary btn-sm",
+                            staticClass: "float-right",
                             on: {
                               click: function($event) {
                                 return _vm.colorModalUpdate()
@@ -45855,54 +45860,57 @@ var render = function() {
                     )
                   ]),
                   _vm._v(" "),
-                  _c("div", { staticClass: "col-md-3" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Trialable")]),
-                      _vm._v(" "),
-                      _c(
-                        "select",
-                        {
-                          directives: [
-                            {
-                              name: "model",
-                              rawName: "v-model",
-                              value: _vm.product.trialable,
-                              expression: "product.trialable"
-                            }
-                          ],
-                          staticClass: "form-control",
-                          on: {
-                            change: function($event) {
-                              var $$selectedVal = Array.prototype.filter
-                                .call($event.target.options, function(o) {
-                                  return o.selected
-                                })
-                                .map(function(o) {
-                                  var val = "_value" in o ? o._value : o.value
-                                  return val
-                                })
-                              _vm.$set(
-                                _vm.product,
-                                "trialable",
-                                $event.target.multiple
-                                  ? $$selectedVal
-                                  : $$selectedVal[0]
-                              )
-                            }
-                          }
-                        },
-                        [
-                          _c("option", { attrs: { value: "1" } }, [
-                            _vm._v("ON")
-                          ]),
+                  _vm.shop_info.trial == 1
+                    ? _c("div", { staticClass: "col-md-3" }, [
+                        _c("div", { staticClass: "form-group" }, [
+                          _c("label", [_vm._v("Trialable")]),
                           _vm._v(" "),
-                          _c("option", { attrs: { value: "0" } }, [
-                            _vm._v("OFF")
-                          ])
-                        ]
-                      )
-                    ])
-                  ]),
+                          _c(
+                            "select",
+                            {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.product.trialable,
+                                  expression: "product.trialable"
+                                }
+                              ],
+                              staticClass: "form-control",
+                              on: {
+                                change: function($event) {
+                                  var $$selectedVal = Array.prototype.filter
+                                    .call($event.target.options, function(o) {
+                                      return o.selected
+                                    })
+                                    .map(function(o) {
+                                      var val =
+                                        "_value" in o ? o._value : o.value
+                                      return val
+                                    })
+                                  _vm.$set(
+                                    _vm.product,
+                                    "trialable",
+                                    $event.target.multiple
+                                      ? $$selectedVal
+                                      : $$selectedVal[0]
+                                  )
+                                }
+                              }
+                            },
+                            [
+                              _c("option", { attrs: { value: "1" } }, [
+                                _vm._v("ON")
+                              ]),
+                              _vm._v(" "),
+                              _c("option", { attrs: { value: "0" } }, [
+                                _vm._v("OFF")
+                              ])
+                            ]
+                          )
+                        ])
+                      ])
+                    : _vm._e(),
                   _vm._v(" "),
                   _c("div", { staticClass: "col-md-4" }, [
                     _c("div", { staticClass: "form-group" }, [
@@ -46877,7 +46885,11 @@ var render = function() {
       _c(
         "div",
         { staticClass: "ibox" },
-        [_c("update-product", { attrs: { categories: _vm.categories } })],
+        [
+          _c("update-product", {
+            attrs: { categories: _vm.categories, shop_info: _vm.shop_setting }
+          })
+        ],
         1
       ),
       _vm._v(" "),

@@ -161,7 +161,7 @@
 							</div>
 							<div class="col-md-4">
 							<div class="form-group">
-								<label>Chose Color</label> <span @click="colorModal()" class="btn btn-primary btn-sm">Add Color</span>
+								<label>Chose Color</label> <span class="float-right" @click="colorModal()">Add Color</span>
 								<multiselect v-model="product.color" id="ajax" label="name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="colors" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
 
 									<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag" :style="{'color':'#fff','background-color':option.color_code}"><span >{{ option.name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
@@ -172,7 +172,7 @@
 							</div>
 							</div>
 
-							<div class="col-md-3">
+							<div class="col-md-3" v-if="shop_setting.trial == 1">
 								<div class="form-group">
 									<label>Trialable</label>
 									<select class="form-control" v-model="product.trialable">
@@ -296,7 +296,7 @@
 
 		mixins : [Mixin],
 
-		props: ['categories'],
+		props: ['categories','shop_setting'],
 
 		components : {
 			VueEditor,
@@ -647,6 +647,7 @@
 						console.log(response.data)
 						this.colors.push(response.data)
 						this.product.color.push(response.data)
+						// $('#modal-form').modal('show')
             	})
             	.catch(err => {
 

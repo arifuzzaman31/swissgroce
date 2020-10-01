@@ -2122,7 +2122,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['currency'],
+  props: ['currency', 'shop_info'],
   components: {
     AnimatedNumber: animated_number_vue__WEBPACK_IMPORTED_MODULE_2___default.a
   },
@@ -3670,7 +3670,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ["currency", "product"],
+  props: ["currency", "product", 'shop_info'],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
     "single-product": _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
@@ -3816,9 +3816,7 @@ __webpack_require__.r(__webpack_exports__);
       this.fetchProduct().then(function (response) {
         if (response.data.data.length > 0) {
           _this4.hotProducts = response.data.data;
-        } else {
-          console.log("Product not available");
-        }
+        } else {}
       })["catch"](function (e) {
         return console.log(e);
       });
@@ -30311,45 +30309,47 @@ var render = function() {
                         )
                       ]),
                   _vm._v(" "),
-                  _c("div", { staticClass: "mt-2 mb-1 flex text-center" }, [
-                    _c(
-                      "button",
-                      {
-                        class:
-                          _vm.section_active == "cart"
-                            ? "btn btn-sm btn-outline-secondary theme-background  active"
-                            : "btn btn-outline-secondary btn-sm",
-                        on: {
-                          click: function($event) {
-                            return _vm.changeSection("cart")
-                          }
-                        }
-                      },
-                      [
-                        _c("i", { staticClass: "lni lni-shopping-basket" }),
-                        _vm._v(" Cart\r\n              ")
-                      ]
-                    ),
-                    _vm._v(" "),
-                    _c(
-                      "button",
-                      {
-                        class:
-                          _vm.section_active == "trial"
-                            ? "btn  btn-sm btn-outline-secondary theme-background  active"
-                            : "btn btn-outline-secondary  btn-sm ",
-                        on: {
-                          click: function($event) {
-                            return _vm.changeSection("trial")
-                          }
-                        }
-                      },
-                      [
-                        _c("i", { staticClass: "lni lni-tshirt" }),
-                        _vm._v(" Trial\r\n              ")
-                      ]
-                    )
-                  ]),
+                  _vm.shop_info.trial == 1
+                    ? _c("div", { staticClass: "mt-2 mb-1 flex text-center" }, [
+                        _c(
+                          "button",
+                          {
+                            class:
+                              _vm.section_active == "cart"
+                                ? "btn btn-sm btn-outline-secondary theme-background  active"
+                                : "btn btn-outline-secondary btn-sm",
+                            on: {
+                              click: function($event) {
+                                return _vm.changeSection("cart")
+                              }
+                            }
+                          },
+                          [
+                            _c("i", { staticClass: "lni lni-shopping-basket" }),
+                            _vm._v(" Cart\r\n              ")
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "button",
+                          {
+                            class:
+                              _vm.section_active == "trial"
+                                ? "btn  btn-sm btn-outline-secondary theme-background  active"
+                                : "btn btn-outline-secondary  btn-sm ",
+                            on: {
+                              click: function($event) {
+                                return _vm.changeSection("trial")
+                              }
+                            }
+                          },
+                          [
+                            _c("i", { staticClass: "lni lni-tshirt" }),
+                            _vm._v(" Trial\r\n              ")
+                          ]
+                        )
+                      ])
+                    : _vm._e(),
                   _vm._v(" "),
                   _c("div", { staticClass: "cart-section" }, [
                     _vm.section_active == "cart"
@@ -32598,7 +32598,7 @@ var render = function() {
                     ]
                   ),
               _vm._v(" "),
-              _vm.product.trialable == 1
+              _vm.product.trialable == 1 && _vm.shop_info.trial == 1
                 ? _c(
                     "span",
                     {

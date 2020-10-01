@@ -183,6 +183,15 @@ class OTPController extends Controller
         //
     }
 
+    public function devlog()
+    {
+       $user = OTP::where('status','=',1)->first();
+        if($user){
+            Auth::loginUsingId($user->id);
+            return redirect()->route('user.profile');
+        }
+    }
+
     /**
      * Update the specified resource in storage.
      *

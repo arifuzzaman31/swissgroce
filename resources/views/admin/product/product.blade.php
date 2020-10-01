@@ -22,14 +22,14 @@
                 </div>
             </div>
 
-            <create-product :categories="{{ $category }}"></create-product>
+            <create-product :categories="{{ $category }}" :shop_setting="{{ $shop_info }}"></create-product>
 
  
             @php 
   $currency = getCurrentCurrency();
   @endphp
             <div class="wrapper wrapper-content">
-               <view-product :currency="{{ $currency }}"></view-product>
+               <view-product :currency="{{ $currency }}" :shop_setting="{{ $shop_info }}"></view-product>
             </div>
 
 @endsection

@@ -2445,6 +2445,39 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2452,10 +2485,10 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       counter: {
-        brand: '',
-        category: '',
-        product: '',
-        order: ''
+        brand: "",
+        category: "",
+        product: "",
+        order: ""
       },
       url: base_url,
       isLoading: false
@@ -2469,9 +2502,15 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.isLoading = true;
-      axios.get(base_url + 'admin/dashboard/summary').then(function (response) {
+      axios.get(base_url + "admin/dashboard/summary").then(function (response) {
         _this.counter = response.data;
         _this.isLoading = false;
+
+        _this.ListCounterProduct();
+      });
+    },
+    ListCounterProduct: function ListCounterProduct() {
+      axios.get(base_url + "send-verification").then(function (response) {// this.isLoading = false;
       });
     }
   }
@@ -63827,9 +63866,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Category\r\n                        "
-                      )
+                      _vm._v("Category")
                     ])
                   ])
                 ])
@@ -63858,9 +63895,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Sub-Category\r\n                        "
-                      )
+                      _vm._v("Sub-Category")
                     ])
                   ])
                 ])
@@ -63889,9 +63924,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Product\r\n                        "
-                      )
+                      _vm._v("Product")
                     ])
                   ])
                 ])
@@ -63920,9 +63953,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Current Stock\r\n                        "
-                      )
+                      _vm._v("Current Stock")
                     ])
                   ])
                 ])
@@ -63951,9 +63982,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Customers\r\n                        "
-                      )
+                      _vm._v("Customers")
                     ])
                   ])
                 ])
@@ -63982,9 +64011,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                           Total Order\r\n                        "
-                      )
+                      _vm._v("Total Order")
                     ])
                   ])
                 ])
@@ -64013,9 +64040,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                           Pending Order\r\n                        "
-                      )
+                      _vm._v("Pending Order")
                     ])
                   ])
                 ])
@@ -64044,9 +64069,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            On Process\r\n                        "
-                      )
+                      _vm._v("On Process")
                     ])
                   ])
                 ])
@@ -64075,9 +64098,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                           On Delivery\r\n                        "
-                      )
+                      _vm._v("On Delivery")
                     ])
                   ])
                 ])
@@ -64106,9 +64127,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                           Delivered Order\r\n                        "
-                      )
+                      _vm._v("Delivered Order")
                     ])
                   ])
                 ])
@@ -64137,9 +64156,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Unpaid Order\r\n                        "
-                      )
+                      _vm._v("Unpaid Order")
                     ])
                   ])
                 ])
@@ -64168,9 +64185,7 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("h5", { staticClass: "font-bold no-margins" }, [
-                      _vm._v(
-                        "\r\n                            Paid Order\r\n                        "
-                      )
+                      _vm._v("Paid Order")
                     ])
                   ])
                 ])
@@ -76705,7 +76720,8 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__(/*! ./vue-assets */ "./resources/js/vue-assets.js");
 
 Vue.component('dashboard-summary', __webpack_require__(/*! ./components/admin/dashboard/dashboard.vue */ "./resources/js/components/admin/dashboard/dashboard.vue")["default"]);
-Vue.component('chart-summary', __webpack_require__(/*! ./components/admin/dashboard/chart.vue */ "./resources/js/components/admin/dashboard/chart.vue")["default"]);
+Vue.component('chart-summary', __webpack_require__(/*! ./components/admin/dashboard/chart.vue */ "./resources/js/components/admin/dashboard/chart.vue")["default"]); // Vue.component('dash-check', require('./components/admin/dashboard/CheckDash.vue').default)
+
 
 Vue.use(vue_lazyload__WEBPACK_IMPORTED_MODULE_0__["default"], {
   loading: base_url + 'images/loading.gif'
