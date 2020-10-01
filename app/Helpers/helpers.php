@@ -133,21 +133,21 @@ function date_convert($data)
 
 function allPages()
 {
-    return cache()->rememberForever('static-page', function () {
+    return cache()->remember('static-page', 43000, function () {
         return App\Model\Setting\PageSetting::where('publish', 1)->get();
     });
 }
 
 function facebookChat()
 {
-    return cache()->rememberForever('facebook-setting', function () {
+    return cache()->remember('facebook-setting', 43000, function () {
         return App\Model\Setting\Messenger::orderBy('id', 'desc')->first();
     });
 }
 
 function googleAnalytics()
 {
-    return cache()->rememberForever('google-setting', function () {
+    return cache()->remember('google-setting', 43000, function () {
         return App\Model\Setting\GoogleAnalytic::orderBy('id', 'desc')->first();
     });
 }
@@ -155,7 +155,7 @@ function googleAnalytics()
 function frontCategory()
 {
 
-    return cache()->rememberForever('all-category', function () {
+    return cache()->remember('all-category', 43000, function () {
         return App\Model\Category::select('id', 'category_name', 'category_native_name', 'icon')
             ->with('sub_category.sub_sub_category')
             ->where('status', '=', 1)
@@ -180,7 +180,7 @@ function codeTrack()
 
 function getCurrentCurrency()
 {
-    return cache()->rememberForever('currency', function () {
+    return cache()->remember('currency', 43000, function () {
 
         return App\Model\Currency::where('currency_status', 1)->first();
     });
@@ -194,7 +194,7 @@ function getLocationData()
 
 function homeSlider()
 {
-    return cache()->rememberForever('home-slider', function () {
+    return cache()->remember('home-slider', 43000, function () {
         return Slider::where('status', '=', AllStatic::$active)->get();
     });
 }
