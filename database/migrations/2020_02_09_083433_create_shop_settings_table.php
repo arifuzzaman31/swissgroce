@@ -31,7 +31,6 @@ class CreateShopSettingsTable extends Migration
             $table->tinyInteger('hot_deal_status')->nullable()->default(1);
             $table->tinyInteger('slider_status')->nullable()->default(1);
             $table->tinyInteger('onsale_status')->nullable()->default(1);
-            $table->tinyInteger('trial')->nullable()->default(0)->comment = "0 for trail not show, 1 for trial available";
             $table->timestamps();
         });
     }

@@ -2122,7 +2122,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['currency', 'shop_info'],
+  props: ['currency', 'trial_setting'],
   components: {
     AnimatedNumber: animated_number_vue__WEBPACK_IMPORTED_MODULE_2___default.a
   },
@@ -3670,7 +3670,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ["currency", "product", 'shop_info'],
+  props: ["currency", "product", 'trial_setting'],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
     "single-product": _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
@@ -30309,7 +30309,7 @@ var render = function() {
                         )
                       ]),
                   _vm._v(" "),
-                  _vm.shop_info.trial == 1
+                  _vm.trial_setting.status == 1
                     ? _c("div", { staticClass: "mt-2 mb-1 flex text-center" }, [
                         _c(
                           "button",
@@ -32598,7 +32598,7 @@ var render = function() {
                     ]
                   ),
               _vm._v(" "),
-              _vm.product.trialable == 1 && _vm.shop_info.trial == 1
+              _vm.product.trialable == 1 && _vm.trial_setting.status == 1
                 ? _c(
                     "span",
                     {

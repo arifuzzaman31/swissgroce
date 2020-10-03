@@ -155,7 +155,7 @@
                   <i class="lni lni-shopping-basket"></i>
                 </a>
               </span>
-              <span class="button-wrapper" style="margin-top:-15px" v-if="(product.trialable == 1) && (shop_info.trial == 1)">
+              <span class="button-wrapper" style="margin-top:-15px" v-if="product.trialable == 1 && trial_setting.status == 1">
                 <a href="" class="button btn-cart" 
                 @click.prevent="addToTrial(product.id,
                             		product.product_name,
@@ -240,7 +240,7 @@ import Mixin from "../../../mixin";
 import SingleProduct from "./SingleProduct";
 
 export default {
-  props: ["currency", "product",'shop_info'],
+  props: ["currency", "product",'trial_setting'],
   mixins: [Mixin],
   components: {
     "single-product": SingleProduct,

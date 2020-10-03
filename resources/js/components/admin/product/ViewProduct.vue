@@ -178,7 +178,7 @@
     </div>
 
  <div class="ibox">
-    <update-product :categories="categories" :shop_info="shop_setting"></update-product>
+    <update-product :categories="categories" :trial_setting="trial_setting"></update-product>
 </div>
 <div class="ibox">
     <discount-product :categories="categories"></discount-product>
@@ -212,7 +212,7 @@
 
         mixins : [Mixin],
 
-        props : ['currency','shop_setting'],
+        props : ['currency','trial_setting'],
 
         components : {
 
@@ -262,6 +262,7 @@
         EventBus.$on('product-created',function(){
         // getting updated data when insert update delete happend 
         _this.getProduct();
+        location.reload();
 
     });
 

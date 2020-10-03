@@ -21,15 +21,15 @@
                     </div>
                 </div>
             </div>
-
-            <create-product :categories="{{ $category }}" :shop_setting="{{ $shop_info }}"></create-product>
-
- 
             @php 
-  $currency = getCurrentCurrency();
-  @endphp
+                $currency = getCurrentCurrency();
+                $trial_setting = trialSetting();
+            @endphp
+
+            <create-product :categories="{{ $category }}" :trial_setting='@json($trial_setting)'></create-product>
+
             <div class="wrapper wrapper-content">
-               <view-product :currency="{{ $currency }}" :shop_setting="{{ $shop_info }}"></view-product>
+               <view-product :currency="{{ $currency }}" :trial_setting='@json($trial_setting)'></view-product>
             </div>
 
 @endsection

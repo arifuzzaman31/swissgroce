@@ -2409,13 +2409,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['categories', 'shop_setting'],
+  props: ['categories', 'trial_setting'],
   components: {
     VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_2__["VueEditor"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
@@ -3273,13 +3274,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['shop_info'],
+  props: ['trial_setting'],
   components: {
     VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_2__["VueEditor"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
@@ -3491,11 +3493,12 @@ __webpack_require__.r(__webpack_exports__);
         if (response.data.status === 'success') {
           $('#modal-update').modal('hide');
 
-          _this6.resetForm();
-
           _this6.successMessage(response.data);
 
           _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
+
+          _this6.resetForm();
+
           _this6.button_name = "Update";
         } else {
           _this6.successMessage(response.data);
@@ -3924,7 +3927,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['currency', 'shop_setting'],
+  props: ['currency', 'trial_setting'],
   components: {
     'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
     'update-product': _UpdateProduct__WEBPACK_IMPORTED_MODULE_4__["default"],
@@ -3963,6 +3966,8 @@ __webpack_require__.r(__webpack_exports__);
     _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('product-created', function () {
       // getting updated data when insert update delete happend 
       _this.getProduct();
+
+      location.reload();
     });
   },
   methods: {
@@ -44229,19 +44234,6 @@ var render = function() {
                         _c("label", [_vm._v("Chose Color")]),
                         _vm._v(" "),
                         _c(
-                          "span",
-                          {
-                            staticClass: "float-right",
-                            on: {
-                              click: function($event) {
-                                return _vm.colorModal()
-                              }
-                            }
-                          },
-                          [_vm._v("Add Color")]
-                        ),
-                        _vm._v(" "),
-                        _c(
                           "multiselect",
                           {
                             attrs: {
@@ -44345,7 +44337,7 @@ var render = function() {
                     )
                   ]),
                   _vm._v(" "),
-                  _vm.shop_setting.trial == 1
+                  _vm.trial_setting.status == 1
                     ? _c("div", { staticClass: "col-md-3" }, [
                         _c("div", { staticClass: "form-group" }, [
                           _c("label", [_vm._v("Trialable")]),
@@ -44591,173 +44583,6 @@ var render = function() {
           ])
         ])
       ])
-    ]),
-    _vm._v(" "),
-    _c("div", { staticClass: "modal fade", attrs: { id: "modal-color" } }, [
-      _c("div", { staticClass: "modal-dialog modal-lg" }, [
-        _c("div", { staticClass: "modal-content" }, [
-          _vm._m(5),
-          _vm._v(" "),
-          _c("div", { staticClass: "modal-body" }, [
-            _c("form", [
-              _c("div", { staticClass: "row" }, [
-                _vm.validation_error
-                  ? _c(
-                      "div",
-                      {
-                        staticClass: "col-md-12",
-                        staticStyle: { "margin-top": "20px" }
-                      },
-                      [
-                        _c("div", { staticClass: "form-group" }, [
-                          _c("div", [
-                            _c(
-                              "ul",
-                              _vm._l(_vm.validation_error, function(error) {
-                                return _c(
-                                  "li",
-                                  { key: error[0], staticClass: "text-danger" },
-                                  [_vm._v(_vm._s(error[0]))]
-                                )
-                              }),
-                              0
-                            )
-                          ])
-                        ])
-                      ]
-                    )
-                  : _vm._e()
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "row" }, [
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Color Name*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.color_form.name,
-                          expression: "color_form.name"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: { type: "text", placeholder: "Color Name" },
-                      domProps: { value: _vm.color_form.name },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(_vm.color_form, "name", $event.target.value)
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Color*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.color_form.color_code,
-                          expression: "color_form.color_code"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: { type: "color", placeholder: "Select Color" },
-                      domProps: { value: _vm.color_form.color_code },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.color_form,
-                            "color_code",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "col-md-4" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Color Code*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.color_form.color_code,
-                          expression: "color_form.color_code"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: { type: "text", placeholder: "Color Code" },
-                      domProps: { value: _vm.color_form.color_code },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            _vm.color_form,
-                            "color_code",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ])
-              ])
-            ]),
-            _vm._v(" "),
-            _c("div", { staticClass: "row" }, [
-              _c("div", { staticClass: "col-md-12 text-right" }, [
-                _c(
-                  "button",
-                  {
-                    staticClass: "btn btn-primary",
-                    attrs: { type: "submit" },
-                    on: {
-                      click: function($event) {
-                        $event.preventDefault()
-                        return _vm.addColor()
-                      }
-                    }
-                  },
-                  [_vm._v(_vm._s(_vm.button_name))]
-                ),
-                _vm._v(" "),
-                _c(
-                  "button",
-                  {
-                    staticClass: "btn btn-default",
-                    attrs: {
-                      type: "close",
-                      onclick:
-                        "document.getElementById('modal-color').style.display='none'"
-                    }
-                  },
-                  [_vm._v("Close")]
-                )
-              ])
-            ])
-          ])
-        ])
-      ])
     ])
   ])
 }
@@ -44818,26 +44643,6 @@ var staticRenderFns = [
     return _c("span", { staticClass: "fileinput-new" }, [
       _c("i", { staticClass: "fa fa-camera" }),
       _vm._v(" Chose Image")
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "modal-header " }, [
-      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Color")]),
-      _vm._v(" "),
-      _c(
-        "button",
-        {
-          staticClass: "btn btn-default text-right",
-          attrs: {
-            onclick:
-              "document.getElementById('modal-color').style.display='none'"
-          }
-        },
-        [_vm._v("X")]
-      )
     ])
   }
 ]
@@ -45744,19 +45549,6 @@ var render = function() {
                         _c("label", [_vm._v("Chose Color")]),
                         _vm._v(" "),
                         _c(
-                          "span",
-                          {
-                            staticClass: "float-right",
-                            on: {
-                              click: function($event) {
-                                return _vm.colorModalUpdate()
-                              }
-                            }
-                          },
-                          [_vm._v("Add Color")]
-                        ),
-                        _vm._v(" "),
-                        _c(
                           "multiselect",
                           {
                             attrs: {
@@ -45860,7 +45652,7 @@ var render = function() {
                     )
                   ]),
                   _vm._v(" "),
-                  _vm.shop_info.trial == 1
+                  _vm.trial_setting.status == 1
                     ? _c("div", { staticClass: "col-md-3" }, [
                         _c("div", { staticClass: "form-group" }, [
                           _c("label", [_vm._v("Trialable")]),
@@ -46163,185 +45955,7 @@ var render = function() {
           ])
         ])
       ])
-    ]),
-    _vm._v(" "),
-    _c(
-      "div",
-      { staticClass: "modal fade", attrs: { id: "modal-color-update" } },
-      [
-        _c("div", { staticClass: "modal-dialog modal-lg" }, [
-          _c("div", { staticClass: "modal-content" }, [
-            _vm._m(3),
-            _vm._v(" "),
-            _c("div", { staticClass: "modal-body" }, [
-              _c("form", [
-                _c("div", { staticClass: "row" }, [
-                  _vm.validation_error
-                    ? _c(
-                        "div",
-                        {
-                          staticClass: "col-md-12",
-                          staticStyle: { "margin-top": "20px" }
-                        },
-                        [
-                          _c("div", { staticClass: "form-group" }, [
-                            _c("div", [
-                              _c(
-                                "ul",
-                                _vm._l(_vm.validation_error, function(error) {
-                                  return _c(
-                                    "li",
-                                    {
-                                      key: error[0],
-                                      staticClass: "text-danger"
-                                    },
-                                    [_vm._v(_vm._s(error[0]))]
-                                  )
-                                }),
-                                0
-                              )
-                            ])
-                          ])
-                        ]
-                      )
-                    : _vm._e()
-                ]),
-                _vm._v(" "),
-                _c("div", { staticClass: "row" }, [
-                  _c("div", { staticClass: "col-md-4" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Color Name*")]),
-                      _vm._v(" "),
-                      _c("input", {
-                        directives: [
-                          {
-                            name: "model",
-                            rawName: "v-model",
-                            value: _vm.color_form.name,
-                            expression: "color_form.name"
-                          }
-                        ],
-                        staticClass: "form-control",
-                        attrs: { type: "text", placeholder: "Color Name" },
-                        domProps: { value: _vm.color_form.name },
-                        on: {
-                          input: function($event) {
-                            if ($event.target.composing) {
-                              return
-                            }
-                            _vm.$set(
-                              _vm.color_form,
-                              "name",
-                              $event.target.value
-                            )
-                          }
-                        }
-                      })
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "col-md-4" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Color*")]),
-                      _vm._v(" "),
-                      _c("input", {
-                        directives: [
-                          {
-                            name: "model",
-                            rawName: "v-model",
-                            value: _vm.color_form.color_code,
-                            expression: "color_form.color_code"
-                          }
-                        ],
-                        staticClass: "form-control",
-                        attrs: { type: "color", placeholder: "Select Color" },
-                        domProps: { value: _vm.color_form.color_code },
-                        on: {
-                          input: function($event) {
-                            if ($event.target.composing) {
-                              return
-                            }
-                            _vm.$set(
-                              _vm.color_form,
-                              "color_code",
-                              $event.target.value
-                            )
-                          }
-                        }
-                      })
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("div", { staticClass: "col-md-4" }, [
-                    _c("div", { staticClass: "form-group" }, [
-                      _c("label", [_vm._v("Color Code*")]),
-                      _vm._v(" "),
-                      _c("input", {
-                        directives: [
-                          {
-                            name: "model",
-                            rawName: "v-model",
-                            value: _vm.color_form.color_code,
-                            expression: "color_form.color_code"
-                          }
-                        ],
-                        staticClass: "form-control",
-                        attrs: { type: "text", placeholder: "Color Code" },
-                        domProps: { value: _vm.color_form.color_code },
-                        on: {
-                          input: function($event) {
-                            if ($event.target.composing) {
-                              return
-                            }
-                            _vm.$set(
-                              _vm.color_form,
-                              "color_code",
-                              $event.target.value
-                            )
-                          }
-                        }
-                      })
-                    ])
-                  ])
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "row" }, [
-                _c("div", { staticClass: "col-md-12 text-right" }, [
-                  _c(
-                    "button",
-                    {
-                      staticClass: "btn btn-primary",
-                      attrs: { type: "submit" },
-                      on: {
-                        click: function($event) {
-                          $event.preventDefault()
-                          return _vm.colorAddInUpdate()
-                        }
-                      }
-                    },
-                    [_vm._v("Add Color")]
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "button",
-                    {
-                      staticClass: "btn btn-default",
-                      attrs: {
-                        type: "close",
-                        onclick:
-                          "document.getElementById('modal-color').style.display='none'"
-                      }
-                    },
-                    [_vm._v("Close")]
-                  )
-                ])
-              ])
-            ])
-          ])
-        ])
-      ]
-    )
+    ])
   ])
 }
 var staticRenderFns = [
@@ -46378,26 +45992,6 @@ var staticRenderFns = [
     return _c("span", { staticClass: "fileinput-new" }, [
       _c("i", { staticClass: "fa fa-camera" }),
       _vm._v(" Chose Image")
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "modal-header " }, [
-      _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Add Color")]),
-      _vm._v(" "),
-      _c(
-        "button",
-        {
-          staticClass: "btn btn-default text-right",
-          attrs: {
-            onclick:
-              "document.getElementById('modal-color').style.display='none'"
-          }
-        },
-        [_vm._v("X")]
-      )
     ])
   }
 ]
@@ -46887,7 +46481,10 @@ var render = function() {
         { staticClass: "ibox" },
         [
           _c("update-product", {
-            attrs: { categories: _vm.categories, shop_info: _vm.shop_setting }
+            attrs: {
+              categories: _vm.categories,
+              trial_setting: _vm.trial_setting
+            }
           })
         ],
         1

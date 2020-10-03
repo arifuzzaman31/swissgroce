@@ -265,6 +265,13 @@ function generateDateSlot()
     return $output;
 }
 
+function trialSetting()
+{
+    
+    return DB::table('trials')->first();
+    
+}
+
 function getPwaIconName()
 {
 

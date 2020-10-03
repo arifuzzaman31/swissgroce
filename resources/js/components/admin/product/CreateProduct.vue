@@ -161,7 +161,8 @@
 							</div>
 							<div class="col-md-4">
 							<div class="form-group">
-								<label>Chose Color</label> <span class="float-right" @click="colorModal()">Add Color</span>
+								<label>Chose Color</label>
+								<!-- <label>Chose Color</label> <span class="float-right" @click="colorModal()">Add Color</span> -->
 								<multiselect v-model="product.color" id="ajax" label="name" track-by="id" placeholder="Type to search" open-direction="bottom" :options="colors" :multiple="true" :searchable="true"  :internal-search="true" :clear-on-select="false" :close-on-select="false" :options-limit="300" :limit="6"  :max-height="600" :show-no-results="false" :hide-selected="true">
 
 									<template slot="tag" slot-scope="{ option, remove }"><span class="custom__tag" :style="{'color':'#fff','background-color':option.color_code}"><span >{{ option.name }}</span><span class="custom__remove" @click="remove(option)"> ❌</span></span></template>
@@ -172,7 +173,7 @@
 							</div>
 							</div>
 
-							<div class="col-md-3" v-if="shop_setting.trial == 1">
+							<div class="col-md-3" v-if="trial_setting.status == 1">
 								<div class="form-group">
 									<label>Trialable</label>
 									<select class="form-control" v-model="product.trialable">
@@ -227,7 +228,7 @@
 		</div>
 	</div>
 
-	<div id="modal-color" class="modal fade" >
+	<!-- <div id="modal-color" class="modal fade" >
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header ">
@@ -280,7 +281,7 @@
 				</div>
 			</div>
 		</div>
-	</div>
+	</div> -->
 </div>
 </template>
 
@@ -296,7 +297,7 @@
 
 		mixins : [Mixin],
 
-		props: ['categories','shop_setting'],
+		props: ['categories','trial_setting'],
 
 		components : {
 			VueEditor,
