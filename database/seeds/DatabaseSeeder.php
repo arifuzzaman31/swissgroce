@@ -160,6 +160,10 @@ class DatabaseSeeder extends Seeder
     (2, 'google', '500564591191-vcvu4nodvnca5c7nq6tr21fq2hhb0e11.apps.googleusercontent.com', 'FTiJAbCehKbdVWRIcDHDsG0Z', 1, 1, '2020-04-11 16:09:57', '2020-04-24 23:09:32'),
     (3, 'twitter', 'your_twitter_app_id', 'your_twitter_app_secret', 0, 0, '2020-04-11 16:10:01', '2020-06-01 08:43:41')");
 
+    // Email setting 
+
+    DB::insert("INSERT INTO `emails` (`id`, `driver`, `host`, `port`, `username`, `password`, `encryption`, `from_address`, `from_name`, `status`, `created_at`, `updated_at`) VALUES (1, 'smtp', 'mailtrap.io', '587', 'limmexbd@yahooo.com', 'your_password', 'tls', 'noreply@yourgmail.com', 'Fresh', '1', NULL, NULL);");
+
 
     //  currency settings 
 
