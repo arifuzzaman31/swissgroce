@@ -37,8 +37,16 @@
         display: none;
     }
 
+  @if($shop_info->sidemenu_status == 0)
+      .sidebar {
+        margin-left: -250px !important;
+      }
+      .sidebar.active {
+          margin-left: 0px !important;
+          transition: all ease 1s;
+      }
+  @endif
   </style>
-
   <!-- google analytics  -->
 <!-- coming from app/Helpers/helper -->
 @php
