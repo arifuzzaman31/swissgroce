@@ -54,7 +54,7 @@ class ShopSettingController extends Controller
         try
         {
 
-            $shop =  ShopSetting::find(1);
+            $shop =  ShopSetting::first();
             $shop->shop_name           =  $request->shop_name;
             $shop->shop_short_name     =  $request->shop_short_name;
             $shop->address             =  $request->address;
@@ -68,6 +68,7 @@ class ShopSettingController extends Controller
             $shop->hot_deal_status     =  $request->hot_deal_status;
             $shop->slider_status       =  $request->slider_status;
             $shop->onsale_status       =  $request->onsale_status;
+            $shop->sidemenu_status     =  $request->sidemenu_status;
             $header_logo               =  $request->get('header_logo');
             $footer_logo               =  $request->get('footer_logo');
             $favicon                   =  $request->get('favicon');

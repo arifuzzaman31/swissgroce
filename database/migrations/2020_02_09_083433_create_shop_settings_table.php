@@ -31,6 +31,7 @@ class CreateShopSettingsTable extends Migration
             $table->tinyInteger('hot_deal_status')->nullable()->default(1);
             $table->tinyInteger('slider_status')->nullable()->default(1);
             $table->tinyInteger('onsale_status')->nullable()->default(1);
+            $table->tinyInteger('sidemenu_status')->nullable()->default(1);
             $table->timestamps();
         });
     }

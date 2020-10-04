@@ -164,6 +164,18 @@
           </select>
         </div>
 
+        <div class="form-group">
+          <label>Show Side Menubar (<small>you can on or off showing side menu by this
+              option</small
+            >)</label
+          >
+
+          <select class="form-control" v-model="form.sidemenu_status">
+            <option value="1">Show Side Menubar</option>
+            <option value="0">Don't Show Side Menubar</option>
+          </select>
+        </div>
+
         <div style="margin-bottom: 20px">
           <button
             style="margin-bottom: 20px"
@@ -263,6 +275,7 @@ export default {
         hot_deal_status: "",
         slider_status: "",
         onsale_status: "",
+        sidemenu_status: "",
       },
 
       isLoading: false,
@@ -348,6 +361,7 @@ export default {
           this.form.hot_deal_status = response.data.hot_deal_status;
           this.form.slider_status = response.data.slider_status;
           this.form.onsale_status = response.data.onsale_status;
+          this.form.sidemenu_status = response.data.sidemenu_status;
         });
     },
 

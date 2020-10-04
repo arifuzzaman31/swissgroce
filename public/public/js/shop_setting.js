@@ -2548,6 +2548,18 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2574,7 +2586,8 @@ __webpack_require__.r(__webpack_exports__);
         theme_color: "",
         hot_deal_status: "",
         slider_status: "",
-        onsale_status: ""
+        onsale_status: "",
+        sidemenu_status: ""
       },
       isLoading: false,
       button_name: "update",
@@ -2659,6 +2672,7 @@ __webpack_require__.r(__webpack_exports__);
         _this2.form.hot_deal_status = response.data.hot_deal_status;
         _this2.form.slider_status = response.data.slider_status;
         _this2.form.onsale_status = response.data.onsale_status;
+        _this2.form.sidemenu_status = response.data.sidemenu_status;
       });
     },
     save: function save() {
@@ -39230,6 +39244,51 @@ var render = function() {
             )
           ]),
           _vm._v(" "),
+          _c("div", { staticClass: "form-group" }, [
+            _vm._m(7),
+            _vm._v(" "),
+            _c(
+              "select",
+              {
+                directives: [
+                  {
+                    name: "model",
+                    rawName: "v-model",
+                    value: _vm.form.sidemenu_status,
+                    expression: "form.sidemenu_status"
+                  }
+                ],
+                staticClass: "form-control",
+                on: {
+                  change: function($event) {
+                    var $$selectedVal = Array.prototype.filter
+                      .call($event.target.options, function(o) {
+                        return o.selected
+                      })
+                      .map(function(o) {
+                        var val = "_value" in o ? o._value : o.value
+                        return val
+                      })
+                    _vm.$set(
+                      _vm.form,
+                      "sidemenu_status",
+                      $event.target.multiple ? $$selectedVal : $$selectedVal[0]
+                    )
+                  }
+                }
+              },
+              [
+                _c("option", { attrs: { value: "1" } }, [
+                  _vm._v("Show Side Menubar")
+                ]),
+                _vm._v(" "),
+                _c("option", { attrs: { value: "0" } }, [
+                  _vm._v("Don't Show Side Menubar")
+                ])
+              ]
+            )
+          ]),
+          _vm._v(" "),
           _c("div", { staticStyle: { "margin-bottom": "20px" } }, [
             _c(
               "button",
@@ -39404,6 +39463,20 @@ var staticRenderFns = [
       _c("small", [
         _vm._v(
           "you can on or off showing on sale section on home page by this\n            option"
+        )
+      ]),
+      _vm._v(")")
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", [
+      _vm._v("Show Side Menubar ("),
+      _c("small", [
+        _vm._v(
+          "you can on or off showing side menu by this\n            option"
         )
       ]),
       _vm._v(")")
