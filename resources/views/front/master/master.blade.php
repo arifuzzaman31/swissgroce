@@ -10,15 +10,15 @@
     /* this style are dynamic with theme  */
    .theme-background
    {
-      background: {{ $shop_info->theme_color }} !important; 
+      background: {{ $shop_info->theme_color }} !important;
    }
-   .theme-color 
+   .theme-color
    {
      color : {{ $shop_info->theme_color }} !important;
    }
    .theme-hover-bg : hover {
-    
-    background: {{ $shop_info->theme_color }} !important; 
+
+    background: {{ $shop_info->theme_color }} !important;
    }
    .theme-hover-color : hover {
     color : {{ $shop_info->theme_color }} !important;
@@ -27,7 +27,7 @@
    {
      color : {{ $shop_info->theme_color }} ;
    }
-   .active_color  > a 
+   .active_color  > a
    {
      color : {{ $shop_info->theme_color }} ;
    }
@@ -41,7 +41,7 @@
 
   <!-- google analytics  -->
 <!-- coming from app/Helpers/helper -->
-@php 
+@php
 $google_analytics = googleAnalytics();
 @endphp
 
@@ -82,7 +82,7 @@ $google_analytics = googleAnalytics();
                         </a>
                         <ul class="dropdown-menu1">
                             @auth
-                            <li><a href="{{ route('user.profile') }}"><span>Profile</span></a></li>                            
+                            <li><a href="{{ route('user.profile') }}"><span>Profile</span></a></li>
                             <li><a href="{{ route('user.order') }}"><span>My Orders</span></a></li>
                             <li><a href="{{ route('user.logout') }}"><span>Logout</span></a></li>
                             @endauth
@@ -125,7 +125,7 @@ $google_analytics = googleAnalytics();
 <!--    end header-->
 <div class="wrapper">
 <!-- start Sidebar  -->
- 
+
  @include('front.include.left_sidebar')
 
 <!-- end Sidebar  -->
@@ -203,11 +203,11 @@ $google_analytics = googleAnalytics();
         @endforeach
 
         // $('.sidebar').addClass('active');
-        
+
        })
 </script>
 <!-- coming from app/helpers/helper  -->
-@php 
+@php
 $facebook_chat = facebookChat();
 @endphp
 

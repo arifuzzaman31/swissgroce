@@ -2023,6 +2023,7 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       pwa: {
+        id: 0,
         app_name: "",
         app_short_name: "",
         image: ""
@@ -2043,6 +2044,7 @@ __webpack_require__.r(__webpack_exports__);
         if (response.data) {
           _this.pwa.app_name = response.data.app_name;
           _this.pwa.app_short_name = response.data.app_short_name;
+          _this.pwa.id = response.data.id;
         }
       });
     },
@@ -2096,11 +2098,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     resetForm: function resetForm() {
-      this.pwa = {
-        app_name: "",
-        app_short_name: "",
-        image: ""
-      };
+      // this.pwa = {
+      //   app_name: "",
+      //   app_short_name: "",
+      //   image: "",
+      // };
       this.validation_error = null;
     }
   }
@@ -2761,6 +2763,31 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2769,25 +2796,25 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       form: {
-        product_in_cart: '',
-        max_trial_item: '',
-        trial_charge_per_item: '',
-        status: ''
+        product_in_cart: "",
+        max_trial_item: "",
+        trial_charge_per_item: "",
+        status: ""
       },
       isLoading: false,
-      button_name: 'update',
+      button_name: "update",
       url: base_url,
       validation_error: null
     };
   },
   mounted: function mounted() {
-    // this  will not work in eventBus that why 
+    // this  will not work in eventBus that why
     // we are initializing with _this
     var _this = this;
 
     _this.getTrialSetting();
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('trial-created', function () {
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("trial-created", function () {
       _this.getTrialSetting();
     });
   },
@@ -2795,7 +2822,7 @@ __webpack_require__.r(__webpack_exports__);
     getTrialSetting: function getTrialSetting() {
       var _this2 = this;
 
-      axios.get(base_url + 'admin/setting/trial/' + 1 + '/edit').then(function (response) {
+      axios.get(base_url + "admin/setting/trial/" + 1 + "/edit").then(function (response) {
         _this2.form.product_in_cart = response.data.product_in_cart;
         _this2.form.max_trial_item = response.data.max_trial_item;
         _this2.form.trial_charge_per_item = response.data.trial_charge_per_item;
@@ -2807,10 +2834,10 @@ __webpack_require__.r(__webpack_exports__);
 
       this.button_name = "Updating...";
       axios.post("".concat(base_url, "admin/setting/trial"), this.form).then(function (response) {
-        if (response.data.status === 'success') {
+        if (response.data.status === "success") {
           _this3.successMessage(response.data);
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('trial-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("trial-created");
           _this3.button_name = "Update";
           _this3.validation_error = null;
         } else {
@@ -39405,7 +39432,7 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "row" }, [
-    _c("div", { staticClass: "col-md-6 border p-4" }, [
+    _c("div", { staticClass: "col-md-6 mr-auto ml-auto border p-4 bg-white" }, [
       _c("h3", { staticClass: "m-t-none m-b" }, [
         _vm._v("Update Trial Setting")
       ]),
@@ -39423,7 +39450,11 @@ var render = function() {
         },
         [
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Minnimum Product in Cart *")]),
+            _c("label", [
+              _vm._v(
+                "Minnimum Product in Cart For Getting Trial Option By User (Suppose\n          if user don't add 2 product on cart he won't get trial opption for\n          any product)*"
+              )
+            ]),
             _vm._v(" "),
             _c("input", {
               directives: [
@@ -39449,7 +39480,9 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Maximum Trial Item *")]),
+            _c("label", [
+              _vm._v("Maximum Trial Item User can Add To Thier Cart*")
+            ]),
             _vm._v(" "),
             _c("input", {
               directives: [
@@ -39474,37 +39507,9 @@ var render = function() {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Trial Charge per Item *")]),
-            _vm._v(" "),
-            _c("input", {
-              directives: [
-                {
-                  name: "model",
-                  rawName: "v-model",
-                  value: _vm.form.trial_charge_per_item,
-                  expression: "form.trial_charge_per_item"
-                }
-              ],
-              staticClass: "form-control",
-              attrs: { type: "text" },
-              domProps: { value: _vm.form.trial_charge_per_item },
-              on: {
-                input: function($event) {
-                  if ($event.target.composing) {
-                    return
-                  }
-                  _vm.$set(
-                    _vm.form,
-                    "trial_charge_per_item",
-                    $event.target.value
-                  )
-                }
-              }
-            })
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "form-group" }, [
-            _c("label", [_vm._v("Trial Status")]),
+            _c("label", [
+              _vm._v("Trial Status (Do You Want Trial System On Your Site ?)")
+            ]),
             _vm._v(" "),
             _c(
               "select",
@@ -39537,9 +39542,9 @@ var render = function() {
                 }
               },
               [
-                _c("option", { attrs: { value: "1" } }, [_vm._v(" ON")]),
+                _c("option", { attrs: { value: "1" } }, [_vm._v("Yes")]),
                 _vm._v(" "),
-                _c("option", { attrs: { value: "0" } }, [_vm._v(" OFF")])
+                _c("option", { attrs: { value: "0" } }, [_vm._v("No")])
               ]
             )
           ]),
@@ -39548,7 +39553,7 @@ var render = function() {
             _c(
               "button",
               {
-                staticClass: "btn btn-lg  btn-primary float-right ",
+                staticClass: "btn btn-lg btn-primary float-right",
                 staticStyle: { "margin-bottom": "20px" },
                 attrs: { type: "submit" }
               },
@@ -39575,7 +39580,11 @@ var render = function() {
                     return _c(
                       "li",
                       { key: error[0], staticClass: "text-danger" },
-                      [_vm._v(_vm._s(error[0]))]
+                      [
+                        _vm._v(
+                          "\n            " + _vm._s(error[0]) + "\n          "
+                        )
+                      ]
                     )
                   }),
                   0

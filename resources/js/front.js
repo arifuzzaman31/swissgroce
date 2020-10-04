@@ -32,24 +32,26 @@ Vue.component('sub-sub-category-product', require('./components/front/product/Su
 Vue.component('product-details', require('./components/front/product/ProductDetails.vue').default);
 Vue.component('add-to-cart-modal', require('./components/front/product/AddToCartModal.vue').default);
 
+// verification 
 
+Vue.component('verification', require('./components/front/setting/Verification.vue').default);
 
 // profile 
 Vue.component('order-history', require('./components/front/user/Orders.vue').default);
 Vue.component('order-tracking', require('./components/front/user/OrderTrack.vue').default);
 
-Vue.component('profile-update',require('./components/front/profile/ProfileUpdate.vue').default);
-Vue.component('user-dashboard',require('./components/front/profile/UserDashboard.vue').default);
+Vue.component('profile-update', require('./components/front/profile/ProfileUpdate.vue').default);
+Vue.component('user-dashboard', require('./components/front/profile/UserDashboard.vue').default);
 
 // flutter wave payment 
 
-Vue.component('flutter-wave-payment',require('./components/front/payment/FlutterWavePayment.vue').default);
+Vue.component('flutter-wave-payment', require('./components/front/payment/FlutterWavePayment.vue').default);
 
 import VueLazyload from 'vue-lazyload';
- 
-Vue.use(VueLazyload,{
 
- loading: base_url+'images/loading.gif',
+Vue.use(VueLazyload, {
+
+    loading: base_url + 'images/loading.gif',
 
 });
 

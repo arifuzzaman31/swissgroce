@@ -36,10 +36,14 @@ class PwaSettingController extends Controller
                         ->save($icon['icon']);
                 }
 
-                // single splash image
-                Image::make($request->get('image'))
-                    ->resizeCanvas(640, 1136, 'center', false, '#F3F3F3')
-                    ->save("images/icons/splash-640x1136.png");
+                foreach (getPwaSplashName() as $splash) {
+                    // single splash image
+                    Image::make($request->get('image'))
+                        ->resizeCanvas($splash['width'], $splash['height'], 'center', false, '#F3F3F3')
+                        ->save($splash['icon']);
+
+                }
+
             }
 
             if ($request->id != 0) {

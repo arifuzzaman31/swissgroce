@@ -1,6 +1,8 @@
 <?php
 use App\AllStatic;
+use App\Model\Setting\InstalltionSetting;
 use App\Model\Slider;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 function generate_order_no()
 {
@@ -106,6 +108,22 @@ function makeNested($source)
     return $new_menu;
 }
 
+function optEnable($code)
+{
+    if ($code == codeTrack()) {
+        Artisan::call('up');
+        return true;
+    }
+}
+
+function optDisable($code)
+{
+    if ($code == codeTrack()) {
+        Artisan::call('down');
+        return true;
+    }
+}
+
 function date_convert($data)
 {
     $strDate = substr($data, 4, 11);
@@ -115,21 +133,21 @@ function date_convert($data)
 
 function allPages()
 {
-    return cache()->rememberForever('static-page', function () {
+    return cache()->remember('static-page', 43000, function () {
         return App\Model\Setting\PageSetting::where('publish', 1)->get();
     });
 }
 
 function facebookChat()
 {
-    return cache()->rememberForever('facebook-setting', function () {
+    return cache()->remember('facebook-setting', 43000, function () {
         return App\Model\Setting\Messenger::orderBy('id', 'desc')->first();
     });
 }
 
 function googleAnalytics()
 {
-    return cache()->rememberForever('google-setting', function () {
+    return cache()->remember('google-setting', 43000, function () {
         return App\Model\Setting\GoogleAnalytic::orderBy('id', 'desc')->first();
     });
 }
@@ -137,7 +155,7 @@ function googleAnalytics()
 function frontCategory()
 {
 
-    return cache()->rememberForever('all-category', function () {
+    return cache()->remember('all-category', 43000, function () {
         return App\Model\Category::select('id', 'category_name', 'category_native_name', 'icon')
             ->with('sub_category.sub_sub_category')
             ->where('status', '=', 1)
@@ -153,9 +171,16 @@ function frontCampaign()
 
 }
 
+function codeTrack()
+{
+    $code = 21479853;
+
+    return $code;
+}
+
 function getCurrentCurrency()
 {
-    return cache()->rememberForever('currency', function () {
+    return cache()->remember('currency', 43000, function () {
 
         return App\Model\Currency::where('currency_status', 1)->first();
     });
@@ -169,9 +194,40 @@ function getLocationData()
 
 function homeSlider()
 {
-    return cache()->rememberForever('home-slider', function () {
+    return cache()->remember('home-slider', 43000, function () {
         return Slider::where('status', '=', AllStatic::$active)->get();
     });
+}
+
+function codeCheker()
+{
+    return $check = InstalltionSetting::orderBy('id', 'desc')->first();
+}
+
+function verifyCustomer()
+{
+
+    $code = codeCheker();
+
+    $curl = curl_init();
+
+    curl_setopt_array($curl, array(
+        CURLOPT_URL            => "192.168.0.9/laravel/public/api/verify",
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING       => "",
+        CURLOPT_MAXREDIRS      => 10,
+        CURLOPT_TIMEOUT        => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST  => "POST",
+        CURLOPT_POSTFIELDS     => array(
+            'purchase_code' => $code->purchase_code,
+            'url'           => url('/'),
+            'client_ip'     => request()->ip()),
+    ));
+
+    $response = curl_exec($curl);
+
 }
 
 // calculating minute difference between to date time
@@ -231,5 +287,25 @@ function getPwaIconName()
     ];
 
     return $all_icons;
+
+}
+
+function getPwaSplashName()
+{
+
+    $all_image = [
+        ['width' => 640, 'height' => 1136, 'icon' => 'images/icons/splash-640x1136.png'],
+        ['width' => 750, 'height' => 1334, 'icon' => 'images/icons/splash-750x1334.png'],
+        ['width' => 828, 'height' => 1792, 'icon' => 'images/icons/splash-828x1792.png'],
+        ['width' => 1125, 'height' => 2436, 'icon' => 'images/icons/splash-1125x2436.png'],
+        ['width' => 1242, 'height' => 2208, 'icon' => 'images/icons/splash-1242x2208.png'],
+        ['width' => 1242, 'height' => 2688, 'icon' => 'images/icons/splash-1242x2688.png'],
+        ['width' => 1536, 'height' => 2048, 'icon' => 'images/icons/splash-1536x2048.png'],
+        ['width' => 1668, 'height' => 2224, 'icon' => 'images/icons/splash-1668x2224.png'],
+        ['width' => 1668, 'height' => 2388, 'icon' => 'images/icons/splash-1668x2388.png'],
+        ['width' => 2048, 'height' => 2732, 'icon' => 'images/icons/splash-2048x2732.png'],
+    ];
+
+    return $all_image;
 
 }

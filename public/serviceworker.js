@@ -2,6 +2,9 @@ var staticCacheName = "pwa-v" + new Date().getTime();
 var filesToCache = [
     '/offline',
     'assets/css/bootstrap.min.css',
+    'assets/css/style.css',
+    'assets/css/setting.css',
+    'assets/css/responsive.css',
     'public/js/front.js',
     'images/static/rolling-eyes.png',
     '/images/icons/icon-72x72.png',
@@ -11,7 +14,6 @@ var filesToCache = [
     '/images/icons/icon-152x152.png',
     '/images/icons/icon-192x192.png',
     '/images/icons/icon-384x384.png',
-
     '/images/icons/icon-512x512.png',
 
 ];

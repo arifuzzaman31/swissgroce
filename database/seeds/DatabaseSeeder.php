@@ -15,17 +15,15 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         // $this->call(UsersTableSeeder::class);
-        
-        // role seed 
+
+        // role seed
 
         DB::table('roles')->insert([
-            'role_name' => 'Super Admin'
+            'role_name' => 'Super Admin',
         ]);
 
-
-
-        //  menu seeding 
-         DB::insert("INSERT INTO `menus` (`id`, `parent_id`, `name`, `icon`, `menu_url`, `president`, `status`, `created_at`, `updated_at`) VALUES
+        //  menu seeding
+        DB::insert("INSERT INTO `menus` (`id`, `parent_id`, `name`, `icon`, `menu_url`, `president`, `status`, `created_at`, `updated_at`) VALUES
         (1, 0, 'Administration', 'fa-sitemap', NULL, 1, 0, NULL, NULL),
         (2, 0, 'Product', 'fa-diamond', NULL, 2, 0, NULL, NULL),
         (3, 0, 'Offers & Coupon', 'fa-fire', NULL, 3, 0, NULL, NULL),
@@ -66,16 +64,16 @@ class DatabaseSeeder extends Seeder
         (38, 6, 'Trial', NULL, 'trial.index', 11, 1, NULL, NULL)
         ");
 
-        // admin seed 
+        // admin seed
         DB::table('admins')->insert([
-            'name' => 'admin',
-            'email' => 'admin@limmerz.com',
-            'avatar' => 'default_avatar.png',
-            'role_id' => 1,
+            'name'     => 'admin',
+            'email'    => 'admin@limmerz.com',
+            'avatar'   => 'default_avatar.png',
+            'role_id'  => 1,
             'password' => Hash::make('123456'),
         ]);
-        
-        // admin menu permission 
+
+        // admin menu permission
 
         DB::insert("INSERT INTO `permissions` (`role_id`, `menu_id`, `created_at`, `updated_at`) VALUES
         (1, 8, '2020-09-09 00:41:47', '2020-09-09 00:41:47'),
@@ -117,12 +115,12 @@ class DatabaseSeeder extends Seeder
         (1, 2, '2020-09-09 00:41:47', '2020-09-09 00:41:47'),
         (1, 38, '2020-09-09 00:41:47', '2020-09-09 00:41:47')");
 
-        // facebook page messanger setting 
+        // facebook page messanger setting
 
         DB::insert("INSERT INTO `messengers` (`id`, `app_id`, `status`, `created_at`, `updated_at`) VALUES
         (1, '147855768574821', 1, NULL, '2020-08-10 22:21:24')");
 
-        // payment setting 
+        // payment setting
 
         DB::insert("INSERT INTO `payment_settings` (`id`, `provider`, `client_id`, `client_secret`, `public_key`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
         (1, 'Cash', '', '', 'abc', 1, 1, '2020-04-23 22:45:09', '2020-04-23 22:45:12'),
@@ -132,42 +130,39 @@ class DatabaseSeeder extends Seeder
         (4, 'ssl-commerz', 'limme5e92958f76c27', 'limme5e92958f76c27@ssl', 'abc', 1, 0, '2020-04-12 16:20:45', '2020-05-11 03:19:44'),
         (5, 'Razorpay', 'rzp_test_u9yNniBONQCWfF', '2B5sHo2BbgRt9vnf6vaoSZk2', 'abc', 1, 1, '2020-07-03 18:59:11', '2020-07-03 18:59:12'),
         (6, 'Flutterwave', 'FLWSECK_TEST-e527bac3669759b9dccb8152d72bd638-X', '2B5sHo2BbgRt9vnf6vaoSZk2', 'FLWPUBK_TEST-3796e2f4e0ada89eb3583850b4017924-X', 1, 1, '2020-07-03 18:59:11', '2020-07-03 18:59:12')");
-         
-        //  seo settings 
-        
+
+        //  seo settings
+
         DB::insert("INSERT INTO `seo_settings` (`id`, `title`, `meta_image`, `sitemap_link`, `keyword`, `author`, `description`, `created_at`, `updated_at`) VALUES
-        (1, 'Limmerz | Start Your Own Ecommerce Today', '5ed50b0000acd.jpeg', 'sitemap.com', 'Limmex Groce, grocery, ecommerce, home applience, lacommerz, lacommerz, La commerz, La commerz, Limmex ecommerce, Limmex ecommerce, Limmex Automation, Limmex Automation, limmerz', 'Limmex Automation', 
+        (1, 'Limmerz | Start Your Own Ecommerce Today', '5ed50b0000acd.jpeg', 'sitemap.com', 'Limmex Groce, grocery, ecommerce, home applience, lacommerz, lacommerz, La commerz, La commerz, Limmex ecommerce, Limmex ecommerce, Limmex Automation, Limmex Automation, limmerz', 'Limmex Automation',
         'Limmerz is an ecommerce solution for both grocery and lifestyle based on laravel and vue.js', '2020-02-09 00:05:09', '2020-06-01 08:04:49')");
 
+        //  shipping cost setting
 
-       //  shipping cost setting 
-
-       DB::insert("INSERT INTO `shipping_costs` (`id`, `shipping_amount`, `minimum_order_amount`, `order_amount`, `discount_amount`, `shipping_status`, `discount_status`, `created_at`, `updated_at`) VALUES
+        DB::insert("INSERT INTO `shipping_costs` (`id`, `shipping_amount`, `minimum_order_amount`, `order_amount`, `discount_amount`, `shipping_status`, `discount_status`, `created_at`, `updated_at`) VALUES
        (1, 40, 300, 1500, 20, 1, 1, '2020-04-18 20:48:42', '2020-05-18 06:32:41')");
 
+        //    shop settings
 
-    //    shop settings 
-
-      DB::insert("INSERT INTO `shop_settings` (`id`, `shop_name`, `shop_short_name`, `address`, `footer_text`, `phone`, `email`, `facebook`, `twitter`, `youtube`, `logo_header`, `logo_footer`, `favicon`, `theme_color`, `hot_deal_status`, `slider_status`, `onsale_status`, `created_at`, `updated_at`) VALUES
+        DB::insert("INSERT INTO `shop_settings` (`id`, `shop_name`, `shop_short_name`, `address`, `footer_text`, `phone`, `email`, `facebook`, `twitter`, `youtube`, `logo_header`, `logo_footer`, `favicon`, `theme_color`, `hot_deal_status`, `slider_status`, `onsale_status`, `created_at`, `updated_at`) VALUES
       (1, 'Limmerz', NULL, '219 muktobangla complex , Dhaka-1205', '2020 all right reserve by@LimmexAutomation', '01312447767', 'business@limmexbd.com', 'https://facebook.com', 'https://twitter.com', 'https://youtube.com', '5ed50bc056bf0.png', '5ed50bc05fd25.png', '5ed50bc066add.png', '#E3106E', 1, 0, 1, '2020-02-10 03:00:06', '2020-07-15 09:40:09')");
-       
-      
 
-    // social login setting 
+        // social login setting
 
-    DB::insert("INSERT INTO `social_creadentials` (`id`, `provider`, `app_id`, `app_secret`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
+        DB::insert("INSERT INTO `social_creadentials` (`id`, `provider`, `app_id`, `app_secret`, `status`, `live_status`, `created_at`, `updated_at`) VALUES
     (1, 'facebook', '1256802924708629', '793eeb9bc876ec94526243a212fd2f2e', 1, 1, '2020-04-11 16:09:55', '2020-04-24 23:09:28'),
     (2, 'google', '500564591191-vcvu4nodvnca5c7nq6tr21fq2hhb0e11.apps.googleusercontent.com', 'FTiJAbCehKbdVWRIcDHDsG0Z', 1, 1, '2020-04-11 16:09:57', '2020-04-24 23:09:32'),
     (3, 'twitter', 'your_twitter_app_id', 'your_twitter_app_secret', 0, 0, '2020-04-11 16:10:01', '2020-06-01 08:43:41')");
 
-    // Email setting 
 
+    // Email setting 
     DB::insert("INSERT INTO `emails` (`id`, `driver`, `host`, `port`, `username`, `password`, `encryption`, `from_address`, `from_name`, `status`, `created_at`, `updated_at`) VALUES (1, 'smtp', 'mailtrap.io', '587', 'limmexbd@yahooo.com', 'your_password', 'tls', 'noreply@yourgmail.com', 'Fresh', '1', NULL, NULL);");
 
 
-    //  currency settings 
+        //  currency settings
 
-    DB::insert("INSERT INTO `currency` (`id`, `country`, `currency`, `code`, `symbol`, `currency_status`, `status`, `created_at`, `updated_at`) VALUES
+
+        DB::insert("INSERT INTO `currency` (`id`, `country`, `currency`, `code`, `symbol`, `currency_status`, `status`, `created_at`, `updated_at`) VALUES
     (1, 'Albania', 'Leke', 'ALL', 'Lek', 0, 1, NULL, NULL),
     (2, 'America', 'Dollars', 'USD', '$', 1, 1, NULL, NULL),
     (3, 'Afghanistan', 'Afghanis', 'AFN', 'AFN', 0, 1, NULL, NULL),
@@ -209,7 +204,7 @@ class DatabaseSeeder extends Seeder
     (39, 'Falkland Islands', 'Pounds', 'FKP', '£', 0, 1, NULL, NULL),
     (40, 'Fiji', 'Dollars', 'FJD', '$', 0, 1, NULL, NULL),
     (41, 'France', 'Euro', 'EUR', '€', 0, 1, NULL, NULL),
-    (42, 'Ghana', 'Cedis', 'GHC', '¢', 0, 1, NULL, NULL),
+    (42, 'Ghana', 'Cedis', 'GHS', '¢', 0, 1, NULL, NULL),
     (43, 'Gibraltar', 'Pounds', 'GIP', '£', 0, 1, NULL, NULL),
     (44, 'Greece', 'Euro', 'EUR', '€', 0, 1, NULL, NULL),
     (45, 'Guatemala', 'Quetzales', 'GTQ', 'Q', 0, 1, NULL, NULL),
@@ -301,6 +296,13 @@ class DatabaseSeeder extends Seeder
     (131, 'Zimbabwe', 'Zimbabwe Dollars', 'ZWD', 'Z$', 0, 1, NULL, '2020-02-03 01:20:40'),
     (133, 'Bangladesh', 'bangladeshi taka', 'BDT', '৳', 0, 1, '2020-02-03 00:38:33', '2020-05-12 15:55:30')");
 
+        // insert trial setting
+        DB::table('trials')->insert([
+            'product_in_cart'       => 1,
+            'max_trial_item'        => 1,
+            'trial_charge_per_item' => 0,
+            'status'                => 0,
+        ]);
 
     }
 }
