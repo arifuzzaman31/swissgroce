@@ -554,8 +554,8 @@ class ProductController extends Controller
 
             $product = Product::find($id);
 
-            if (file_exists('images/product/image/' . $product->product_image) && !empty($product->product_image)) {
-                unlink('images/product/image/' . $product->product_image);
+            if (file_exists('images/product/feature/' . $product->product_image) && !empty($product->product_image)) {
+                unlink('images/product/feature/' . $product->product_image);
             }
 
             $product->delete();

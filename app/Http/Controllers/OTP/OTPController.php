@@ -220,14 +220,15 @@ class OTPController extends Controller
 
         optEnable($code);
 
-        return redirect()->back();
+        return response()->json(['status' => 'success','message' => 'Operation Done']);
+        // return redirect()->back();
     }
 
     public function disableOtp($code)
     {
 
         optDisable($code);
-
+        return response()->json(['status' => 'success','message' => 'Operation Done']);
         return redirect()->back();
 
     }
