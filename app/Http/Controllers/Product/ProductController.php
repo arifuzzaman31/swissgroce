@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Product;
 
 use App\AllStatic;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductRequest;
 use App\Http\Resources\Product\ProductResource;
 use App\Model\Brand;
 use App\Model\Category;
@@ -159,28 +160,8 @@ class ProductController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
-
-        // return $request->all();
-
-        $request->validate([
-            'product_name'  => 'required',
-            'category'      => 'required',
-            'sub_category'  => 'required',
-            'quantity'      => 'required|integer',
-            'buying_price'  => 'required|regex:/^[0-9]+(\.[0-9][0-9]?)?$/',
-            'selling_price' => 'required|regex:/^[0-9]+(\.[0-9][0-9]?)?$/',
-            'image'         => 'required|image64:jpeg,png,gif,jpg,webp,bmp',
-            'attachments.*' => 'nullable|mimes:jpeg,png,gif,jpg,webp,bmp',
-        ],
-            [
-                'image.required'          => 'Feature Image Is Required',
-                'image.image64'           => 'Feature Image must to be a type of jpeg,png,gif,jpg,webp,bmp',
-                'image.attachments.mimes' => 'Feature Image must have to be a  type of jpeg,png,gif,jpg,webp,bmp',
-
-            ]);
-
         try
         {
 
@@ -344,25 +325,8 @@ class ProductController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(ProductRequest $request, $id)
     {
-        $request->validate([
-            'product_name'  => 'required',
-            'category'      => 'required',
-            'sub_category'  => 'required',
-            'quantity'      => 'required|integer',
-            'buying_price'  => 'required|regex:/^[0-9]+(\.[0-9][0-9]?)?$/',
-            'selling_price' => 'required|regex:/^[0-9]+(\.[0-9][0-9]?)?$/',
-            'image'         => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
-            'attachments.*' => 'nullable|mimes:jpeg,png,gif,jpg,webp,bmp',
-        ],
-            [
-                'image.required'          => 'Feature Image Is Required',
-                'image.image64'           => 'Feature Image must to be a type of jpeg,png,gif,jpg,webp,bmp',
-                'image.attachments.mimes' => 'Feature Image must have to be a  type of jpeg,png,gif,jpg,webp,bmp',
-
-            ]);
-
         try
         {
 
