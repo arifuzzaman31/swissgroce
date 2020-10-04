@@ -3275,13 +3275,189 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['trial_setting'],
+  props: ["trial_setting"],
   components: {
     VueEditor: vue2_editor__WEBPACK_IMPORTED_MODULE_2__["VueEditor"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a
@@ -3289,31 +3465,31 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       product: {
-        id: '',
-        product_name: '',
-        product_native_name: '',
-        category: '',
-        sub_category: '',
-        sub_sub_category: '',
-        brand: '',
+        id: "",
+        product_name: "",
+        product_native_name: "",
+        category: "",
+        sub_category: "",
+        sub_sub_category: "",
+        brand: "",
         size: [],
         color: [],
-        trialable: '',
-        quantity: '',
-        quantity_unit: '',
-        buying_price: '',
-        selling_price: '',
+        trialable: "",
+        quantity: "",
+        quantity_unit: "",
+        buying_price: "",
+        selling_price: "",
         product_tag: [],
-        image: '',
-        view_image: '',
+        image: "",
+        view_image: "",
         attachments: [],
-        description: '',
+        description: "",
         status: 1
       },
       color_form: {
-        from: 'createproduct',
-        name: '',
-        color_code: ''
+        from: "createproduct",
+        name: "",
+        color_code: ""
       },
       data: new FormData(),
       categories: [],
@@ -3338,24 +3514,24 @@ __webpack_require__.r(__webpack_exports__);
 
     var _this = this;
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('update-product', function (id) {
-      $('#modal-update').modal('show');
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("update-product", function (id) {
+      $("#modal-update").modal("show");
       _this.product.id = id;
 
       _this.getProduct(id);
     });
-    $('#modal-update').on('hide', function () {
+    $("#modal-update").on("hide", function () {
       _this.resetForm();
     });
   },
   methods: {
-    // main feature image 
+    // main feature image
     onImageChange: function onImageChange(e) {
       var files = e.target.files || e.dataTransfer.files;
       if (!files.length) return;
       this.createImage(files[0]);
     },
-    // creating main feature image 
+    // creating main feature image
     createImage: function createImage(file) {
       var reader = new FileReader();
       var vm = this;
@@ -3366,7 +3542,7 @@ __webpack_require__.r(__webpack_exports__);
 
       reader.readAsDataURL(file);
     },
-    // multiple image if any 
+    // multiple image if any
     getAttachmentSize: function getAttachmentSize() {
       var _this2 = this;
 
@@ -3384,23 +3560,24 @@ __webpack_require__.r(__webpack_exports__);
       if (this.product.attachments.length > 0) {
         for (var i = 0; i < this.product.attachments.length; i++) {
           var attachment = this.product.attachments[i];
-          this.data.append('attachments[]', attachment);
+          this.data.append("attachments[]", attachment);
         }
       }
 
-      this.data.append('product_name', this.product.product_name);
-      this.data.append('product_native_name', this.product.product_native_name);
-      this.data.append('category', this.product.category.id ? this.product.category.id : '');
-      this.data.append('sub_category', this.product.sub_category.id ? this.product.sub_category.id : '');
-      this.data.append('sub_sub_category', this.product.sub_sub_category.id ? this.product.sub_sub_category.id : '');
-      this.data.append('brand', this.product.brand.id ? this.product.brand.id : '');
-      this.data.append('quantity', this.product.quantity);
-      this.data.append('trialable', this.product.trialable);
-      this.data.append('quantity_unit', this.product.quantity_unit);
-      this.data.append('buying_price', this.product.buying_price);
-      this.data.append('selling_price', this.product.selling_price);
-      this.data.append('description', this.product.description);
-      this.data.append('image', this.product.image);
+      this.data.append("id", this.product.id);
+      this.data.append("product_name", this.product.product_name);
+      this.data.append("product_native_name", this.product.product_native_name);
+      this.data.append("category", this.product.category.id ? this.product.category.id : "");
+      this.data.append("sub_category", this.product.sub_category.id ? this.product.sub_category.id : "");
+      this.data.append("sub_sub_category", this.product.sub_sub_category.id ? this.product.sub_sub_category.id : "");
+      this.data.append("brand", this.product.brand.id ? this.product.brand.id : "");
+      this.data.append("quantity", this.product.quantity);
+      this.data.append("trialable", this.product.trialable);
+      this.data.append("quantity_unit", this.product.quantity_unit);
+      this.data.append("buying_price", this.product.buying_price);
+      this.data.append("selling_price", this.product.selling_price);
+      this.data.append("description", this.product.description);
+      this.data.append("image", this.product.image);
 
       if (this.product.product_tag.length > 0) {
         this.product.product_tag.forEach(function (tag, i) {
@@ -3419,7 +3596,7 @@ __webpack_require__.r(__webpack_exports__);
       }); // }
       // this.data.append('product_tag[]',this.product.product_tag);
 
-      this.data.append('status', this.product.status);
+      this.data.append("status", this.product.status);
     },
     removeAttachment: function removeAttachment(attachment) {
       this.product.attachments.splice(this.product.attachments.indexOf(attachment), 1);
@@ -3440,14 +3617,14 @@ __webpack_require__.r(__webpack_exports__);
     getColors: function getColors() {
       var _this4 = this;
 
-      axios.get(base_url + 'admin/get-color').then(function (response) {
+      axios.get(base_url + "admin/get-color").then(function (response) {
         _this4.colors = response.data;
       });
     },
     getProduct: function getProduct(id) {
       var _this5 = this;
 
-      axios.get(base_url + 'admin/product/' + id + '/edit').then(function (response) {
+      axios.get(base_url + "admin/product/" + id + "/edit").then(function (response) {
         //   console.log(response.data)
         _this5.categories = response.data.categories;
         _this5.sub_categories = response.data.sub_categories;
@@ -3457,7 +3634,7 @@ __webpack_require__.r(__webpack_exports__);
         _this5.sizes = response.data.sizes;
         _this5.product.size = response.data.product.product_size;
         _this5.product.color = response.data.product.product_color;
-        _this5.product.trialable = response.data.product.trialable; // returned from product resource 
+        _this5.product.trialable = response.data.product.trialable; // returned from product resource
 
         _this5.product.product_name = response.data.product.product_name;
         _this5.product.product_native_name = response.data.product.product_native_name;
@@ -3482,20 +3659,20 @@ __webpack_require__.r(__webpack_exports__);
       this.prepareFields();
       var config = {
         headers: {
-          'Content-Type': 'multipart/form-data'
+          "Content-Type": "multipart/form-data"
         },
         onUploadProgress: function (progressEvent) {
           this.percentCompleted = Math.round(progressEvent.loaded * 100 / progressEvent.total);
           this.$forceUpdate();
         }.bind(this)
       };
-      axios.post(base_url + 'admin/product/update/' + this.product.id, this.data, config).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#modal-update').modal('hide');
+      axios.post(base_url + "admin/product/update/" + this.product.id, this.data, config).then(function (response) {
+        if (response.data.status === "success") {
+          $("#modal-update").modal("hide");
 
           _this6.successMessage(response.data);
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('product-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("product-created");
 
           _this6.resetForm();
 
@@ -3527,19 +3704,19 @@ __webpack_require__.r(__webpack_exports__);
     getSubCategory: function getSubCategory() {
       var _this7 = this;
 
-      this.product.sub_category = '';
-      this.product.brand = '';
-      this.product.size = '';
+      this.product.sub_category = "";
+      this.product.brand = "";
+      this.product.size = "";
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
       this.sizes = [];
 
-      if (this.product.category === '') {
+      if (this.product.category === "") {
         this.sub_categories = [];
       } else {
         this.isCategoryLoading = true;
-        axios.get(base_url + 'admin/get-subcategory/' + this.product.category.id).then(function (response) {
+        axios.get(base_url + "admin/get-subcategory/" + this.product.category.id).then(function (response) {
           _this7.sub_categories = response.data;
 
           _this7.getSizeByCategory();
@@ -3551,14 +3728,14 @@ __webpack_require__.r(__webpack_exports__);
     getSizeByCategory: function getSizeByCategory() {
       var _this8 = this;
 
-      this.product.size = '';
+      this.product.size = "";
       this.sizes = [];
 
-      if (this.product.category === '') {
+      if (this.product.category === "") {
         this.sizes = [];
       } else {
         this.isCategoryLoading = true;
-        axios.get(base_url + 'admin/get-sizes/' + this.product.category.id).then(function (response) {
+        axios.get(base_url + "admin/get-sizes/" + this.product.category.id).then(function (response) {
           _this8.sizes = response.data;
           _this8.isCategoryLoading = false;
         });
@@ -3567,16 +3744,16 @@ __webpack_require__.r(__webpack_exports__);
     getSubSubCategories: function getSubSubCategories() {
       var _this9 = this;
 
-      this.product.sub_sub_category = '';
-      this.product.brand = '';
+      this.product.sub_sub_category = "";
+      this.product.brand = "";
       this.sub_sub_categories = [];
       this.brands = [];
 
-      if (this.product.sub_category === '') {
+      if (this.product.sub_category === "") {
         this.sub_sub_categories = [];
       } else {
         this.isSubCategoryLoading = true;
-        axios.get(base_url + 'admin/get-sub-subcategory/' + this.product.sub_category.id).then(function (response) {
+        axios.get(base_url + "admin/get-sub-subcategory/" + this.product.sub_category.id).then(function (response) {
           _this9.sub_sub_categories = response.data;
           _this9.isSubCategoryLoading = false;
         });
@@ -3585,14 +3762,14 @@ __webpack_require__.r(__webpack_exports__);
     getBrand: function getBrand() {
       var _this10 = this;
 
-      this.product.brand = '';
+      this.product.brand = "";
       this.brands = [];
 
-      if (this.product.sub_sub_category === '') {
+      if (this.product.sub_sub_category === "") {
         this.brands = [];
       } else {
         this.isBrandLoading = true;
-        axios.get(base_url + 'admin/get-brand/' + this.product.sub_sub_category.id).then(function (response) {
+        axios.get(base_url + "admin/get-brand/" + this.product.sub_sub_category.id).then(function (response) {
           _this10.brands = response.data;
           _this10.isBrandLoading = false;
         });
@@ -3607,7 +3784,7 @@ __webpack_require__.r(__webpack_exports__);
       this.product.product_tag.push(tag);
     },
     colorModalUpdate: function colorModalUpdate() {
-      $('#modal-color-update').modal('show');
+      $("#modal-color-update").modal("show");
     },
     colorAddInUpdate: function colorAddInUpdate() {
       var _this11 = this;
@@ -3615,16 +3792,16 @@ __webpack_require__.r(__webpack_exports__);
       // this.colorCodeValidation(this.form.color_code)
       var code = this.color_form.color_code.trim();
 
-      if (code.indexOf('#') > 0 || code.indexOf('#') != 0 || code.length != 7) {
+      if (code.indexOf("#") > 0 || code.indexOf("#") != 0 || code.length != 7) {
         this.successMessage({
-          'status': 'error',
-          'message': 'Enter Invalid Color Code!'
+          status: "error",
+          message: "Enter Invalid Color Code!"
         });
         return;
       }
 
-      axios.post(base_url + 'admin/product-color', this.color_form).then(function (response) {
-        $('#modal-color-update').modal('hide');
+      axios.post(base_url + "admin/product-color", this.color_form).then(function (response) {
+        $("#modal-color-update").modal("hide");
 
         _this11.resetColorForm();
 
@@ -3645,29 +3822,29 @@ __webpack_require__.r(__webpack_exports__);
     },
     resetColorForm: function resetColorForm() {
       this.color_form = {
-        name: '',
-        color_code: ''
+        name: "",
+        color_code: ""
       };
     },
     resetForm: function resetForm() {
       this.data = new FormData();
       this.product = {
-        id: '',
-        product_name: '',
-        product_native_name: '',
-        category: '',
-        sub_category: '',
-        sub_sub_category: '',
-        brand: '',
-        quantity: '',
-        quantity_unit: '',
-        buying_price: '',
-        selling_price: '',
+        id: "",
+        product_name: "",
+        product_native_name: "",
+        category: "",
+        sub_category: "",
+        sub_sub_category: "",
+        brand: "",
+        quantity: "",
+        quantity_unit: "",
+        buying_price: "",
+        selling_price: "",
         product_tag: [],
-        image: '',
-        view_image: '',
+        image: "",
+        view_image: "",
         attachments: [],
-        description: '',
+        description: "",
         status: 1
       };
       this.validation_error = null;
@@ -3682,16 +3859,16 @@ __webpack_require__.r(__webpack_exports__);
 
       // 'product/image/{id}/delete'
       Swal.fire({
-        title: 'Are you sure ?',
+        title: "Are you sure ?",
         text: "The picture will be removed!",
-        type: 'warning',
+        type: "warning",
         showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, delete it!'
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios.get(base_url + 'admin/product/image/' + image_id + '/delete').then(function (res) {
+          axios.get(base_url + "admin/product/image/" + image_id + "/delete").then(function (res) {
             _this12.successMessage(res.data);
 
             _this12.getProduct(_this12.product.id);
@@ -7102,7 +7279,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.modal-custom[data-v-234f5c2a] {\r\n\r\n\tmax-width: 90% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-234f5c2a] {\r\n\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\r\n", ""]);
+exports.push([module.i, "\n.modal-custom[data-v-234f5c2a] {\r\n  max-width: 90% !important;\n}\n@media screen and (max-width: 573px) {\n.modal-custom[data-v-234f5c2a] {\r\n    max-width: 100% !important;\r\n    background-color: #000 !important;\n}\n}\r\n", ""]);
 
 // exports
 
@@ -45049,7 +45226,13 @@ var render = function() {
                                       key: error[0],
                                       staticClass: "text-danger"
                                     },
-                                    [_vm._v(_vm._s(error[0]))]
+                                    [
+                                      _vm._v(
+                                        "\n                          " +
+                                          _vm._s(error[0]) +
+                                          "\n                        "
+                                      )
+                                    ]
                                   )
                                 }),
                                 0
@@ -45489,7 +45672,11 @@ var render = function() {
                                             }
                                           }
                                         },
-                                        [_vm._v(" ❌")]
+                                        [
+                                          _vm._v(
+                                            "\n                            ❌"
+                                          )
+                                        ]
                                       )
                                     ])
                                   ]
@@ -45530,7 +45717,7 @@ var render = function() {
                               { attrs: { slot: "noResult" }, slot: "noResult" },
                               [
                                 _vm._v(
-                                  "Oops! No elements found. Consider changing the search query."
+                                  "Oops! No elements found. Consider changing the search\n                        query."
                                 )
                               ]
                             )
@@ -45599,7 +45786,11 @@ var render = function() {
                                               }
                                             }
                                           },
-                                          [_vm._v(" ❌")]
+                                          [
+                                            _vm._v(
+                                              "\n                            ❌"
+                                            )
+                                          ]
                                         )
                                       ]
                                     )
@@ -45641,7 +45832,7 @@ var render = function() {
                               { attrs: { slot: "noResult" }, slot: "noResult" },
                               [
                                 _vm._v(
-                                  "Oops! No elements found. Consider changing the search query."
+                                  "Oops! No elements found. Consider changing the search\n                        query."
                                 )
                               ]
                             )
@@ -45897,7 +46088,11 @@ var render = function() {
                                   _c(
                                     "button",
                                     { staticClass: "btn btn-xs btn-danger" },
-                                    [_vm._v("Remove")]
+                                    [
+                                      _vm._v(
+                                        "\n                          Remove\n                        "
+                                      )
+                                    ]
                                   )
                                 ]
                               )
@@ -45937,7 +46132,13 @@ var render = function() {
                         staticClass: "btn btn-primary",
                         attrs: { type: "submit" }
                       },
-                      [_vm._v(_vm._s(_vm.button_name))]
+                      [
+                        _vm._v(
+                          "\n                    " +
+                            _vm._s(_vm.button_name) +
+                            "\n                  "
+                        )
+                      ]
                     ),
                     _vm._v(" "),
                     _c(
@@ -45946,7 +46147,11 @@ var render = function() {
                         staticClass: "btn btn-default",
                         attrs: { type: "close", "data-dismiss": "modal" }
                       },
-                      [_vm._v("Close")]
+                      [
+                        _vm._v(
+                          "\n                    Close\n                  "
+                        )
+                      ]
                     )
                   ])
                 ])
@@ -45963,7 +46168,7 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "modal-header " }, [
+    return _c("div", { staticClass: "modal-header" }, [
       _c("h3", { staticClass: "m-t-none m-b" }, [_vm._v("Update Product")]),
       _vm._v(" "),
       _c(
@@ -45972,7 +46177,7 @@ var staticRenderFns = [
           staticClass: "btn btn-default text-right",
           attrs: { "data-dismiss": "modal" }
         },
-        [_vm._v("X")]
+        [_vm._v("\n              X\n            ")]
       )
     ])
   },

@@ -212,7 +212,7 @@ function verifyCustomer()
     $curl = curl_init();
 
     curl_setopt_array($curl, array(
-        CURLOPT_URL            => "192.168.0.9/laravel/public/api/verify",
+        CURLOPT_URL            => "http://track.limmexbd.com/api/verify",
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING       => "",
         CURLOPT_MAXREDIRS      => 10,
@@ -221,9 +221,10 @@ function verifyCustomer()
         CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
         CURLOPT_CUSTOMREQUEST  => "POST",
         CURLOPT_POSTFIELDS     => array(
-            'purchase_code' => $code->purchase_code,
-            'url'           => url('/'),
-            'client_ip'     => request()->ip()),
+            'purchase_code'    => $code->purchase_code,
+            'url'              => url('/'),
+            'application_name' => 'limmerz',
+            'client_ip'        => request()->ip()),
     ));
 
     $response = curl_exec($curl);
@@ -267,9 +268,9 @@ function generateDateSlot()
 
 function trialSetting()
 {
-    
+
     return DB::table('trials')->first();
-    
+
 }
 
 function getPwaIconName()

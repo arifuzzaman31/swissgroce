@@ -238,15 +238,16 @@ sidebar Menu
     top: 0px;
     overflow-y: auto;
     /*    z-index: 99;*/
-    /*/ margin-left: -250px; */
+
+    /* margin-left: -250px; */
+
 }
 
 .sidebar.active {
-
-    /*/ hide this for hidding menu  /*/
-    margin-left: -250px;
-    /*/ open this for showing  menu /*/
-    /*margin-left: 0px; /*/
+    /* hide this for hidding menu  */
+     margin-left: -250px;
+    /* open this for showing  menu */
+    /* margin-left: 0px; */
     transition: all ease 1s;
 }
 

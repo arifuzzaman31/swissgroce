@@ -31,11 +31,11 @@
                                 <small class="heading heading-solid center-block heading-width-100 border-light"></small>
                             </div>
                             <div class="p30">
-                                <!-- <form method="POST" action="{{ route('login') }}">
+                                <form method="POST" action="{{ route('login') }}">
                                     @csrf
                                     <div class="form-group">
-                                        
-                                        <input value="" 
+
+                                        <input value=""
                                         class="sign-up-input form-control @error('email') is-invalid @enderror"
                                          name="email" value="{{ old('email') }}"
                                           required autocomplete="email" placeholder="Email" autofocus>
@@ -48,22 +48,22 @@
                                         </p>
                                     </div>
                                     <div class="form-group ">
-                                        
-                                        <input id="password" type="password" 
+
+                                        <input id="password" type="password"
                                         class="sign-up-input form-control @error('password') is-invalid @enderror"
-                                         name="password" required 
+                                         name="password" required
                                          placeholder="Password"
                                          autocomplete="current-password">
                                         <p class="ptsan-regular text-danger">
                                             @error('password')
-                                            
+
                                             {{ $message }}
-                                            
+
                                             @enderror
                                         </p>
                                     </div>
                                     <div class="form-group">
-                                        <input class="starterPrice my-radio" type="checkbox" 
+                                        <input class="starterPrice my-radio" type="checkbox"
                                         name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}><label for="remember">{{ __('Remember Me') }}</label>
                                     </div>
 
@@ -79,24 +79,24 @@
                                 <p class="login-with-social" >Login with Social Media</p>
                                 @foreach($social_provider as $value)
                                     <a href="{{ url('login/'.$value->provider) }}"
-                                     class="button ml-social button-sm 
+                                     class="button ml-social button-sm
                                      @if($value->provider == 'facebook') bg-fb @endif
                                      @if($value->provider == 'google') bg-plus @endif
                                      @if($value->provider == 'twitter') bg-info @endif
                                       color-white mb10">
-                                     <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i> 
+                                     <i class="lni lni-{{ $value->provider }}" aria-hidden="true"></i>
                                      </a>
-                                 @endforeach    
+                                 @endforeach
 
-                                </div> -->
+                                </div>
 
-                        <div class="p-30 text-center">
-                                <!-- <p class="login-with-social" >or just login with phone number</p> -->
+                        <!-- <div class="p-30 text-center">
+                                <p class="login-with-social" >or just login with phone number</p>
                                 <form action="{{ route('send.otp') }}" method="POST">
                                     @csrf
                                 <div class="form-group">
-                                         
-                                        <input  
+
+                                        <input
                                         class="form-checkout sign-up-input form-control @error('phone') is-invalid @enderror"
                                          name="phone" value="{{ old('phone') }}"
                                           required autocomplete="phone" placeholder="Phone Number: ex-017********" autofocus max="11">
@@ -112,7 +112,8 @@
                                     <button type="submit" class="button button-md bg-dark2 color-white mb20 theme-background"
                                      style="width: 100%">Sign Up / Sign in</button>
                                 </form>
-                                </div>
+                                </div> -->
+
                             </div>
                         </div>
                     </div>
