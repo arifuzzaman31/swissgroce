@@ -2,13 +2,12 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Schema;
-use App\Http\Resources\Product\CategoryResource;
-use Validator,View;
-use App\Model\Currency;
-use App\Model\Setting\ShopSetting;
 use App\Model\Setting\SeoSetting;
+use App\Model\Setting\ShopSetting;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\ServiceProvider;
+use Validator;
+use View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-         
+
     }
 
     /**
@@ -34,33 +33,31 @@ class AppServiceProvider extends ServiceProvider
 
         Validator::extend('image64', function ($attribute, $value, $parameters, $validator) {
             $type = explode('/', explode(':', substr($value, 0, strpos($value, ';')))[1])[1];
-            if (in_array($type, $parameters)) 
-            {
+            if (in_array($type, $parameters)) {
                 return true;
             }
             return false;
         });
 
-        Validator::replacer('image64', function($message, $attribute, $rule, $parameters) {
-            return str_replace(':values',join(",",$parameters),$message);
+        Validator::replacer('image64', function ($message, $attribute, $rule, $parameters) {
+            return str_replace(':values', join(",", $parameters), $message);
         });
 
         // sharing  data in all view
 
         // $current_currency = Currency::where('currency_status',1)->first();
-        $shop_info = cache()->rememberForever('shop-info',function(){
-            return ShopSetting::orderBy('id','desc')->first();
+        $shop_info = cache()->remember('shop-info', 43000, function () {
+            return ShopSetting::orderBy('id', 'desc')->first();
         });
 
-        $seo_info = cache()->rememberForever('seo-info',function(){
-          return SeoSetting::orderBy('id','desc')->first();  
+        $seo_info = cache()->remember('seo-info', 43000, function () {
+            return SeoSetting::orderBy('id', 'desc')->first();
         });
-        
 
         return View::share([
-            // 'current_currency' => $current_currency, 
+            // 'current_currency' => $current_currency,
             'shop_info' => $shop_info,
-            'seo_info' => $seo_info]);
- 
+            'seo_info'  => $seo_info]);
+
     }
 }

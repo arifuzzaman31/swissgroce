@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Model\Setting\SocialCreadential;
 use App\Http\Controllers\Controller;
+use App\Model\Setting\SocialCreadential;
 use App\Providers\RouteServiceProvider;
 use App\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -21,7 +21,7 @@ class RegisterController extends Controller
     | validation and creation. By default this controller uses a trait to
     | provide this functionality without requiring any additional code.
     |
-    */
+     */
 
     use RegistersUsers;
 
@@ -45,12 +45,12 @@ class RegisterController extends Controller
     public function showRegistrationForm()
     {
 
-        return redirect('login');
+        // return redirect('login');
         $social_provider = SocialCreadential::select('id', 'provider')
-        ->where('status', '=', 1)
-        ->get();
+            ->where('status', '=', 1)
+            ->get();
 
-        return view('auth.register',['social_provider'=>$social_provider]);
+        return view('auth.register', ['social_provider' => $social_provider]);
     }
 
     /**
@@ -59,12 +59,12 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
-    
+
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'name'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
     }
@@ -78,9 +78,9 @@ class RegisterController extends Controller
     protected function create(array $data)
     {
         return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'phone' => $data['phone'],
+            'name'     => $data['name'],
+            'email'    => $data['email'],
+            'phone'    => $data['phone'],
             'password' => Hash::make($data['password']),
         ]);
     }

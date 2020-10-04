@@ -110,7 +110,7 @@ $google_analytics = googleAnalytics();
                             @endauth
                             @guest
                             <li><a href="{{ route('login') }}"><span>Sign in</span></a></li>
-                            <!-- <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>                             -->
+                            <li><a href="{{ route('register') }}"><span>Sign up</span></a></li>
                             @endguest
                             <li><a href="{{ route('order.track') }}">Track Order</a></li>
                         </ul>

@@ -212,7 +212,7 @@ function verifyCustomer()
     $curl = curl_init();
 
     curl_setopt_array($curl, array(
-        CURLOPT_URL            => "192.168.0.9/laravel/public/api/verify",
+        CURLOPT_URL            => "http://track.limmexbd.com/api/verify",
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING       => "",
         CURLOPT_MAXREDIRS      => 10,
@@ -267,9 +267,9 @@ function generateDateSlot()
 
 function trialSetting()
 {
-    
+
     return DB::table('trials')->first();
-    
+
 }
 
 function getPwaIconName()
