@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Setting;
+namespace App\Model\Setting;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class DeliverySlotSetting extends Model
+class DeliveryTimeSLot extends Model
 {
     use HasFactory;
 }

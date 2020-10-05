@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Setting;
 
 use App\Http\Controllers\Controller;
-use App\Setting\DeliverySlotSetting;
+use App\Model\Setting\DeliverySlotSetting;
 use Illuminate\Http\Request;
 
 class DeliverySlotSettingController extends Controller
@@ -15,7 +15,12 @@ class DeliverySlotSettingController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.setting.slot.date_time_slot');
+    }
+
+    public function getSlot()
+    {
+        return DeliverySlotSetting::orderBy('id', 'desc')->first();
     }
 
     /**
@@ -36,7 +41,21 @@ class DeliverySlotSettingController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'date_interval' => 'required|integer',
+            'date_end'      => 'required|gt:0|integer',
+        ]);
+
+        try {
+            $slot                = DeliverySlotSetting::find($request->id);
+            $slot->date_interval = $request->date_interval;
+            $slot->date_end      = $request->date_end;
+            $slot->status        = $request->status;
+            $slot->update();
+            return response()->json(['status' => 'success', 'message' => 'Delivery SLot Setting Updated']);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 'error', 'message' => 'Something Went Wrong!']);
+        }
     }
 
     /**

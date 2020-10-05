@@ -1,5 +1,6 @@
 <?php
 use App\AllStatic;
+use App\Model\Setting\DeliverySlotSetting;
 use App\Model\Setting\InstalltionSetting;
 use App\Model\Slider;
 use Illuminate\Support\Facades\Artisan;
@@ -243,18 +244,21 @@ function minuteCalculate($from_date_time, $to_date_time)
 function generateDateSlot()
 {
 
+    $slot_setting = getDateSlotSetting();
+
     $date_from = date('Y-m-d');
 
     // if today 11 am is over then time will start from tommorrow
-    if (date('H') > 11) {
-
-        $date_from = date('Y-m-d', strtotime(date('Y-m-d') . ' + 1 days'));
+    if ($slot_setting->date_interval > 0) {
+        $add_day   = " + " . $slot_setting->date_interval . " days";
+        $date_from = date('Y-m-d', strtotime(date('Y-m-d') . $add_day));
 
     }
 
-    $output  = [];
-    $from    = strtotime($date_from);
-    $date_to = date('Y-m-d', strtotime($date_from . ' + 7 days'));
+    $output      = [];
+    $from        = strtotime($date_from);
+    $end_add_day = " + " . $slot_setting->date_end . " days";
+    $date_to     = date('Y-m-d', strtotime($date_from . $end_add_day));
 
     do {
         $date = date('Y-m-d', $from);
@@ -271,6 +275,11 @@ function trialSetting()
 
     return DB::table('trials')->first();
 
+}
+
+function getDateSlotSetting()
+{
+    return DeliverySlotSetting::orderBy('id', 'desc')->first();
 }
 
 function getPwaIconName()

@@ -104,10 +104,10 @@ class UserController extends Controller
     {
 
         $request->validate([
-            'name'        => 'required',
-            'phone'       => 'required|unique:users,phone,' . $request->id,
-            'location_id' => 'required',
-            'image'       => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
+            'name'  => 'required',
+            'phone' => 'nullable|unique:users,phone,' . $request->id,
+            'phone' => 'nullable|email:users,email,' . $request->id,
+            'image' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
         ], [
             'image.image64' => 'image must have to be jpeg,png,gif,jpg,webp,bmp',
         ]);
