@@ -45,7 +45,6 @@ class AppServiceProvider extends ServiceProvider
 
         // sharing  data in all view
 
-        // $current_currency = Currency::where('currency_status',1)->first();
         $shop_info = cache()->remember('shop-info', 43000, function () {
             return ShopSetting::orderBy('id', 'desc')->first();
         });
@@ -55,7 +54,6 @@ class AppServiceProvider extends ServiceProvider
         });
 
         return View::share([
-            // 'current_currency' => $current_currency,
             'shop_info' => $shop_info,
             'seo_info'  => $seo_info]);
 

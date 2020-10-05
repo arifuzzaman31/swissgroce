@@ -25,7 +25,8 @@ class OrderRequest extends FormRequest
     {
         return [
             'name'           => 'required',
-            'phone'          => 'required|regex:/(01)[0-9]{9}/|size:11',
+            'phone'          => 'required',
+            // 'phone'          => 'required|regex:/(01)[0-9]{9}/',
             'delivery_area'  => 'required',
             'delivery_date'  => 'required',
             'delivery_time'  => 'required',

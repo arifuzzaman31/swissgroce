@@ -35,6 +35,7 @@ class PwaSettingProvider extends ServiceProvider
             \Config::set('laravelpwa.manifest.name', $setting->app_name);
             \Config::set('laravelpwa.manifest.short_name', $setting->app_short_name);
             \Config::set('laravelpwa.manifest.theme_color', $shop_setting->theme_color);
+            \Config::set('laravelpwa.manifest.status_bar', $shop_setting->theme_color);
             \Config::set('laravelpwa.manifest.icons', [
                 '72x72'   => [
                     'path'    => url('images/icons/icon-72x72.png'),
@@ -71,7 +72,7 @@ class PwaSettingProvider extends ServiceProvider
             ]);
 
             \Config::set('laravelpwa.manifest.splash', [
-                '640x1136' => url('images/icons/splash-640x1136.png'),
+                '640x1136'  => url('images/icons/splash-640x1136.png'),
                 '750x1334'  => '/images/icons/splash-750x1334.png',
                 '828x1792'  => '/images/icons/splash-828x1792.png',
                 '1125x2436' => '/images/icons/splash-1125x2436.png',

@@ -16,10 +16,9 @@ use App\Model\Category;
 use App\Model\Product;
 use App\Model\Setting\PageSetting;
 use App\Model\SubCategory;
-use App\Model\SubSubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Subscribe;
-use App\Model\Slider;
+use App\Model\SubSubCategory;
 use Illuminate\Http\Request;
 
 class WebController extends Controller
@@ -27,10 +26,8 @@ class WebController extends Controller
 
     public function index()
     {
+        return view('front.index');
 
-     
-       return view('front.index');
-       
     }
 
     public function ShowPage($slug)
@@ -51,7 +48,7 @@ class WebController extends Controller
     public function homeOffers()
     {
 
-        $campaign = Campaign::select('id','title','image')
+        $campaign = Campaign::select('id', 'title', 'image')
             ->orderBy('updated_at', 'desc')
             ->where('status', '=', 1)
             ->take(3)
@@ -64,30 +61,30 @@ class WebController extends Controller
     public function hotDeal()
     {
         $product = Product::with(['size',
-        'color'])->orderBy('updated_at', 'desc')
+            'color'])->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('hot_deal', '=', AllStatic::$active)
             ->take(20)
             ->get();
 
         return ProductResource::collection($product);
-    }    
+    }
 
     public function onSale()
     {
         $product = Product::with(['size',
-        'color'])->orderBy('updated_at', 'desc')
+            'color'])->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('discount_status', '=', AllStatic::$active)
             ->paginate(8);
         return ProductResource::collection($product);
     }
 
-    public function relatedDeal($sub_cat_id,$id)
+    public function relatedDeal($sub_cat_id, $id)
     {
         $product = Product::with(['size',
-        'color'])->where('sub_category_id','=',$sub_cat_id)
-            ->where('id','!=',$id)
+            'color'])->where('sub_category_id', '=', $sub_cat_id)
+            ->where('id', '!=', $id)
             ->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->inRandomOrder()
@@ -100,8 +97,8 @@ class WebController extends Controller
     {
 
         $search_keyword = $request->keyword;
-        $product = Product::with(['size',
-        'color'])->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
+        $product        = Product::with(['size',
+            'color'])->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
 
         if ($request->category != '') {
             $product->where('category_id', '=', $request->category);
@@ -159,7 +156,7 @@ class WebController extends Controller
     {
 
         $product = Product::with(['size',
-        'color'])->where('status', '=', AllStatic::$active)
+            'color'])->where('status', '=', AllStatic::$active)
             ->where('category_id', '=', $id)
             ->paginate(8);
 
@@ -171,10 +168,10 @@ class WebController extends Controller
     {
 
         $sub_category = SubCategory::with(['category:id,category_name',
-          'sub_sub_category' => function ($query) {
-            $query->where('status', '=', AllStatic::$active);
-        }])
-        ->find($id);
+            'sub_sub_category' => function ($query) {
+                $query->where('status', '=', AllStatic::$active);
+            }])
+            ->find($id);
 
         return view('front.sub-category.sub_category',
             [
@@ -186,7 +183,7 @@ class WebController extends Controller
     public function subCategoryProductList(Request $request, $id)
     {
 
-        $product = Product::with(['size','color'])->where('status', '=', AllStatic::$active)
+        $product = Product::with(['size', 'color'])->where('status', '=', AllStatic::$active)
             ->where('sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {
@@ -199,7 +196,7 @@ class WebController extends Controller
 
     }
 
-    // sub sub category or level three 
+    // sub sub category or level three
 
     public function subSubCategory($id, $slug = null)
     {
@@ -218,7 +215,7 @@ class WebController extends Controller
         return view('front.sub-sub-category.sub_sub_category',
             [
                 'sub_sub_category' => new SubSubCategoryResource($sub_sub_category),
-                'brands' => BrandResource::collection($sub_sub_category_brand) ,
+                'brands'           => BrandResource::collection($sub_sub_category_brand),
             ]);
 
     }
@@ -226,7 +223,7 @@ class WebController extends Controller
     public function subSubCategoryProductList(Request $request, $id)
     {
 
-        $product = Product::with(['size','color'])->where('status', '=', AllStatic::$active)
+        $product = Product::with(['size', 'color'])->where('status', '=', AllStatic::$active)
             ->where('sub_sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {
@@ -242,16 +239,15 @@ class WebController extends Controller
     public function productDetails($id, $slug)
     {
         $product = Product::with([
-            'category:id,category_name', 
+            'category:id,category_name',
             'sub_category:id,sub_category_name',
-             'brand:id,brand_name',
-             'size',
-             'color',
-              'multiple_image'
-              ])->find($id);
+            'brand:id,brand_name',
+            'size',
+            'color',
+            'multiple_image',
+        ])->find($id);
 
         return view('front.product.single_product', ['product' => new ProductResource($product)]);
     }
-
 
 }

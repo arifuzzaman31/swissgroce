@@ -5195,10 +5195,127 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currency'],
+  props: ["currency"],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
@@ -5215,13 +5332,13 @@ __webpack_require__.r(__webpack_exports__);
     var _this = this;
 
     var _symb = $;
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('view-details', function (order) {
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("view-details", function (order) {
       _this.order_no = order.id;
       _this.order = order;
 
       _this.userOrderDetails();
 
-      _symb("#modal-form").modal('show');
+      _symb("#modal-form").modal("show");
     });
   },
   methods: {
@@ -5230,7 +5347,7 @@ __webpack_require__.r(__webpack_exports__);
 
       // this.order_no = id
       this.isLoading = true;
-      axios.get(base_url + 'user/order/' + this.order_no + '/details').then(function (response) {
+      axios.get(base_url + "user/order/" + this.order_no + "/details").then(function (response) {
         // console.log(response.data)
         _this2.detials_info = response.data.order_details;
         _this2.trial_product = response.data.trial_product;
@@ -5802,7 +5919,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.modal-custom[data-v-35182317] {\r\n\r\n\tmax-width: 70% !important;\n}\n@media screen and (max-width: 573px)\r\n{\n.modal-custom[data-v-35182317] {\r\n\r\n\t\tmax-width: 100% !important;\r\n\t\tbackground-color: #000 !important;\n}\n}\n.color-button[data-v-35182317]\r\n{\r\n    border: 1 px solid #000;\r\n    padding: 7px;\n}\r\n", ""]);
+exports.push([module.i, "\n.modal-custom[data-v-35182317] {\r\n  max-width: 70% !important;\n}\n@media screen and (max-width: 573px) {\n.modal-custom[data-v-35182317] {\r\n    max-width: 100% !important;\r\n    background-color: #000 !important;\n}\n}\n.color-button[data-v-35182317] {\r\n  border: 1 px solid #000;\r\n  padding: 7px;\n}\r\n", ""]);
 
 // exports
 
@@ -33999,7 +34116,7 @@ var render = function() {
         _c("div", { staticClass: "modal-content" }, [
           _c("div", { staticClass: "modal-header text-right" }, [
             _c("h3", { staticClass: "modal-title" }, [
-              _vm._v("Invoice"),
+              _vm._v("\n          Invoice"),
               _c("strong", [_vm._v("#" + _vm._s(_vm.order_no))])
             ]),
             _vm._v(" "),
@@ -34017,7 +34134,7 @@ var render = function() {
             _c("div", { staticClass: "row pb-2 invoice-header" }, [
               _c("div", { staticClass: "col-md-6" }, [
                 _c("p", { staticClass: "font-weight-bold mb-2" }, [
-                  _vm._v("Shipping  Information")
+                  _vm._v("Shipping Information")
                 ]),
                 _vm._v(" "),
                 _c("p", [_vm._v(_vm._s(_vm.order.customer_name))]),
@@ -34069,12 +34186,14 @@ var render = function() {
                     _vm._v("Order Placed: ")
                   ]),
                   _vm._v(
-                    " " + _vm._s(_vm._f("dateToString")(_vm.order.order_date))
+                    "\n              " +
+                      _vm._s(_vm._f("dateToString")(_vm.order.order_date)) +
+                      "\n            "
                   )
                 ]),
                 _vm._v(" "),
                 _c("p", [
-                  _vm.order.customer_delivery_date != ""
+                  _vm.order.customer_delivery_date
                     ? _c("span", [
                         _c("strong", [_vm._v("Expected Delivery Slot : ")]),
                         _vm._v(
@@ -34098,10 +34217,11 @@ var render = function() {
                         _vm._v("Delivery Date: ")
                       ]),
                       _vm._v(
-                        " " +
+                        "\n              " +
                           _vm._s(
                             _vm._f("dateToString")(_vm.order.delivery_date)
-                          )
+                          ) +
+                          "\n            "
                       )
                     ])
                   : _vm._e()
@@ -34111,7 +34231,7 @@ var render = function() {
             !_vm.isLoading
               ? _c("div", { staticClass: "row" }, [
                   _c("div", { staticClass: "col-lg-12 col-sm-12" }, [
-                    _c("div", { staticClass: "table-responsive " }, [
+                    _c("div", { staticClass: "table-responsive" }, [
                       _c("table", { staticClass: "table" }, [
                         _vm._m(0),
                         _vm._v(" "),
@@ -34131,7 +34251,7 @@ var render = function() {
                                           "images/product/feature/" +
                                           value.product.product_image,
                                         expression:
-                                          "url+'images/product/feature/'+value.product.product_image"
+                                          "\n                          url +\n                          'images/product/feature/' +\n                          value.product.product_image\n                        "
                                       }
                                     ],
                                     attrs: {
@@ -34144,7 +34264,9 @@ var render = function() {
                                 _vm._v(" "),
                                 _c("td", [
                                   _vm._v(
-                                    _vm._s(value.product.product_name) + " "
+                                    "\n                      " +
+                                      _vm._s(value.product.product_name) +
+                                      " "
                                   ),
                                   _c("br"),
                                   _vm._v(" "),
@@ -34159,7 +34281,7 @@ var render = function() {
                                   value.color
                                     ? _c("span", [
                                         _vm._v(
-                                          "Color:\r\n                                      "
+                                          "Color:\n                        "
                                         ),
                                         _c("button", {
                                           staticClass: "color-button",
@@ -34177,15 +34299,15 @@ var render = function() {
                                 _vm._v(" "),
                                 _c("td", [
                                   _vm._v(
-                                    "\r\n\t\t\t\t\t                    \t" +
+                                    "\n                      " +
                                       _vm._s(_vm.currency.symbol) +
-                                      " " +
+                                      "\n                      " +
                                       _vm._s(
                                         _vm._f("formatPrice")(
                                           value.selling_price
                                         )
                                       ) +
-                                      "\r\n                                         "
+                                      "\n                      "
                                   ),
                                   value.unit_discount > 0
                                     ? _c(
@@ -34194,7 +34316,7 @@ var render = function() {
                                         [
                                           _vm._v(
                                             _vm._s(_vm.currency.symbol) +
-                                              " " +
+                                              "\n                        " +
                                               _vm._s(
                                                 _vm._f("formatPrice")(
                                                   Number(value.selling_price) +
@@ -34209,13 +34331,15 @@ var render = function() {
                                 _vm._v(" "),
                                 _c("td", [
                                   _vm._v(
-                                    _vm._s(_vm.currency.symbol) +
-                                      " " +
+                                    "\n                      " +
+                                      _vm._s(_vm.currency.symbol) +
+                                      "\n                      " +
                                       _vm._s(
                                         _vm._f("formatPrice")(
                                           value.total_selling_price
                                         )
-                                      )
+                                      ) +
+                                      "\n                    "
                                   )
                                 ])
                               ])
@@ -34232,13 +34356,15 @@ var render = function() {
                               _vm._v(" "),
                               _c("td", { staticClass: "thick-line" }, [
                                 _vm._v(
-                                  _vm._s(_vm.currency.symbol) +
-                                    " " +
+                                  "\n                      " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    "\n                      " +
                                     _vm._s(
                                       _vm._f("formatPrice")(
                                         _vm.order.total_amount
                                       )
-                                    )
+                                    ) +
+                                    "\n                    "
                                 )
                               ])
                             ]),
@@ -34254,13 +34380,15 @@ var render = function() {
                               _vm._v(" "),
                               _c("td", { staticClass: "no-line" }, [
                                 _vm._v(
-                                  _vm._s(_vm.currency.symbol) +
-                                    " " +
+                                  "\n                      " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    "\n                      " +
                                     _vm._s(
                                       _vm._f("formatPrice")(
                                         _vm.order.shipping_amount
                                       )
-                                    )
+                                    ) +
+                                    "\n                    "
                                 )
                               ])
                             ]),
@@ -34277,14 +34405,16 @@ var render = function() {
                                   _vm._v(" "),
                                   _c("td", { staticClass: "no-line" }, [
                                     _vm._v(
-                                      _vm._s(_vm.currency.symbol) +
-                                        " " +
+                                      "\n                      " +
+                                        _vm._s(_vm.currency.symbol) +
+                                        "\n                      " +
                                         _vm._s(
                                           (_vm.order.shipping_amount |
                                             _vm.formatPrice) +
                                             (_vm.order.total_amount |
                                               _vm.formatPrice)
-                                        )
+                                        ) +
+                                        "\n                    "
                                     )
                                   ])
                                 ])
@@ -34310,9 +34440,11 @@ var render = function() {
                                   _vm._v(" "),
                                   _c("td", { staticClass: "no-line" }, [
                                     _vm._v(
-                                      _vm._s(_vm.currency.symbol) +
+                                      "\n                      " +
+                                        _vm._s(_vm.currency.symbol) +
                                         " " +
-                                        _vm._s(_vm.order.coupon_discount)
+                                        _vm._s(_vm.order.coupon_discount) +
+                                        "\n                    "
                                     )
                                   ])
                                 ])
@@ -34329,15 +34461,17 @@ var render = function() {
                               _vm._v(" "),
                               _c("td", { staticClass: "no-line" }, [
                                 _vm._v(
-                                  _vm._s(_vm.currency.symbol) +
-                                    " " +
+                                  "\n                      " +
+                                    _vm._s(_vm.currency.symbol) +
+                                    "\n                      " +
                                     _vm._s(
                                       (_vm.order.shipping_amount |
                                         _vm.formatPrice) +
                                         (_vm.order.total_amount |
                                           _vm.formatPrice) -
                                         _vm.order.coupon_discount
-                                    )
+                                    ) +
+                                    "\n                    "
                                 )
                               ])
                             ])
@@ -34371,7 +34505,11 @@ var render = function() {
                                               },
                                               attrs: { colspan: "5" }
                                             },
-                                            [_vm._v("Trial Items")]
+                                            [
+                                              _vm._v(
+                                                "\n                    Trial Items\n                  "
+                                              )
+                                            ]
                                           )
                                         ]
                                       )
@@ -34390,7 +34528,7 @@ var render = function() {
                                                 "images/product/feature/" +
                                                 value.product.product_image,
                                               expression:
-                                                "url+'images/product/feature/'+value.product.product_image"
+                                                "\n                        url +\n                        'images/product/feature/' +\n                        value.product.product_image\n                      "
                                             }
                                           ],
                                           attrs: {
@@ -34404,7 +34542,8 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("td", [
                                         _vm._v(
-                                          _vm._s(value.product.product_name) +
+                                          "\n                    " +
+                                            _vm._s(value.product.product_name) +
                                             " "
                                         ),
                                         _c("br"),
@@ -34422,7 +34561,7 @@ var render = function() {
                                         value.color
                                           ? _c("span", [
                                               _vm._v(
-                                                "Color:\r\n                                      "
+                                                "Color:\n                      "
                                               ),
                                               _c("button", {
                                                 staticClass: "color-button",
@@ -34444,15 +34583,15 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("td", [
                                         _vm._v(
-                                          "\r\n\t\t\t\t\t                    \t" +
+                                          "\n                    " +
                                             _vm._s(_vm.currency.symbol) +
-                                            " " +
+                                            "\n                    " +
                                             _vm._s(
                                               _vm._f("formatPrice")(
                                                 value.selling_price
                                               )
                                             ) +
-                                            "\r\n                                         "
+                                            "\n                    "
                                         ),
                                         value.unit_discount > 0
                                           ? _c(
@@ -34461,7 +34600,7 @@ var render = function() {
                                               [
                                                 _vm._v(
                                                   _vm._s(_vm.currency.symbol) +
-                                                    " " +
+                                                    "\n                      " +
                                                     _vm._s(
                                                       _vm._f("formatPrice")(
                                                         Number(
@@ -34480,13 +34619,15 @@ var render = function() {
                                       _vm._v(" "),
                                       _c("td", [
                                         _vm._v(
-                                          _vm._s(_vm.currency.symbol) +
-                                            " " +
+                                          "\n                    " +
+                                            _vm._s(_vm.currency.symbol) +
+                                            "\n                    " +
                                             _vm._s(
                                               _vm._f("formatPrice")(
                                                 value.total_selling_price
                                               )
-                                            )
+                                            ) +
+                                            "\n                  "
                                         )
                                       ])
                                     ])
@@ -34514,7 +34655,7 @@ var render = function() {
                                   _vm.showTrial
                                     ? _c("span", [_vm._v("Hide")])
                                     : _c("span", [_vm._v("Show")]),
-                                  _vm._v(" Trial Items\r\n\t\t\t\t\t\t\t")
+                                  _vm._v(" Trial Items\n              ")
                                 ]
                               )
                             : _vm._e()
