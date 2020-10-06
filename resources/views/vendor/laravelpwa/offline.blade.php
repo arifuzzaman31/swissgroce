@@ -15,7 +15,7 @@
                         <div class="text-center">
                             <img src="{{ asset('images/static/rolling-eyes.png') }}" class="img-fluid" height="10%" width="10%">
                             <h1 style="margin-top: 1%; font-size: 4.8em">error!</h1>
-                            <h3 class="font-bold">!Oops look like there is network error check your conection and reload the apps.</h3>
+                            <h3 class="font-bold">!Oops look like there is network error check your internet connection and reload the apps.</h3>
                         </div>
                     </div>
                 </div>

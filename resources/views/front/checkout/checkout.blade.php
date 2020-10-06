@@ -44,9 +44,9 @@
                         <div class="clearfix p20">
 
                                 <div class="form-group">
-                               
-                                <div class="row">                                    
-                                <div class="col-md-6">                                    
+
+                                <div class="row">
+                                <div class="col-md-6">
                                     <label for="name">Name <span class="text-danger">*
                                     @error('name')
                                     {{ $message }}
@@ -58,13 +58,13 @@
                                       name="name" placeholder="Name" type="text" id="name">
                                     <p class="ptsan-regular"></p>
                                 </div>
-                                <div class="col-md-6">                                    
+                                <div class="col-md-6">
                                 <label for="name">Phone <span class="text-danger">*
                                     @error('phone')
                                     {{ $message }}
                                     @enderror
                                     </span></label>
-                                    <input value="{{ old('phone') ? old('phone') : Auth::user()->phone }}" 
+                                    <input value="{{ old('phone') ? old('phone') : Auth::user()->phone }}"
                                     class="form-checkout form-control"
                                      name="phone" placeholder="Phone" type="text" id="name">
                                     <p class="ptsan-regular"></p>
@@ -103,39 +103,39 @@
                                 </div>
 
                                 <div class="form-group select-box">
+                                 @php
+                                  $slot_setting  = getDateSlotSetting();
+                                 @endphp
+                                 @if($slot_setting->status == 1)
+                                <!-- start slot row     -->
                                 <div class="row">
                                     <div class="col-md-6">
-                                      
- 
-                                    <label>Delivery Date
+                                    <label>Expected Delivery Date
                                     <span class="text-danger">*
                                     @error('delivery_date')
                                     {{ $message }}
                                     @enderror
                                     </span>
                                     </label>
-                                    <select  class="form-checkout form-control" name="delivery_date">
+                                    <select  class="form-checkout form-control" id="dateSlot" name="delivery_date" >
                                         <option value="">Delivery Date</option>
                                         @foreach(generateDateSlot() as $date)
-                                        <option @if($date == old('delivery_date') ) selected @endif value="{{ $date }}">
+                                        <option  value="{{ $date }}">
                                             @if($date == date('Y-m-d'))
                                                {{ "Today" }} - {{ date('d, M',strtotime($date)) }}
                                             @elseif($date == date('Y-m-d', strtotime(date('Y-m-d'). ' + 1 days')))
                                              {{ "Tomorrow" }} - {{ date('d, M',strtotime($date)) }}
                                             @else
-                                            
+
                                             {{ date('D d, M',strtotime($date)) }}
 
                                             @endif
                                         </option>
                                         @endforeach
                                     </select>
-                                </div>  
+                                </div>
 
                                     <div class="col-md-6">
-                                        
-
-
                                     <label>Delivery Time
                                     <span class="text-danger">*
                                     @error('delivery_time')
@@ -143,22 +143,15 @@
                                     @enderror
                                     </span>
                                     </label>
-                                    <select  class="form-checkout form-control" name="delivery_time">
+                                    <select  class="form-checkout form-control" name="delivery_time" id="timeSlot">
                                         <option value="">Delivery Time</option>
-                       
-                                        <option @if(old('delivery_time') == '2pm - 3pm' ) selected @endif value="2pm - 3pm">2pm - 3pm</option>
-                                        <option @if(old('delivery_time') == '3pm - 4pm' ) selected @endif value="3pm - 4pm">3pm - 4pm</option>
-                                        <option @if(old('delivery_time') == '4pm - 5pm' ) selected @endif value="4pm - 5pm">4pm - 5pm</option>
-                                        <option @if(old('delivery_time') == '5pm - 6pm' ) selected @endif value="5pm - 6pm">5pm - 6pm</option>
-                                        <option @if(old('delivery_time') == '6pm - 7pm' ) selected @endif value="6pm - 7pm">6pm - 7pm</option>
-                                        <option @if(old('delivery_time') == '7pm - 8pm' ) selected @endif value="7pm - 8pm">7pm - 8pm</option>
-                                        <option @if(old('delivery_time') == '8pm - 9pm' ) selected @endif value="8pm - 9pm">8pm - 9pm</option>
-                                        <option @if(old('delivery_time') == '9pm - 10pm' ) selected @endif value="9pm - 10pm">9pm - 10pm</option>
-               
                                     </select>
 
                                     </div>
                                 </div>
+                                <!-- end of slot row  -->
+                                @endif
+
                                 </div>
 
                                <div class="form-group">
@@ -214,8 +207,8 @@
 
                             @foreach($payment_method as $value)
                                 <div class="payment-method">
-                                    <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}" 
-                                    class="input-radio my-radio" name="payment_method" 
+                                    <input id="payment-method-{{ str_replace(' ','-',$value->provider) }}"
+                                    class="input-radio my-radio" name="payment_method"
                                      value="{{ $value->id }}" type="radio">
                                     <label for="payment-method-{{ str_replace(' ','-',$value->provider) }}">{{ ucwords(str_replace('-',' ',$value->provider)) }}</label>
                                     @if($value->id == 1)
@@ -303,5 +296,31 @@
 @endsection
 
 @push('script')
+<script>
+$(document).ready(function (i) {
+
+i('#dateSlot').on('change',function(){
+var dateValue = i('#dateSlot').val();
+ var  request_url =  base_url + "time-slot/date/"+dateValue;
+  i.ajax({
+      url : request_url,
+      method : "GET",
+      _token : "{{ csrf_token()  }}",
+      success : function(results){
+        //   console.log(result);
+        i('#timeSlot').empty();
+        i('#timeSlot').append('<option value="">Choose Expected Slot</option>');
+        results.forEach(function(item,index){
+            i('#timeSlot').append('<option value="'+item.slot_name+'">'+item.slot_name+'</option>');
+        })
+      }
+
+  })
+});
+ });
+
+
+
+</script>
 <script src="{{ asset('public/js/front.js') }}"></script>
 @endpush

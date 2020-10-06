@@ -15,7 +15,7 @@ class TimeSlotSettingController extends Controller
      */
     public function index()
     {
-        $time_slot = DeliveryTimeSLot::orderBy('slot_name', 'asc')->get();
+        $time_slot = DeliveryTimeSLot::orderBy('expired_at', 'asc')->get();
 
         return $time_slot;
     }
@@ -60,7 +60,7 @@ class TimeSlotSettingController extends Controller
 
     public function getSlotByDate($date)
     {
-        $time_slot = DeliveryTimeSLot::orderBy('slot_name', 'asc')
+        $time_slot = DeliveryTimeSLot::orderBy('expired_at', 'asc')
             ->where('status', '=', 1);
 
         if ($date == date('Y-m-d')) {
@@ -114,11 +114,11 @@ class TimeSlotSettingController extends Controller
             $time_slot->slot_name  = $request->slot_name;
             $time_slot->expired_at = $request->expired_at;
             $time_slot->status     = $request->status;
-            $time_slot->udpate();
+            $time_slot->update();
             return response()->json(['status' => 'success', 'message' => 'Time Slot Updated']);
         } catch (\Throwable $th) {
 
-            return response()->json(['status' => 'error', 'message' => 'Something Went Wrong']);
+            return response()->json(['status' => 'error', 'message' => $th->getMessage()]);
         }
     }
 

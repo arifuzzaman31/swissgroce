@@ -4,11 +4,12 @@
     <form @submit.prevent="save()" role="form">
       <div class="form-group">
         <label
-          >Date Start Interval (date will start from in slot by this interval if
-          you provide 0 then it will start from user current date which he
+          >Date Start Interval (date will start in slot by this interval if you
+          provide 0 then it will start from user current date which he
           visiting)*</label
         >
         <input v-model="form.date_interval" type="text" class="form-control" />
+        <span>date will show by {{ form.date_interval }} days interval</span>
       </div>
 
       <div class="form-group">
@@ -17,6 +18,10 @@
           option)*</label
         >
         <input v-model="form.date_end" class="form-control" />
+        <span
+          >date list will stop by adding next {{ form.date_end }} days to the
+          list</span
+        >
       </div>
       <!-- <div class="form-group">
           <label>Trial Charge per Item *</label>
