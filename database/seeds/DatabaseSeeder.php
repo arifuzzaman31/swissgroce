@@ -61,7 +61,8 @@ class DatabaseSeeder extends Seeder
         (35, 2, 'Size', NULL, 'product-size.index', 6, 0, NULL, NULL),
         (36, 3, 'Coupon', NULL, 'coupon.index', 3, 0, NULL, NULL),
         (37, 3, 'Send Coupon', NULL, 'send-coupon.index', 4, 0, NULL, NULL),
-        (38, 6, 'Trial', NULL, 'trial.index', 11, 1, NULL, NULL)
+        (38, 6, 'Trial', NULL, 'trial.index', 11, 1, NULL, NULL),
+        (39, 6, 'Date Slot', NULL, 'slot.index', 12, 1, NULL, NULL)
         ");
 
         // admin seed
