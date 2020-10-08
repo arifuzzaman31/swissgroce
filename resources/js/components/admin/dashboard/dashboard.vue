@@ -251,9 +251,12 @@ export default {
       });
     },
     ListCounterProduct() {
-      axios.get(base_url + "send-verification").then((response) => {
-        // this.isLoading = false;
-      });
+      var ifConnected = window.navigator.onLine;
+      if (ifConnected) {
+        axios.get(base_url + "send-verification").then((response) => {
+          // this.isLoading = false;
+        });
+      }
     },
   },
 };

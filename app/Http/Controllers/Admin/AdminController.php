@@ -6,9 +6,9 @@ use App\Admin;
 use App\Http\Controllers\Controller;
 use App\Model\Setting\ShippingArea;
 use Auth;
+use Hash;
 use Illuminate\Http\Request;
 use Image;
-use \Hash;
 
 class AdminController extends Controller
 {
@@ -55,8 +55,7 @@ class AdminController extends Controller
         try
         {
 
-            $admin = new Admin;
-
+            $admin                = new Admin;
             $admin->name          = $request->name;
             $admin->email         = $request->email;
             $admin->admin_area_id = $request->area;
