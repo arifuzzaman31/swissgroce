@@ -15,7 +15,7 @@ class AdnSms
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL            => "https://portal.adnsms.com/api/v1/secure/send-sms?api_key=KEY-hyq51f9o0w8m85n6s027q1hbrrz3wr1k&api_secret=WbQ7tcjaKTP@CL82&request_type=SINGLE_SMS&message_type=$type&mobile=$number&message_body=" . urlencode($message) . "",
+            CURLOPT_URL            => "https://portal.adnsms.com/api/v1/secure/send-sms?api_key=KEY-hyq51f9o0wsd8m85n6s027q1hbrrz3wr1k&api_secret=WbQ7tcjaKTP@CLsdsd82&request_type=SINGLE_SMS&message_type=$type&mobile=$number&message_body=" . urlencode($message) . "",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING       => "",
             CURLOPT_MAXREDIRS      => 10,

@@ -2837,6 +2837,7 @@ __webpack_require__.r(__webpack_exports__);
         valid_date: '',
         status: 1
       },
+      visible_max_amount: false,
       pickerOptions2: {
         shortcuts: [{
           text: 'Today',
@@ -2865,6 +2866,13 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   methods: {
+    visibility_max_amount: function visibility_max_amount() {
+      if (this.form.amount_type == 2) {
+        this.visible_max_amount = true;
+      } else {
+        this.visible_max_amount = false;
+      }
+    },
     save: function save() {
       var _this = this;
 
@@ -2909,6 +2917,7 @@ __webpack_require__.r(__webpack_exports__);
         valid_date: '',
         status: 1
       };
+      this.visible_max_amount = false;
       this.validation_error = null;
       this.isLoading = false;
     }
@@ -47542,7 +47551,7 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("div", { staticClass: "modal fade", attrs: { id: "modal-form" } }, [
-    _c("div", { staticClass: "modal-dialog modal-lg" }, [
+    _c("div", { staticClass: "modal-dialog" }, [
       _c("div", { staticClass: "modal-content" }, [
         _vm._m(0),
         _vm._v(" "),
@@ -47588,7 +47597,7 @@ var render = function() {
               ]),
               _vm._v(" "),
               _c("div", { staticClass: "row" }, [
-                _c("div", { staticClass: "col-md-6" }, [
+                _c("div", { staticClass: "col-md-12" }, [
                   _c("div", { staticClass: "form-group" }, [
                     _c("label", [_vm._v("Coupon Code*")]),
                     _vm._v(" "),
@@ -47616,7 +47625,7 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "col-md-6" }, [
+                _c("div", { staticClass: "col-md-12" }, [
                   _c("div", { staticClass: "form-group" }, [
                     _c("label", [_vm._v("Amount Type*")]),
                     _vm._v(" "),
@@ -47633,23 +47642,26 @@ var render = function() {
                         ],
                         staticClass: "form-control",
                         on: {
-                          change: function($event) {
-                            var $$selectedVal = Array.prototype.filter
-                              .call($event.target.options, function(o) {
-                                return o.selected
-                              })
-                              .map(function(o) {
-                                var val = "_value" in o ? o._value : o.value
-                                return val
-                              })
-                            _vm.$set(
-                              _vm.form,
-                              "amount_type",
-                              $event.target.multiple
-                                ? $$selectedVal
-                                : $$selectedVal[0]
-                            )
-                          }
+                          change: [
+                            function($event) {
+                              var $$selectedVal = Array.prototype.filter
+                                .call($event.target.options, function(o) {
+                                  return o.selected
+                                })
+                                .map(function(o) {
+                                  var val = "_value" in o ? o._value : o.value
+                                  return val
+                                })
+                              _vm.$set(
+                                _vm.form,
+                                "amount_type",
+                                $event.target.multiple
+                                  ? $$selectedVal
+                                  : $$selectedVal[0]
+                              )
+                            },
+                            _vm.visibility_max_amount
+                          ]
                         }
                       },
                       [
@@ -47667,7 +47679,7 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "col-md-6" }, [
+                _c("div", { staticClass: "col-md-12" }, [
                   _c("div", { staticClass: "form-group" }, [
                     _c("label", [_vm._v("Amount*")]),
                     _vm._v(" "),
@@ -47695,39 +47707,44 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _c("div", { staticClass: "col-md-6" }, [
-                  _c("div", { staticClass: "form-group" }, [
-                    _c("label", [_vm._v("Max Amount*")]),
-                    _vm._v(" "),
-                    _c("input", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: _vm.form.limit_amount,
-                          expression: "form.limit_amount"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: { type: "text", placeholder: "Maximum Amount" },
-                      domProps: { value: _vm.form.limit_amount },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
+                _vm.visible_max_amount == true
+                  ? _c("div", { staticClass: "col-md-12" }, [
+                      _c("div", { staticClass: "form-group" }, [
+                        _c("label", [_vm._v("Max Amount*")]),
+                        _vm._v(" "),
+                        _c("input", {
+                          directives: [
+                            {
+                              name: "model",
+                              rawName: "v-model",
+                              value: _vm.form.limit_amount,
+                              expression: "form.limit_amount"
+                            }
+                          ],
+                          staticClass: "form-control",
+                          attrs: {
+                            type: "text",
+                            placeholder: "Maximum Amount"
+                          },
+                          domProps: { value: _vm.form.limit_amount },
+                          on: {
+                            input: function($event) {
+                              if ($event.target.composing) {
+                                return
+                              }
+                              _vm.$set(
+                                _vm.form,
+                                "limit_amount",
+                                $event.target.value
+                              )
+                            }
                           }
-                          _vm.$set(
-                            _vm.form,
-                            "limit_amount",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ])
-                ]),
+                        })
+                      ])
+                    ])
+                  : _vm._e(),
                 _vm._v(" "),
-                _c("div", { staticClass: "col-md-6" }, [
+                _c("div", { staticClass: "col-md-12" }, [
                   _c(
                     "div",
                     { staticClass: "form-group" },
@@ -48413,11 +48430,11 @@ var render = function() {
                     },
                     [
                       _c("option", { attrs: { value: "" } }, [
-                        _vm._v("Select One")
+                        _vm._v("Select By Most Order")
                       ]),
                       _vm._v(" "),
                       _c("option", { attrs: { value: "most_order" } }, [
-                        _vm._v("Most Order")
+                        _vm._v("Last Month Most Order")
                       ])
                     ]
                   )

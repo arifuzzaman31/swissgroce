@@ -201,7 +201,7 @@ class ProductController extends Controller
                 $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
 
                 Image::make($request->get('image'))
-                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                    ->resizeCanvas(600, 600, 'center', false, '#ffffff')
                     ->save('images/product/feature/' . $fileName);
 
                 // this line for adding watermark
@@ -254,7 +254,7 @@ class ProductController extends Controller
                     $name = time() . '_' . rand(1000, 4000) . '.' . $file->getClientOriginalExtension();
 
                     Image::make($file)
-                        ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                        ->resizeCanvas(600, 600, 'center', false, '#ffffff')
                         ->save('images/product/image/' . $name);
 
                     $product_image             = new ProductImage;
@@ -427,7 +427,7 @@ class ProductController extends Controller
 
                 $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
                 Image::make($request->get('image'))
-                    ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                    ->resizeCanvas(600, 600, 'center', false, '#ffffff')
                     ->save('images/product/feature/' . $fileName);
 
                 $product->product_image = $fileName;
@@ -459,7 +459,7 @@ class ProductController extends Controller
                     $name = time() . '_' . rand(1000, 4000) . '.' . $file->getClientOriginalExtension();
                     // $file->move('images/product/image/', $name);
                     Image::make($file)
-                        ->resizeCanvas(600, 600, 'center', false, '#F3F3F3')
+                        ->resizeCanvas(600, 600, 'center', false, '#ffffff')
                         ->save('images/product/image/' . $name);
 
                     $product_image             = new ProductImage;

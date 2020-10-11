@@ -41,8 +41,8 @@
 								</div>
 								<div class="col-sm-2 m-b-xs">
 									<select class="form-control" v-model="form.order">
-										<option value="">Select One</option>
-										<option value="most_order">Most Order</option>
+										<option value="">Select By Most Order</option>
+										<option value="most_order">Last Month Most Order</option>
 									</select>
 								</div>
 							<div class="col-sm-2 m-b-xs">

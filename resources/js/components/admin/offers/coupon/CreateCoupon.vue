@@ -1,6 +1,6 @@
 <template>
 	<div id="modal-form" class="modal fade" >
-		<div class="modal-dialog modal-lg">
+		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header ">
 					<h3 class="m-t-none m-b">Add Coupon</h3>
@@ -22,35 +22,35 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label>Coupon Code*</label> 
 									<input type="text" v-model="form.coupon_code"  class="form-control" placeholder="Coupon Code">
 								</div>
 							</div>						
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label>Amount Type*</label> 
-									<select class="form-control" v-model="form.amount_type">
+									<select class="form-control" v-model="form.amount_type" @change="visibility_max_amount">
 										<option value="">Select Type</option>
 										<option value="1">Amount</option>
 										<option value="2">%</option>
 									</select>
 								</div>
 							</div>	
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label>Amount*</label> 
 									<input type="text" v-model="form.amount" class="form-control" placeholder="Coupon Amount">
 								</div>
 							</div>	
-							<div class="col-md-6">
+							<div class="col-md-12" v-if="visible_max_amount == true">
 								<div class="form-group">
 									<label>Max Amount*</label> 
 									<input type="text" v-model="form.limit_amount" class="form-control" placeholder="Maximum Amount">
 								</div>
 							</div>	
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label>Valid Date*</label> 
 									<v2-datepicker lang="en" style="padding-top:3px" format="yyyy-MM-DD" v-model="form.valid_date" :picker-options="pickerOptions2"></v2-datepicker>
@@ -104,7 +104,7 @@
                     valid_date : '',
 					status : 1,
 				},
-
+				visible_max_amount : false,
 				pickerOptions2: {
                 shortcuts: [{
                     text: 'Today',
@@ -137,6 +137,13 @@
 
 
 		methods : {
+			visibility_max_amount(){
+				if(this.form.amount_type == 2){
+					this.visible_max_amount = true
+				}else{
+					this.visible_max_amount = false
+				}
+			},
 
             save(){
 
@@ -192,6 +199,7 @@
 					status : 1,
 
 				};
+				this.visible_max_amount = false;
 				this.validation_error = null;
 				this.isLoading = false;
 

@@ -13,13 +13,23 @@
         [0, 2],
         [985, 3],
         [1200, 4],
+        [1500, 5],
       ]"
       :autoplay="true"
       :autoplayHoverPause="true"
       :autoplayTimeout="2000"
     >
-      <slide :class="'col-12'" v-for="value in hotProducts" :key="value.id">
-        <single-product :currency="currency" :product="value"> </single-product>
+      <slide
+        :class="'col-12 custom_class'"
+        v-for="value in hotProducts"
+        :key="value.id"
+      >
+        <single-product
+          class="hot_deal_offers"
+          :currency="currency"
+          :product="value"
+        >
+        </single-product>
       </slide>
     </carousel>
   </div>
@@ -68,3 +78,12 @@ export default {
   },
 };
 </script>
+
+<style>
+@media only screen and (max-width: 1380px) {
+  /* .custom_class {
+    width: 200px !important;
+  } */
+}
+</style>>
+

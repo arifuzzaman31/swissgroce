@@ -7,17 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('images/logo/'.$shop_info->favicon) }}" />
-    <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
+    <!-- <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'> -->
     <title>@yield('title','Limmerz')</title>
-    
+
     @include('admin.include.header_asset')
 
     <style >
-    	body {
+    	/* body {
 
     		 font-family: 'Raleway' !important;
-           
-    	}
+
+    	} */
 .swal2-container.swal2-center {
 
     z-index: 1060;
@@ -25,23 +25,23 @@
 
    .theme-background
    {
-      background: {{ $shop_info->theme_color }} !important; 
+      background: {{ $shop_info->theme_color }} !important;
    }
-   .theme-color 
+   .theme-color
    {
      color : {{ $shop_info->theme_color }} !important;
    }
 
    .theme-hover-bg:hover {
-    
-    background-color: {{ $shop_info->theme_color }} !important; 
+
+    background-color: {{ $shop_info->theme_color }} !important;
 
    }
 
    .theme-hover-color:hover {
     color : {{ $shop_info->theme_color }} !important;
    }
-   
+
    /*vue js date picker style */
    .v2-date-wrap
    {
@@ -50,7 +50,7 @@
    }
 
     </style>
-    
+
 
 
 
@@ -61,7 +61,7 @@
     <div id="wrapper">
        @include('admin.include.sidebar')
         <div id="page-wrapper" class="gray-bg">
-          <div class="row border-bottom">        
+          <div class="row border-bottom">
             @include('admin.include.topbar')
           </div>
 
@@ -70,7 +70,7 @@
 
             <div class="footer">
                 <div>
-                    <strong>A Service By </strong> &copy; <a href="https://automation.limmexbd.com">Limmex Automation</a> 
+                    <strong>A Service By </strong> &copy; <a href="https://automation.limmexbd.com">Limmex Automation</a>
                 </div>
             </div>
         </div>

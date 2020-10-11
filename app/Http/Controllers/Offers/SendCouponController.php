@@ -48,7 +48,7 @@ class SendCouponController extends Controller
         if($request->order_by == 'most_order' && $request->order_by != ''){
             // $last_one_month = date('Y-m-d H:i:s',strtotime("-3 month"));
             $user_order[] = User::with(['location:id,city'])->whereHas('Order',function($query){
-                $query->where('order_date','>=',date('Y-m-d',strtotime("-3 month")));
+                $query->where('order_date','>=',date('Y-m-d',strtotime("-1 month")));
             })->withCount('order')->orderBy('order_count','desc')->get();
         }
 
