@@ -4,7 +4,7 @@
       <div class="container">
         <div class="row">
           <div class="col-lg-6 col-sm-12">
-            <div class="products-slider" style="overflow:hidden;">
+            <div class="products-slider" style="overflow: hidden">
               <div class="big-img">
                 <div class="zoom-left">
                   <img
@@ -15,17 +15,25 @@
                     :data-zoom-image="product.feature_image"
                   />
 
-                  <div id="product_small" class="mt10" v-if="product.multiple_image.length > 0">
+                  <div
+                    id="product_small"
+                    class="mt10"
+                    v-if="product.multiple_image.length > 0"
+                  >
                     <a
                       href="#"
                       class="elevatezoom-gallery"
                       :data-image="product.feature_image"
                       :data-zoom-image="product.feature_image"
                     >
-                      <img v-lazy="product.feature_image" width="100" class="img-fluid" />
+                      <img
+                        v-lazy="product.feature_image"
+                        width="100"
+                        class="img-fluid"
+                      />
                     </a>
                     <a
-                      v-for="(value,index) in product.multiple_image"
+                      v-for="(value, index) in product.multiple_image"
                       :key="index"
                       href="#"
                       class="elevatezoom-gallery"
@@ -50,7 +58,9 @@
 
               <div class="pro-avai">
                 <span class="item-name">AVAILABILITY:</span>
-                <span class="item-val" v-if="product.current_quantity > 0">YES</span>
+                <span class="item-val" v-if="product.current_quantity > 0"
+                  >YES</span
+                >
                 <span class="item-val" v-else>NO</span>
               </div>
 
@@ -65,20 +75,27 @@
               </div>
               <div class="price">
                 <!-- <span class="price-name">PRICE:</span> -->
-                <span
-                  class="price-number"
-                  v-if="product.discount_status == 1"
-                >{{ currency.symbol }}{{ product.selling_price - product.discount_amount | formatPrice }}</span>
+                <span class="price-number" v-if="product.discount_status == 1"
+                  >{{ currency.symbol
+                  }}{{
+                    (product.selling_price - product.discount_amount)
+                      | formatPrice
+                  }}</span
+                >
 
-                <span
-                  class="price-number"
-                  v-else
-                >{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
+                <span class="price-number" v-else
+                  >{{ currency.symbol
+                  }}{{ product.selling_price | formatPrice }}</span
+                >
 
                 <span
                   class="discount-price"
-                  v-if="product.discount_status == 1 && product.discount_amount > 0"
-                >{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span>
+                  v-if="
+                    product.discount_status == 1 && product.discount_amount > 0
+                  "
+                  >{{ currency.symbol
+                  }}{{ product.selling_price | formatPrice }}</span
+                >
               </div>
 
               <!-- <div class="Size">
@@ -87,51 +104,89 @@
                               <option value="SM">XL</option>
                               <option value="XXL">XXl</option>
                       </section>
-              </div> --> 
+              </div> -->
 
-
-         <!-- color  -->
+              <!-- color  -->
               <div class="pro-item" v-if="product.product_color.length > 0">
-                  <span class="item-name">Color</span> <br>
+                <span class="item-name">Color</span> <br />
                 <div class="btn-group" data-toggle="buttons">
-                <label v-for="clr in product.product_color" data-toggle="tooltip" data-placement="top" :key="clr.id" :title="clr.name +' color'" class="btn btn-success" 
-                :style="{'background-color' : clr.color_code,'margin-right':'5px' , 'color': clr.name == 'white' ? 'black' : 'white' }" @click="changeColor(clr)">
-                  <input type="radio" name="options" class="my-radio" :value="clr.id"  autocomplete="off"  />
-                  <i class="fas fa-check" ></i>
-                </label>
+                  <label
+                    v-for="clr in product.product_color"
+                    data-toggle="tooltip"
+                    data-placement="top"
+                    :key="clr.id"
+                    :title="clr.name + ' color'"
+                    class="btn btn-success"
+                    :style="{
+                      'background-color': clr.color_code,
+                      'margin-right': '5px',
+                      color: clr.name == 'white' ? 'black' : 'white',
+                    }"
+                    @click="changeColor(clr)"
+                  >
+                    <input
+                      type="radio"
+                      name="options"
+                      class="my-radio"
+                      :value="clr.id"
+                      autocomplete="off"
+                    />
+                    <i class="fas fa-check"></i>
+                  </label>
+                </div>
+                <br />
               </div>
-              <br>
-              </div> 
 
-        <!-- color        -->
+              <!-- color        -->
 
-         <!--size-->
+              <!--size-->
               <div class="pro-item" v-if="product.product_size.length > 0">
-                  <span class="item-name">Size</span> <br>
-                <div class="btn-group " data-toggle="buttons">
-                <label v-for="sz in product.product_size" :key="sz.id" class="btn btn-outline-danger" style="margin-right:5px;" @click="changeSize(sz)">
-                  <input type="radio" name="options" class="my-radio" :value="sz.id"  autocomplete="off"  />
-                  <i class="fas fa-check" v-if="cart.size_id == sz.id"></i> {{ sz.name }}
-                </label>
+                <span class="item-name">Size</span> <br />
+                <div class="btn-group" data-toggle="buttons">
+                  <label
+                    v-for="sz in product.product_size"
+                    :key="sz.id"
+                    class="btn btn-outline-danger"
+                    style="margin-right: 5px"
+                    @click="changeSize(sz)"
+                  >
+                    <input
+                      type="radio"
+                      name="options"
+                      class="my-radio"
+                      :value="sz.id"
+                      autocomplete="off"
+                    />
+                    <i class="fas fa-check" v-if="cart.size_id == sz.id"></i>
+                    {{ sz.name }}
+                  </label>
+                </div>
+                <br />
               </div>
-              <br>
-              </div> 
-        <!--size-->
+              <!--size-->
 
-
-              <div class="cart-product-quantity" v-if="havingProduct && product.product_size.length <= 0 && product.product_color.length <= 0 " >
+              <div
+                class="cart-product-quantity"
+                v-if="
+                  havingProduct &&
+                  product.product_size.length <= 0 &&
+                  product.product_color.length <= 0
+                "
+              >
                 <div class="quantity">
                   <input
                     title="Remove one"
-                    @click="updateCart(havingProduct.rowId,'decrement')"
+                    @click="updateCart(havingProduct.rowId, 'decrement')"
                     type="button"
                     value="-"
                     class="minus theme-background"
                   />
-                  <strong class="qty_text">{{ havingProduct.qty }} in Cart</strong>
+                  <strong class="qty_text"
+                    >{{ havingProduct.qty }} in Cart</strong
+                  >
                   <input
                     title="Add one more"
-                    @click="updateCart(havingProduct.rowId,'increment')"
+                    @click="updateCart(havingProduct.rowId, 'increment')"
                     type="button"
                     value="+"
                     class="plus theme-background"
@@ -139,15 +194,26 @@
                 </div>
               </div>
 
-              <span class="button-wrapper" v-else style="margin-top:-15px">
+              <span class="button-wrapper" v-else style="margin-top: -15px">
                 <a
-                  @click.prevent="addToCart(product.id,
-                            		product.product_name,
-                            		product.quantity_unit,
-                            		cart.qty,
-                            		product.current_quantity,
-                            		product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
-                            		product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)"
+                  @click.prevent="
+                    addToCart(
+                      product.id,
+                      product.product_name,
+                      product.quantity_unit,
+                      cart.qty,
+                      product.current_quantity,
+                      product.discount_status == 1 &&
+                        product.discount_amount > 0
+                        ? product.selling_price - product.discount_amount
+                        : product.selling_price,
+                      product.feature_image,
+                      product.discount_status == 1 &&
+                        product.discount_amount > 0
+                        ? product.discount_amount
+                        : 0
+                    )
+                  "
                   class="button btn-cart"
                   href
                 >
@@ -155,29 +221,56 @@
                   <i class="lni lni-shopping-basket"></i>
                 </a>
               </span>
-              <span class="button-wrapper" style="margin-top:-15px" v-if="product.trialable == 1 && trial_setting.status == 1">
-                <a href="" class="button btn-cart" 
-                @click.prevent="addToTrial(product.id,
-                            		product.product_name,
-                            		product.quantity_unit,
-                            		cart.qty,
-                            		product.current_quantity,
-                            		product.discount_status == 1 && product.discount_amount > 0 ? product.selling_price - product.discount_amount : product.selling_price,
-                            		product.feature_image,product.discount_status == 1 && product.discount_amount > 0 ? product.discount_amount : 0)">
+              <span
+                class="button-wrapper"
+                style="margin-top: -15px"
+                v-if="product.trialable == 1 && trial_setting.status == 1"
+              >
+                <a
+                  href=""
+                  class="button btn-cart"
+                  @click.prevent="
+                    addToTrial(
+                      product.id,
+                      product.product_name,
+                      product.quantity_unit,
+                      cart.qty,
+                      product.current_quantity,
+                      product.discount_status == 1 &&
+                        product.discount_amount > 0
+                        ? product.selling_price - product.discount_amount
+                        : product.selling_price,
+                      product.feature_image,
+                      product.discount_status == 1 &&
+                        product.discount_amount > 0
+                        ? product.discount_amount
+                        : 0
+                    )
+                  "
+                >
                   Add To Trial
                   <i class="lni-tshirt"></i>
                 </a>
               </span>
 
-              <div style="margin-bottom:20px" class="short-des" v-if="product.product_description">
-                <div v-if="!readMoreActive && product.product_description.length > 199">
+              <div
+                style="margin-bottom: 20px"
+                class="short-des"
+                v-if="product.product_description"
+              >
+                <div
+                  v-if="
+                    !readMoreActive && product.product_description.length > 199
+                  "
+                >
                   <div v-html="product.product_description.slice(0, 200)"></div>
                   <a
                     class="more-less theme-color"
                     v-if="!readMoreActive"
                     @click.prevent="activateReadMore"
                     href
-                  >...Read more</a>
+                    >...Read more</a
+                  >
                 </div>
                 <div v-else>
                   <div v-html="product.product_description"></div>
@@ -186,7 +279,8 @@
                     v-if="readMoreActive"
                     @click.prevent="activateLessText"
                     href
-                  >---Less text</a>
+                    >---Less text</a
+                  >
                 </div>
               </div>
 
@@ -194,13 +288,27 @@
                 <!-- <span>share:</span> -->
                 <a
                   class="entry bg-primary text-white"
-                  :href="'https://www.facebook.com/sharer/sharer.php?u='+url+'product/'+product.id+'/'+product.product_slug"
+                  :href="
+                    'https://www.facebook.com/sharer/sharer.php?u=' +
+                    url +
+                    'product/' +
+                    product.id +
+                    '/' +
+                    product.product_slug
+                  "
                 >
                   <i class="lni lni-facebook-filled"></i>
                 </a>
                 <a
                   class="entry bg-info text-white"
-                  :href="'https://twitter.com/intent/tweet?text='+url+'product/'+product.id+'/'+product.product_slug"
+                  :href="
+                    'https://twitter.com/intent/tweet?text=' +
+                    url +
+                    'product/' +
+                    product.id +
+                    '/' +
+                    product.product_slug
+                  "
                   data-size="large"
                 >
                   <i class="lni lni-twitter-filled"></i>
@@ -225,8 +333,15 @@
           </div>
         </div>
         <div class="row offers">
-          <div class="col-6 col-lg-3 col-sm-6" v-for="value in hotProducts" :key="value.id">
-            <single-product :currency="currency" :product="value"></single-product>
+          <div
+            class="col-6 col-lg-3 col-sm-4"
+            v-for="value in hotProducts"
+            :key="value.id"
+          >
+            <single-product
+              :currency="currency"
+              :product="value"
+            ></single-product>
           </div>
         </div>
       </div>
@@ -240,7 +355,7 @@ import Mixin from "../../../mixin";
 import SingleProduct from "./SingleProduct";
 
 export default {
-  props: ["currency", "product",'trial_setting'],
+  props: ["currency", "product", "trial_setting"],
   mixins: [Mixin],
   components: {
     "single-product": SingleProduct,
@@ -252,16 +367,14 @@ export default {
 
       cart: {
         qty: 1,
-        size_id:    '', 
-        size_name:  '', 
-        color_id:   '',
-        color_name: '',
-        color_code: ''
-       
+        size_id: "",
+        size_name: "",
+        color_id: "",
+        color_name: "",
+        color_code: "",
       },
 
       readMoreActive: false,
-      
     };
   },
 
@@ -273,24 +386,19 @@ export default {
 
   mounted() {
     this.getDeals();
-
   },
 
   methods: {
-
-    changeColor(clr)
-    {
+    changeColor(clr) {
       this.cart.color_id = clr.id;
       this.cart.color_name = clr.name;
-      this.cart.color_code= clr.color_code;
+      this.cart.color_code = clr.color_code;
     },
 
-    changeSize(size)
-    {
+    changeSize(size) {
       this.cart.size_id = size.id;
       this.cart.size_name = size.name;
     },
-
 
     addToCart(
       id,
@@ -302,43 +410,42 @@ export default {
       product_image,
       discount
     ) {
+      //  ceck color and size checked if color is there
 
-    //  ceck color and size checked if color is there 
-
-      if(this.product.product_color.length > 0 && this.cart.color_id == '')
-      {
-        this.validationError('Please Choose a color');
+      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+        this.validationError("Please Choose a color");
         return false;
       }
 
-      if(this.product.product_size.length > 0 && this.cart.size_id == '')
-      {
-        this.validationError('Please choose a size');
+      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+        this.validationError("Please choose a size");
         return false;
       }
 
-    //  ceck color and size checked if color is there 
+      //  ceck color and size checked if color is there
       axios
         .post(base_url + "add-to-cart", {
           id: id,
           product_name: product_name,
-          qty_unit   : qty_unit,
-          qty        : this.cart.qty,
+          qty_unit: qty_unit,
+          qty: this.cart.qty,
           current_qty: current_qty,
-          price      : price,
+          price: price,
           product_image: product_image,
-          discount   : discount,
-         size_id     : this.cart.size_id,
-         size_name   : this.cart.size_name,
-        color_id     : this.cart.color_id,
-        color_name   : this.cart.color_name,
-        color_code   : this.cart.color_code,
+          discount: discount,
+          size_id: this.cart.size_id,
+          size_name: this.cart.size_name,
+          color_id: this.cart.color_id,
+          color_name: this.cart.color_name,
+          color_code: this.cart.color_code,
         })
         .then((response) => {
           if (response.data.status === "success") {
-            if(this.product.product_size.length > 0 && this.product.product_color.length > 0)
-            {
-            this.successMessage(response.data);
+            if (
+              this.product.product_size.length > 0 &&
+              this.product.product_color.length > 0
+            ) {
+              this.successMessage(response.data);
             }
 
             // dispatch a store commit
@@ -347,8 +454,6 @@ export default {
             this.successMessage(response.data);
           }
         });
-
-
     },
 
     addToTrial(
@@ -361,37 +466,34 @@ export default {
       product_image,
       discount
     ) {
+      //  ceck color and size checked if color is there
 
-    //  ceck color and size checked if color is there 
-
-      if(this.product.product_color.length > 0 && this.cart.color_id == '')
-      {
-        this.validationError('Please Choose a color');
+      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+        this.validationError("Please Choose a color");
         return false;
       }
 
-      if(this.product.product_size.length > 0 && this.cart.size_id == '')
-      {
-        this.validationError('Please choose a size');
+      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+        this.validationError("Please choose a size");
         return false;
       }
 
-    //  ceck color and size checked if color is there 
+      //  ceck color and size checked if color is there
       axios
         .post(base_url + "add-to-trial", {
           id: id,
           product_name: product_name,
-          qty_unit     : qty_unit,
-          qty          : this.cart.qty,
-          current_qty  : current_qty,
-          price        : price,
+          qty_unit: qty_unit,
+          qty: this.cart.qty,
+          current_qty: current_qty,
+          price: price,
           product_image: product_image,
-          discount     : discount,
-          size_id      : this.cart.size_id,
-          size_name    : this.cart.size_name,
-          color_id     : this.cart.color_id,
-          color_name   : this.cart.color_name,
-          color_code   : this.cart.color_code,
+          discount: discount,
+          size_id: this.cart.size_id,
+          size_name: this.cart.size_name,
+          color_id: this.cart.color_id,
+          color_name: this.cart.color_name,
+          color_code: this.cart.color_code,
         })
         .then((response) => {
           if (response.data.status === "success") {
@@ -399,11 +501,9 @@ export default {
             // dispatch a store commit
             this.$store.dispatch("getTrial");
           } else {
-                 this.validationError(response.data.message);
+            this.validationError(response.data.message);
           }
         });
-
-
     },
 
     updateCart(id, status) {
@@ -442,7 +542,6 @@ export default {
           if (response.data.data.length > 0) {
             this.hotProducts = response.data.data;
           } else {
-
           }
         })
         .catch((e) => console.log(e));
@@ -472,6 +571,4 @@ export default {
   margin: 0px;
   font-size: 1.5em;
 }
-
-
 </style>

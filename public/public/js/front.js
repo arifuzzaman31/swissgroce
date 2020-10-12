@@ -3699,11 +3699,126 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ["currency", "product", 'trial_setting'],
+  props: ["currency", "product", "trial_setting"],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
     "single-product": _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"]
@@ -3714,11 +3829,11 @@ __webpack_require__.r(__webpack_exports__);
       url: base_url,
       cart: {
         qty: 1,
-        size_id: '',
-        size_name: '',
-        color_id: '',
-        color_name: '',
-        color_code: ''
+        size_id: "",
+        size_name: "",
+        color_id: "",
+        color_name: "",
+        color_code: ""
       },
       readMoreActive: false
     };
@@ -3744,16 +3859,16 @@ __webpack_require__.r(__webpack_exports__);
     addToCart: function addToCart(id, product_name, qty_unit, qty, current_qty, price, product_image, discount) {
       var _this = this;
 
-      //  ceck color and size checked if color is there 
-      if (this.product.product_color.length > 0 && this.cart.color_id == '') {
-        this.validationError('Please Choose a color');
+      //  ceck color and size checked if color is there
+      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+        this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == '') {
-        this.validationError('Please choose a size');
+      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+        this.validationError("Please choose a size");
         return false;
-      } //  ceck color and size checked if color is there 
+      } //  ceck color and size checked if color is there
 
 
       axios.post(base_url + "add-to-cart", {
@@ -3786,16 +3901,16 @@ __webpack_require__.r(__webpack_exports__);
     addToTrial: function addToTrial(id, product_name, qty_unit, qty, current_qty, price, product_image, discount) {
       var _this2 = this;
 
-      //  ceck color and size checked if color is there 
-      if (this.product.product_color.length > 0 && this.cart.color_id == '') {
-        this.validationError('Please Choose a color');
+      //  ceck color and size checked if color is there
+      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+        this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == '') {
-        this.validationError('Please choose a size');
+      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+        this.validationError("Please choose a size");
         return false;
-      } //  ceck color and size checked if color is there 
+      } //  ceck color and size checked if color is there
 
 
       axios.post(base_url + "add-to-trial", {
@@ -4211,20 +4326,28 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currency', 'sub_category', 'brands'],
+  props: ["currency", "sub_category", "brands"],
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   components: {
-    'single-product': _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
-    'infinite-loading': vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
+    "single-product": _SingleProduct__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "infinite-loading": vue_infinite_loading__WEBPACK_IMPORTED_MODULE_3___default.a
   },
   data: function data() {
     return {
-      brand_id: '',
+      brand_id: "",
       subCategoryProducts: [],
       page: 1,
       lastPage: 0,
@@ -4237,7 +4360,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + 'sub-category-product-list/' + this.sub_category.id + '?page=' + this.page + '&brand_id=' + this.brand_id);
+      return axios.get(base_url + "sub-category-product-list/" + this.sub_category.id + "?page=" + this.page + "&brand_id=" + this.brand_id);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
@@ -5911,7 +6034,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\r\n\r\n\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\r\n", ""]);
 
 // exports
 
@@ -5930,7 +6053,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.brand_active[data-v-917a053c] {\r\n \r\n border: 1px solid #E3106E !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.brand_active[data-v-917a053c] {\r\n  border: 1px solid #e3106e !important;\n}\r\n", ""]);
 
 // exports
 
@@ -32697,7 +32820,7 @@ var render = function() {
                     _c(
                       "div",
                       {
-                        staticClass: "btn-group ",
+                        staticClass: "btn-group",
                         attrs: { "data-toggle": "buttons" }
                       },
                       _vm._l(_vm.product.product_size, function(sz) {
@@ -32727,7 +32850,11 @@ var render = function() {
                             _vm.cart.size_id == sz.id
                               ? _c("i", { staticClass: "fas fa-check" })
                               : _vm._e(),
-                            _vm._v(" " + _vm._s(sz.name) + "\n              ")
+                            _vm._v(
+                              "\n                  " +
+                                _vm._s(sz.name) +
+                                "\n                "
+                            )
                           ]
                         )
                       }),
@@ -32992,7 +33119,7 @@ var render = function() {
           _vm._l(_vm.hotProducts, function(value) {
             return _c(
               "div",
-              { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+              { key: value.id, staticClass: "col-6 col-lg-3 col-sm-4" },
               [
                 _c("single-product", {
                   attrs: { currency: _vm.currency, product: value }
@@ -33070,7 +33197,7 @@ var render = function() {
         _vm._l(_vm.searchProducts, function(value) {
           return _c(
             "div",
-            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-4" },
             [
               _c("single-product", {
                 attrs: { currency: _vm.currency, product: value }
@@ -33316,7 +33443,11 @@ var render = function() {
             _vm.sub_category.sub_sub_category.length > 0
               ? _c("span", [_vm._v("All")])
               : _vm._e(),
-            _vm._v(" " + _vm._s(_vm.sub_category.sub_category_name))
+            _vm._v(
+              "\n          " +
+                _vm._s(_vm.sub_category.sub_category_name) +
+                "\n        "
+            )
           ])
         ])
       ])
@@ -33329,7 +33460,7 @@ var render = function() {
         _vm._l(_vm.subCategoryProducts, function(value, index) {
           return _c(
             "div",
-            { key: index, staticClass: "col-6 col-lg-3 col-sm-6" },
+            { key: index, staticClass: "col-6 col-lg-3 col-sm-4" },
             [
               _c("single-product", {
                 attrs: {
@@ -33404,7 +33535,7 @@ var render = function() {
         _vm._l(_vm.subSubCategoryProducts, function(value, index) {
           return _c(
             "div",
-            { key: index, staticClass: "col-6 col-lg-3 col-sm-6" },
+            { key: index, staticClass: "col-6 col-lg-3 col-sm-4" },
             [
               _c("single-product", {
                 attrs: {
@@ -33473,7 +33604,7 @@ var render = function() {
         _vm._l(_vm.saleProducts, function(value) {
           return _c(
             "div",
-            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-6" },
+            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-4" },
             [
               _c("single-product", {
                 attrs: { currency: _vm.currency, product: value }

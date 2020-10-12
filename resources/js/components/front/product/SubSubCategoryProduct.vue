@@ -27,7 +27,7 @@
 </div> -->
     <div class="row offers">
       <div
-        class="col-6 col-lg-3 col-sm-6"
+        class="col-6 col-lg-3 col-sm-4"
         v-for="(value, index) in subSubCategoryProducts"
         :key="index"
       >

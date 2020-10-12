@@ -5,7 +5,7 @@ var filesToCache = [
     'assets/css/style.css',
     'assets/css/setting.css',
     'assets/css/responsive.css',
-    'public/js/front.js',
+    // 'public/js/front.js',
     'images/static/rolling-eyes.png',
     '/images/icons/icon-72x72.png',
     '/images/icons/icon-96x96.png',
