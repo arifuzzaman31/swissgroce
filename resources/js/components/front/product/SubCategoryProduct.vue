@@ -35,6 +35,12 @@
         <div slot="no-results"></div>
       </infinite-loading>
     </div>
+
+    <div class="row" v-if="isLoading">
+      <div class="col-md-12 text-center">
+        <img :src="url + 'images/loading.gif'" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -59,6 +65,7 @@ export default {
       lastPage: 0,
       infiniteId: +new Date(),
       url: base_url,
+      isLoading: false,
     };
   },
 
@@ -106,11 +113,13 @@ export default {
     },
 
     initialData() {
+      this.isLoading = true;
       this.fetchProduct()
         .then((response) => {
           if (response.data.data.length > 0) {
             this.subCategoryProducts = response.data.data;
             this.page += 1;
+            this.isLoading = false;
           }
         })
         .catch((e) => console.log(e));

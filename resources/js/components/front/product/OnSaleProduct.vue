@@ -26,6 +26,12 @@
         <div slot="no-results"></div>
       </infinite-loading>
     </div>
+
+    <div class="row" v-if="isLoading">
+      <div class="col-md-12 text-center">
+        <img :src="url + 'images/loading.gif'" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -48,6 +54,7 @@ export default {
       url: base_url,
       page: 1,
       lastPage: 0,
+      isLoading: false,
     };
   },
 
@@ -61,11 +68,13 @@ export default {
     },
 
     getProduct() {
+      this.isLoading = true;
       this.fetchProduct()
         .then((response) => {
           if (response.data.data.length > 0) {
             this.saleProducts = response.data.data;
             this.page += 1;
+            this.isLoading = false;
           } else {
             // console.log("Product not available");
           }

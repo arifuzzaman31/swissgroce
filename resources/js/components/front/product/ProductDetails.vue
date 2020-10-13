@@ -328,7 +328,7 @@
         <div class="row">
           <div class="col-md-12 offers">
             <div class="title text-center">
-              <h4>Raleted Product</h4>
+              <h4>Related Product</h4>
             </div>
           </div>
         </div>

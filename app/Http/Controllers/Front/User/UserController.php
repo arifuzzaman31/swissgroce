@@ -106,7 +106,7 @@ class UserController extends Controller
         $request->validate([
             'name'  => 'required',
             'phone' => 'nullable|unique:users,phone,' . $request->id,
-            'phone' => 'nullable|email:users,email,' . $request->id,
+            'email' => 'nullable|unique:users,email,' . $request->id,
             'image' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
         ], [
             'image.image64' => 'image must have to be jpeg,png,gif,jpg,webp,bmp',
@@ -142,6 +142,7 @@ class UserController extends Controller
             return response()->json(['status' => 'success', 'message' => 'Profile Updated']);
 
         } catch (\Exception $e) {
+            return $e;
             return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
 
         }
