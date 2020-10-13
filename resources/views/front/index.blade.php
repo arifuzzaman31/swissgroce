@@ -66,9 +66,45 @@
    </div>
   @endif
    <!-- slider  -->
-
+@php 
+$categories = frontCategory();
+@endphp
    <!-- home category from js  -->
-    <home-category></home-category>
+    <div class="container">
+            <div class="row category">
+              <div class="col-md-12">
+                    <div class="title text-center">
+                        <h4>Product Categories</h4>
+                    </div>                
+              </div>
+
+                </div>
+               <div class="row category home-category">
+                    <!-- end service 1-->
+                    @foreach($categories as $cat)
+                    <div class="col-lg-3 col-sm-4 col-6">
+                      <a href="{{ route('category.product',['id' => $cat->id,'slug' => str_replace(' ','-',$cat->category_name)]) }}" title="{{ $cat->category_name }}">
+                        <div class="box">
+                            <div class="content">
+                                
+                                    <img src="{{ url('images/category/icon/'.$cat->icon) }}" alt="{{ $cat->category_name }}" class="img-fluid">
+                                    <h3>{{ $cat->category_name }}</h3>
+                                
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    @endforeach
+            </div>
+
+<!--             <div class="row" v-else>
+                <div class="col-md-12 text-center">
+                    <img :src="url+'images/loading.gif'">
+                </div>              
+            </div> -->
+
+            </div>
+    <!-- <home-category></home-category> -->
    <!-- home category from js  -->
 
         <!--  end category-->
