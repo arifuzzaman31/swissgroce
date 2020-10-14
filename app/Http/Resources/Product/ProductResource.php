@@ -2,12 +2,12 @@
 
 namespace App\Http\Resources\Product;
 
-use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Product\BrandResource;
 use App\Http\Resources\Product\CategoryResource;
+use App\Http\Resources\Product\ProductImageResource;
 use App\Http\Resources\Product\SubCategoryResource;
 use App\Http\Resources\Product\SubSubCategoryResource;
-use App\Http\Resources\Product\BrandResource;
-use App\Http\Resources\Product\ProductImageResource;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductResource extends JsonResource
 {
@@ -19,12 +19,12 @@ class ProductResource extends JsonResource
      */
     public function toArray($request)
     {
-        return 
-        [
+        return
+            [
 
             'id'                  => $this->id,
             'product_name'        => $this->product_name,
-            'product_slug'        => str_replace(' ', '-',$this->product_name),
+            'product_slug'        => str_replace(' ', '-', $this->product_name),
             'product_native_name' => $this->product_native_name,
             'category_id'         => $this->category_id,
             'sub_category_id'     => $this->sub_category_id,
@@ -33,7 +33,7 @@ class ProductResource extends JsonResource
             'stock_quantity'      => $this->stock_quantity,
             'current_quantity'    => $this->current_quantity,
             'quantity_unit'       => $this->quantity_unit,
-            'feature_image'       => url('images/product/feature/').'/'.$this->product_image,
+            'feature_image'       => url('images/product/feature/') . '/' . $this->product_image,
             'buying_price'        => $this->buying_price,
             'selling_price'       => $this->selling_price,
             'total_view'          => $this->total_view,
@@ -57,7 +57,6 @@ class ProductResource extends JsonResource
             'product_color'       => $this->whenLoaded('color'),
             'product_keyword'     => $this->whenLoaded('productKeyword'),
             'multiple_image'      => ProductImageResource::collection($this->whenLoaded('multiple_image')),
-
 
         ];
     }

@@ -307,5 +307,9 @@ class DatabaseSeeder extends Seeder
         (`id`, `date_interval`, `date_end`, `status`, `created_at`, `updated_at`)
          VALUES (NULL, '0', '8', '1', NULL, NULL)");
 
+        //  google analytics seeder
+
+        DB::insert("INSERT INTO `google_analytics` (`id`, `app_id`, `status`, `created_at`, `updated_at`) VALUES (NULL, 'UA-1214234234', '0', NULL, NULL)");
+
     }
 }

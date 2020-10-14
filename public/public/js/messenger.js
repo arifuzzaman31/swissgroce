@@ -2003,23 +2003,68 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  name: 'VueMessenger',
+  name: "VueMessenger",
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
       fbForm: {
-        app_id: '',
-        status: ''
+        app_id: "",
+        status: ""
       },
       googleForm: {
-        app_id: '',
-        status: ''
+        app_id: "",
+        status: ""
       },
-      button_name: 'Update',
-      button: 'Update',
+      button_name: "Update",
+      button: "Update",
       url: base_url
     };
   },
@@ -2031,7 +2076,7 @@ __webpack_require__.r(__webpack_exports__);
     getFbData: function getFbData() {
       var _this = this;
 
-      axios.get(this.url + 'admin/setting/get-fb-page-data').then(function (response) {
+      axios.get(this.url + "admin/setting/get-fb-page-data").then(function (response) {
         _this.fbForm.app_id = response.data.app_id;
         _this.fbForm.status = response.data.status;
       })["catch"](function (error) {
@@ -2041,7 +2086,7 @@ __webpack_require__.r(__webpack_exports__);
     getGoogleData: function getGoogleData() {
       var _this2 = this;
 
-      axios.get(this.url + 'admin/setting/get-google-app-data').then(function (response) {
+      axios.get(this.url + "admin/setting/get-google-app-data").then(function (response) {
         _this2.googleForm.app_id = response.data.app_id;
         _this2.googleForm.status = response.data.status;
       })["catch"](function (error) {
@@ -2052,7 +2097,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this3 = this;
 
       this.button_name = "Saving...";
-      axios.post(this.url + 'admin/setting/set-fb-page-data', this.fbForm).then(function (response) {
+      axios.post(this.url + "admin/setting/set-fb-page-data", this.fbForm).then(function (response) {
         _this3.successMessage(response.data);
 
         _this3.button_name = "Update";
@@ -2074,7 +2119,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this4 = this;
 
       this.button = "Saving...";
-      axios.post(this.url + 'admin/setting/set-google-app-data', this.googleForm).then(function (response) {
+      axios.post(this.url + "admin/setting/set-google-app-data", this.googleForm).then(function (response) {
         _this4.successMessage(response.data);
 
         _this4.button = "Update";
@@ -2095,7 +2140,7 @@ __webpack_require__.r(__webpack_exports__);
     changeStatus: function changeStatus() {
       var _this5 = this;
 
-      axios.post(this.url + 'admin/setting/change-facebook-id-status').then(function (response) {
+      axios.post(this.url + "admin/setting/change-facebook-id-status").then(function (response) {
         _this5.successMessage(response.data);
 
         _this5.getFbData();
@@ -2106,7 +2151,7 @@ __webpack_require__.r(__webpack_exports__);
     changeGoogleStatus: function changeGoogleStatus() {
       var _this6 = this;
 
-      axios.post(this.url + 'admin/setting/change-google-app-status').then(function (response) {
+      axios.post(this.url + "admin/setting/change-google-app-status").then(function (response) {
         _this6.successMessage(response.data);
 
         _this6.getFbData();
@@ -2131,7 +2176,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n.docs-ul li[data-v-23827998]{\n  \n  margin-top: 10px;\n}\n", ""]);
+exports.push([module.i, "\n.docs-ul li[data-v-23827998] {\r\n  margin-top: 10px;\n}\r\n", ""]);
 
 // exports
 
@@ -24510,7 +24555,7 @@ var render = function() {
   return _c("div", [
     _c("div", { staticClass: "row" }, [
       _c("div", { staticClass: "col-lg-6" }, [
-        _c("div", { staticClass: "ibox " }, [
+        _c("div", { staticClass: "ibox" }, [
           _vm._m(0),
           _vm._v(" "),
           _c("div", { staticClass: "ibox-content" }, [
@@ -24579,7 +24624,13 @@ var render = function() {
                         staticClass: "btn btn-primary",
                         attrs: { type: "submit" }
                       },
-                      [_vm._v(_vm._s(_vm.button_name))]
+                      [
+                        _vm._v(
+                          "\n                    " +
+                            _vm._s(_vm.button_name) +
+                            "\n                  "
+                        )
+                      ]
                     ),
                     _vm._v(" "),
                     _c(
@@ -24588,7 +24639,11 @@ var render = function() {
                         staticClass: "btn btn-default",
                         attrs: { type: "close", "data-dismiss": "modal" }
                       },
-                      [_vm._v("Close")]
+                      [
+                        _vm._v(
+                          "\n                    Close\n                  "
+                        )
+                      ]
                     )
                   ])
                 ])
@@ -24601,7 +24656,7 @@ var render = function() {
       ]),
       _vm._v(" "),
       _c("div", { staticClass: "col-lg-6" }, [
-        _c("div", { staticClass: "ibox " }, [
+        _c("div", { staticClass: "ibox" }, [
           _vm._m(3),
           _vm._v(" "),
           _c("div", { staticClass: "ibox-content" }, [
@@ -24621,7 +24676,7 @@ var render = function() {
                     _c("input", {
                       staticClass: "onoffswitch-checkbox",
                       attrs: { type: "checkbox", id: "example2" },
-                      domProps: { checked: _vm.googleForm.status === 1 },
+                      domProps: { checked: _vm.googleForm.status == 1 },
                       on: {
                         change: function($event) {
                           return _vm.changeGoogleStatus()
@@ -24672,7 +24727,13 @@ var render = function() {
                         staticClass: "btn btn-primary",
                         attrs: { type: "submit" }
                       },
-                      [_vm._v(_vm._s(_vm.button))]
+                      [
+                        _vm._v(
+                          "\n                    " +
+                            _vm._s(_vm.button) +
+                            "\n                  "
+                        )
+                      ]
                     ),
                     _vm._v(" "),
                     _c(
@@ -24681,7 +24742,11 @@ var render = function() {
                         staticClass: "btn btn-default",
                         attrs: { type: "close", "data-dismiss": "modal" }
                       },
-                      [_vm._v("Close")]
+                      [
+                        _vm._v(
+                          "\n                    Close\n                  "
+                        )
+                      ]
                     )
                   ])
                 ])
@@ -24722,7 +24787,7 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "ibox " }, [
+    return _c("div", { staticClass: "ibox" }, [
       _c("div", { staticClass: "ibox-title" }, [
         _c("h5", [_vm._v("Follow This Instruction for Facebook Chat Setting")])
       ]),
@@ -24733,13 +24798,13 @@ var staticRenderFns = [
           _vm._v(" "),
           _c("li", [
             _vm._v(
-              "Go to about section of page and grab the page id put it in place of facebook page id of our admin panel"
+              "\n                Go to about section of page and grab the page id put it in place\n                of facebook page id of our admin panel\n              "
             )
           ]),
           _vm._v(" "),
           _c("li", [
             _vm._v(
-              "Now go to setting of the page and move to 'Advance Messaging'"
+              "\n                Now go to setting of the page and move to 'Advance Messaging'\n              "
             )
           ]),
           _vm._v(" "),
@@ -24778,7 +24843,7 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "ibox " }, [
+    return _c("div", { staticClass: "ibox" }, [
       _c("div", { staticClass: "ibox-title" }, [
         _c("h5", [_vm._v("Google Analytics Setting Instruction")])
       ]),
@@ -24787,7 +24852,7 @@ var staticRenderFns = [
         _c("ul", { staticClass: "docs-ul" }, [
           _c("li", [
             _vm._v(
-              "in google analytics u will get a tracking id put it up here in tracking id section"
+              "\n                in google analytics u will get a tracking id put it up here in\n                tracking id section\n              "
             )
           ])
         ])
@@ -37046,15 +37111,11 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   methods: {
+    playCartSound: function playCartSound() {
+      var audio = new Audio(base_url + 'audio/success.mp3');
+      audio.play();
+    },
     successMessage: function successMessage(data) {
-      // console.log(data)
-      // Swal.fire({
-      // 	position: 'bottom-end',
-      // 	icon: data.status,
-      // 	title: data.message,
-      // 	showConfirmButton: false,
-      // 	timer: 2500
-      // })
       var Toast = Swal.mixin({
         toast: true,
         position: 'top-end',
@@ -37076,14 +37137,11 @@ __webpack_require__.r(__webpack_exports__);
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
-        text: message // footer: '<a href>Why do I have this issue?</a>'
-
+        text: message
       });
     }
   },
-  mounted: function mounted() {// $('.select2_demo_2').select2();
-    // $('.multiselect__input').addClass('form-control');
-  },
+  mounted: function mounted() {},
   filters: {
     formatPrice: function formatPrice(value) {
       return parseFloat(value).toFixed(2);

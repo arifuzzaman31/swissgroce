@@ -1,8 +1,8 @@
 @extends('front.master.master')
-   @php 
+   @php
     $currency = getCurrentCurrency();
     $trial_setting = trialSetting();
-   @endphp  
+   @endphp
 @section('title')
 {{ $product->product_name }}
 @endsection
@@ -16,7 +16,7 @@
     <meta name="twitter:creator" content="@shakhawat_fci">
     <meta name="twitter:description" content="@if($product->description) {!! $product->description !!} @else {!! $seo_info->description !!}  @endif">
     <meta name="twitter:image" content="{{ url('images/product/feature/'.$product->product_image) }}">
-    
+
 
     <!-- Open Graph  -->
     <meta property="og:title" content="{{ $product->product_name }}" />
@@ -24,7 +24,7 @@
     <meta property="og:url" content="{{ route('product.details',['id' => $product->id,'slug' => str_replace(' ', '-', $product->product_name)]) }}" />
     <meta property="og:image" content="{{ url('images/product/feature/'.$product->product_image) }}" />
     <meta property="og:description" content="@if($product->description) {!! $product->description !!} @else {!! $seo_info->description !!}  @endif" />
-    @php 
+    @php
     $price = $product->selling_price;
     if($product->discount_status == 1 && $product->discount_amount > 0)
      {
@@ -65,7 +65,7 @@
             </div>
         </div>
         <!--        end breadcrumbs-->
- 
+
       <product-details :product='@json($product)' :currency='@json($currency)' :trial_setting='@json($trial_setting)'></product-details>
    <!-- home category from js  -->
     <!-- <product-details :product='@json($product)'></product-details> -->
@@ -74,9 +74,16 @@
         <!--  end category-->
 
         <!--  start related product  -->
- 
+
         <!--  end   related product -->
 @endsection
+
+@push('zoom_script')
+<!--swiper js-->
+<script src="{{ asset('assets/js/jquery.elevatezoom.js') }}"></script>
+<!--magnific js-->
+<script src="{{ asset('assets/js/magnific.js') }}"></script>
+@endpush
 
 @push('script')
 <script src="{{ asset('public/js/front.js') }}"></script>

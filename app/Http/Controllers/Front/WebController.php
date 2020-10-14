@@ -61,7 +61,11 @@ class WebController extends Controller
     public function hotDeal()
     {
         $product = Product::with(['size',
-            'color'])->orderBy('updated_at', 'desc')
+            'color'])
+            ->select('id', 'product_name', 'category_id', 'current_quantity',
+                'product_image', 'selling_price', 'discount_type', 'discount_status',
+                'discount', 'discount_amount', 'quantity_unit')
+            ->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('hot_deal', '=', AllStatic::$active)
             ->take(20)
@@ -73,7 +77,9 @@ class WebController extends Controller
     public function onSale()
     {
         $product = Product::with(['size',
-            'color'])->orderBy('updated_at', 'desc')
+            'color'])->select('id', 'product_name', 'category_id', 'current_quantity',
+            'product_image', 'selling_price', 'discount_type', 'discount_status',
+            'discount', 'discount_amount', 'quantity_unit')->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
             ->where('discount_status', '=', AllStatic::$active)
             ->paginate(8);
@@ -83,7 +89,11 @@ class WebController extends Controller
     public function relatedDeal($sub_cat_id, $id)
     {
         $product = Product::with(['size',
-            'color'])->where('sub_category_id', '=', $sub_cat_id)
+            'color'])
+            ->select('id', 'product_name', 'category_id', 'current_quantity',
+                'product_image', 'selling_price', 'discount_type', 'discount_status',
+                'discount', 'discount_amount', 'quantity_unit')
+            ->where('sub_category_id', '=', $sub_cat_id)
             ->where('id', '!=', $id)
             ->orderBy('updated_at', 'desc')
             ->where('status', '=', AllStatic::$active)
@@ -98,7 +108,9 @@ class WebController extends Controller
 
         $search_keyword = $request->keyword;
         $product        = Product::with(['size',
-            'color'])->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
+            'color'])->select('id', 'product_name', 'category_id', 'current_quantity',
+            'product_image', 'selling_price', 'discount_type', 'discount_status',
+            'discount', 'discount_amount', 'quantity_unit')->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
 
         if ($request->category != '') {
             $product->where('category_id', '=', $request->category);
@@ -135,7 +147,7 @@ class WebController extends Controller
         try {
             Subscribe::create($request->all());
             return response()->json(['status' => 'success', 'message' => 'You Subscribed Successfully, Thank You!']);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             return response()->json(['status' => 'error', 'message' => $e->getMassage()]);
         }
 
@@ -156,7 +168,9 @@ class WebController extends Controller
     {
 
         $product = Product::with(['size',
-            'color'])->where('status', '=', AllStatic::$active)
+            'color'])->select('id', 'product_name', 'category_id', 'current_quantity',
+            'product_image', 'selling_price', 'discount_type', 'discount_status',
+            'discount', 'discount_amount', 'quantity_unit')->where('status', '=', AllStatic::$active)
             ->where('category_id', '=', $id)
             ->paginate(8);
 
@@ -183,7 +197,10 @@ class WebController extends Controller
     public function subCategoryProductList(Request $request, $id)
     {
 
-        $product = Product::with(['size', 'color'])->where('status', '=', AllStatic::$active)
+        $product = Product::with(['size', 'color'])->select('id', 'product_name', 'category_id', 'current_quantity',
+            'product_image', 'selling_price', 'discount_type', 'discount_status',
+            'discount', 'discount_amount', 'quantity_unit')
+            ->where('status', '=', AllStatic::$active)
             ->where('sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {
@@ -223,7 +240,9 @@ class WebController extends Controller
     public function subSubCategoryProductList(Request $request, $id)
     {
 
-        $product = Product::with(['size', 'color'])->where('status', '=', AllStatic::$active)
+        $product = Product::with(['size', 'color'])->select('id', 'product_name', 'category_id', 'current_quantity',
+            'product_image', 'selling_price', 'discount_type', 'discount_status',
+            'discount', 'discount_amount', 'quantity_unit')->where('status', '=', AllStatic::$active)
             ->where('sub_sub_category_id', '=', $id);
 
         if ($request->brand_id != '') {

@@ -184,10 +184,7 @@ $google_analytics = googleAnalytics();
 <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
 <!--popper js-->
 <script src="{{ asset('assets/js/popper.js') }}"></script>
-<!--swiper js-->
-<script src="{{ asset('assets/js/jquery.elevatezoom.js') }}"></script>
-<!--magnific js-->
-<script src="{{ asset('assets/js/magnific.js') }}"></script>
+@stack('zoom_script')
 <!--main js-->
 <script src="{{ asset('assets/js/main.js') }}"></script>
 

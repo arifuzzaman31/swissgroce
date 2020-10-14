@@ -411,7 +411,7 @@ export default {
       discount
     ) {
       //  ceck color and size checked if color is there
-
+      this.playCartSound();
       if (this.product.product_color.length > 0 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
@@ -507,6 +507,7 @@ export default {
     },
 
     updateCart(id, status) {
+      this.playCartSound();
       axios
         .get(base_url + "cart/update/" + id + "/" + status)
         .then((response) => {

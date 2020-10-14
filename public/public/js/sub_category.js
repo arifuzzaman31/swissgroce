@@ -40389,15 +40389,11 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   methods: {
+    playCartSound: function playCartSound() {
+      var audio = new Audio(base_url + 'audio/success.mp3');
+      audio.play();
+    },
     successMessage: function successMessage(data) {
-      // console.log(data)
-      // Swal.fire({
-      // 	position: 'bottom-end',
-      // 	icon: data.status,
-      // 	title: data.message,
-      // 	showConfirmButton: false,
-      // 	timer: 2500
-      // })
       var Toast = Swal.mixin({
         toast: true,
         position: 'top-end',
@@ -40419,14 +40415,11 @@ __webpack_require__.r(__webpack_exports__);
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
-        text: message // footer: '<a href>Why do I have this issue?</a>'
-
+        text: message
       });
     }
   },
-  mounted: function mounted() {// $('.select2_demo_2').select2();
-    // $('.multiselect__input').addClass('form-control');
-  },
+  mounted: function mounted() {},
   filters: {
     formatPrice: function formatPrice(value) {
       return parseFloat(value).toFixed(2);
