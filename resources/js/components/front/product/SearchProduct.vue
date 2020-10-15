@@ -139,6 +139,7 @@ export default {
             this.isLoading = false;
             this.page += 1;
           }
+          this.isLoading = false;
         });
         // .catch(
         //   (e) => {
