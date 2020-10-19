@@ -78,12 +78,6 @@
         <!--  end   related product -->
 @endsection
 
-@push('zoom_script')
-<!--swiper js-->
-<script src="{{ asset('assets/js/jquery.elevatezoom.js') }}"></script>
-<!--magnific js-->
-<script src="{{ asset('assets/js/magnific.js') }}"></script>
-@endpush
 
 @push('script')
 <script src="{{ asset('public/js/front.js') }}"></script>

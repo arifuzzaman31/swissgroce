@@ -184,7 +184,10 @@ $google_analytics = googleAnalytics();
 <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
 <!--popper js-->
 <script src="{{ asset('assets/js/popper.js') }}"></script>
-@stack('zoom_script')
+<!--swiper js-->
+<script src="{{ asset('assets/js/jquery.elevatezoom.js') }}"></script>
+<!--magnific js-->
+<script src="{{ asset('assets/js/magnific.js') }}"></script>
 <!--main js-->
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
@@ -244,6 +247,21 @@ $facebook_chat = facebookChat();
    }(document, 'script', 'facebook-jssdk'));
 </script>
 @endif
+
+<script type="text/javascript">
+    // Initialize the service worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/serviceworker.js', {
+            scope: '.'
+        }).then(function (registration) {
+            // Registration was successful
+            // console.log('Laravel PWA: ServiceWorker registration successful with scope: ', registration.scope);
+        }, function (err) {
+            // registration failed :(
+            // console.log('Laravel PWA: ServiceWorker registration failed: ', err);
+        });
+    }
+</script>
 </body>
 
 </html>
