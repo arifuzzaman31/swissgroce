@@ -74,7 +74,9 @@ export default {
   methods: {
     fetchProduct: function () {
       // will pull last 20 hod deal item
-      return axios.get(base_url + "hot-deal");
+      return axios.get(
+        base_url + "product-list?no_paginate=yes&hot_deal=1&take_only=20"
+      );
     },
 
     getDeals() {

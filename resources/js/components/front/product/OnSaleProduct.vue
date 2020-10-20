@@ -64,7 +64,9 @@ export default {
 
   methods: {
     fetchProduct: function () {
-      return axios.get(base_url + "on-sale?page=" + this.page);
+      return axios.get(
+        base_url + "product-list?page=" + this.page + "&discount_status=1"
+      );
     },
 
     getProduct() {

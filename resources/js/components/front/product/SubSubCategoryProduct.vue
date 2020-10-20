@@ -90,10 +90,10 @@ export default {
     fetchProduct: function () {
       return axios.get(
         base_url +
-          "sub-sub-category-product-list/" +
-          this.sub_sub_category.id +
-          "?page=" +
+          "product-list?page=" +
           this.page +
+          "&sub_sub_category=" +
+          this.sub_sub_category.id +
           "&brand_id=" +
           this.brand_id
       );

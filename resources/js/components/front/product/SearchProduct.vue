@@ -95,11 +95,7 @@ export default {
 
     fetchProduct: function () {
       return axios.get(
-        base_url +
-          "search-product?page=" +
-          this.page +
-          "&keyword=" +
-          this.keyword
+        base_url + "product-list?page=" + this.page + "&keyword=" + this.keyword
       );
     },
 

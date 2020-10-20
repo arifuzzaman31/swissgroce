@@ -530,9 +530,9 @@ export default {
     fetchProduct: function () {
       return axios.get(
         base_url +
-          "related-product/" +
+          "product-list?no_paginate=yes&take_only=8&sub_category=" +
           this.product.sub_category_id +
-          "/" +
+          "&without_id=" +
           this.product.id
       );
     },

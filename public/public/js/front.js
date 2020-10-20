@@ -2916,7 +2916,7 @@ __webpack_require__.r(__webpack_exports__);
 
       // console.log(this.campaignid)
       this.isLoading = true;
-      axios.get(base_url + "offered-product/" + this.campaignid.id).then(function (response) {
+      axios.get(base_url + "product-list?discount_status=1&no_paginate=yes&campaign_id=" + this.campaignid.id).then(function (response) {
         //  console.log(response.data)
         _this.offerProduct = response.data.data;
         _this.isLoading = false;
@@ -3440,7 +3440,7 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     fetchProduct: function fetchProduct() {
       // will pull last 20 hod deal item
-      return axios.get(base_url + "hot-deal");
+      return axios.get(base_url + "product-list?no_paginate=yes&hot_deal=1&take_only=20");
     },
     getDeals: function getDeals() {
       var _this = this;
@@ -3966,7 +3966,7 @@ __webpack_require__.r(__webpack_exports__);
       this.readMoreActive = false;
     },
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + "related-product/" + this.product.sub_category_id + "/" + this.product.id);
+      return axios.get(base_url + "product-list?no_paginate=yes&take_only=8&sub_category=" + this.product.sub_category_id + "&without_id=" + this.product.id);
     },
     getDeals: function getDeals() {
       var _this4 = this;
@@ -4098,7 +4098,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       return bounding.top >= 20 && bounding.left >= 0 && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) && bounding.right <= (window.innerWidth || document.documentElement.clientWidth);
     },
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + "search-product?page=" + this.page + "&keyword=" + this.keyword);
+      return axios.get(base_url + "product-list?page=" + this.page + "&keyword=" + this.keyword);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
@@ -4433,7 +4433,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + "sub-category-product-list/" + this.sub_category.id + "?page=" + this.page + "&brand_id=" + this.brand_id);
+      return axios.get(base_url + "product-list?page=" + this.page + "&sub_category=" + this.sub_category.id + "&brand_id=" + this.brand_id);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
@@ -4596,7 +4596,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + "sub-sub-category-product-list/" + this.sub_sub_category.id + "?page=" + this.page + "&brand_id=" + this.brand_id);
+      return axios.get(base_url + "product-list?page=" + this.page + "&sub_sub_category=" + this.sub_sub_category.id + "&brand_id=" + this.brand_id);
     },
     infiniteHandler: function infiniteHandler($state) {
       setTimeout(function () {
@@ -4742,7 +4742,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   methods: {
     fetchProduct: function fetchProduct() {
-      return axios.get(base_url + "on-sale?page=" + this.page);
+      return axios.get(base_url + "product-list?page=" + this.page + "&discount_status=1");
     },
     getProduct: function getProduct() {
       var _this = this;
