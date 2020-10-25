@@ -11,21 +11,21 @@
         @php
          $category = frontCategory();
         @endphp
-       @if(count($category) > 0 ) 
+       @if(count($category) > 0 )
         @foreach($category as $value)
         <li class="{{ request()->is('product/category/'.$value->id.'/'.str_replace(' ','-',$value->category_name)) ? 'initially_selected' : 'selected' }}">
-            <a title="{!! $value->category_name !!}" class="parent_a" href="#">
-                <img alt="{!! $value->category_name !!}" src="{{ asset('images/category/icon/'.$value->icon) }}" 
+            <a title="{{ $value->category_name }}" class="parent_a" href="#">
+                <img alt="{{ $value->category_name }}" src="{{ asset('images/category/icon/'.$value->icon) }}"
                 style="max-width: 30px; max-height: 30px; " alt="icon" class="img-fluid">
-                {!! $value->category_name !!} <i class="lni-chevron-down"></i></a>
+                {{ $value->category_name }} <i class="lni-chevron-down"></i></a>
             <ul class="sub_class">
 
                 <!-- 2nd levelstart-->
                 @foreach($value->sub_category as $sub_cat)
-                <li 
+                <li
                 class="{{ request()->is('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name))? 'sub_category_active active_color' : '' }}">
-                <a title="{!! $sub_cat->sub_category_name !!}" href="{{ count($sub_cat->sub_sub_category) > 0 ? '#' : url('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name)) }}">
-                {!! $sub_cat->sub_category_name !!}
+                <a title="{{ $sub_cat->sub_category_name }}" href="{{ count($sub_cat->sub_sub_category) > 0 ? '#' : url('product/sub-category/'.$sub_cat->id.'/'.str_replace(' ','-',$sub_cat->sub_category_name)) }}">
+                {{ $sub_cat->sub_category_name }}
                 @if(count($sub_cat->sub_sub_category) > 0) <i class="lni-chevron-right"> @endif</i></a>
 
                 <!-- third level start -->
@@ -43,7 +43,7 @@
                 </li>
                 @endforeach
                 <!-- 2nd level end  -->
-                
+
             </ul>
         </li>
         @endforeach
