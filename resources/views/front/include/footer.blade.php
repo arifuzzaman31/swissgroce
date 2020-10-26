@@ -40,8 +40,8 @@
                     <div class="footer-menu contact-info">
                         <h4>Contact Us</h4>
                         <ul>
-                            <li class="telephone"> <i class='lni lni-mobile'></i> {!! $shop_info->phone !!}
-                            <li class="address"> <i class="lni lni-direction"></i> {!! $shop_info->address !!}</li>
+                            <li class="telephone"> <i class='lni lni-mobile'></i> {{ $shop_info->phone }}
+                            <li class="address"> <i class="lni lni-direction"></i> {{ $shop_info->address }}</li>
                         </ul>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
             </div>
                 <div class="col-lg-6 col-sm-12 col-xs-12">
                     <div class="footer-copyright text-r xs-text-c">
-                        <span>{!! $shop_info->footer_text !!}</span>
+                        <span>{{ $shop_info->footer_text }}</span>
                     </div>
                 </div>
             </div>

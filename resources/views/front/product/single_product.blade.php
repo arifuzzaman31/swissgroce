@@ -14,7 +14,7 @@
     <meta name="twitter:title" content="{{ $product->product_name }}">
     <meta name="twitter:site" content="@shakhawat_fci">
     <meta name="twitter:creator" content="@shakhawat_fci">
-    <meta name="twitter:description" content="@if($product->description) {!! $product->description !!} @else {!! $seo_info->description !!}  @endif">
+    <meta name="twitter:description" content="@if($product->description) {{ $product->product_name }} @else {{ $seo_info->description }}  @endif">
     <meta name="twitter:image" content="{{ url('images/product/feature/'.$product->product_image) }}">
 
 
@@ -23,7 +23,7 @@
     <meta property="og:type" content="Product" />
     <meta property="og:url" content="{{ route('product.details',['id' => $product->id,'slug' => str_replace(' ', '-', $product->product_name)]) }}" />
     <meta property="og:image" content="{{ url('images/product/feature/'.$product->product_image) }}" />
-    <meta property="og:description" content="@if($product->description) {!! $product->description !!} @else {!! $seo_info->description !!}  @endif" />
+    <meta property="og:description" content="@if($product->description) {{ $product->product_name }} @else {{  $seo_info->description }}  @endif" />
     @php
     $price = $product->selling_price;
     if($product->discount_status == 1 && $product->discount_amount > 0)
