@@ -70,9 +70,9 @@ class TrialController extends Controller
             $discount     = $request->discount;
 
             // check cart item before trial
-            if (Cart::instance('shopping')->count() <= $trial_setting->product_in_cart) {
+            if (Cart::instance('shopping')->count() < $trial_setting->product_in_cart) {
 
-                return response()->json(['status' => 'error', 'message' => 'Please add atleast 1 product in cart to get  trial facility']);
+                return response()->json(['status' => 'error', 'message' => "Please add atleast " . $trial_setting->product_in_cart . " product in cart to get  trial facility"]);
             }
 
             // checking total trial item

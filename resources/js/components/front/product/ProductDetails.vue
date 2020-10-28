@@ -131,7 +131,7 @@
                       :value="clr.id"
                       autocomplete="off"
                     />
-                    <i class="fas fa-check"></i>
+                    <i class="lni lni-checkmark"></i>
                   </label>
                 </div>
                 <br />
@@ -157,44 +157,17 @@
                       :value="sz.id"
                       autocomplete="off"
                     />
-                    <i class="fas fa-check" v-if="cart.size_id == sz.id"></i>
+                    <i
+                      class="lni lni-checkmark"
+                      v-if="cart.size_id == sz.id"
+                    ></i>
                     {{ sz.name }}
                   </label>
                 </div>
                 <br />
               </div>
               <!--size-->
-
-              <div
-                class="cart-product-quantity"
-                v-if="
-                  havingProduct &&
-                  product.product_size.length <= 0 &&
-                  product.product_color.length <= 0
-                "
-              >
-                <div class="quantity">
-                  <input
-                    title="Remove one"
-                    @click="updateCart(havingProduct.rowId, 'decrement')"
-                    type="button"
-                    value="-"
-                    class="minus theme-background"
-                  />
-                  <strong class="qty_text"
-                    >{{ havingProduct.qty }} in Cart</strong
-                  >
-                  <input
-                    title="Add one more"
-                    @click="updateCart(havingProduct.rowId, 'increment')"
-                    type="button"
-                    value="+"
-                    class="plus theme-background"
-                  />
-                </div>
-              </div>
-
-              <span class="button-wrapper" v-else style="margin-top: -15px">
+              <span class="button-wrapper" style="margin-top: -15px">
                 <a
                   @click.prevent="
                     addToCart(
@@ -378,12 +351,6 @@ export default {
     };
   },
 
-  computed: {
-    havingProduct() {
-      return this.$store.getters.productWithId(this.product.id);
-    },
-  },
-
   mounted() {
     this.getDeals();
   },
@@ -411,7 +378,7 @@ export default {
       discount
     ) {
       //  ceck color and size checked if color is there
-      this.playCartSound();
+
       if (this.product.product_color.length > 0 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
@@ -421,7 +388,7 @@ export default {
         this.validationError("Please choose a size");
         return false;
       }
-
+      this.playCartSound();
       //  ceck color and size checked if color is there
       axios
         .post(base_url + "add-to-cart", {
@@ -441,12 +408,12 @@ export default {
         })
         .then((response) => {
           if (response.data.status === "success") {
-            if (
-              this.product.product_size.length > 0 &&
-              this.product.product_color.length > 0
-            ) {
-              this.successMessage(response.data);
-            }
+            // if (
+            //   this.product.product_size.length > 0 &&
+            //   this.product.product_color.length > 0
+            // ) {
+            this.successMessage(response.data);
+            // }
 
             // dispatch a store commit
             this.$store.dispatch("getCart");
@@ -502,19 +469,6 @@ export default {
             this.$store.dispatch("getTrial");
           } else {
             this.validationError(response.data.message);
-          }
-        });
-    },
-
-    updateCart(id, status) {
-      this.playCartSound();
-      axios
-        .get(base_url + "cart/update/" + id + "/" + status)
-        .then((response) => {
-          if (response.data.status === "success") {
-            this.$store.dispatch("getCart");
-          } else {
-            this.successMessage(response.data);
           }
         });
     },

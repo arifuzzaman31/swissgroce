@@ -187,7 +187,6 @@ export default {
       product_image,
       discount
     ) {
-      this.playCartSound();
       //  ceck color and size checked if color is there
 
       if (this.product.product_color.length > 0 && this.cart.color_id == "") {
@@ -199,6 +198,8 @@ export default {
         this.validationError("Please choose a size");
         return false;
       }
+
+      this.playCartSound();
 
       //  ceck color and size checked if color is there
       axios

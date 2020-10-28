@@ -31,37 +31,7 @@
         >{{ currency.symbol }}{{ product.selling_price | formatPrice }}</span
       >
 
-      <div
-        class="item-cart"
-        v-if="
-          havingProduct &&
-          product.product_color.length <= 0 &&
-          product.product_size.length <= 0
-        "
-      >
-        <a
-          title="Remove On"
-          @click.prevent="updateCart(havingProduct.rowId, 'decrement')"
-          class="float-left qty-minus"
-        >
-          <strong><i class="lni lni-minus"></i></strong>
-        </a>
-
-        <div class="qty-text float-left">
-          <strong>{{ havingProduct.qty }} in Cart</strong>
-        </div>
-
-        <a
-          title="Add One More"
-          @click.prevent="updateCart(havingProduct.rowId, 'increment')"
-          class="float-left qty-plus"
-        >
-          <strong><i class="lni lni-plus"></i></strong>
-        </a>
-      </div>
-
       <a
-        v-else
         @click.prevent="
           addToCart(
             product.id,
@@ -101,12 +71,6 @@ export default {
     };
   },
 
-  computed: {
-    havingProduct() {
-      return this.$store.getters.productWithId(this.product.id);
-    },
-  },
-
   methods: {
     addToCart(
       id,
@@ -118,8 +82,6 @@ export default {
       product_image,
       discount
     ) {
-      this.playCartSound();
-
       if (
         this.product.product_size.length > 0 ||
         this.product.product_color.length > 0
@@ -127,6 +89,8 @@ export default {
         EventBus.$emit("open-size-modal", this.product);
         return false;
       }
+
+      this.playCartSound();
 
       this.cart_button = "Adding...";
       axios
@@ -142,26 +106,12 @@ export default {
         })
         .then((response) => {
           if (response.data.status === "success") {
-            // this.successMessage(response.data);
-            // dispatch a store commit
             this.$store.dispatch("getCart");
             this.cart_button = "Add to Cart";
+            this.successMessage(response.data);
           } else {
             this.successMessage(response.data);
             this.cart_button = "Add to Cart";
-          }
-        });
-    },
-
-    updateCart(id, status) {
-      this.playCartSound();
-      axios
-        .get(base_url + "cart/update/" + id + "/" + status)
-        .then((response) => {
-          if (response.data.status === "success") {
-            this.$store.dispatch("getCart");
-          } else {
-            this.successMessage(response.data);
           }
         });
     },

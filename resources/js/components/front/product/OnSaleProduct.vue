@@ -79,6 +79,7 @@ export default {
             this.isLoading = false;
           } else {
             // console.log("Product not available");
+            this.isLoading = false;
           }
         })
         .catch((e) => console.log(e));

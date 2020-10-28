@@ -55,6 +55,15 @@
         <img :src="url + 'images/loading.gif'" />
       </div>
     </div>
+
+    <div class="row" v-if="!isLoading && subSubCategoryProducts.length <= 0">
+      <div class="col-md-12 text-center">
+        <img
+          :src="url + 'images/static/product_not_found.png'"
+          class="img-fluid"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -135,6 +144,7 @@ export default {
             this.page += 1;
             this.isLoading = false;
           }
+          this.isLoading = false;
         })
         .catch((e) => console.log(e));
     },
