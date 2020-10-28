@@ -97,15 +97,6 @@
                   }}{{ product.selling_price | formatPrice }}</span
                 >
               </div>
-
-              <!-- <div class="Size">
-                      <section class="form-control">
-                              <option value="XL">XL</option>
-                              <option value="SM">XL</option>
-                              <option value="XXL">XXl</option>
-                      </section>
-              </div> -->
-
               <!-- color  -->
               <div class="pro-item" v-if="product.product_color.length > 0">
                 <span class="item-name">Color</span> <br />
@@ -131,7 +122,7 @@
                       :value="clr.id"
                       autocomplete="off"
                     />
-                    <i class="lni lni-checkmark"></i>
+                    <i class="lni lni-close" v-if="cart.color_id == clr.id"></i>
                   </label>
                 </div>
                 <br />
