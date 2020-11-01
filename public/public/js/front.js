@@ -3826,12 +3826,12 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       //  ceck color and size checked if color is there
-      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+      if (this.product.product_color.length > 1 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+      if (this.product.product_size.length > 1 && this.cart.size_id == "") {
         this.validationError("Please choose a size");
         return false;
       }
@@ -3872,12 +3872,12 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
 
       //  ceck color and size checked if color is there
-      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+      if (this.product.product_color.length > 1 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+      if (this.product.product_size.length > 1 && this.cart.size_id == "") {
         this.validationError("Please choose a size");
         return false;
       } //  ceck color and size checked if color is there
@@ -4200,7 +4200,7 @@ __webpack_require__.r(__webpack_exports__);
     addToCart: function addToCart(id, product_name, qty_unit, qty, current_qty, price, product_image, discount) {
       var _this = this;
 
-      if (this.product.product_size.length > 0 || this.product.product_color.length > 0) {
+      if (this.product.product_size.length > 1 || this.product.product_color.length > 1) {
         _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("open-size-modal", this.product);
         return false;
       }

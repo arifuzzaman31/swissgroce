@@ -370,12 +370,12 @@ export default {
     ) {
       //  ceck color and size checked if color is there
 
-      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+      if (this.product.product_color.length > 1 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+      if (this.product.product_size.length > 1 && this.cart.size_id == "") {
         this.validationError("Please choose a size");
         return false;
       }
@@ -426,12 +426,12 @@ export default {
     ) {
       //  ceck color and size checked if color is there
 
-      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+      if (this.product.product_color.length > 1 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+      if (this.product.product_size.length > 1 && this.cart.size_id == "") {
         this.validationError("Please choose a size");
         return false;
       }

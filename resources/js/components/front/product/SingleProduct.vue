@@ -83,8 +83,8 @@ export default {
       discount
     ) {
       if (
-        this.product.product_size.length > 0 ||
-        this.product.product_color.length > 0
+        this.product.product_size.length > 1 ||
+        this.product.product_color.length > 1
       ) {
         EventBus.$emit("open-size-modal", this.product);
         return false;
