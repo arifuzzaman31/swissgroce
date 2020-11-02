@@ -41,6 +41,8 @@
         <img :src="url + 'images/loading.gif'" />
       </div>
     </div>
+
+    <div class="row row_margin" v-if="keyword != ''"></div>
   </div>
 </template>
 
@@ -158,3 +160,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.row_margin {
+  margin-top: 100vh;
+}
+</style>

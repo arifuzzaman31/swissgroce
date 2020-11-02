@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Offers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Model\Slider;
 use App\AllStatic;
+use App\Http\Controllers\Controller;
 use App\Http\Resources\Slider\SliderResource;
+use App\Model\Slider;
+use Illuminate\Http\Request;
 use Image;
 
 class SliderController extends Controller
@@ -40,41 +40,37 @@ class SliderController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-         'slider_title' => 'required',
-         'slider_banner' => 'required|image64:jpeg,png,gif,jpg,webp,bmp'
+            'slider_title'  => 'required',
+            'slider_banner' => 'required|image64:jpeg,png,gif,jpg,webp,bmp',
         ]);
 
         try
         {
-          
-          $slider = new Slider;
-          $slider->title = $request->slider_title;
-          $slider->back_link_url = $request->back_url;
-          $slider->status = $request->status;
 
-          $imageData = $request->get('slider_banner');
+            $slider                = new Slider;
+            $slider->title         = $request->slider_title;
+            $slider->back_link_url = $request->back_url;
+            $slider->status        = $request->status;
 
-            if($imageData)
-            {
-                $fileName = 'slider_banner'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+            $imageData = $request->get('slider_banner');
+
+            if ($imageData) {
+                $fileName = 'slider_banner' . uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
 
                 Image::make($request->get('slider_banner'))
-                ->resizeCanvas(1920, 420, 'center', false, '#E1E1E1')
-                ->save('images/slider/'.$fileName);
+                // ->resizeCanvas(1920, 420, 'center', false, '#E1E1E1')
+                    ->save('images/slider/' . $fileName);
 
-                $slider->slider_image =  $fileName;
-            } 
+                $slider->slider_image = $fileName;
+            }
 
             $slider->save();
 
             cache()->forget('home-slider');
 
-            return response()->json(['status'=>'success','message'=>'New Slider Added!']);
-        }
-
-        catch(\Exceptoin $e)
-        {
-            return response()->json(['status'=>'error','message'=> $e->getMessage()]);
+            return response()->json(['status' => 'success', 'message' => 'New Slider Added!']);
+        } catch (\Exceptoin $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
     }
 
@@ -86,12 +82,11 @@ class SliderController extends Controller
      */
     public function sliderList(Request $request)
     {
-        $slider = Slider::orderBy('updated_at','desc');
+        $slider = Slider::orderBy('updated_at', 'desc');
 
-         if ($request->keyword != '')
-         {
-             $slider->where('title','LIKE','%'.$request->keyword.'%');
-         }
+        if ($request->keyword != '') {
+            $slider->where('title', 'LIKE', '%' . $request->keyword . '%');
+        }
         $slider = $slider->paginate(10);
 
         return SliderResource::collection($slider);
@@ -120,68 +115,60 @@ class SliderController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-         'slider_title' => 'required',
-         'slider_banner' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp'
+            'slider_title'  => 'required',
+            'slider_banner' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
         ]);
 
         try
         {
-          
-          $slider = Slider::find($id);
-          $slider->title = $request->slider_title;
-          $slider->back_link_url = $request->back_url;
-          $slider->status = $request->status;
 
-          $imageData = $request->get('slider_banner');
-            if($imageData)
-            {
-                if(file_exists('images/slider/'.$slider->slider_image) && !empty($slider->slider_image))
-                {
-                    unlink('images/slider/'.$slider->slider_image);
+            $slider                = Slider::find($id);
+            $slider->title         = $request->slider_title;
+            $slider->back_link_url = $request->back_url;
+            $slider->status        = $request->status;
+
+            $imageData = $request->get('slider_banner');
+            if ($imageData) {
+                if (file_exists('images/slider/' . $slider->slider_image) && !empty($slider->slider_image)) {
+                    unlink('images/slider/' . $slider->slider_image);
                 }
 
-                $fileName = 'slider_banner'.uniqid().'.'.explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
-                
-                 Image::make($request->get('slider_banner'))
-                ->resizeCanvas(1920, 420, 'center', false, '#E1E1E1')
-                ->save('images/slider/'.$fileName);
+                $fileName = 'slider_banner' . uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
 
-                $slider->slider_image =  $fileName;
-            } 
+                Image::make($request->get('slider_banner'))
+                // ->resizeCanvas(1920, 420, 'center', false, '#E1E1E1')
+                    ->save('images/slider/' . $fileName);
+
+                $slider->slider_image = $fileName;
+            }
 
             $slider->update();
 
             cache()->forget('home-slider');
 
-            return response()->json(['status'=>'success','message'=>'Slider Updated!']);
-        }
-
-        catch(\Exceptoin $e)
-        {
-            return response()->json(['status'=>'error','message'=> $e->getMessage()]);
+            return response()->json(['status' => 'success', 'message' => 'Slider Updated!']);
+        } catch (\Exceptoin $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
     }
 
     public function sliderStatus($id)
     {
-        try{
+        try {
 
             $slider = Slider::find($id);
 
             $slider->status = $slider->status == AllStatic::$active ? AllStatic::$inactive : AllStatic::$active;
-        
+
             $message = $slider->status == AllStatic::$active ? 'Slider Activated!' : 'Slider Deactivated!';
 
             $slider->update();
 
             cache()->forget('home-slider');
 
-            return response()->json(['status'=>'success','message' => $message]);
-        }
-
-        catch(\Exception $e)
-        {
-            return response()->json(['status'=>'error','message'=>'Something went wrong!']);
+            return response()->json(['status' => 'success', 'message' => $message]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Something went wrong!']);
         }
     }
 
@@ -195,20 +182,17 @@ class SliderController extends Controller
     {
         try
         {
-           $slider = Slider::find($id);
-           if (file_exists('images/slider/'.$slider->slider_image) && !empty($slider->slider_image)) 
-            {
-                unlink('images/slider/'.$slider->slider_image);
-            }  
+            $slider = Slider::find($id);
+            if (file_exists('images/slider/' . $slider->slider_image) && !empty($slider->slider_image)) {
+                unlink('images/slider/' . $slider->slider_image);
+            }
             $slider->delete();
 
             cache()->forget('home-slider');
-            
-            return response()->json(['status' => 'success','message' => 'Slider Deleted  !']);
-        }
-        catch(\Exception $e)
-        {
-         return response()->json(['status' => 'error','message' => 'Something Went Wrong !']);
+
+            return response()->json(['status' => 'success', 'message' => 'Slider Deleted  !']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Something Went Wrong !']);
         }
     }
 }
