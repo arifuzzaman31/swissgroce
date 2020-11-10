@@ -2540,35 +2540,92 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  name: 'shippingSetting',
+  name: "shippingSetting",
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
   data: function data() {
     return {
       form: {
-        minimum_order_amount: '',
-        shipping_amount: '',
-        order_amount: '',
-        discount_amount: '',
-        shipping_status: '',
-        discount_status: ''
+        minimum_order_amount: "",
+        shipping_amount: "",
+        order_amount: "",
+        discount_amount: "",
+        shipping_status: "",
+        discount_status: ""
       },
       isLoading: false,
-      button_name: 'update',
+      button_name: "update",
       url: base_url,
       validation_error: null
     };
   },
   mounted: function mounted() {
-    // this  will not work in eventBus that why 
+    // this  will not work in eventBus that why
     // we are initializing with _this
     var _this = this;
 
     _this.getSetting();
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('shipping-created', function () {
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("shipping-created", function () {
       _this.getSetting();
     });
   },
@@ -2576,7 +2633,7 @@ __webpack_require__.r(__webpack_exports__);
     getSetting: function getSetting() {
       var _this2 = this;
 
-      axios.get(base_url + 'admin/setting/shipping/discount').then(function (response) {
+      axios.get(base_url + "admin/setting/shipping/discount").then(function (response) {
         _this2.form.shipping_amount = response.data.shipping_amount;
         _this2.form.minimum_order_amount = response.data.minimum_order_amount;
         _this2.form.order_amount = response.data.order_amount;
@@ -2589,13 +2646,13 @@ __webpack_require__.r(__webpack_exports__);
       var _this3 = this;
 
       this.button_name = "Updating...";
-      axios.post(base_url + 'admin/setting/shipping/discount', this.form).then(function (response) {
-        if (response.data.status === 'success') {
+      axios.post(base_url + "admin/setting/shipping/discount", this.form).then(function (response) {
+        if (response.data.status === "success") {
           _this3.successMessage(response.data);
 
           _this3.button_name = "Update";
           _this3.validation_error = null;
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('shipping-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("shipping-created");
         } else {
           _this3.successMessage(response.data);
 
@@ -2618,8 +2675,8 @@ __webpack_require__.r(__webpack_exports__);
     shippingStatus: function shippingStatus() {
       var _this4 = this;
 
-      axios.post(base_url + 'admin/setting/shipping/status').then(function (response) {
-        if (response.data.status === 'success') {
+      axios.post(base_url + "admin/setting/shipping/status").then(function (response) {
+        if (response.data.status === "success") {
           _this4.successMessage(response.data);
 
           _this4.form.shipping_status = response.data.shipping_status; // EventBus.$emit('shipping-created');
@@ -2629,8 +2686,8 @@ __webpack_require__.r(__webpack_exports__);
     discountStatus: function discountStatus() {
       var _this5 = this;
 
-      axios.post(base_url + 'admin/setting/discount/status').then(function (response) {
-        if (response.data.status === 'success') {
+      axios.post(base_url + "admin/setting/discount/status").then(function (response) {
+        if (response.data.status === "success") {
           _this5.successMessage(response.data);
 
           _this5.form.discount_status = response.data.discount_status; // EventBus.$emit('shipping-created');
@@ -7846,7 +7903,7 @@ var render = function() {
           _c("div", { staticClass: "form-group" }, [
             _c("label", [
               _vm._v(
-                "Minimum Order Amount (Customer order amount must upto this amount)"
+                "Minimum Order Amount (Customer order amount must upto this\n          amount)"
               )
             ]),
             _vm._v(" "),
@@ -7958,7 +8015,7 @@ var render = function() {
           _c("div", { staticClass: "form-group" }, [
             _c("label", [
               _vm._v(
-                "Wanna Take Shipping Cost Or Free? (if u off this switch \n                shipping cost will be free)"
+                "Wanna Take Shipping Cost Or Free? (if u off this switch shipping\n          cost will be free)"
               )
             ]),
             _vm._v(" "),
@@ -7985,7 +8042,7 @@ var render = function() {
           _c("div", { staticClass: "form-group" }, [
             _c("label", [
               _vm._v(
-                "Wanna Apply Discount on Shipping Cost by Shipping Amount ? (if u on this switch shipping cost will  discount will\n                 decrease followed by order amount and discount amount)"
+                "Wanna Apply Discount on Shipping Cost by Shipping Amount ? (if u on\n          this switch shipping cost will discount will decrease followed by\n          order amount and discount amount)"
               )
             ]),
             _vm._v(" "),
@@ -7994,7 +8051,7 @@ var render = function() {
                 _c("input", {
                   staticClass: "onoffswitch-checkbox",
                   attrs: { type: "checkbox", id: "example2" },
-                  domProps: { checked: _vm.form.discount_status === 1 },
+                  domProps: { checked: _vm.form.discount_status == 1 },
                   on: {
                     change: function($event) {
                       return _vm.discountStatus()
@@ -8011,7 +8068,7 @@ var render = function() {
             _c(
               "button",
               {
-                staticClass: "btn btn-lg  btn-primary float-right ",
+                staticClass: "btn btn-lg btn-primary float-right",
                 attrs: { type: "submit" }
               },
               [_c("strong", [_vm._v(_vm._s(_vm.button_name))])]
@@ -8037,7 +8094,11 @@ var render = function() {
                     return _c(
                       "li",
                       { key: index, staticClass: "text-danger" },
-                      [_vm._v(_vm._s(error[0]))]
+                      [
+                        _vm._v(
+                          "\n            " + _vm._s(error[0]) + "\n          "
+                        )
+                      ]
                     )
                   }),
                   0
@@ -8056,10 +8117,10 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("label", [
       _vm._v(
-        "Order Amount (customer shipping cost will\n                 decrease by discount amount if cusotomer buy "
+        "Order Amount (customer shipping cost will decrease by discount\n          amount if cusotomer buy "
       ),
       _c("i", { staticClass: "fa fa-arrow-down" }),
-      _vm._v(" bellow mentioned amount item)")
+      _vm._v(" bellow\n          mentioned amount item)")
     ])
   },
   function() {
@@ -8068,10 +8129,10 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("label", [
       _vm._v(
-        "Discount Amount (enter how much discount will have in \n                shipping cost for "
+        "Discount Amount (enter how much discount will have in shipping cost\n          for "
       ),
       _c("i", { staticClass: "fa fa-arrow-up" }),
-      _vm._v(" avobe mentioned  order amount)")
+      _vm._v(" avobe mentioned order\n          amount)")
     ])
   },
   function() {
