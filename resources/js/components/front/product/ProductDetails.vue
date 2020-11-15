@@ -100,30 +100,26 @@
               <!-- color  -->
               <div class="pro-item" v-if="product.product_color.length > 0">
                 <span class="item-name">Color</span> <br />
-                <div class="btn-group" data-toggle="buttons">
-                  <label
+                <div class="btn-group mb-2" data-toggle="buttons">
+                  <a
                     v-for="clr in product.product_color"
                     data-toggle="tooltip"
                     data-placement="top"
                     :key="clr.id"
                     :title="clr.name + ' color'"
-                    class="btn btn-success"
+                    :class="
+                      cart.color_id == clr.id
+                        ? 'custom-color-button active_color_button'
+                        : 'custom-color-button'
+                    "
                     :style="{
                       'background-color': clr.color_code,
                       'margin-right': '5px',
                       color: clr.name == 'white' ? 'black' : 'white',
                     }"
-                    @click="changeColor(clr)"
+                    @click.prevent="changeColor(clr)"
                   >
-                    <input
-                      type="radio"
-                      name="options"
-                      class="my-radio"
-                      :value="clr.id"
-                      autocomplete="off"
-                    />
-                    <i class="lni lni-close" v-if="cart.color_id == clr.id"></i>
-                  </label>
+                  </a>
                 </div>
                 <br />
               </div>

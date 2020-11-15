@@ -3243,10 +3243,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -3470,10 +3466,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
 /* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 /* harmony import */ var _SingleProduct__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SingleProduct */ "./resources/js/components/front/product/SingleProduct.vue");
-//
-//
-//
-//
 //
 //
 //
@@ -6061,7 +6053,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\r\n", ""]);
 
 // exports
 
@@ -14221,42 +14213,29 @@ var render = function() {
                               attrs: { "data-toggle": "buttons" }
                             },
                             _vm._l(_vm.product.product_color, function(clr) {
-                              return _c(
-                                "label",
-                                {
-                                  key: clr.id,
-                                  staticClass: "btn btn-success",
-                                  style: {
-                                    "background-color": clr.color_code,
-                                    "margin-right": "5px",
-                                    color:
-                                      clr.name == "white" ? "black" : "white"
-                                  },
-                                  attrs: {
-                                    "data-toggle": "tooltip",
-                                    "data-placement": "top",
-                                    title: clr.name + " color"
-                                  },
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.changeColor(clr)
-                                    }
-                                  }
+                              return _c("a", {
+                                key: clr.id,
+                                class:
+                                  _vm.cart.color_id == clr.id
+                                    ? "custom-color-button active_color_button"
+                                    : "custom-color-button",
+                                style: {
+                                  "background-color": clr.color_code,
+                                  "margin-right": "5px",
+                                  color: clr.name == "white" ? "black" : "white"
                                 },
-                                [
-                                  _c("input", {
-                                    staticClass: "my-radio",
-                                    attrs: {
-                                      type: "radio",
-                                      name: "options",
-                                      autocomplete: "off"
-                                    },
-                                    domProps: { value: clr.id }
-                                  }),
-                                  _vm._v(" "),
-                                  _c("i", { staticClass: "fas fa-check" })
-                                ]
-                              )
+                                attrs: {
+                                  "data-toggle": "tooltip",
+                                  "data-placement": "top",
+                                  title: clr.name + " color"
+                                },
+                                on: {
+                                  click: function($event) {
+                                    $event.preventDefault()
+                                    return _vm.changeColor(clr)
+                                  }
+                                }
+                              })
                             }),
                             0
                           ),
@@ -14688,47 +14667,33 @@ var render = function() {
                     _c(
                       "div",
                       {
-                        staticClass: "btn-group",
+                        staticClass: "btn-group mb-2",
                         attrs: { "data-toggle": "buttons" }
                       },
                       _vm._l(_vm.product.product_color, function(clr) {
-                        return _c(
-                          "label",
-                          {
-                            key: clr.id,
-                            staticClass: "btn btn-success",
-                            style: {
-                              "background-color": clr.color_code,
-                              "margin-right": "5px",
-                              color: clr.name == "white" ? "black" : "white"
-                            },
-                            attrs: {
-                              "data-toggle": "tooltip",
-                              "data-placement": "top",
-                              title: clr.name + " color"
-                            },
-                            on: {
-                              click: function($event) {
-                                return _vm.changeColor(clr)
-                              }
-                            }
-                          },
-                          [
-                            _c("input", {
-                              staticClass: "my-radio",
-                              attrs: {
-                                type: "radio",
-                                name: "options",
-                                autocomplete: "off"
-                              },
-                              domProps: { value: clr.id }
-                            }),
-                            _vm._v(" "),
+                        return _c("a", {
+                          key: clr.id,
+                          class:
                             _vm.cart.color_id == clr.id
-                              ? _c("i", { staticClass: "lni lni-close" })
-                              : _vm._e()
-                          ]
-                        )
+                              ? "custom-color-button active_color_button"
+                              : "custom-color-button",
+                          style: {
+                            "background-color": clr.color_code,
+                            "margin-right": "5px",
+                            color: clr.name == "white" ? "black" : "white"
+                          },
+                          attrs: {
+                            "data-toggle": "tooltip",
+                            "data-placement": "top",
+                            title: clr.name + " color"
+                          },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.changeColor(clr)
+                            }
+                          }
+                        })
                       }),
                       0
                     ),
