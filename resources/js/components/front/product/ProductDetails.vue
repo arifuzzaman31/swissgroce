@@ -115,7 +115,6 @@
                     :style="{
                       'background-color': clr.color_code,
                       'margin-right': '5px',
-                      color: clr.name == 'white' ? 'black' : 'white',
                     }"
                     @click.prevent="changeColor(clr)"
                   >
