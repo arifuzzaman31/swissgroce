@@ -317,7 +317,7 @@
                         ><span class="fileinput-new"
                           ><i class="fa fa-camera"></i> Chose Image</span
                         >
-                        <span class="fileinput-exists">Change Iimage</span
+                        <span class="fileinput-exists">Change Image</span
                         ><input type="file" name="..." @change="onImageChange"
                       /></span>
                       <img
@@ -347,7 +347,7 @@
                         ><span class="fileinput-new"
                           ><i class="fa fa-camera"></i> Chose Image</span
                         >
-                        <span class="fileinput-exists">Change Iimage</span
+                        <span class="fileinput-exists">Change Image</span
                         ><input
                           id="attachments"
                           type="file"
@@ -374,7 +374,7 @@
                         style="background: red; cursor: pointer"
                         @click.prevent="removeAttachment(attachment)"
                         ><button class="btn btn-xs btn-danger">
-                          Remove
+                          X
                         </button></span
                       >
                     </div>
