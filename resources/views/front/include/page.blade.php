@@ -27,7 +27,7 @@
                     <div class="ibox-content">
                         <div class="text-center" style="margin: 30px 0 40px 0px;">
                             <h1>
-                                {!! $data->title !!}
+                                {{ $data->title }}
                             </h1>
                         </div>
                         <p style="text-align: justify;">
@@ -40,7 +40,7 @@
     </div>
  </div>
 </div>
-   
+
 @endsection
 @push('script')
 <script src="{{ asset('public/js/front.js') }}"></script>

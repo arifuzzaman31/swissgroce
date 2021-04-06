@@ -10,7 +10,7 @@
     <meta name="twitter:title" content="{{ $seo_info->title }}">
     <meta name="twitter:site" content="@shakhawat_fci">
     <meta name="twitter:creator" content="@shakhawat_fci">
-    <meta name="twitter:description" content="{!! $seo_info->description !!}">
+    <meta name="twitter:description" content="{{ $seo_info->description }}">
     <meta name="twitter:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}">
 
     <!-- Open Graph  -->
@@ -18,7 +18,7 @@
     <meta property="og:type" content="Ecommerce Site" />
     <meta property="og:url" content="{{ url('/') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
-    <meta property="og:description" content="{!! $seo_info->description !!}" />
+    <meta property="og:description" content="{{ $seo_info->description }}" />
 
 @endsection
 @section('content')

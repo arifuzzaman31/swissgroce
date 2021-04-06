@@ -15,7 +15,7 @@
     <meta property="og:type" content="Ecommerce Site" />
     <meta property="og:url" content="{{ route('checkout.get') }}" />
     <meta property="og:image" content="{{ url('images/setting/seo/'.$seo_info->meta_image) }}" />
-    <meta property="og:description" content="{!! $seo_info->description !!}" />
+    <meta property="og:description" content="{{ $seo_info->description }}" />
 
 @endsection
 
@@ -101,12 +101,12 @@
                                     <textarea rows="2" class="form-checkout form-control" name="address" placeholder="Address" id="address">{{ Auth::user()->address }}</textarea>
                                     <p class="ptsan-regular"></p>
                                 </div>
-
-                                <div class="form-group select-box">
-                                 @php
+                                @php
                                   $slot_setting  = getDateSlotSetting();
                                  @endphp
                                  @if($slot_setting->status == 1)
+                                <div class="form-group select-box">
+
                                 <!-- start slot row     -->
                                 <div class="row">
                                     <div class="col-md-6">
@@ -134,25 +134,23 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="col-md-6">
+                                <label>Delivery Time
+                                <span class="text-danger">*
+                                @error('delivery_time')
+                                {{ $message }}
+                                @enderror
+                                </span>
+                                </label>
+                                <select  class="form-checkout form-control" name="delivery_time" id="timeSlot">
+                                    <option value="">Delivery Time</option>
+                                </select>
 
-                                    <div class="col-md-6">
-                                    <label>Delivery Time
-                                    <span class="text-danger">*
-                                    @error('delivery_time')
-                                    {{ $message }}
-                                    @enderror
-                                    </span>
-                                    </label>
-                                    <select  class="form-checkout form-control" name="delivery_time" id="timeSlot">
-                                        <option value="">Delivery Time</option>
-                                    </select>
-
-                                    </div>
                                 </div>
-                                <!-- end of slot row  -->
+                                </div>
+                                </div>
+                                 <!-- end of slot row  -->
                                 @endif
-
-                                </div>
 
                                <div class="form-group">
                                  <input id="info-update" type="checkbox"

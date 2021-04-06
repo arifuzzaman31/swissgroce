@@ -7,31 +7,39 @@
         </div>
       </div>
     </div>
-    <carousel
-      :class="'offers'"
-      :perPageCustom="[
-        [0, 2],
-        [985, 3],
-        [1200, 4],
-        [1500, 5],
-      ]"
-      :autoplay="true"
-      :autoplayHoverPause="true"
-      :autoplayTimeout="2000"
-    >
-      <slide
-        :class="'col-12 custom_class'"
-        v-for="value in hotProducts"
-        :key="value.id"
+
+    <div class="row" v-if="!isLoading">
+      <carousel
+        :class="'offers col-md-12'"
+        :perPageCustom="[
+          [0, 2],
+          [580, 3],
+          [1200, 4],
+          [1500, 5],
+        ]"
+        :autoplay="true"
+        :autoplayHoverPause="true"
+        :autoplayTimeout="2000"
       >
-        <single-product
-          class="hot_deal_offers"
-          :currency="currency"
-          :product="value"
+        <slide
+          :class="'col-12 custom_class'"
+          v-for="value in hotProducts"
+          :key="value.id"
         >
-        </single-product>
-      </slide>
-    </carousel>
+          <single-product
+            class="hot_deal_offers"
+            :currency="currency"
+            :product="value"
+          >
+          </single-product>
+        </slide>
+      </carousel>
+    </div>
+    <div class="row" v-else>
+      <div class="col-md-12 text-center">
+        <img :src="url + 'images/loading.gif'" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -55,6 +63,7 @@ export default {
       url: base_url,
       page: 1,
       lastPage: 0,
+      isLoading: false,
     };
   },
 
@@ -65,13 +74,17 @@ export default {
   methods: {
     fetchProduct: function () {
       // will pull last 20 hod deal item
-      return axios.get(base_url + "hot-deal");
+      return axios.get(
+        base_url + "product-list?no_paginate=yes&hot_deal=1&take_only=20"
+      );
     },
 
     getDeals() {
+      this.isLoading = true;
       this.fetchProduct()
         .then((response) => {
           this.hotProducts = response.data.data;
+          this.isLoading = false;
         })
         .catch((e) => console.log(e));
     },

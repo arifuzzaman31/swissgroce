@@ -97,42 +97,28 @@
                   }}{{ product.selling_price | formatPrice }}</span
                 >
               </div>
-
-              <!-- <div class="Size">
-                      <section class="form-control">
-                              <option value="XL">XL</option>
-                              <option value="SM">XL</option>
-                              <option value="XXL">XXl</option>
-                      </section>
-              </div> -->
-
               <!-- color  -->
               <div class="pro-item" v-if="product.product_color.length > 0">
                 <span class="item-name">Color</span> <br />
-                <div class="btn-group" data-toggle="buttons">
-                  <label
+                <div class="btn-group mb-2" data-toggle="buttons">
+                  <a
                     v-for="clr in product.product_color"
                     data-toggle="tooltip"
                     data-placement="top"
                     :key="clr.id"
                     :title="clr.name + ' color'"
-                    class="btn btn-success"
+                    :class="
+                      cart.color_id == clr.id
+                        ? 'custom-color-button active_color_button'
+                        : 'custom-color-button'
+                    "
                     :style="{
                       'background-color': clr.color_code,
                       'margin-right': '5px',
-                      color: clr.name == 'white' ? 'black' : 'white',
                     }"
-                    @click="changeColor(clr)"
+                    @click.prevent="changeColor(clr)"
                   >
-                    <input
-                      type="radio"
-                      name="options"
-                      class="my-radio"
-                      :value="clr.id"
-                      autocomplete="off"
-                    />
-                    <i class="fas fa-check"></i>
-                  </label>
+                  </a>
                 </div>
                 <br />
               </div>
@@ -157,44 +143,17 @@
                       :value="sz.id"
                       autocomplete="off"
                     />
-                    <i class="fas fa-check" v-if="cart.size_id == sz.id"></i>
+                    <i
+                      class="lni lni-checkmark"
+                      v-if="cart.size_id == sz.id"
+                    ></i>
                     {{ sz.name }}
                   </label>
                 </div>
                 <br />
               </div>
               <!--size-->
-
-              <div
-                class="cart-product-quantity"
-                v-if="
-                  havingProduct &&
-                  product.product_size.length <= 0 &&
-                  product.product_color.length <= 0
-                "
-              >
-                <div class="quantity">
-                  <input
-                    title="Remove one"
-                    @click="updateCart(havingProduct.rowId, 'decrement')"
-                    type="button"
-                    value="-"
-                    class="minus theme-background"
-                  />
-                  <strong class="qty_text"
-                    >{{ havingProduct.qty }} in Cart</strong
-                  >
-                  <input
-                    title="Add one more"
-                    @click="updateCart(havingProduct.rowId, 'increment')"
-                    type="button"
-                    value="+"
-                    class="plus theme-background"
-                  />
-                </div>
-              </div>
-
-              <span class="button-wrapper" v-else style="margin-top: -15px">
+              <span class="button-wrapper" style="margin-top: -15px">
                 <a
                   @click.prevent="
                     addToCart(
@@ -328,7 +287,7 @@
         <div class="row">
           <div class="col-md-12 offers">
             <div class="title text-center">
-              <h4>Raleted Product</h4>
+              <h4>Related Product</h4>
             </div>
           </div>
         </div>
@@ -378,12 +337,6 @@ export default {
     };
   },
 
-  computed: {
-    havingProduct() {
-      return this.$store.getters.productWithId(this.product.id);
-    },
-  },
-
   mounted() {
     this.getDeals();
   },
@@ -412,16 +365,16 @@ export default {
     ) {
       //  ceck color and size checked if color is there
 
-      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+      if (this.product.product_color.length > 1 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+      if (this.product.product_size.length > 1 && this.cart.size_id == "") {
         this.validationError("Please choose a size");
         return false;
       }
-
+      this.playCartSound();
       //  ceck color and size checked if color is there
       axios
         .post(base_url + "add-to-cart", {
@@ -441,12 +394,12 @@ export default {
         })
         .then((response) => {
           if (response.data.status === "success") {
-            if (
-              this.product.product_size.length > 0 &&
-              this.product.product_color.length > 0
-            ) {
-              this.successMessage(response.data);
-            }
+            // if (
+            //   this.product.product_size.length > 0 &&
+            //   this.product.product_color.length > 0
+            // ) {
+            this.successMessage(response.data);
+            // }
 
             // dispatch a store commit
             this.$store.dispatch("getCart");
@@ -468,12 +421,12 @@ export default {
     ) {
       //  ceck color and size checked if color is there
 
-      if (this.product.product_color.length > 0 && this.cart.color_id == "") {
+      if (this.product.product_color.length > 1 && this.cart.color_id == "") {
         this.validationError("Please Choose a color");
         return false;
       }
 
-      if (this.product.product_size.length > 0 && this.cart.size_id == "") {
+      if (this.product.product_size.length > 1 && this.cart.size_id == "") {
         this.validationError("Please choose a size");
         return false;
       }
@@ -506,18 +459,6 @@ export default {
         });
     },
 
-    updateCart(id, status) {
-      axios
-        .get(base_url + "cart/update/" + id + "/" + status)
-        .then((response) => {
-          if (response.data.status === "success") {
-            this.$store.dispatch("getCart");
-          } else {
-            this.successMessage(response.data);
-          }
-        });
-    },
-
     activateReadMore() {
       this.readMoreActive = true;
     },
@@ -529,9 +470,9 @@ export default {
     fetchProduct: function () {
       return axios.get(
         base_url +
-          "related-product/" +
+          "product-list?no_paginate=yes&take_only=8&sub_category=" +
           this.product.sub_category_id +
-          "/" +
+          "&without_id=" +
           this.product.id
       );
     },

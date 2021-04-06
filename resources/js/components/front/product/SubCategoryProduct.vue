@@ -35,6 +35,28 @@
         <div slot="no-results"></div>
       </infinite-loading>
     </div>
+
+    <div class="row" v-if="isLoading">
+      <div class="col-md-12 text-center">
+        <img :src="url + 'images/loading.gif'" />
+      </div>
+    </div>
+
+    <div
+      class="row"
+      v-if="
+        !isLoading &&
+        subCategoryProducts.length <= 0 &&
+        sub_category.sub_sub_category.length <= 0
+      "
+    >
+      <div class="col-md-12 text-center">
+        <img
+          :src="url + 'images/static/product_not_found.png'"
+          class="img-fluid"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -59,6 +81,7 @@ export default {
       lastPage: 0,
       infiniteId: +new Date(),
       url: base_url,
+      isLoading: false,
     };
   },
 
@@ -69,10 +92,10 @@ export default {
     fetchProduct: function () {
       return axios.get(
         base_url +
-          "sub-category-product-list/" +
-          this.sub_category.id +
-          "?page=" +
+          "product-list?page=" +
           this.page +
+          "&sub_category=" +
+          this.sub_category.id +
           "&brand_id=" +
           this.brand_id
       );
@@ -106,12 +129,15 @@ export default {
     },
 
     initialData() {
+      this.isLoading = true;
       this.fetchProduct()
         .then((response) => {
           if (response.data.data.length > 0) {
             this.subCategoryProducts = response.data.data;
             this.page += 1;
+            this.isLoading = false;
           }
+          this.isLoading = false;
         })
         .catch((e) => console.log(e));
     },

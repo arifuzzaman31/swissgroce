@@ -195,7 +195,7 @@
                     ></multiselect>
                   </div>
                 </div>
-                <!-- <div class="col-md-4">
+                <div class="col-md-4">
                   <div class="form-group">
                     <label>Chose Size</label>
                     <multiselect
@@ -237,10 +237,13 @@
                       >
                     </multiselect>
                   </div>
-                </div> -->
-                <!-- <div class="col-md-4">
+                </div>
+                <div class="col-md-4">
                   <div class="form-group">
-                    <label>Chose Color</label> <span @click="colorModalUpdate()" class="float-right">Add Color</span>
+                    <label>Chose Color</label>
+                    <span @click="colorModalUpdate()" class="float-right"
+                      >Add Color</span
+                    >
                     <label>Chose Color</label>
                     <multiselect
                       v-model="product.color"
@@ -286,7 +289,7 @@
                       >
                     </multiselect>
                   </div>
-                </div> -->
+                </div>
 
                 <div class="col-md-3" v-if="trial_setting.status == 1">
                   <div class="form-group">

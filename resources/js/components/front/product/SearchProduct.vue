@@ -7,7 +7,7 @@
         </div>
         <div
           class="title text-center mt50"
-          v-if="keyword != '' && searchProducts.length <= 0"
+          v-if="keyword != '' && searchProducts.length <= 0 && !isLoading"
         >
           <h3>No product available 🥺 for keyword {{ keyword }}</h3>
         </div>
@@ -35,6 +35,14 @@
         <div slot="no-results"></div>
       </infinite-loading>
     </div>
+
+    <div class="row" v-if="isLoading">
+      <div class="col-md-12 text-center">
+        <img :src="url + 'images/loading.gif'" />
+      </div>
+    </div>
+
+    <div class="row row_margin" v-if="keyword != ''"></div>
   </div>
 </template>
 
@@ -57,6 +65,7 @@ export default {
       page: 1,
       keyword: "",
       infiniteId: +new Date(),
+      isLoading: false,
     };
   },
 
@@ -88,11 +97,7 @@ export default {
 
     fetchProduct: function () {
       return axios.get(
-        base_url +
-          "search-product?page=" +
-          this.page +
-          "&keyword=" +
-          this.keyword
+        base_url + "product-list?page=" + this.page + "&keyword=" + this.keyword
       );
     },
 
@@ -124,25 +129,40 @@ export default {
     },
 
     initialData() {
+      this.isLoading = true;
       if (this.keyword != "" && this.keyword != " ") {
-        this.fetchProduct()
-          .then((response) => {
-            if (response.data.data.length > 0) {
-              this.searchProducts = response.data.data;
-              this.page += 1;
-            }
-          })
-          .catch((e) => console.log(e));
+        this.fetchProduct().then((response) => {
+          if (response.data.data.length > 0) {
+            this.searchProducts = response.data.data;
+            this.isLoading = false;
+            this.page += 1;
+          }
+          this.isLoading = false;
+        });
+        // .catch(
+        //   (e) => {
+        //     this.isLoading = false;
+        //   }
+        //   // console.log(e)
+        // );
       } else {
         this.searchProducts = [];
+        this.isLoading = false;
       }
     },
     chnageType() {
       this.page = 1;
       this.searchProducts = [];
       this.infiniteId += 1;
+      this.isLoading = false;
       this.initialData();
     },
   },
 };
 </script>
+
+<style scoped>
+.row_margin {
+  margin-top: 100vh;
+}
+</style>

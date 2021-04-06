@@ -196,7 +196,7 @@ function getLocationData()
 function homeSlider()
 {
     return cache()->remember('home-slider', 43000, function () {
-        return Slider::where('status', '=', AllStatic::$active)->get();
+        return Slider::where('status', '=', AllStatic::$active)->orderBy('id', 'desc')->get();
     });
 }
 

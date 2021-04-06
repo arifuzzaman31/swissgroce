@@ -19,10 +19,16 @@ use App\Model\SubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\Subscribe;
 use App\Model\SubSubCategory;
+use App\Repository\ProductRepository;
 use Illuminate\Http\Request;
 
 class WebController extends Controller
 {
+    protected $productRepository;
+    public function __construct(ProductRepository $productRepo)
+    {
+        $this->productRepository = $productRepo;
+    }
 
     public function index()
     {
@@ -58,71 +64,10 @@ class WebController extends Controller
 
     }
 
-    public function hotDeal()
+    public function productList(Request $request)
     {
-        $product = Product::with(['size',
-            'color'])->orderBy('updated_at', 'desc')
-            ->where('status', '=', AllStatic::$active)
-            ->where('hot_deal', '=', AllStatic::$active)
-            ->take(20)
-            ->get();
-
-        return ProductResource::collection($product);
-    }
-
-    public function onSale()
-    {
-        $product = Product::with(['size',
-            'color'])->orderBy('updated_at', 'desc')
-            ->where('status', '=', AllStatic::$active)
-            ->where('discount_status', '=', AllStatic::$active)
-            ->paginate(8);
-        return ProductResource::collection($product);
-    }
-
-    public function relatedDeal($sub_cat_id, $id)
-    {
-        $product = Product::with(['size',
-            'color'])->where('sub_category_id', '=', $sub_cat_id)
-            ->where('id', '!=', $id)
-            ->orderBy('updated_at', 'desc')
-            ->where('status', '=', AllStatic::$active)
-            ->inRandomOrder()
-            ->take(8)->get();
-
-        return ProductResource::collection($product);
-    }
-
-    public function searchProduct(Request $request)
-    {
-
-        $search_keyword = $request->keyword;
-        $product        = Product::with(['size',
-            'color'])->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
-
-        if ($request->category != '') {
-            $product->where('category_id', '=', $request->category);
-        }
-        if ($request->sub_category != '') {
-            $product->where('sub_category_id', '=', $request->sub_category);
-        }
-
-        if ($request->brand != '') {
-            $product->where('brand_id', '=', $request->brand);
-        }
-
-        if ($search_keyword != '') {
-            // this three field  or combination doing a and comibination with all other combination in upper
-            $product->where(function ($query) use ($search_keyword) {
-                $query->where('product_name', 'LIKE', '%' . $search_keyword . '%')
-                    ->orWhere('product_native_name', 'LIKE', '%' . $search_keyword . '%')
-                    ->orWhere('product_keyword', 'LIKE', '%' . $search_keyword . '%');
-            });
-        }
-        $product = $product->paginate(8);
-
-        return ProductResource::collection($product);
-
+        // all product will response from repo with all filtering from different palce
+        return $this->productRepository->getFrontProduct($request);
     }
 
     // front category sub category maintaning
@@ -135,7 +80,7 @@ class WebController extends Controller
         try {
             Subscribe::create($request->all());
             return response()->json(['status' => 'success', 'message' => 'You Subscribed Successfully, Thank You!']);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             return response()->json(['status' => 'error', 'message' => $e->getMassage()]);
         }
 
@@ -152,18 +97,6 @@ class WebController extends Controller
 
     }
 
-    public function CategoryProductList($id)
-    {
-
-        $product = Product::with(['size',
-            'color'])->where('status', '=', AllStatic::$active)
-            ->where('category_id', '=', $id)
-            ->paginate(8);
-
-        return ProductResource::collection($product);
-
-    }
-
     public function subCategory($id, $slug = null)
     {
 
@@ -177,22 +110,6 @@ class WebController extends Controller
             [
                 'sub_category' => new SubCategoryResource($sub_category),
             ]);
-
-    }
-
-    public function subCategoryProductList(Request $request, $id)
-    {
-
-        $product = Product::with(['size', 'color'])->where('status', '=', AllStatic::$active)
-            ->where('sub_category_id', '=', $id);
-
-        if ($request->brand_id != '') {
-            $product->where('brand_id', '=', $request->brand_id);
-        }
-
-        $product = $product->paginate(8);
-
-        return ProductResource::collection($product);
 
     }
 
@@ -217,22 +134,6 @@ class WebController extends Controller
                 'sub_sub_category' => new SubSubCategoryResource($sub_sub_category),
                 'brands'           => BrandResource::collection($sub_sub_category_brand),
             ]);
-
-    }
-
-    public function subSubCategoryProductList(Request $request, $id)
-    {
-
-        $product = Product::with(['size', 'color'])->where('status', '=', AllStatic::$active)
-            ->where('sub_sub_category_id', '=', $id);
-
-        if ($request->brand_id != '') {
-            $product->where('brand_id', '=', $request->brand_id);
-        }
-
-        $product = $product->paginate(8);
-
-        return ProductResource::collection($product);
 
     }
 

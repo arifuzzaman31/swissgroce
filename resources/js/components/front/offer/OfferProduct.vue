@@ -69,7 +69,11 @@ export default {
       // console.log(this.campaignid)
       this.isLoading = true;
       axios
-        .get(base_url + "offered-product/" + this.campaignid.id)
+        .get(
+          base_url +
+            "product-list?discount_status=1&no_paginate=yes&campaign_id=" +
+            this.campaignid.id
+        )
         .then((response) => {
           //  console.log(response.data)
           this.offerProduct = response.data.data;

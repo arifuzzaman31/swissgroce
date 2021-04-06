@@ -10,7 +10,7 @@ const store = new Vuex.Store(
 )
 
 // end vuex 
-Vue.component('home-category', require('./components/front/category/HomeCategory.vue').default);
+// Vue.component('home-category', require('./components/front/category/HomeCategory.vue').default);
 Vue.component('category-subcategory', require('./components/front/category/CategorySubCategory.vue').default);
 Vue.component('category-product', require('./components/front/category/CategoryProduct.vue').default);
 Vue.component('home-offers', require('./components/front/offer/HomeOffer.vue').default);
