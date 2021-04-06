@@ -26732,7 +26732,7 @@ var render = function() {
                               _vm._m(2),
                               _vm._v(" "),
                               _c("span", { staticClass: "fileinput-exists" }, [
-                                _vm._v("Change Iimage")
+                                _vm._v("Change Image")
                               ]),
                               _c("input", {
                                 attrs: { type: "file", name: "..." },
@@ -26780,7 +26780,7 @@ var render = function() {
                                 _c(
                                   "span",
                                   { staticClass: "fileinput-exists" },
-                                  [_vm._v("Change Iimage")]
+                                  [_vm._v("Change Image")]
                                 ),
                                 _c("input", {
                                   attrs: {
@@ -26848,7 +26848,7 @@ var render = function() {
                                     { staticClass: "btn btn-xs btn-danger" },
                                     [
                                       _vm._v(
-                                        "\n                          Remove\n                        "
+                                        "\n                          X\n                        "
                                       )
                                     ]
                                   )
