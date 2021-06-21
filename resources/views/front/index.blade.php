@@ -51,7 +51,7 @@
     @endif
     <!-- <div class="carousel-item">
       <a href=""><img class="d-block w-100" src="{{ url('images/slider/4.png') }}" alt="Second slide"></a>
-    </div> -->    
+    </div> -->
   </div>
   <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -66,7 +66,7 @@
    </div>
   @endif
    <!-- slider  -->
-@php 
+@php
 $categories = frontCategory();
 @endphp
    <!-- home category from js  -->
@@ -75,7 +75,7 @@ $categories = frontCategory();
               <div class="col-md-12">
                     <div class="title text-center">
                         <h4>Product Categories</h4>
-                    </div>                
+                    </div>
               </div>
 
                 </div>
@@ -86,10 +86,10 @@ $categories = frontCategory();
                       <a href="{{ route('category.product',['id' => $cat->id,'slug' => str_replace(' ','-',$cat->category_name)]) }}" title="{{ $cat->category_name }}">
                         <div class="box">
                             <div class="content">
-                                
+
                                     <img src="{{ url('images/category/icon/'.$cat->icon) }}" alt="{{ $cat->category_name }}" class="img-fluid">
                                     <h3>{{ $cat->category_name }}</h3>
-                                
+
                             </div>
                         </div>
                         </a>
@@ -100,7 +100,7 @@ $categories = frontCategory();
 <!--             <div class="row" v-else>
                 <div class="col-md-12 text-center">
                     <img :src="url+'images/loading.gif'">
-                </div>              
+                </div>
             </div> -->
 
             </div>
@@ -116,11 +116,11 @@ $categories = frontCategory();
         <!--end banner-->
 
         <!--  start hot deal -->
-        @php 
+        @php
             $currency = getCurrentCurrency();
-            @endphp 
+            @endphp
 
-         @if($shop_info->hot_deal_status == 1)   
+         @if($shop_info->hot_deal_status == 1)
          <hot-deal :currency="{{ $currency }}"></hot-deal>
          @endif
 
@@ -129,7 +129,7 @@ $categories = frontCategory();
          <!-- on slae  -->
         <on-sale-product :currency="{{ $currency }}"></on-sale-product>
          <!-- on slae  -->
-        @endif  
+        @endif
 @endsection
 
 @push('script')
