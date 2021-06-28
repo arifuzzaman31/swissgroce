@@ -4,7 +4,7 @@
 			<div class="modal-content">
 
 				<div class="modal-header">
-		         <h3 class="m-t-none m-b">Assinging Permission To <strong class="text-primary">{{ role.role_name }}</strong></h3>
+		         <h4 class="m-t-none m-b">Assinging Permission To <strong class="text-primary">{{ role.role_name }}</strong></h4>
 				</div>
 		<div class="modal-body">
 					<div class="col-md-12">

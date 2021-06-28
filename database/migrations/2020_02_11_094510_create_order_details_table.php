@@ -15,6 +15,7 @@ class CreateOrderDetailsTable extends Migration
     {
         Schema::create('order_details', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('seller_id')->nullable()->default(0);
             $table->integer('order_id');
             $table->integer('category_id');
             $table->integer('sub_category_id');
