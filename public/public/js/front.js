@@ -15124,8 +15124,8 @@ var render = function() {
             {
               name: "lazy",
               rawName: "v-lazy",
-              value: _vm.product.feature_image,
-              expression: "product.feature_image"
+              value: _vm.product.thumb_image,
+              expression: "product.thumb_image"
             }
           ],
           staticClass: "img-fluid"

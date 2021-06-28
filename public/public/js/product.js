@@ -4280,6 +4280,61 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4289,10 +4344,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['currency', 'trial_setting'],
+  props: ["currency", "trial_setting"],
   components: {
-    'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
-    'update-product': _UpdateProduct__WEBPACK_IMPORTED_MODULE_4__["default"],
+    pagination: _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "update-product": _UpdateProduct__WEBPACK_IMPORTED_MODULE_4__["default"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_3___default.a,
     DiscountProduct: _DiscountProduct__WEBPACK_IMPORTED_MODULE_5__["default"],
     BulkStorage: _Bulkstock__WEBPACK_IMPORTED_MODULE_6__["default"]
@@ -4300,10 +4355,10 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       products: [],
-      category: '',
-      sub_category: '',
-      sub_sub_category: '',
-      brand: '',
+      category: "",
+      sub_category: "",
+      sub_sub_category: "",
+      brand: "",
       categories: [],
       sub_categories: [],
       sub_sub_categories: [],
@@ -4312,12 +4367,12 @@ __webpack_require__.r(__webpack_exports__);
       isCategoryLoading: false,
       isSubCategoryLoading: false,
       isBrandLoading: false,
-      keyword: '',
+      keyword: "",
       url: base_url
     };
   },
   mounted: function mounted() {
-    // this  will not work in eventBus that why 
+    // this  will not work in eventBus that why
     // we are initializing with _this
     var _this = this;
 
@@ -4325,8 +4380,8 @@ __webpack_require__.r(__webpack_exports__);
 
     _this.getCategories();
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('product-created', function () {
-      // getting updated data when insert update delete happend 
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("product-created", function () {
+      // getting updated data when insert update delete happend
       _this.getProduct();
 
       location.reload();
@@ -4338,7 +4393,7 @@ __webpack_require__.r(__webpack_exports__);
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/product-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id + '&sub_category=' + this.sub_category.id + '&sub_sub_category=' + this.sub_sub_category.id + '&brand=' + this.brand.id).then(function (response) {
+      axios.get(base_url + "admin/product-list?page=" + page + "&keyword=" + this.keyword + "&category=" + this.category.id + "&sub_category=" + this.sub_category.id + "&sub_sub_category=" + this.sub_sub_category.id + "&brand=" + this.brand.id).then(function (response) {
         _this2.products = response.data;
         _this2.isLoading = false;
       });
@@ -4351,31 +4406,31 @@ __webpack_require__.r(__webpack_exports__);
     getCategories: function getCategories() {
       var _this3 = this;
 
-      axios.get(base_url + 'admin/all-categories/' + 'yes').then(function (response) {
+      axios.get(base_url + "admin/all-categories/" + "yes").then(function (response) {
         _this3.categories = response.data;
       });
     },
     edit: function edit(id) {
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('update-product', id);
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("update-product", id);
     },
     getdiscount: function getdiscount(id) {
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('discount-product', id);
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("discount-product", id);
     },
-    // delete category 
+    // delete category
     deleteProduct: function deleteProduct(id) {
       var _this4 = this;
 
       Swal.fire({
-        title: 'Are you sure ?',
+        title: "Are you sure ?",
         text: "You won't be able to revert this!",
-        type: 'warning',
+        type: "warning",
         showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, delete it!'
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios.get(base_url + 'admin/product/delete/' + id).then(function (res) {
+          axios.get(base_url + "admin/product/delete/" + id).then(function (res) {
             _this4.successMessage(res.data);
 
             _this4.getProduct();
@@ -4386,18 +4441,18 @@ __webpack_require__.r(__webpack_exports__);
     getSubCategory: function getSubCategory() {
       var _this5 = this;
 
-      // at first get product 
+      // at first get product
       this.getProduct();
-      this.sub_category = '';
-      this.brand = '';
+      this.sub_category = "";
+      this.brand = "";
       this.sub_categories = [];
       this.brands = [];
 
-      if (this.category == '') {
+      if (this.category == "") {
         this.sub_categories = [];
       } else {
         this.isCategoryLoading = true;
-        axios.get(base_url + 'admin/get-subcategory/' + this.category.id).then(function (response) {
+        axios.get(base_url + "admin/get-subcategory/" + this.category.id).then(function (response) {
           _this5.sub_categories = response.data; // console.log(response.data.sub_Categories)
 
           _this5.isCategoryLoading = false;
@@ -4407,18 +4462,18 @@ __webpack_require__.r(__webpack_exports__);
     getSubSubCategories: function getSubSubCategories() {
       var _this6 = this;
 
-      // at first get product 
+      // at first get product
       this.getProduct();
-      this.sub_sub_category = '';
-      this.brand = '';
+      this.sub_sub_category = "";
+      this.brand = "";
       this.sub_sub_categories = [];
       this.brands = [];
 
-      if (this.sub_category === '') {
+      if (this.sub_category === "") {
         this.sub_sub_categories = [];
       } else {
         this.isSubCategoryLoading = true;
-        axios.get(base_url + 'admin/get-sub-subcategory/' + this.sub_category.id).then(function (response) {
+        axios.get(base_url + "admin/get-sub-subcategory/" + this.sub_category.id).then(function (response) {
           _this6.sub_sub_categories = response.data;
           _this6.isSubCategoryLoading = false;
         });
@@ -4427,27 +4482,27 @@ __webpack_require__.r(__webpack_exports__);
     getBrand: function getBrand() {
       var _this7 = this;
 
-      // at first get product 
+      // at first get product
       this.getProduct();
-      this.brand = '';
+      this.brand = "";
       this.brands = [];
 
-      if (this.sub_sub_category === '') {
+      if (this.sub_sub_category === "") {
         this.brands = [];
       } else {
         this.isBrandLoading = true;
-        axios.get(base_url + 'admin/get-brand/' + this.sub_sub_category.id).then(function (response) {
+        axios.get(base_url + "admin/get-brand/" + this.sub_sub_category.id).then(function (response) {
           _this7.brands = response.data;
           _this7.isBrandLoading = false;
         });
       }
     },
     clearFilter: function clearFilter() {
-      this.category = '';
-      this.sub_category = '';
-      this.sub_sub_category = '';
-      this.brand = '';
-      this.keyword = '';
+      this.category = "";
+      this.sub_category = "";
+      this.sub_sub_category = "";
+      this.brand = "";
+      this.keyword = "";
       this.sub_sub_categories = [];
       this.brands = [];
       this.getProduct();
@@ -4457,16 +4512,16 @@ __webpack_require__.r(__webpack_exports__);
 
       // 'product/image/{id}/delete'
       Swal.fire({
-        title: 'Are you sure ?',
+        title: "Are you sure ?",
         text: status == 1 ? "The Product Will Be Deactiveted" : "The Product Will Be Activeted",
-        type: 'warning',
+        type: "warning",
         showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes!'
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!"
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios.get(base_url + 'admin/product/deactive/' + id).then(function (res) {
+          axios.get(base_url + "admin/product/deactive/" + id).then(function (res) {
             _this8.successMessage(res.data);
 
             _this8.getProduct();
@@ -4477,7 +4532,7 @@ __webpack_require__.r(__webpack_exports__);
     hotDeal: function hotDeal(id) {
       var _this9 = this;
 
-      axios.get(base_url + 'admin/product/hotdeal-status/' + id).then(function (response) {
+      axios.get(base_url + "admin/product/hotdeal-status/" + id).then(function (response) {
         _this9.successMessage(response.data);
       });
     }
@@ -7483,7 +7538,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.cut-text[data-v-7c5e85cf] {\n   \n   -webkit-text-decoration: line-through 2px red;\n   \n           text-decoration: line-through 2px red;\n}\n", ""]);
+exports.push([module.i, "\n.cut-text[data-v-7c5e85cf] {\r\n  -webkit-text-decoration: line-through 2px red;\r\n          text-decoration: line-through 2px red;\n}\r\n", ""]);
 
 // exports
 
@@ -28576,7 +28631,7 @@ var render = function() {
                     }
                   }
                 },
-                [_vm._v("Clear Filter")]
+                [_vm._v("\n              Clear Filter\n            ")]
               )
             ])
           ]),
@@ -28595,8 +28650,8 @@ var render = function() {
                               {
                                 name: "lazy",
                                 rawName: "v-lazy",
-                                value: value.feature_image,
-                                expression: "value.feature_image"
+                                value: value.thumb_image,
+                                expression: "value.thumb_image"
                               }
                             ],
                             staticClass: "img-fluid"
@@ -28612,31 +28667,31 @@ var render = function() {
                             },
                             [
                               _vm._v(
-                                "\n                                            Qty " +
+                                "\n                    Qty " +
                                   _vm._s(value.current_quantity) +
-                                  "\n                                        "
+                                  "\n                  "
                               )
                             ]
                           ),
                           _vm._v(" "),
                           _c("span", { staticClass: "product-price" }, [
                             _vm._v(
-                              "\n                                            Price :  \n\n                                            "
+                              "\n                    Price :\n\n                    "
                             ),
                             value.discount_status == 1 &&
                             value.discount_amount > 0
                               ? _c("span", { staticClass: "cut-text" }, [
                                   _vm._v(
-                                    "\n                                               " +
+                                    "\n                      " +
                                       _vm._s(_vm.currency.symbol) +
-                                      "  " +
+                                      " " +
                                       _vm._s(value.selling_price) +
-                                      " \n                                            "
+                                      "\n                    "
                                   )
                                 ])
                               : _vm._e(),
                             _vm._v(
-                              "\n\n                                               \n\n                                            "
+                              "\n\n                       \n\n                    "
                             ),
                             value.discount_status == 1
                               ? _c(
@@ -28644,14 +28699,14 @@ var render = function() {
                                   { staticStyle: { "font-weight": "bold" } },
                                   [
                                     _vm._v(
-                                      "\n                                            " +
+                                      "\n                      " +
                                         _vm._s(_vm.currency.symbol) +
-                                        " \n                                            " +
+                                        "\n                      " +
                                         _vm._s(
                                           value.selling_price -
                                             value.discount_amount
                                         ) +
-                                        "\n                                           "
+                                        "\n                    "
                                     )
                                   ]
                                 )
@@ -28660,11 +28715,11 @@ var render = function() {
                                   { staticStyle: { "font-weight": "bold" } },
                                   [
                                     _vm._v(
-                                      "\n                                              " +
+                                      "\n                      " +
                                         _vm._s(_vm.currency.symbol) +
                                         " " +
                                         _vm._s(value.selling_price) +
-                                        "\n                                            "
+                                        "\n                    "
                                     )
                                   ]
                                 )
@@ -28672,7 +28727,8 @@ var render = function() {
                           _vm._v(" "),
                           _c("small", { staticClass: "text-muted" }, [
                             _vm._v(
-                              _vm._s(value.category.category_name) + " -> "
+                              _vm._s(value.category.category_name) +
+                                " ->\n                  "
                             )
                           ]),
                           _vm._v(" "),
@@ -28687,12 +28743,15 @@ var render = function() {
                             _vm._v(
                               _vm._s(
                                 value.sub_sub_category.sub_sub_category_name
-                              ) + " ->"
+                              ) + "\n                    ->"
                             )
                           ]),
                           _vm._v(" "),
                           _c("small", { staticClass: "text-muted" }, [
-                            _vm._v(_vm._s(value.brand.brand_name) + " ")
+                            _vm._v(
+                              _vm._s(value.brand.brand_name) +
+                                "\n                  "
+                            )
                           ]),
                           _vm._v(" "),
                           _c(
@@ -28701,22 +28760,25 @@ var render = function() {
                               staticClass: "product-name",
                               attrs: { href: "#" }
                             },
-                            [_vm._v(" " + _vm._s(value.product_name))]
+                            [
+                              _vm._v(
+                                "\n                    " +
+                                  _vm._s(value.product_name)
+                              )
+                            ]
                           ),
                           _vm._v(" "),
                           _c("div", { staticClass: "small m-t-sm" }, [
                             _vm._v(
-                              "\n                                          Status  : " +
+                              "\n                    Status : " +
                                 _vm._s(value.status_text) +
-                                " \n                                      "
+                                "\n                  "
                             )
                           ]),
                           _vm._v(" "),
                           _c("div", [
                             _c("span", [
-                              _vm._v(
-                                "Hot Deal \n                                          "
-                              ),
+                              _vm._v("Hot Deal\n                      "),
                               _c("div", { staticClass: "switch" }, [
                                 _c("div", { staticClass: "onoffswitch" }, [
                                   _c("input", {

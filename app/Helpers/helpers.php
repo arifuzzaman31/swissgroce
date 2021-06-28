@@ -17,6 +17,21 @@ function generate_order_no()
     return $code;
 }
 
+function currentFileSystem()
+{
+    $file_system = env('CURRENT_FILE_SYSTEM');
+    return $file_system ? $file_system : 'public';
+}
+
+function fileBaseUrl()
+{
+    $file_system = env('CURRENT_FILE_SYSTEM');
+    if ($file_system == 's3') {
+        return "https://s3.bido.live/images";
+    }
+    return url('images/');
+}
+
 function sideMenu($role_id)
 {
     $parent = DB::table('menus')

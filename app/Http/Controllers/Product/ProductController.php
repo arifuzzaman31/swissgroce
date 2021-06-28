@@ -21,6 +21,7 @@ use App\Model\SubSubCategory;
 use Auth;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Image;
 
 class ProductController extends Controller
@@ -198,7 +199,8 @@ class ProductController extends Controller
 
             if ($imageData) {
 
-                $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+                $file_ext = explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+                $fileName = uniqid() . '.' . $file_ext;
 
                 Image::make($request->get('image'))
                 // ->resizeCanvas(600, 600, 'center', false, '#ffffff')
@@ -207,8 +209,14 @@ class ProductController extends Controller
                 // this line for adding watermark
                 // ->insert('images/logo/5eb0f9ea62736.png', 'bottom-right', 5, 5)
 
-                $product->product_image = $fileName;
+                $thumb_image = Image::make($imageData)->resize(null, 200, function ($constraint) {
+                    $constraint->aspectRatio();
+                    $constraint->upsize();
+                })->encode($file_ext, 70);
 
+                Storage::disk(currentFileSystem())->put('product/thumb/' . $fileName, $thumb_image);
+
+                $product->product_image = $fileName;
             }
 
             $product->save();
@@ -400,11 +408,6 @@ class ProductController extends Controller
 
             }
 
-            $imageData = $request->get('image');
-
-            if ($imageData) {
-
-            }
             if ($request->product_color) {
                 ProductColor::where('product_id', '=', $id)->delete();
                 foreach ($request->product_color as $value) {
@@ -424,11 +427,21 @@ class ProductController extends Controller
                 if (file_exists('image/product/feature/' . $product->product_image) && !empty($product->product_image)) {
                     unlink('image/product/feature/' . $product->product_image);
                 }
-
-                $fileName = uniqid() . '.' . explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+                if (file_exists('image/product/thumb/' . $product->product_image) && !empty($product->product_image)) {
+                    unlink('image/product/thumb/' . $product->product_image);
+                }
+                $file_ext = explode('/', explode(':', substr($imageData, 0, strpos($imageData, ';')))[1])[1];
+                $fileName = uniqid() . '.' . $file_ext;
                 Image::make($request->get('image'))
                 // ->resizeCanvas(600, 600, 'center', false, '#ffffff')
                     ->save('images/product/feature/' . $fileName);
+
+                $thumb_image = Image::make($imageData)->resize(null, 200, function ($constraint) {
+                    $constraint->aspectRatio();
+                    $constraint->upsize();
+                })->encode($file_ext, 70);
+
+                Storage::disk(currentFileSystem())->put('product/thumb/' . $fileName, $thumb_image);
 
                 $product->product_image = $fileName;
 
