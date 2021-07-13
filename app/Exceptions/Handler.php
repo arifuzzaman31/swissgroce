@@ -2,10 +2,10 @@
 
 namespace App\Exceptions;
 
-use Throwable;
-use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Support\Arr;
+use Throwable;
 
 class Handler extends ExceptionHandler
 {
@@ -34,12 +34,11 @@ class Handler extends ExceptionHandler
      * @param  \Throwable   $exception
      * @return void
      */
-    public function report(Throwable  $exception)
+    public function report(Throwable $exception)
     {
         parent::report($exception);
     }
 
-    
     /**
      * Render an exception into an HTTP response.
      *
@@ -47,7 +46,7 @@ class Handler extends ExceptionHandler
      * @param  \Throwable   $exception
      * @return \Illuminate\Http\Response
      */
-    public function render($request, Throwable  $exception)
+    public function render($request, Throwable $exception)
     {
         return parent::render($request, $exception);
     }
@@ -60,15 +59,15 @@ class Handler extends ExceptionHandler
 
         $guard = Arr::get($exception->guards(), 0);
 
-       switch ($guard) {
-         case 'admin':
-           $login='admin.login';
-           break;
+        switch ($guard) {
+            case 'admin':
+                $login = 'admin.login';
+                break;
 
-         default:
-           $login='login';
-           break;
-       }
+            default:
+                $login = 'login';
+                break;
+        }
 
         return redirect()->guest(route($login));
     }

@@ -3,35 +3,35 @@ $(document).ready(function (i) {
     var e;
     i.noConflict();
     for (
-        var l = function () {},
-            o = [
-                "assert",
-                "clear",
-                "count",
-                "debug",
-                "dir",
-                "dirxml",
-                "error",
-                "exception",
-                "group",
-                "groupCollapsed",
-                "groupEnd",
-                "info",
-                "log",
-                "markTimeline",
-                "profile",
-                "profileEnd",
-                "table",
-                "time",
-                "timeEnd",
-                "timeline",
-                "timelineEnd",
-                "timeStamp",
-                "trace",
-                "warn",
-            ],
-            s = o.length,
-            t = (window.console = window.console || {});
+        var l = function () { },
+        o = [
+            "assert",
+            "clear",
+            "count",
+            "debug",
+            "dir",
+            "dirxml",
+            "error",
+            "exception",
+            "group",
+            "groupCollapsed",
+            "groupEnd",
+            "info",
+            "log",
+            "markTimeline",
+            "profile",
+            "profileEnd",
+            "table",
+            "time",
+            "timeEnd",
+            "timeline",
+            "timelineEnd",
+            "timeStamp",
+            "trace",
+            "warn",
+        ],
+        s = o.length,
+        t = (window.console = window.console || {});
         s--;
 
     )
@@ -57,9 +57,9 @@ $(document).ready(function (i) {
         i(function () {
             i(".sidebar li.selected").find(">ul").slideToggle(),
                 i(".sidebar li.selected").siblings("li").children("ul").slideUp(),
-                 // for level three 
-                 i(".level_three_active").parents("li").addClass("sub_category_active active_bg_color"),
-                 i(".level_three_active").parents("third_level").addClass("willDisplay"),
+                // for level three 
+                i(".level_three_active").parents("li").addClass("sub_category_active active_bg_color"),
+                i(".level_three_active").parents("third_level").addClass("willDisplay"),
 
                 i(".sub_category_active").parents(".sub_class").addClass("willDisplay"),
                 i(".sub_category_active").find(">ul").addClass("willDisplay"),
@@ -74,3 +74,5 @@ $(document).ready(function (i) {
         }),
         i("#product_zoom").elevateZoom({ gallery: "product_small", zoomType: "inner", cursor: "crosshair", easing: !0, lensSize: 200, galleryActiveClass: "active" });
 });
+
+
