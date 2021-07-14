@@ -8,7 +8,6 @@ use App\Seller;
 use App\Shop;
 use App\Sms\AdnSms;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -201,21 +200,31 @@ class SellerController extends Controller
 
         try {
             $mobile_no = $request->mobile_no;
-            $password  = $request->password;
+            $seller    = Seller::where('mobile_no', '=', $mobile_no)->first();
+            if ($seller) {
+                if (Hash::check($request->password, $seller->password)) {
+                    $seller = new SellerResource($seller);
+                    $token  = $seller->createToken('sellerToken')->accessToken;
+                    return response()->json(['status' => 'success', 'token' => $token, 'user' => $seller, 'message' => 'Seller Session Started'], 200);
+                }
+                return response()->json(['status' => 'error', 'message' => 'wrong credentials'], 401);
 
-            if (Auth::guard('seller')->attempt(['mobile_no' => $mobile_no, 'password' => $password, 'status' => 1])) {
-                $seller = auth()->guard('seller')->user();
-                $token  = $seller->createToken('sellerToken')->accessToken;
-                return response()->json(['status' => 'success', 'token' => $token, 'user' => new SellerResource($seller), 'message' => 'Seller Session Started'], 200);
             }
 
-            return response()->json(['status' => 'error', 'message' => 'wrong credentials'], 401);
+            return response()->json(['status' => 'error', 'message' => 'No account found with this number'], 401);
+
         } catch (Throwable $th) {
 
             return response()->json(['status' => 'error', 'message' => $th->getMessage()], 400);
 
         }
 
+    }
+
+    public function getSeller()
+    {
+        $seller        = auth()->guard('seller')->user();
+        return $seller = new SellerResource($seller);
     }
 
     /**
