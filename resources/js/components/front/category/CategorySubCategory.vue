@@ -41,9 +41,6 @@
 </template>
 
 <script>
-import { EventBus } from "../../../vue-assets";
-import Mixin from "../../../mixin";
-
 export default {
   props: ["category"],
   data() {
