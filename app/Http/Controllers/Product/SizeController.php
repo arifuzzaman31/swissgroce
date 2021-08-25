@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Product;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Model\Category;
-use App\Model\Size;
 use App\AllStatic;
+use App\Http\Controllers\Controller;
+use App\Model\Category;
 use App\Model\Product;
+use App\Model\Size;
+use Illuminate\Http\Request;
 
 class SizeController extends Controller
 {
@@ -18,27 +18,30 @@ class SizeController extends Controller
      */
     public function index()
     {
-        $category = Category::select('id','category_name','category_native_name')
-                    ->orderBy('category_name','desc')
-            ->where('status','=',AllStatic::$active)   
+        $category = Category::select('id', 'category_name', 'category_native_name')
+            ->orderBy('category_name', 'desc')
+            ->where('status', '=', AllStatic::$active)
             ->get();
-        return view('product.size.size',[
-            'category' => $category
-           ]);
+        return view('product.size.size', [
+            'category' => $category,
+        ]);
     }
 
     public function sizeList(Request $request)
     {
-       $size = Size::with('category:id,category_name')->orderBy('name');
+        $size = Size::with('category:id,category_name')->orderBy('name');
 
-       if($request->keyword)
-       {
-         $size->where('name','like','%'.$request->keyword.'%');
-       }
+        if ($request->keyword) {
+            $size->where('name', 'like', '%' . $request->keyword . '%');
+        }
 
-       $size = $size->paginate(10);
+        if ($request->no_paginate) {
+            return $size->get();
+        }
 
-       return  $size;
+        $size = $size->paginate(10);
+
+        return $size;
     }
 
     /**
@@ -60,22 +63,19 @@ class SizeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'category_id' => 'required'
+            'name' => 'required|unique:sizes,name',
         ]);
-        
+
         try
         {
-            $size = new Size;
+            $size       = new Size;
             $size->name = $request->name;
-            $size->category_id = $request->category_id;
+            // $size->category_id = $request->category_id;
             $size->save();
-    
-            return response()->json(['status'=>'success','message'=>'Size Added']);
-        }
-        catch(\Exception $e)
-        {
-            return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
+
+            return response()->json(['status' => 'success', 'message' => 'Size Added']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
     }
 
@@ -103,11 +103,11 @@ class SizeController extends Controller
 
     public function getSizeByCategory($category_id)
     {
-      $size = Size::select('id','name','category_id')
-          ->where('category_id','=',$category_id)
-          ->orderBy('name','ASC')
-          ->get();
-      return $size;
+        $size = Size::select('id', 'name', 'category_id')
+            ->where('category_id', '=', $category_id)
+            ->orderBy('name', 'ASC')
+            ->get();
+        return $size;
     }
 
     /**
@@ -121,21 +121,19 @@ class SizeController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'category_id' => 'required'
+            // 'category_id' => 'required',
         ]);
-        
+
         try
         {
-            $size = Size::find($id);
+            $size       = Size::find($id);
             $size->name = $request->name;
-            $size->category_id = $request->category_id;
+            // $size->category_id = $request->category_id;
             $size->update();
-    
-            return response()->json(['status'=>'success','message'=>'Size Updated']);
-        }
-        catch(\Exception $e)
-        {
-            return response()->json(['status'=>'error','message'=>$e->getMessage()]);    
+
+            return response()->json(['status' => 'success', 'message' => 'Size Updated']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
         }
     }
 
@@ -147,14 +145,14 @@ class SizeController extends Controller
      */
     public function destroy($id)
     {
-        $product = Product::where('size_id','=',$id)->first();
-        if($product){
-            return response()->json(['status'=>'warning','message'=>'It used in Product']);
+        $product = Product::where('size_id', '=', $id)->first();
+        if ($product) {
+            return response()->json(['status' => 'warning', 'message' => 'It used in Product']);
         } else {
             $size = Size::find($id);
             $size->delete();
-            return response()->json(['status'=>'success','message'=>'Size Deleted']);
+            return response()->json(['status' => 'success', 'message' => 'Size Deleted']);
         }
-        
+
     }
 }

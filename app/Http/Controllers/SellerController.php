@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SellerRequest;
 use App\Http\Resources\SellerResource;
 use App\Model\OTP;
 use App\Seller;
@@ -43,26 +44,9 @@ class SellerController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(SellerRequest $request)
     {
 
-        $validator = Validator::make($request->all(), [
-            'name'      => 'required',
-            'shop_name' => 'required',
-            'email'     => 'nullable|email|unique:sellers,email',
-            'mobile_no' => 'required|size:11|regex:/(01)[0-9]{9}/|unique:sellers,mobile_no',
-            'nid'       => 'nullable|unique:sellers,nid',
-            'image'     => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
-            'shop_logo' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
-            'password'  => 'required|confirmed',
-        ],
-            [
-                'mobile_no.regex' => 'Please enter valid bangladeshi phone number',
-            ]);
-
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
         try
         {
             $code = rand(1000, 9999);
@@ -87,26 +71,12 @@ class SellerController extends Controller
 
     // store after verification
 
-    public function verify(Request $request)
+    public function verify(SellerRequest $request)
     {
-        $validator = Validator::make($request->all(), [
-            'name'      => 'required',
-            'shop_name' => 'required',
-            'email'     => 'nullable|email|unique:sellers,email',
-            'mobile_no' => 'required|size:11|regex:/(01)[0-9]{9}/|unique:sellers,mobile_no',
-            'otp_code'  => 'required|size:4',
-            'nid'       => 'nullable|unique:sellers,nid',
-            'image'     => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
-            'shop_logo' => 'nullable|image64:jpeg,png,gif,jpg,webp,bmp',
-            'password'  => 'required|confirmed',
-        ],
-            [
-                'mobile_no.regex' => 'Please enter valid bangladeshi phone number',
-            ]);
 
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
+        $request->validate([
+            'otp_code' => 'required|size:4',
+        ]);
 
         try {
             DB::beginTransaction();
@@ -154,6 +124,23 @@ class SellerController extends Controller
                     $shop->shop_logo   = $logoFileName;
                 }
 
+                $trade_licence = $request->get('trade_licence');
+                if ($trade_licence) {
+
+                    $licenceExt      = explode('/', explode(':', substr($trade_licence, 0, strpos($trade_licence, ';')))[1])[1];
+                    $licenceFileName = uniqid() . '.' . $licenceExt;
+
+                    $trade_licence_image = Image::make($trade_licence)->resize(null, 100, function ($constraint) {
+                        $constraint->aspectRatio();
+                        $constraint->upsize();
+                    })->encode($licenceExt, 70);
+
+                    Storage::disk(currentFileSystem())->put('seller/licence/' . $licenceFileName, $trade_licence_image);
+
+                    $seller->trade_licence_file = $licenceFileName;
+                    $shop->trade_licence_file   = $licenceFileName;
+                }
+
                 $seller->save();
                 $shop->shop_name    = $request->shop_name;
                 $shop->seller_id    = $seller->id;
@@ -163,8 +150,8 @@ class SellerController extends Controller
                 return response()->json(['status' => 'error', 'message' => 'invalid or expired otp code'], 400);
             }
             DB::commit();
-            $token = $seller->createToken('sellerToken')->accessToken;
-            return response()->json(['status' => 'success', 'token' => $token, 'user' => new SellerResource($seller), 'message' => 'Seller Registered'], 200);
+            // $token = $seller->createToken('sellerToken')->accessToken;
+            return response()->json(['status' => 'success', 'message' => 'Seller Registered'], 200);
 
         } catch (Throwable $th) {
             DB::rollBack();
@@ -202,6 +189,12 @@ class SellerController extends Controller
             $mobile_no = $request->mobile_no;
             $seller    = Seller::where('mobile_no', '=', $mobile_no)->first();
             if ($seller) {
+                if ($seller->is_verified == 0) {
+                    return response()->json(['status' => 'error', 'message' => 'Your account is not verfied yet stay with us'], 401);
+                }
+                if ($seller->status == 0) {
+                    return response()->json(['status' => 'error', 'message' => 'Your account is temporary blocked'], 401);
+                }
                 if (Hash::check($request->password, $seller->password)) {
                     $seller = new SellerResource($seller);
                     $token  = $seller->createToken('sellerToken')->accessToken;

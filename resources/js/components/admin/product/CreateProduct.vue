@@ -194,102 +194,8 @@
                     ></multiselect>
                   </div>
                 </div>
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label>Chose Size</label>
-                    <multiselect
-                      v-model="product.size"
-                      id="ajax"
-                      label="name"
-                      track-by="id"
-                      placeholder="Type to search"
-                      open-direction="bottom"
-                      :options="sizes"
-                      :multiple="true"
-                      :searchable="true"
-                      :internal-search="true"
-                      :clear-on-select="false"
-                      :close-on-select="false"
-                      :options-limit="300"
-                      :limit="6"
-                      :max-height="600"
-                      :show-no-results="false"
-                      :hide-selected="true"
-                    >
-                      <template slot="tag" slot-scope="{ option, remove }"
-                        ><span class="custom__tag"
-                          ><span>{{ option.name }}</span
-                          ><span class="custom__remove" @click="remove(option)">
-                            X</span
-                          ></span
-                        ></template
-                      >
-                      <template slot="clear" slot-scope="props">
-                        <div
-                          class="multiselect__clear"
-                          v-if="product.size.length"
-                          @mousedown.prevent.stop="clearAll(props.search)"
-                        ></div> </template
-                      ><span slot="noResult"
-                        >Oops! No elements found. Consider changing the search
-                        query.</span
-                      >
-                    </multiselect>
-                  </div>
-                </div>
+
                 <!-- color  -->
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label>Chose Color</label>
-                    <label>Chose Color</label>
-                    <span class="float-right" @click="colorModal()"
-                      >Add Color</span
-                    >
-                    <multiselect
-                      v-model="product.color"
-                      id="ajax"
-                      label="name"
-                      track-by="id"
-                      placeholder="Type to search"
-                      open-direction="bottom"
-                      :options="colors"
-                      :multiple="true"
-                      :searchable="true"
-                      :internal-search="true"
-                      :clear-on-select="false"
-                      :close-on-select="false"
-                      :options-limit="300"
-                      :limit="6"
-                      :max-height="600"
-                      :show-no-results="false"
-                      :hide-selected="true"
-                    >
-                      <template slot="tag" slot-scope="{ option, remove }"
-                        ><span
-                          class="custom__tag"
-                          :style="{
-                            color: '#fff',
-                            'background-color': option.color_code,
-                          }"
-                          ><span>{{ option.name }}</span
-                          ><span class="custom__remove" @click="remove(option)">
-                            ❌</span
-                          ></span
-                        ></template
-                      >
-                      <template slot="clear" slot-scope="props">
-                        <div
-                          class="multiselect__clear"
-                          v-if="product.color.length"
-                          @mousedown.prevent.stop="clearAll(props.search)"
-                        ></div> </template
-                      ><span slot="noResult"
-                        >Oops! No elements found. Consider changing the search
-                        query.</span
-                      >
-                    </multiselect>
-                  </div>
-                </div>
 
                 <div class="col-md-3" v-if="trial_setting.status == 1">
                   <div class="form-group">
@@ -376,10 +282,184 @@
                         class=""
                         style="background: red; cursor: pointer"
                         @click.prevent="removeAttachment(attachment)"
-                        ><button class="btn btn-xs btn-danger">
-                          X
-                        </button></span
+                        ><button class="btn btn-xs btn-danger">X</button></span
                       >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Chose Color</label>
+                    <label>Chose Color</label>
+                    <span class="float-right" @click="colorModal()"
+                      >Add Color</span
+                    >
+                    <multiselect
+                      v-model="product.color"
+                      id="ajax"
+                      label="name"
+                      track-by="id"
+                      placeholder="Type to search"
+                      open-direction="bottom"
+                      :options="colors"
+                      :multiple="true"
+                      :searchable="true"
+                      :internal-search="true"
+                      :clear-on-select="false"
+                      :close-on-select="false"
+                      :options-limit="300"
+                      :limit="6"
+                      :max-height="600"
+                      :show-no-results="false"
+                      :hide-selected="true"
+                    >
+                      <template slot="tag" slot-scope="{ option, remove }"
+                        ><span
+                          class="custom__tag"
+                          :style="{
+                            color: '#fff',
+                            'background-color': option.color_code,
+                          }"
+                          ><span>{{ option.name }}</span
+                          ><span class="custom__remove" @click="remove(option)">
+                            ❌</span
+                          ></span
+                        ></template
+                      >
+                      <template slot="clear" slot-scope="props">
+                        <div
+                          class="multiselect__clear"
+                          v-if="product.color.length"
+                          @mousedown.prevent.stop="clearAll(props.search)"
+                        ></div> </template
+                      ><span slot="noResult"
+                        >Oops! No elements found. Consider changing the search
+                        query.</span
+                      >
+                    </multiselect>
+                  </div>
+                  <div class="row" v-if="product.color.length > 0">
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <h4>Size Variation</h4>
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Color</th>
+                              <th>Qty</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            <tr
+                              v-for="product_color in product.color"
+                              :key="product_color.id"
+                            >
+                              <td>
+                                <p
+                                  class="badge"
+                                  :style="{
+                                    'background-color':
+                                      product_color.color_code,
+                                  }"
+                                >
+                                  {{ product_color.name }}
+                                </p>
+                              </td>
+                              <td>
+                                <input
+                                  type="number"
+                                  name=""
+                                  value="1"
+                                  id=""
+                                  class="form-control"
+                                />
+                              </td>
+                              <td><a href="" class="btn btn-danger">X</a></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Chose Size</label>
+                    <multiselect
+                      v-model="product.size"
+                      id="ajax"
+                      label="name"
+                      track-by="id"
+                      placeholder="Type to search"
+                      open-direction="bottom"
+                      :options="sizes"
+                      :multiple="true"
+                      :searchable="true"
+                      :internal-search="true"
+                      :clear-on-select="false"
+                      :close-on-select="false"
+                      :options-limit="300"
+                      :limit="6"
+                      :max-height="600"
+                      :show-no-results="false"
+                      :hide-selected="true"
+                    >
+                      <template slot="tag" slot-scope="{ option, remove }"
+                        ><span class="custom__tag"
+                          ><span>{{ option.name }}</span
+                          ><span class="custom__remove" @click="remove(option)">
+                            X</span
+                          ></span
+                        ></template
+                      >
+                      <template slot="clear" slot-scope="props">
+                        <div
+                          class="multiselect__clear"
+                          v-if="product.size.length"
+                          @mousedown.prevent.stop="clearAll(props.search)"
+                        ></div> </template
+                      ><span slot="noResult"
+                        >Oops! No elements found. Consider changing the search
+                        query.</span
+                      >
+                    </multiselect>
+                  </div>
+                  <div class="row" v-if="product.size.length > 0">
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <h4>Size Variation</h4>
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Size</th>
+                              <th>Qty</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            <tr
+                              v-for="product_size in product.size"
+                              :key="product_size.id"
+                            >
+                              <td>{{ product_size.name }}</td>
+                              <td>
+                                <input
+                                  type="number"
+                                  name=""
+                                  value="1"
+                                  id=""
+                                  class="form-control"
+                                />
+                              </td>
+                              <td><a href="" class="btn btn-danger">X</a></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -535,6 +615,7 @@ export default {
 
   mounted() {
     this.getColors();
+    this.getSize();
   },
 
   methods: {
@@ -704,25 +785,16 @@ export default {
           .get(base_url + "admin/get-subcategory/" + this.product.category.id)
           .then((response) => {
             this.sub_categories = response.data;
-            this.getSizeByCategory();
             this.isCategoryLoading = false;
           });
       }
     },
-    getSizeByCategory() {
-      this.product.size = "";
-      this.sizes = [];
-      if (this.product.category === "") {
-        this.sizes = [];
-      } else {
-        this.isCategoryLoading = true;
-        axios
-          .get(base_url + "admin/get-sizes/" + this.product.category.id)
-          .then((response) => {
-            this.sizes = response.data;
-            this.isCategoryLoading = false;
-          });
-      }
+    getSize() {
+      axios
+        .get(base_url + "admin/size-list?no_paginate=yes")
+        .then((response) => {
+          this.sizes = response.data;
+        });
     },
 
     getSubSubCategories() {
