@@ -2800,6 +2800,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2818,7 +2825,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.isLoading = true;
-      axios.get(base_url + 'home-offers').then(function (response) {
+      axios.get(base_url + "home-offers").then(function (response) {
         _this.offers = response.data.data;
         _this.isLoading = false;
       });
@@ -13840,7 +13847,7 @@ var render = function() {
                     attrs: { href: _vm.url + "offers" }
                   },
                   [
-                    _vm._v(" View All Offer "),
+                    _vm._v("\n        View All Offer "),
                     _c("i", { staticClass: "lni-arrow-right" })
                   ]
                 )

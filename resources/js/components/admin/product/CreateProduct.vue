@@ -290,59 +290,33 @@
 
                 <div class="col-md-12">
                   <div class="form-group">
-                    <label>Chose Color</label>
-                    <label>Chose Color</label>
+                    <label>Chose Color Optional</label>
                     <span class="float-right" @click="colorModal()"
                       >Add Color</span
                     >
                     <multiselect
-                      v-model="product.color"
+                      v-model="selected_color"
                       id="ajax"
                       label="name"
                       track-by="id"
-                      placeholder="Type to search"
+                      placeholder="Choose Color"
                       open-direction="bottom"
                       :options="colors"
-                      :multiple="true"
                       :searchable="true"
                       :internal-search="true"
-                      :clear-on-select="false"
-                      :close-on-select="false"
-                      :options-limit="300"
-                      :limit="6"
+                      :clear-on-select="true"
+                      :close-on-select="true"
                       :max-height="600"
                       :show-no-results="false"
                       :hide-selected="true"
+                      @input="onColorChange"
                     >
-                      <template slot="tag" slot-scope="{ option, remove }"
-                        ><span
-                          class="custom__tag"
-                          :style="{
-                            color: '#fff',
-                            'background-color': option.color_code,
-                          }"
-                          ><span>{{ option.name }}</span
-                          ><span class="custom__remove" @click="remove(option)">
-                            ❌</span
-                          ></span
-                        ></template
-                      >
-                      <template slot="clear" slot-scope="props">
-                        <div
-                          class="multiselect__clear"
-                          v-if="product.color.length"
-                          @mousedown.prevent.stop="clearAll(props.search)"
-                        ></div> </template
-                      ><span slot="noResult"
-                        >Oops! No elements found. Consider changing the search
-                        query.</span
-                      >
                     </multiselect>
                   </div>
                   <div class="row" v-if="product.color.length > 0">
                     <div class="col-md-12">
                       <div class="table-responsive">
-                        <h4>Size Variation</h4>
+                        <h4>Color Variation</h4>
                         <table class="table">
                           <thead>
                             <tr>
@@ -354,7 +328,7 @@
 
                           <tbody>
                             <tr
-                              v-for="product_color in product.color"
+                              v-for="(product_color, index) in product.color"
                               :key="product_color.id"
                             >
                               <td>
@@ -372,12 +346,26 @@
                                 <input
                                   type="number"
                                   name=""
-                                  value="1"
+                                  v-model="product.color[index].quantity"
                                   id=""
                                   class="form-control"
                                 />
                               </td>
-                              <td><a href="" class="btn btn-danger">X</a></td>
+                              <td>
+                                <a
+                                  href=""
+                                  @click.prevent="removeProductColor(index)"
+                                  class="btn btn-danger"
+                                  >X</a
+                                >
+                              </td>
+                            </tr>
+                            <tr>
+                              <td></td>
+                              <td>
+                                <strong>TOTAL: {{ totalColorQty }}</strong>
+                              </td>
+                              <td></td>
                             </tr>
                           </tbody>
                         </table>
@@ -387,44 +375,24 @@
                 </div>
                 <div class="col-md-12">
                   <div class="form-group">
-                    <label>Chose Size</label>
+                    <label>Chose Size optional</label>
                     <multiselect
-                      v-model="product.size"
+                      v-model="selected_size"
                       id="ajax"
                       label="name"
                       track-by="id"
-                      placeholder="Type to search"
+                      placeholder="Choose Size"
                       open-direction="bottom"
                       :options="sizes"
-                      :multiple="true"
                       :searchable="true"
                       :internal-search="true"
-                      :clear-on-select="false"
-                      :close-on-select="false"
-                      :options-limit="300"
-                      :limit="6"
+                      :clear-on-select="true"
+                      :close-on-select="true"
                       :max-height="600"
                       :show-no-results="false"
                       :hide-selected="true"
+                      @input="onSizeChange"
                     >
-                      <template slot="tag" slot-scope="{ option, remove }"
-                        ><span class="custom__tag"
-                          ><span>{{ option.name }}</span
-                          ><span class="custom__remove" @click="remove(option)">
-                            X</span
-                          ></span
-                        ></template
-                      >
-                      <template slot="clear" slot-scope="props">
-                        <div
-                          class="multiselect__clear"
-                          v-if="product.size.length"
-                          @mousedown.prevent.stop="clearAll(props.search)"
-                        ></div> </template
-                      ><span slot="noResult"
-                        >Oops! No elements found. Consider changing the search
-                        query.</span
-                      >
                     </multiselect>
                   </div>
                   <div class="row" v-if="product.size.length > 0">
@@ -442,7 +410,7 @@
 
                           <tbody>
                             <tr
-                              v-for="product_size in product.size"
+                              v-for="(product_size, index) in product.size"
                               :key="product_size.id"
                             >
                               <td>{{ product_size.name }}</td>
@@ -453,9 +421,24 @@
                                   value="1"
                                   id=""
                                   class="form-control"
+                                  v-model="product.size[index].quantity"
                                 />
                               </td>
-                              <td><a href="" class="btn btn-danger">X</a></td>
+                              <td>
+                                <a
+                                  href=""
+                                  @click.prevent="removeProductSize(index)"
+                                  class="btn btn-danger"
+                                  >X</a
+                                >
+                              </td>
+                            </tr>
+                            <tr>
+                              <td></td>
+                              <td>
+                                <strong>TOTAL: {{ totalSizeQty }}</strong>
+                              </td>
+                              <td></td>
                             </tr>
                           </tbody>
                         </table>
@@ -587,6 +570,9 @@ export default {
         status: 1,
       },
 
+      selected_color: null,
+      selected_size: null,
+
       color_form: {
         from: "createproduct",
         name: "",
@@ -695,6 +681,8 @@ export default {
           this.data.append(`product_color[${i}]`, col.id)
         );
       }
+      // this.data.append("product_color[]", Object.entries(this.product.color));
+      // this.data.append("product_size[]", Object.entries(this.product.size));
       // this.data.append('product_tag[]',this.product.product_tag);
       this.data.append("status", this.product.status);
     },
@@ -907,6 +895,8 @@ export default {
         selling_price: "",
         product_tag: [],
         image: "",
+        color: [],
+        size: [],
         attachments: [],
         description: "",
         status: 1,
@@ -917,6 +907,77 @@ export default {
       this.sub_sub_categories = [];
       this.brands = [];
       this.tags = [];
+    },
+
+    //  color pushed
+    onColorChange() {
+      let addColor = {
+        ...this.selected_color,
+        quantity: 1,
+      };
+
+      let colorInList = this.colorWithId(this.selected_color.id);
+      if (colorInList) {
+        this.successMessage({
+          status: "info",
+          message: "Color already selected",
+        });
+      } else {
+        this.product.color.push(addColor);
+      }
+    },
+    colorWithId(id) {
+      let ob = Object.values(this.product.color);
+      return ob.find((color) => color.id == id);
+    },
+    removeProductColor(index) {
+      this.product.color.splice(index, 1);
+    },
+    //  color pushed
+    onSizeChange() {
+      let addSize = {
+        ...this.selected_size,
+        quantity: 1,
+      };
+
+      let sizeInList = this.sizeWithId(this.selected_size.id);
+      if (sizeInList) {
+        this.successMessage({
+          status: "info",
+          message: "size already selected",
+        });
+      } else {
+        this.product.size.push(addSize);
+      }
+    },
+    sizeWithId(id) {
+      let ob = Object.values(this.product.size);
+      return ob.find((size) => size.id == id);
+    },
+    removeProductSize(index) {
+      this.product.size.splice(index, 1);
+    },
+  },
+  computed: {
+    totalColorQty() {
+      if (this.product.color.length <= 0) {
+        return 0;
+      }
+      let sum = 0;
+      this.product.color.forEach((item) => {
+        sum += Number(item.quantity);
+      });
+      return sum;
+    },
+    totalSizeQty() {
+      if (this.product.size.length <= 0) {
+        return 0;
+      }
+      let sum = 0;
+      this.product.size.forEach((item) => {
+        sum += Number(item.quantity);
+      });
+      return sum;
     },
   },
 };
