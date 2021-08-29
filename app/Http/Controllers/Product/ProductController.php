@@ -161,10 +161,11 @@ class ProductController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
 
-        return $request->all();
+        // return $request->all();
+
         try
         {
 
@@ -236,10 +237,14 @@ class ProductController extends Controller
             }
 
             if ($request->product_size) {
+                $dec_size = json_decode($request->product_size, true);
 
-                foreach ($request->product_size as $value) {
+                foreach ($dec_size as $value) {
+
                     $size             = new ProductSize;
-                    $size->size_id    = $value;
+                    $size->size_id    = $value['id'];
+                    $size->quantity   = $value['quantity'];
+                    $size->stock_qty  = $value['quantity'];
                     $size->product_id = $product->id;
                     $size->status     = 1;
                     $size->save();
@@ -247,10 +252,12 @@ class ProductController extends Controller
 
             }
             if ($request->product_color) {
-
-                foreach ($request->product_color as $value) {
+                $dec_color = json_decode($request->product_color, true);
+                foreach ($dec_color as $value) {
                     $color             = new ProductColor;
-                    $color->color_id   = $value;
+                    $color->color_id   = $value['id'];
+                    $color->quantity   = $value['quantity'];
+                    $color->stock_qty  = $value['quantity'];
                     $color->product_id = $product->id;
                     $color->status     = 1;
                     $color->save();

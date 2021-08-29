@@ -672,18 +672,13 @@ export default {
         );
       }
       if (this.product.size.length > 0) {
-        this.product.size.forEach((siz, i) =>
-          this.data.append(`product_size[${i}]`, siz.id)
-        );
+        this.data.append("product_size", JSON.stringify(this.product.size));
+        this.data.append("total_size_qty", this.totalSizeQty);
       }
       if (this.product.color.length > 0) {
-        this.product.color.forEach((col, i) =>
-          this.data.append(`product_color[${i}]`, col.id)
-        );
+        this.data.append("product_color", JSON.stringify(this.product.color));
+        this.data.append("total_color_qty", this.totalColorQty);
       }
-      // this.data.append("product_color[]", Object.entries(this.product.color));
-      // this.data.append("product_size[]", Object.entries(this.product.size));
-      // this.data.append('product_tag[]',this.product.product_tag);
       this.data.append("status", this.product.status);
     },
     removeAttachment(attachment) {
@@ -760,11 +755,9 @@ export default {
       this.product.sub_category = "";
       this.product.sub_sub_category = "";
       this.product.brand = "";
-      this.product.size = "";
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
-      this.sizes = [];
       if (this.product.category === "") {
         this.sub_categories = [];
       } else {
