@@ -188,7 +188,8 @@ class ProductController extends Controller
             $product->trialable           = $request->trialable;
             $product->selling_price       = $request->selling_price;
             $product->product_description = $request->description;
-            $product->created_by          = Auth::guard('admin')->user()->id;
+            $product->created_by          = Auth::guard('admin')->check() ? Auth::guard('admin')->user()->id : 0;
+            $product->seller_id           = auth()->guard('seller')->check() ? auth()->guard('seller')->user()->id : 0;
 
             // if product have tag then make it string and save it to product keyword
             if ($request->product_tag) {
