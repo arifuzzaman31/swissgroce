@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\AllStatic;
 use App\Http\Requests\SellerRequest;
 use App\Http\Resources\SellerResource;
 use App\Model\OTP;
+use App\Repository\SellerRepository;
 use App\Seller;
 use App\Shop;
 use App\Sms\AdnSms;
@@ -18,6 +20,13 @@ use Throwable;
 
 class SellerController extends Controller
 {
+
+    private $sellerRepo;
+
+    public function __construct(SellerRepository $sellerRepo)
+    {
+        $this->sellerRepo = $sellerRepo;
+    }
     /**
      * Display a listing of the resource.
      *
@@ -25,7 +34,14 @@ class SellerController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.seller.pending_seller');
+    }
+
+    public function sellerList(Request $request)
+    {
+
+        return $this->sellerRepo->getSeller($request);
+
     }
 
     /**
@@ -44,6 +60,7 @@ class SellerController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+    // front end
     public function store(SellerRequest $request)
     {
 
@@ -60,11 +77,10 @@ class SellerController extends Controller
             $otp->phone  = $request->mobile_no;
             $otp->status = 0;
             $otp->save();
-
-            return response()->json(['status' => 'success', 'message' => 'We Have Sent you a otp code please verify your account'], 200);
+            return $this->returnSuccess('We Have Sent you a otp code please verify your account');
 
         } catch (Throwable $th) {
-            return response()->json(['status' => 'error', 'message' => $th->getMessage()], 400);
+            $this->returnError($th->getMessage());
         }
 
     }
@@ -147,11 +163,11 @@ class SellerController extends Controller
                 $shop->shop_address = $request->address;
                 $shop->save();
             } else {
-                return response()->json(['status' => 'error', 'message' => 'invalid or expired otp code'], 400);
+                return $this->returnError('invalid or expired otp code');
             }
             DB::commit();
             // $token = $seller->createToken('sellerToken')->accessToken;
-            return response()->json(['status' => 'success', 'message' => 'Seller Registered'], 200);
+            return $this->returnSuccess('Your Registration Successfull We Will Verify you soon stay with us');
 
         } catch (Throwable $th) {
             DB::rollBack();
@@ -190,25 +206,24 @@ class SellerController extends Controller
             $seller    = Seller::where('mobile_no', '=', $mobile_no)->first();
             if ($seller) {
                 if ($seller->is_verified == 0) {
-                    return response()->json(['status' => 'error', 'message' => 'Your account is not verfied yet stay with us'], 401);
+
+                    return $this->returnError('Your account is not verfied yet stay with us');
                 }
                 if ($seller->status == 0) {
-                    return response()->json(['status' => 'error', 'message' => 'Your account is temporary blocked'], 401);
+                    return $this->returnError('Your account is temporary blocked');
                 }
                 if (Hash::check($request->password, $seller->password)) {
                     $seller = new SellerResource($seller);
                     $token  = $seller->createToken('sellerToken')->accessToken;
                     return response()->json(['status' => 'success', 'token' => $token, 'user' => $seller, 'message' => 'Seller Session Started'], 200);
                 }
-                return response()->json(['status' => 'error', 'message' => 'wrong credentials'], 401);
+                return $this->returnError('wrong credentials');
 
             }
-
-            return response()->json(['status' => 'error', 'message' => 'No account found with this number'], 401);
+            return $this->returnError('No account found with this number');
 
         } catch (Throwable $th) {
-
-            return response()->json(['status' => 'error', 'message' => $th->getMessage()], 400);
+            return $this->returnError($th->getMessage());
 
         }
 
@@ -218,6 +233,37 @@ class SellerController extends Controller
     {
         $seller        = auth()->guard('seller')->user();
         return $seller = new SellerResource($seller);
+    }
+
+    public function sellerApprove($id)
+    {
+        try {
+            $seller              = Seller::find($id);
+            $seller->is_verified = 1;
+            $seller->update();
+            return $this->returnSuccess('Seller Successfully Verified!');
+        } catch (Throwable $th) {
+            return $this->returnError($th->getMessage());
+        }
+
+    }
+
+    public function sellerStatus(Request $request, $id)
+    {
+        try
+        {
+            $seller         = Seller::find($id);
+            $seller->status = $request->status;
+            $seller->update();
+            if ($request->status == AllStatic::$active) {
+                return $this->returnSuccess('Seller Activated!');
+            } else {
+                return $this->returnSuccess('Seller Deactivated!');
+            }
+
+        } catch (Throwable $th) {
+            return $this->returnError($th->getMessage());
+        }
     }
 
     /**

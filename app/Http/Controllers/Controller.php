@@ -16,4 +16,13 @@ class Controller extends BaseController
 
         throw new \Illuminate\Validation\ValidationException(response()->json($validator->errors(), 422));
     }
+
+    public function returnSuccess($message = 'Task Successfull Done')
+    {
+        return response()->json(['status' => 'success', 'message' => $message], 200);
+    }
+    public function returnError($message = 'Some error occured')
+    {
+        return response()->json(['status' => 'error', 'message' => $message], 401);
+    }
 }
