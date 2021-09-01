@@ -34,6 +34,11 @@ class SellerController extends Controller
      */
     public function index()
     {
+        return view('admin.seller.seller');
+    }
+
+    public function pendingSeller()
+    {
         return view('admin.seller.pending_seller');
     }
 

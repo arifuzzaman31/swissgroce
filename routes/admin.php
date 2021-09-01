@@ -3,6 +3,7 @@
 // this file will contain all admin role and permission related route
 
 use App\Http\Controllers\SellerController;
+use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin', 'middleware' => ['auth:admin', 'permission']], function () {
 
@@ -38,6 +39,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth:admin', 'permission']]
         'uses' => 'Admin\AdminController@saveChangePass',
     ]);
     Route::get('seller-list', [SellerController::class, 'sellerList']);
+    Route::get('seller-pending', [SellerController::class, 'pendingSeller'])->name('seller.pending');
+    Route::get('seller', [SellerController::class, 'index'])->name('seller.index');
+    Route::get('seller/approve/{id}', [SellerController::class, 'sellerApprove']);
 
 });
 

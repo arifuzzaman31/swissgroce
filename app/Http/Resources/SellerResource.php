@@ -23,6 +23,7 @@ class SellerResource extends JsonResource
             'address'              => $this->address,
             'nid'                  => $this->nid,
             'shop_logo'            => $this->shop_logo ? fileBaseUrl() . '/seller/shop-logo/' . $this->shop_logo : null,
+            'trade_licence'        => $this->trade_licence ? fileBaseUrl() . '/seller/licence/' . $this->trade_licence : null,
             'avatar'               => $this->avatar ? fileBaseUrl() . '/seller/avatar/' . $this->avatar : null,
             'commision_percentage' => $this->commision_percentage,
             'last_logged_in_at'    => $this->last_logged_in_at,
