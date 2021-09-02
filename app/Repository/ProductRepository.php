@@ -2,7 +2,6 @@
 
 namespace App\Repository;
 
-use App\AllStatic;
 use App\Http\Resources\Product\ProductResource;
 use App\Model\Product;
 
@@ -26,7 +25,7 @@ class ProductRepository
         $product        = Product::with(['size',
             'color'])->select('id', 'product_name', 'category_id', 'current_quantity',
             'product_image', 'selling_price', 'discount_type', 'discount_status',
-            'discount', 'discount_amount', 'quantity_unit')->where('status', '=', AllStatic::$active)->orderBy('updated_at', 'desc');
+            'discount', 'discount_amount', 'quantity_unit')->orderBy('updated_at', 'desc');
 
         if ($data['category'] != '') {
             $product->where('category_id', '=', $data['category']);
@@ -49,6 +48,15 @@ class ProductRepository
         }
         if ($data['discount_status'] != '') {
             $product->where('discount_status', '=', $data['discount_status']);
+        }
+        if ($data['seller'] != '') {
+            $product->where('seller', '=', $data['seller']);
+        }
+        if ($data['logged_in_seller'] != '') {
+            $product->where('seller', '=', auth()->guard('seller')->user()->id);
+        }
+        if ($data['status'] != '') {
+            $product->where('status', '=', $data['status']);
         }
         if ($data['without_id'] != '') {
             $product->where('id', '!=', $data['without_id']);

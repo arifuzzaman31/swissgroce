@@ -2124,6 +2124,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -2339,6 +2343,18 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2376,9 +2392,9 @@ __webpack_require__.r(__webpack_exports__);
       vm.getseller(pageNo);
     },
     // edit seller
-    edit: function edit(value) {
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("update-seller", value);
-    },
+    // edit(value) {
+    //   EventBus.$emit("update-seller", value);
+    // },
     // delete seller
     deleteseller: function deleteseller(id) {
       var _this2 = this;
@@ -2401,7 +2417,7 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
-    approveSeller: function approveSeller(id) {
+    statusChange: function statusChange(seller_status, id) {
       var _this3 = this;
 
       Swal.fire({
@@ -2414,7 +2430,9 @@ __webpack_require__.r(__webpack_exports__);
         confirmButtonText: "Yes, Set it!"
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios.get(base_url + "admin/seller/approve/" + id).then(function (res) {
+          axios.post(base_url + "admin/seller/status/" + id, {
+            status: seller_status
+          }).then(function (res) {
             _this3.successMessage(res.data);
 
             _this3.getseller();
@@ -6945,10 +6963,10 @@ var render = function() {
                           _c("td", [_vm._v(_vm._s(value.mobile_no))]),
                           _vm._v(" "),
                           _c("td", [
-                            _vm.avatar
+                            value.avatar
                               ? _c("img", {
                                   attrs: {
-                                    src: _vm.avatar,
+                                    src: value.avatar,
                                     alt: "Seller Avatar"
                                   }
                                 })
@@ -7186,10 +7204,10 @@ var render = function() {
                           _c("td", [_vm._v(_vm._s(value.mobile_no))]),
                           _vm._v(" "),
                           _c("td", [
-                            _vm.avatar
+                            value.avatar
                               ? _c("img", {
                                   attrs: {
-                                    src: _vm.avatar,
+                                    src: value.avatar,
                                     alt: "Seller Avatar"
                                   }
                                 })
@@ -7231,20 +7249,35 @@ var render = function() {
                           _c("td", [_vm._v(_vm._s(value.address))]),
                           _vm._v(" "),
                           _c("td", [
-                            _c(
-                              "a",
-                              {
-                                staticClass: "btn btn-success",
-                                attrs: { href: "#" },
-                                on: {
-                                  click: function($event) {
-                                    $event.preventDefault()
-                                    return _vm.approveSeller(value.id)
-                                  }
-                                }
-                              },
-                              [_vm._v("Approve Seller")]
-                            )
+                            value.status == 0
+                              ? _c(
+                                  "a",
+                                  {
+                                    staticClass: "btn btn-success",
+                                    attrs: { href: "#" },
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.statusChange(1, value.id)
+                                      }
+                                    }
+                                  },
+                                  [_vm._v("Activate Seller")]
+                                )
+                              : _c(
+                                  "a",
+                                  {
+                                    staticClass: "btn btn-danger",
+                                    attrs: { href: "#" },
+                                    on: {
+                                      click: function($event) {
+                                        $event.preventDefault()
+                                        return _vm.statusChange(0, value.id)
+                                      }
+                                    }
+                                  },
+                                  [_vm._v("Block Seller")]
+                                )
                           ])
                         ])
                       }),

@@ -7,6 +7,7 @@ use App\Http\Resources\Product\CategoryResource;
 use App\Http\Resources\Product\ProductImageResource;
 use App\Http\Resources\Product\SubCategoryResource;
 use App\Http\Resources\Product\SubSubCategoryResource;
+use App\Http\Resources\SellerResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
 
@@ -55,6 +56,7 @@ class ProductResource extends JsonResource
             'sub_category'        => new SubCategoryResource($this->whenLoaded('sub_category')),
             'sub_sub_category'    => new SubSubCategoryResource($this->whenLoaded('sub_sub_category')),
             'brand'               => new BrandResource($this->whenLoaded('brand')),
+            'seller'              => new SellerResource($this->whenLoaded('seller')),
             'product_size'        => $this->whenLoaded('size'),
             'product_color'       => $this->whenLoaded('color'),
             'product_keyword'     => $this->whenLoaded('productKeyword'),

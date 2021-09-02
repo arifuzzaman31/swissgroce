@@ -64,7 +64,11 @@
                   <td>{{ value.seller_name }}</td>
                   <td>{{ value.mobile_no }}</td>
                   <td>
-                    <img v-if="avatar" :src="avatar" alt="Seller Avatar" />
+                    <img
+                      v-if="value.avatar"
+                      :src="value.avatar"
+                      alt="Seller Avatar"
+                    />
                   </td>
                   <td>{{ value.nid }}</td>
                   <td>{{ value.shop_name }}</td>

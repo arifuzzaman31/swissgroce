@@ -64,7 +64,11 @@
                   <td>{{ value.seller_name }}</td>
                   <td>{{ value.mobile_no }}</td>
                   <td>
-                    <img v-if="avatar" :src="avatar" alt="Seller Avatar" />
+                    <img
+                      v-if="value.avatar"
+                      :src="value.avatar"
+                      alt="Seller Avatar"
+                    />
                   </td>
                   <td>{{ value.nid }}</td>
                   <td>{{ value.shop_name }}</td>
@@ -86,10 +90,18 @@
                   <td>{{ value.address }}</td>
                   <td>
                     <a
-                      @click.prevent="approveSeller(value.id)"
+                      v-if="value.status == 0"
+                      @click.prevent="statusChange(1, value.id)"
                       class="btn btn-success"
                       href="#"
-                      >Approve Seller</a
+                      >Activate Seller</a
+                    >
+                    <a
+                      v-else
+                      @click.prevent="statusChange(0, value.id)"
+                      class="btn btn-danger"
+                      href="#"
+                      >Block Seller</a
                     >
                   </td>
                 </tr>
@@ -170,9 +182,9 @@ export default {
 
     // edit seller
 
-    edit(value) {
-      EventBus.$emit("update-seller", value);
-    },
+    // edit(value) {
+    //   EventBus.$emit("update-seller", value);
+    // },
 
     // delete seller
 
@@ -200,7 +212,7 @@ export default {
       });
     },
 
-    approveSeller(id) {
+    statusChange(seller_status, id) {
       Swal.fire(
         {
           title: "Are you sure ?",
@@ -214,10 +226,14 @@ export default {
         () => {}
       ).then((result) => {
         if (result.value) {
-          axios.get(base_url + "admin/seller/approve/" + id).then((res) => {
-            this.successMessage(res.data);
-            this.getseller();
-          });
+          axios
+            .post(base_url + "admin/seller/status/" + id, {
+              status: seller_status,
+            })
+            .then((res) => {
+              this.successMessage(res.data);
+              this.getseller();
+            });
         }
       });
     },

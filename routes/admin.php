@@ -42,6 +42,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth:admin', 'permission']]
     Route::get('seller-pending', [SellerController::class, 'pendingSeller'])->name('seller.pending');
     Route::get('seller', [SellerController::class, 'index'])->name('seller.index');
     Route::get('seller/approve/{id}', [SellerController::class, 'sellerApprove']);
+    Route::post('seller/status/{id}', [SellerController::class, 'sellerStatus']);
 
 });
 
