@@ -11,6 +11,7 @@ use App\Seller;
 use App\Shop;
 use App\Sms\AdnSms;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -269,6 +270,18 @@ class SellerController extends Controller
         } catch (Throwable $th) {
             return $this->returnError($th->getMessage());
         }
+    }
+
+    public function logout()
+    {
+        try
+        {
+            Auth::guard('seller')->logout();
+            $this->returnSuccess('Seller Successfully logout');
+        } catch (Throwable $th) {
+            $this->returnError($th->getMessage());
+        }
+
     }
 
     /**

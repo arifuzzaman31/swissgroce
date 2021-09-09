@@ -23,6 +23,6 @@ class Controller extends BaseController
     }
     public function returnError($message = 'Some error occured')
     {
-        return response()->json(['status' => 'error', 'message' => $message], 401);
+        return response()->json(['status' => 'error', 'message' => $message], 400);
     }
 }

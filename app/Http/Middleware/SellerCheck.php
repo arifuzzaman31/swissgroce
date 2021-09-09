@@ -19,7 +19,7 @@ class SellerCheck
         if (auth()->guard('seller')->check()) {
             return $next($request);
         } else {
-            return response()->json(['status' => 'error', 'message' => 'Unauthenticate'], 400);
+            return response()->json(['status' => 'error', 'message' => 'Unauthenticated'], 401);
         }
 
     }

@@ -12,6 +12,6 @@ Route::post('seller/login', [SellerController::class, 'login']);
 Route::group(['middleware' => 'seller', 'prefix' => 'seller'], function () {
 
     Route::get('get-seller', [SellerController::class, 'getSeller']);
-
     Route::post('product/add', [ProductController::class, 'store']);
+    Route::get('logout', [SellerController::class, 'logout']);
 });
