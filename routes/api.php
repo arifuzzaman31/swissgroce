@@ -24,9 +24,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('category-list', [WebController::class, 'CategoryList']);
 Route::get('subcategory-by-category/{category_id}', [ApiAssetController::class, 'getSubCategoryByCategory']);
 Route::get('subsubcategory-by-subcategory/{sub_category_id}', [ApiAssetController::class, 'getSubSubCategoryBySubCategory']);
+Route::get('get-brand/{sub_sub_category_id}', 'Product\SubSubCategoryController@getSubSubCategoryBrand');
 Route::get('category/{id}', [ApiAssetController::class, 'categoryDetails']);
 Route::get('subcategory/{id}', [ApiAssetController::class, 'subCategoryDetails']);
 Route::get('subsubcategory/{id}', [ApiAssetController::class, 'subSubCategoryDetails']);
+Route::get('size-list', 'Product\SizeController@sizeList');
+Route::get('get-color', 'Product\ColorController@getColor');
 
 // campaign list
 Route::get('all-campaign', [CampaignController::class, 'offerList']);

@@ -6,12 +6,15 @@ use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\SellerController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('seller-registraion', [SellerController::class, 'store']);
+Route::post('seller-registration', [SellerController::class, 'store']);
 Route::post('seller-verification', [SellerController::class, 'verify']);
 Route::post('seller/login', [SellerController::class, 'login']);
+
 Route::group(['middleware' => 'seller', 'prefix' => 'seller'], function () {
 
     Route::get('get-seller', [SellerController::class, 'getSeller']);
     Route::post('product/add', [ProductController::class, 'store']);
     Route::get('logout', [SellerController::class, 'logout']);
 });
+
+// seller product assets

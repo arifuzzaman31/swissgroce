@@ -165,6 +165,29 @@
                     />
                   </div>
                 </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Cost Price/Quantity*</label>
+                    <input
+                      type="text"
+                      v-model="product.buying_price"
+                      class="form-control"
+                      placeholder="Cost Price or Buying Price"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Sale Price/Quantity*</label>
+                    <input
+                      type="text"
+                      v-model="product.selling_price"
+                      class="form-control"
+                      placeholder="Sale Price or Saling Price"
+                    />
+                  </div>
+                </div>
 
                 <div class="col-md-4">
                   <div class="form-group">
