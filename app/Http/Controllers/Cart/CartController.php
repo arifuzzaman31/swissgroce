@@ -169,6 +169,10 @@ class CartController extends Controller
 
             $total_discount      = 0;
             $total_buying_amount = 0;
+            $commision_percent = 0;
+            $commision_amount = 0;
+            $before_commision = 0;
+            $after_commision = 0;
 
             foreach (Cart::instance('shopping')->content() as $value) {
 
@@ -187,6 +191,10 @@ class CartController extends Controller
                 $details->user_id             = Auth::user()->id;
                 $details->quantity            = $value->qty;
                 $details->selling_price       = $value->price;
+                $details->seller_commision_percentage = $product->sub_category->seller_commision;
+                $details->seller_commision_amount = (float) ($value->price * $details->seller_commision_percentage)/100;
+                $details->price_before_commision = $value->price;
+                $details->price_after_commision = $value->price - $details->seller_commision_amount;
                 $details->buying_price        = $product->buying_price;
                 $details->total_buying_price  = $product->buying_price * $value->qty;
                 $details->total_selling_price = $value->price * $value->qty;
@@ -199,12 +207,17 @@ class CartController extends Controller
                 $total_discount += $value->qty * $value->options->discount;
                 // total buying amount
                 $total_buying_amount += $value->qty * $product->buying_price;
+
                 // minus from stock
                 $product->current_quantity = $product->current_quantity - $value->qty;
                 $product->total_sold       = $product->total_sold + $value->qty;
 
                 $product->update();
 
+                $commision_percent += $product->sub_category->seller_commision;
+                $commision_amount  += $details->seller_commision_amount;
+                $before_commision += $value->price;
+                $after_commision += $details->price_after_commision;
             }
 
             // if trial cart have product
@@ -258,6 +271,10 @@ class CartController extends Controller
             $order->cupon                  = $request->coupon_code;
             $order->discount               = $total_discount;
             $order->total_buying_amount    = $total_buying_amount;
+            $order->seller_commision_percentage = $commision_percent;
+            $order->seller_commision_amount = (float) $commision_amount;
+            $order->price_before_commision = $before_commision;
+            $order->price_after_commision  = $after_commision;
             $order->payment_status         = 0;
             $order->payment_method         = 0;
             $order->order_date             = date('Y-m-d');

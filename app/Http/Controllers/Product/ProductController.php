@@ -96,30 +96,29 @@ class ProductController extends Controller
 
     public function productList(Request $request)
     {
-        // return $request['category'];
-
+        
         $search_keyword = $request->keyword;
         $product        = Product::with([
             'category:id,category_name,category_native_name',
             'sub_category:id,sub_category_name,sub_category_native_name',
             'sub_sub_category:id,sub_sub_category_name,sub_sub_category_native_name',
             'brand:id,brand_name,brand_native_name',
-            'multiple_image:id,product_id,image_name',
+            'multiple_image:id,product_id,image_name'
         ])
             ->orderBy('updated_at', 'desc');
 
-        if ($request->category != 'undefined') {
+        if ($request->category != 'undefined' && $request->category != '') {
             $product->where('category_id', '=', $request->category);
         }
-        if ($request->sub_category != 'undefined') {
+        if ($request->sub_category != 'undefined' && $request->sub_category != '') {
             $product->where('sub_category_id', '=', $request->sub_category);
         }
 
-        if ($request->sub_sub_category != 'undefined') {
+        if ($request->sub_sub_category != 'undefined' && $request->sub_sub_category != '') {
             $product->where('sub_sub_category_id', '=', $request->sub_sub_category);
         }
 
-        if ($request->brand != 'undefined') {
+        if ($request->brand != 'undefined' && $request->brand != '') {
             $product->where('brand_id', '=', $request->brand);
         }
 
@@ -139,6 +138,7 @@ class ProductController extends Controller
                     ->orWhere('product_keyword', 'LIKE', '%' . $search_keyword . '%');
             });
         }
+        // $product = $product->get();
         $product = $product->paginate(12);
 
         return ProductResource::collection($product);
@@ -157,7 +157,7 @@ class ProductController extends Controller
 
     /**
      * Store a newly created resource in storage.
-     *
+     *ProductRequest
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
@@ -168,7 +168,6 @@ class ProductController extends Controller
 
         try
         {
-
             DB::beginTransaction();
 
             // product adding code will added here
