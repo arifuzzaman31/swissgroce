@@ -47,7 +47,6 @@
                 
                <!--cart product-->
                <div class="cart-section">
-
                  <div class="cart-item" v-if="section_active == 'cart'">
                 <table class="table-responsive mt-2" v-if="cartCount > 0">
                    <tbody>
@@ -76,7 +75,6 @@
                                </a>
                               </td>
                        </tr>
-
                    </tbody>
                </table>
 

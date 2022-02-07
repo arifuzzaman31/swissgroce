@@ -21482,7 +21482,7 @@ var EventBus = new Vue();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! D:\server\htdocs\swissgroce\resources\js\customer.js */"./resources/js/customer.js");
+module.exports = __webpack_require__(/*! D:\xampp\htdocs\swissgroce\resources\js\customer.js */"./resources/js/customer.js");
 
 
 /***/ })

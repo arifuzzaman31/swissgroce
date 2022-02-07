@@ -39,7 +39,7 @@ return [
     |
      */
 
-    'debug'           => false,
+    'debug'           => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -179,7 +179,7 @@ return [
         Intervention\Image\ImageServiceProvider::class,
         App\Providers\MailConfigServiceProvider::class,
         App\Providers\CredentialServiceProvider::class,
-        App\Providers\PwaSettingProvider::class,
+        // App\Providers\PwaSettingProvider::class,
 
     ],
 
