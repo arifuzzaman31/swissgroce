@@ -398,7 +398,9 @@ class OrderController extends Controller
 
     public function orderDetails($id)
     {
-        return OrderDetails::with('product:id,product_name,product_image')->where('order_id', '=', $id)->get();
+        return OrderDetails::with('product:id,product_name,product_image')
+                ->where('order_id', '=', $id)
+                ->get();
     }
 
     public function sendMail(Request $request)

@@ -347,6 +347,7 @@ class ProductController extends Controller
 
         try
         {
+             // return $request->all();
 
             DB::beginTransaction();
 
@@ -384,7 +385,8 @@ class ProductController extends Controller
             $product->selling_price       = $request->selling_price;
             $product->product_description = $request->description;
             $product->trialable           = $request->trialable;
-            $product->updated_by          = Auth::guard('admin')->user()->id;
+            $product->updated_by          = Auth::guard('admin')->check() ? Auth::guard('admin')->user()->id : 0;
+            $product->seller_id           = auth()->guard('seller')->check() ? auth()->guard('seller')->user()->id : 0;
 
             // if product have tag then make it string and save it to product keyword
             if ($request->product_tag) {
@@ -394,35 +396,45 @@ class ProductController extends Controller
 
             }
 
-            ProductSize::where('product_id', '=', $id)->delete();
             if ($request->product_size) {
-                foreach ($request->product_size as $value) {
+                ProductSize::where('product_id', '=', $id)->delete();
+                $dec_size = json_decode($request->product_size, true);
+                // return gettype($dec_size);
+                // return $dec_size;
+                foreach($dec_size as $value) {
                     $size             = new ProductSize;
-                    $size->size_id    = $value;
+                    $qty = 0;
+                    if (array_key_exists('pivot', $value)) {
+                        $qty += $value['pivot']['quantity'];
+                    } else {
+                        $qty += $value['quantity'];
+                    }
+                    $size->size_id    = $value['id'];
                     $size->product_id = $product->id;
+                    $size->quantity   = $qty;
                     $size->status     = 1;
                     $size->save();
                 }
 
             }
+
+            if ($request->product_color) {
             ProductColor::where('product_id', '=', $id)->delete();
-            if ($request->product_color) {
-                foreach ($request->product_color as $value) {
-                    $color             = new ProductColor;
-                    $color->color_id   = $value;
+                $dec_color = json_decode($request->product_color, true);
+                // return $dec_color;
+                foreach($dec_color as $value)
+                {
+                    $color             = new ProductColor();
+                    $qty = 0;
+                    if (array_key_exists('pivot', $value)) {
+                        $qty += $value['pivot']['quantity'];
+                    } else {
+                        $qty += $value['quantity'];
+                    }
+                   
+                    $color->color_id   = $value['id'];
                     $color->product_id = $product->id;
-                    $color->status     = 1;
-                    $color->save();
-                }
-
-            }
-
-            if ($request->product_color) {
-                ProductColor::where('product_id', '=', $id)->delete();
-                foreach ($request->product_color as $value) {
-                    $color             = new ProductColor;
-                    $color->color_id   = $value;
-                    $color->product_id = $product->id;
+                    $color->quantity   = $qty;
                     $color->status     = 1;
                     $color->save();
                 }
@@ -462,10 +474,8 @@ class ProductController extends Controller
             if ($request->product_tag) {
 
                 // delete old tag
-
                 ProductKeyword::where('product_id', '=', $id)->delete();
-
-                foreach ($request->product_tag as $value) {
+                foreach($request->product_tag as $value) {
 
                     $product_keyword               = new ProductKeyword;
                     $product_keyword->keyword_name = $value;
@@ -495,7 +505,6 @@ class ProductController extends Controller
             DB::commit();
             return response()->json(['status' => 'success', 'message' => 'Product updated !']);
         } catch (\Exception $e) {
-            return $e;
             DB::rollBack();
             return response()->json(['status' => 'error', 'message' => 'oops! something went wrong']);
         }

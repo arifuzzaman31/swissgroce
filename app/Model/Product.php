@@ -92,11 +92,12 @@ class Product extends Model
 
     public function color()
     {
-        return $this->belongsToMany('App\Model\Color', 'product_color');
+        return $this->belongsToMany('App\Model\Color', 'product_color')->withPivot('quantity');
     }
+    
     public function size()
     {
-        return $this->belongsToMany('App\Model\Size', 'product_size');
+        return $this->belongsToMany('App\Model\Size', 'product_size')->withPivot('quantity');
     }
 
     // rrelations with seller

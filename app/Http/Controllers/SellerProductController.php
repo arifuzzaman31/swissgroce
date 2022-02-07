@@ -6,6 +6,7 @@ use App\AllStatic;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductRequest;
 use App\Http\Resources\Product\ProductResource;
+use App\Http\Resources\SellerOrderDetailsResource;
 use App\Model\Brand;
 use App\Model\Category;
 use App\Model\Order\OrderDetails;
@@ -15,6 +16,7 @@ use App\Model\ProductImage;
 use App\Model\ProductKeyword;
 use App\Model\ProductSize;
 use App\Model\Size;
+use App\Model\Order\Order;
 use App\Model\SubCategory;
 use App\Model\SubCategoryBrand;
 use App\Model\SubSubCategory;
@@ -74,9 +76,60 @@ class SellerProductController extends Controller
             });
         }
         // $product = $product->get();
-        $product = $product->paginate(4);
+        $product = $product->paginate(12);
 
         return ProductResource::collection($product);
 
+    }
+
+    public function discountAdd(Request $request,$id)
+    {
+        try {
+            $product = Product::find($id);
+            $product->discount_type = $request->discount_type;
+            $product->discount_status = $request->discount_status;
+            $product->discount = $request->discount;
+            $product->discount_amount = $request->discount_amount;
+            $product->update();
+            
+            return response()->json(['status' => 'success', 'message' => 'Discount Added!']);
+
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'oops! something went wrong']);
+        }
+    }
+
+    public function sellerProduct(Request $request)
+    {
+        $details = OrderDetails::with('order','product','brand','category')
+                ->where('seller_id', Auth::guard('seller')->id());
+            $keyword = $request->keyword;
+            if ($keyword != '' && $keyword != 'undefined') {
+                // this three field  or combination doing a and comibination with all other combination in upper
+                $details = $details->whereHas('product',function($query) use($keyword){
+                    $query->where('product_name', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('product_native_name', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('product_keyword', 'LIKE', '%' . $keyword . '%');
+                });
+
+                $details = $details->whereHas('category',function($query) use($keyword){
+                    $query->where('category_name', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('category_native_name', 'LIKE', '%' . $keyword . '%');
+                });
+
+                $details = $details->whereHas('brand',function($query) use($keyword){
+                    $query->where('brand_name', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('brand_native_name', 'LIKE', '%' . $keyword . '%');
+                });
+
+                $details = $details->whereHas('order',function($query) use($keyword){
+                    $query->where('order_date', 'LIKE', '%'. $keyword .'%');
+                });
+
+                $details = $details->orWhere('selling_price', 'LIKE', '%' . $keyword . '%');
+            }
+                // ->get();
+        $details = $details->paginate(2);
+        return SellerOrderDetailsResource::collection($details);
     }
 }

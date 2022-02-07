@@ -18,7 +18,10 @@ class OrderDetails extends Model
     // relation with product 
     public function product()
     {
-    	return $this->belongsTo('App\Model\Product');
+    	return $this->belongsTo('App\Model\Product')->withDefault([
+            'id' => 0,
+            'product_name' => 'Not Found'
+        ]);
     }
 
     public function brand()
@@ -57,13 +60,20 @@ class OrderDetails extends Model
 
     public function size()
     {
-        return $this->belongsTo('App\Model\Size');
+        return $this->belongsTo('App\Model\Size')->withDefault([
+          'id'    =>  0,
+          'name'  =>  'N/A'
+        ]);
     }
 
 
     public function color()
     {
-        return $this->belongsTo('App\Model\Color');
+        return $this->belongsTo('App\Model\Color')->withDefault([
+          'id'    =>  0,
+          'name'  =>  'N/A',
+          'color_code'  =>  'N/A'
+        ]);
     }
 }
 

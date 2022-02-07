@@ -1,13 +1,14 @@
 // import { format } from 'date-fns';
+import  Swal from 'Swal';
 export default {
 
 
 	methods: {
 
-		playCartSound() {
-			var audio = new Audio(base_url + 'audio/success.mp3');
-			audio.play();
-		},
+		// playCartSound() {
+		// 	var audio = new Audio(base_url + 'audio/success.mp3');
+		// 	audio.play();
+		// },
 
 
 

@@ -59,5 +59,4 @@ Route::get('product/sub-sub-category/{id}/{slug?}', 'Front\WebController@subSubC
 
 Route::get('product-list', [WebController::class, 'productList']);
 Route::get('product/{id}/{slug}', 'Front\WebController@productDetails')->name('product.details')->where('slug', '.*');
-
 // asset list
