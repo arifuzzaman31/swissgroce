@@ -56,21 +56,21 @@
                 <span class="item-number">{{ product.quantity_unit }}</span>
               </div>
 
-              <div class="pro-avai">
-                <span class="item-name">AVAILABILITY:</span>
+              <div class="">
+                <span class="item-name"><b>Availability:</b></span>
                 <span class="item-val" v-if="product.current_quantity > 0"
                   >YES</span
                 >
-                <span class="item-val" v-else>NO</span>
+                <span class="item-val" v-else>No</span>
               </div>
 
-              <div class="pro-avai">
-                <span class="item-name">Brand:</span>
+              <div class="">
+                <span class="item-name"><b>Brand:</b></span>
                 <span class="item-val">{{ product.brand.brand_name }}</span>
               </div>
 
               <div class="pro-items">
-                <span class="item-name">ITEM NO.:</span>
+                <span class="item-name"><b>Item No.:</b></span>
                 <span class="item-number">ITM-#{{ product.id }}</span>
               </div>
               <div class="price">
@@ -99,7 +99,7 @@
               </div>
               <!-- color  -->
               <div class="pro-item" v-if="product.product_color.length > 0">
-                <span class="item-name">Color</span> <br />
+                <span class="item-name"><b>Color:</b></span> 
                 <div class="btn-group mb-2" data-toggle="buttons">
                   <a
                     v-for="clr in product.product_color"
@@ -127,12 +127,12 @@
 
               <!--size-->
               <div class="pro-item" v-if="product.product_size.length > 0">
-                <span class="item-name">Size</span> <br />
-                <div class="btn-group" data-toggle="buttons">
+                <span class="item-name"><b>Size:</b></span> 
+                <div class="btn-group btncolorProduct" data-toggle="buttons">
                   <label
                     v-for="sz in product.product_size"
                     :key="sz.id"
-                    class="btn btn-outline-danger"
+                    class="btn btn-outline-danger font-bold"
                     style="margin-right: 5px"
                     @click="changeSize(sz)"
                   >
@@ -511,5 +511,13 @@ export default {
   padding: 0px 10px 0px 10px;
   margin: 0px;
   font-size: 1.5em;
+}
+.btncolorProduct .btn-outline-danger{
+    color: #212529;
+    border-color: #fff;
+    border-radius: 10px;
+}
+.btncolorProduct .btn-outline-danger:hover{
+    color: #fff;
 }
 </style>

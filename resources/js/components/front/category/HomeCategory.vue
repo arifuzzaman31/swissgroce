@@ -10,7 +10,7 @@
                 </div>
                <div class="row category home-category" v-if="!isLoading">
                     <!-- end service 1-->
-                    <div class="col-lg-3 col-sm-4 col-6" v-for="(value,index) in categories" :key="index">
+                    <div class="col-lg-2 col-sm-3 col-4" v-for="(value,index) in categories" :key="index">
                     	<a :href="url+'product/category/'+value.id+'/'+value.category_slug">
                         <div class="box">
                             <div class="content">

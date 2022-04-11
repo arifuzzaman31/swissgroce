@@ -82,7 +82,7 @@ $categories = frontCategory();
                <div class="row category home-category">
                     <!-- end service 1-->
                     @foreach($categories as $cat)
-                    <div class="col-lg-3 col-sm-4 col-6">
+                    <div class="col-lg-2 col-sm-3 col-4">
                       <a href="{{ route('category.product',['id' => $cat->id,'slug' => str_replace(' ','-',$cat->category_name)]) }}" title="{{ $cat->category_name }}">
                         <div class="box">
                             <div class="content">

@@ -9,7 +9,7 @@
     </div>
     <div class="row category" v-if="category.sub_category.length > 0">
       <div
-        class="col-lg-3 col-sm-4 col-6"
+        class="col-lg-2 col-sm-3 col-4"
         v-for="(value, index) in category.sub_category"
         :key="index"
       >

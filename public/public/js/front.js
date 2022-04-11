@@ -2115,8 +2115,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 
 
 
@@ -6052,7 +6050,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* .discount-price{\r\n\ttext-decoration: line-through;\r\n} */\n.num[data-v-5f1758f8] {\r\n  display: inline;\n}\n.qty_text[data-v-5f1758f8] {\r\n  float: left;\r\n  /*width: 34px;*/\r\n  height: 40px;\r\n  line-height: 40px;\r\n  border: none;\r\n  background-color: transparent;\r\n  text-align: center;\r\n  padding: 0px 10px 0px 10px;\r\n  margin: 0px;\r\n  font-size: 1.5em;\n}\n.btncolorProduct .btn-outline-danger[data-v-5f1758f8]{\r\n    color: #212529;\r\n    border-color: #fff;\r\n    border-radius: 10px;\n}\n.btncolorProduct .btn-outline-danger[data-v-5f1758f8]:hover{\r\n    color: #fff;\n}\r\n", ""]);
 
 // exports
 
@@ -13579,7 +13577,7 @@ var render = function() {
           _vm._l(_vm.category.sub_category, function(value, index) {
             return _c(
               "div",
-              { key: index, staticClass: "col-lg-3 col-sm-4 col-6" },
+              { key: index, staticClass: "col-lg-2 col-sm-3 col-4" },
               [
                 _c(
                   "a",
@@ -14596,18 +14594,16 @@ var render = function() {
                 ])
               ]),
               _vm._v(" "),
-              _c("div", { staticClass: "pro-avai" }, [
-                _c("span", { staticClass: "item-name" }, [
-                  _vm._v("AVAILABILITY:")
-                ]),
+              _c("div", {}, [
+                _vm._m(0),
                 _vm._v(" "),
                 _vm.product.current_quantity > 0
                   ? _c("span", { staticClass: "item-val" }, [_vm._v("YES")])
-                  : _c("span", { staticClass: "item-val" }, [_vm._v("NO")])
+                  : _c("span", { staticClass: "item-val" }, [_vm._v("No")])
               ]),
               _vm._v(" "),
-              _c("div", { staticClass: "pro-avai" }, [
-                _c("span", { staticClass: "item-name" }, [_vm._v("Brand:")]),
+              _c("div", {}, [
+                _vm._m(1),
                 _vm._v(" "),
                 _c("span", { staticClass: "item-val" }, [
                   _vm._v(_vm._s(_vm.product.brand.brand_name))
@@ -14615,7 +14611,7 @@ var render = function() {
               ]),
               _vm._v(" "),
               _c("div", { staticClass: "pro-items" }, [
-                _c("span", { staticClass: "item-name" }, [_vm._v("ITEM NO.:")]),
+                _vm._m(2),
                 _vm._v(" "),
                 _c("span", { staticClass: "item-number" }, [
                   _vm._v("ITM-#" + _vm._s(_vm.product.id))
@@ -14659,9 +14655,7 @@ var render = function() {
               _vm._v(" "),
               _vm.product.product_color.length > 0
                 ? _c("div", { staticClass: "pro-item" }, [
-                    _c("span", { staticClass: "item-name" }, [_vm._v("Color")]),
-                    _vm._v(" "),
-                    _c("br"),
+                    _vm._m(3),
                     _vm._v(" "),
                     _c(
                       "div",
@@ -14702,14 +14696,12 @@ var render = function() {
               _vm._v(" "),
               _vm.product.product_size.length > 0
                 ? _c("div", { staticClass: "pro-item" }, [
-                    _c("span", { staticClass: "item-name" }, [_vm._v("Size")]),
-                    _vm._v(" "),
-                    _c("br"),
+                    _vm._m(4),
                     _vm._v(" "),
                     _c(
                       "div",
                       {
-                        staticClass: "btn-group",
+                        staticClass: "btn-group btncolorProduct",
                         attrs: { "data-toggle": "buttons" }
                       },
                       _vm._l(_vm.product.product_size, function(sz) {
@@ -14717,7 +14709,7 @@ var render = function() {
                           "label",
                           {
                             key: sz.id,
-                            staticClass: "btn btn-outline-danger",
+                            staticClass: "btn btn-outline-danger font-bold",
                             staticStyle: { "margin-right": "5px" },
                             on: {
                               click: function($event) {
@@ -14954,7 +14946,7 @@ var render = function() {
     _vm._v(" "),
     _c("section", { staticClass: "product-details mt30" }, [
       _c("div", { staticClass: "container" }, [
-        _vm._m(0),
+        _vm._m(5),
         _vm._v(" "),
         _c(
           "div",
@@ -14978,6 +14970,46 @@ var render = function() {
   ])
 }
 var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("span", { staticClass: "item-name" }, [
+      _c("b", [_vm._v("Availability:")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("span", { staticClass: "item-name" }, [
+      _c("b", [_vm._v("Brand:")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("span", { staticClass: "item-name" }, [
+      _c("b", [_vm._v("Item No.:")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("span", { staticClass: "item-name" }, [
+      _c("b", [_vm._v("Color:")])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("span", { staticClass: "item-name" }, [
+      _c("b", [_vm._v("Size:")])
+    ])
+  },
   function() {
     var _vm = this
     var _h = _vm.$createElement
@@ -15446,7 +15478,7 @@ var render = function() {
         _vm._l(_vm.saleProducts, function(value) {
           return _c(
             "div",
-            { key: value.id, staticClass: "col-6 col-lg-3 col-sm-4" },
+            { key: value.id, staticClass: "col-2 col-lg-2 col-sm-3" },
             [
               _c("single-product", {
                 attrs: { currency: _vm.currency, product: value }

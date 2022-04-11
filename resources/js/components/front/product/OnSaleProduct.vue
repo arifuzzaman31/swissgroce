@@ -9,7 +9,7 @@
     </div>
     <div class="row offers">
       <div
-        class="col-6 col-lg-3 col-sm-4"
+        class="col-2 col-lg-2 col-sm-3"
         v-for="value in saleProducts"
         :key="value.id"
       >
