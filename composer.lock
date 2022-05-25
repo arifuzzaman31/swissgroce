@@ -4,8 +4,47 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f8e5976030ff935643734a528365201f",
+    "content-hash": "75fcb0264de68ce7a40f1043337084b4",
     "packages": [
+        {
+            "name": "apility/nets-easy",
+            "version": "v2.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/apility/nets-easy-php.git",
+                "reference": "966e14b5a9c41c59ba17986f14d0843fd6c402e3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/apility/nets-easy-php/zipball/966e14b5a9c41c59ba17986f14d0843fd6c402e3",
+                "reference": "966e14b5a9c41c59ba17986f14d0843fd6c402e3",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": ">=5.5 <9.0",
+                "nesbot/carbon": ">=1.26 <3.0",
+                "php": "^7.3|^7.4|^8.0"
+            },
+            "require-dev": {
+                "vlucas/phpdotenv": ">=4.1 <5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Nets\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Nets Easy library",
+            "keywords": [
+                "nets",
+                "payment"
+            ],
+            "time": "2022-03-28T10:46:59+00:00"
+        },
         {
             "name": "asm89/stack-cors",
             "version": "1.3.0",
@@ -4515,6 +4554,7 @@
                 "mail",
                 "mailer"
             ],
+            "abandoned": "symfony/mailer",
             "time": "2019-11-12T09:31:26+00:00"
         },
         {

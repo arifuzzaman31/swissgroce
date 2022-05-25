@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^7.3",
+        "apility/nets-easy": "^2.1",
         "barryvdh/laravel-dompdf": "^0.8.6",
         "bumbummen99/shoppingcart": "^2.10.0",
         "cartalyst/stripe-laravel": "^13.0",

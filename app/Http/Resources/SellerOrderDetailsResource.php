@@ -51,6 +51,7 @@ class SellerOrderDetailsResource extends JsonResource
             'unit_discount'               => $this->unit_discount,
             'total_discount'              => $this->total_discount,
             'status'                      => $this->status,
+            'status_text'                 => getOrderStatus($this->status),
             'created_at'                  => $this->created_at,
             'updated_at'                  => $this->updated_at,
         ];

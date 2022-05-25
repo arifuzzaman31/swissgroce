@@ -64,7 +64,7 @@ class SellerProductController extends Controller
             $data  = explode(",", $date);
             $start = date_convert($data[0]);
             $end   = date_convert($data[1]);
-            $product->whereBetween('updated_at', [$start, $end]);
+            $product->whereBetween('updated_at', [$start,$end]);
         }
 
         if ($search_keyword != '') {
@@ -99,7 +99,7 @@ class SellerProductController extends Controller
         }
     }
 
-    public function sellerProduct(Request $request)
+    public function sellerOprderProduct(Request $request)
     {
         $details = OrderDetails::with('order','product','brand','category')
                 ->where('seller_id', Auth::guard('seller')->id());
@@ -128,8 +128,17 @@ class SellerProductController extends Controller
 
                 $details = $details->orWhere('selling_price', 'LIKE', '%' . $keyword . '%');
             }
+
+            if($request->date_range != '' && $request->date_range != 'undefined'){
+                $data = json_encode($request->date_range,true);
+                return $data[0];
+                $details = $details->orWhere('selling_price', 'LIKE', '%' . $keyword . '%');
+                $start = date_convert($data[0]);
+                $end   = date_convert($data[1]);
+                $details = $details->whereBetween('created_at', [$start,$end]);
+            }
                 // ->get();
-        $details = $details->paginate(2);
+        $details = $details->paginate(10);
         return SellerOrderDetailsResource::collection($details);
     }
 }

@@ -6,6 +6,7 @@ use App\Model\Setting\InstalltionSetting;
 use App\Model\Slider;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+
 function generate_order_no()
 {
     // this function will generate a five digit order number
@@ -67,6 +68,26 @@ function sideMenu($role_id)
 
     return $sidmenu;
 
+}
+
+function getOrderStatus($status)
+{
+    $text = 'Pending';
+
+    switch($status){
+        case '1':
+            $text = 'On Process';
+            break;
+        case '2':
+            $text = 'On Delivery';
+            break;
+        case '3':
+            $text = 'Delivered';
+            break;
+        default:
+            $text;
+    }
+    return $text;
 }
 
 // developer testing

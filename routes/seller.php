@@ -21,7 +21,7 @@ Route::group(['middleware' => 'seller', 'prefix' => 'seller'], function () {
     Route::post('product/{id}/discount', [SellerProductController::class,'discountAdd']);
     Route::delete('product/{id}/destroy', [ProductController::class,'destroy']);
     Route::get('logout', [SellerController::class, 'logout']);
-    Route::get('seller-product', [SellerProductController::class,'sellerProduct'])->name('seller-product');
+    Route::get('seller-ordered-product', [SellerProductController::class,'sellerOprderProduct'])->name('seller-product');
 });
 
 // seller product assets

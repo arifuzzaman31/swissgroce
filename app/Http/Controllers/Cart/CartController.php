@@ -17,6 +17,8 @@ use Auth;
 use Cart;
 use DB;
 use Illuminate\Http\Request;
+use Nets\Easy;
+use Nets\Easy\Payment;
 
 class CartController extends Controller
 {
@@ -334,6 +336,8 @@ class CartController extends Controller
                 return redirect()->route('Razorpay', $order_id);
             } elseif ($request->payment_method == AllStatic::$flutterwave) {
                 return redirect()->route('flutter.payment', $order_id);
+            } elseif ($request->payment_method == 7) {
+               return redirect()->route('NetEasy', $order_id);
             } else {
 
                 // default order will save as cash on delivery
