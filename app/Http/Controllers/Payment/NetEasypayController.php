@@ -19,44 +19,49 @@ class NetEasypayController extends Controller
 
 	    $this->netEasySecret = 'test-secret-key-45f83522ffff4f5fadda40fd610692c6';
 	    $this->checkoutKey = 'test-checkout-key-0f8564801b59493b8d1ec9661983c829';
+        // 'merchant_id' => '100044654',
 	}
     
     public function Initiate(Request $request)
     {
-        
-        $esy = Easy::setup([
-            'secret_key' =>  'test-secret-key-45f83522ffff4f5fadda40fd610692c6',
-            'checkout_key' => 'test-checkout-key-0f8564801b59493b8d1ec9661983c829',
-            'merchant_id' => '100044654',
-            // 'domain' => 'http://localhost/swissgroce/public'
-        ]);
 
-        // dd($esy);
+        $payload = '{
+            "checkout": {
+              "integrationType": "EmbeddedCheckout",
+              "url": "http://belontory.limmexbd.com/checkout.html",
+              "termsUrl": "http://belontory.limmexbd.com/terms.html"
+            },
+            "order": {
+              "items": [
+                {
+                  "reference": "ref42",
+                  "name": "Demo product",
+                  "quantity": 2,
+                  "unit": "hours",
+                  "unitPrice": 80000,
+                  "grossTotalAmount": 160000,
+                  "netTotalAmount": 160000
+                }
+              ],
+              "amount": 160000,
+              "currency": "SEK",
+              "reference": "Demo Order"
+            }
+          }';
+        assert(json_decode($payload) && json_last_error() == JSON_ERROR_NONE);
 
-            $payment = Payment::create([
-            'checkout' => [
-                'url' => 'http://localhost/swissgroce/public/neteasy/checkout',   // The exact URL where your checkout is hosted (except query parameters and fragments)
-                'termsUrl' => 'https://fashion.limmexbd.com/page/Trams-%26-conditions', // Your terms
-            ],
-            'order' => [
-                'currency' => 'NOK',
-                'reference' => '1',            // A unique reference for this specific order
-                'amount' => 10000,              // Total order amount in cents
-                'items' => [
-                    [
-                        'reference' => '1',        // A unique reference for this specific item
-                        'name' => 'Test',
-                        'quantity' => 1,
-                        'unit' => 'pcs',
-                        'unitPrice' => 8000,        // Price per unit except tax in cents
-                        'taxRate' => 25000,          // Taxrate (e.g 25.0 in this case),
-                        'taxAmount' => 2000,         // The total tax amount for this item in cents,
-                        'grossTotalAmount' => 10000, // Total for this item with tax in cents,
-                        'netTotalAmount' => 8000,    // Total for this item without tax in cents
-                    ]
-                ]
-            ]
-            ]);
+        $ch = curl_init('https://test.api.dibspayment.eu/v1/payments');
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, array(                                                                         
+                'Content-Type: application/json',
+                'Accept: application/json',
+                'Authorization: test-secret-key-45f83522ffff4f5fadda40fd610692c6'));                                                
+        $result = curl_exec($ch);
+        return $result;
+        // echo($result);
+        // dd($result);
     }
 
     public function checkfile()
