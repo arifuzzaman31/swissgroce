@@ -7289,7 +7289,7 @@ var render = function() {
       _c("div", { staticClass: "modal-dialog modal-lg" }, [
         _c("div", { staticClass: "modal-content" }, [
           _c("div", { staticClass: "modal-header" }, [
-            _c("h3", { staticClass: "m-t-none m-b" }, [
+            _c("h4", { staticClass: "m-t-none m-b" }, [
               _vm._v("Assinging Permission To "),
               _c("strong", { staticClass: "text-primary" }, [
                 _vm._v(_vm._s(_vm.role.role_name))

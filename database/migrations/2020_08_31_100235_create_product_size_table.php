@@ -18,6 +18,7 @@ class CreateProductSizeTable extends Migration
             $table->integer('product_id');
             $table->integer('size_id');
             $table->integer('quantity')->nullable()->default(0);
+            $table->integer('stock_qty')->default(0);
             $table->tinyInteger('status')->default(0);
             $table->timestamps();
         });

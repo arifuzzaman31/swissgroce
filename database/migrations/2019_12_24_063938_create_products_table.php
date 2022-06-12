@@ -15,6 +15,7 @@ class CreateProductsTable extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('seller_id')->nullable()->default(0);
             $table->integer('category_id');
             $table->integer('sub_category_id');
             $table->integer('sub_sub_category_id')->nullable()->default(0);

@@ -21,8 +21,8 @@ class CreateSubCategoriesTable extends Migration
             $table->string('icon')->nullable();
             $table->tinyInteger('home_view')->default(1);
             $table->tinyInteger('status')->default(1);
+            $table->double('seller_commision')->default(0);
             $table->timestamps();
-
             // relationship 
             // $table->foreign('category_id')->references('id')->on('category')->onDelete('cascade');
         });

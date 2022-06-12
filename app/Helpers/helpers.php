@@ -1,10 +1,12 @@
 <?php
 use App\AllStatic;
+use App\Model\OTP;
 use App\Model\Setting\DeliverySlotSetting;
 use App\Model\Setting\InstalltionSetting;
 use App\Model\Slider;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+
 function generate_order_no()
 {
     // this function will generate a five digit order number
@@ -15,6 +17,21 @@ function generate_order_no()
         $code = $data->id + 1;
     }
     return $code;
+}
+
+function currentFileSystem()
+{
+    $file_system = env('CURRENT_FILE_SYSTEM');
+    return $file_system ? $file_system : 'public';
+}
+
+function fileBaseUrl()
+{
+    $file_system = env('CURRENT_FILE_SYSTEM');
+    if ($file_system == 's3') {
+        return "https://s3.bido.live/images";
+    }
+    return url('images/');
 }
 
 function sideMenu($role_id)
@@ -51,6 +68,26 @@ function sideMenu($role_id)
 
     return $sidmenu;
 
+}
+
+function getOrderStatus($status)
+{
+    $text = 'Pending';
+
+    switch($status){
+        case '1':
+            $text = 'On Process';
+            break;
+        case '2':
+            $text = 'On Delivery';
+            break;
+        case '3':
+            $text = 'Delivered';
+            break;
+        default:
+            $text;
+    }
+    return $text;
 }
 
 // developer testing
@@ -318,4 +355,25 @@ function getPwaSplashName()
 
     return $all_image;
 
+}
+
+function codeVerfication($mobile_no, $code)
+{
+    $current_time = date('Y-m-d H:i:s');
+    $otp          = OTP::where('phone', $mobile_no)
+        ->where('code', $code)
+        ->first();
+    if ($otp) {
+        $expired_time = date('Y-m-d H:i:s', strtotime($otp->created_at . "+3 minutes"));
+        if ($current_time <= $expired_time) {
+            OTP::where('phone', $mobile_no)
+                ->delete();
+            return ['verified' => true, 'message' => 'Your Account is verified now'];
+        } else {
+            return ['verified' => false, 'message' => 'Your Code is Expired'];
+        }
+
+    } else {
+        return ['verified' => false, 'message' => 'Invalid OTP !'];
+    }
 }

@@ -2599,8 +2599,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
-/* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 //
 //
 //
@@ -2643,8 +2641,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-
-
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["category"],
   data: function data() {
@@ -2667,8 +2663,6 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _vue_assets__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../vue-assets */ "./resources/js/vue-assets.js");
-/* harmony import */ var _mixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../mixin */ "./resources/js/mixin.js");
 //
 //
 //
@@ -2705,8 +2699,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-
-
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["sub_category"],
   data: function data() {
@@ -2806,6 +2798,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2824,7 +2823,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.isLoading = true;
-      axios.get(base_url + 'home-offers').then(function (response) {
+      axios.get(base_url + "home-offers").then(function (response) {
         _this.offers = response.data.data;
         _this.isLoading = false;
       });
@@ -13846,7 +13845,7 @@ var render = function() {
                     attrs: { href: _vm.url + "offers" }
                   },
                   [
-                    _vm._v(" View All Offer "),
+                    _vm._v("\n        View All Offer "),
                     _c("i", { staticClass: "lni-arrow-right" })
                   ]
                 )
@@ -15156,8 +15155,8 @@ var render = function() {
             {
               name: "lazy",
               rawName: "v-lazy",
-              value: _vm.product.feature_image,
-              expression: "product.feature_image"
+              value: _vm.product.thumb_image,
+              expression: "product.thumb_image"
             }
           ],
           staticClass: "img-fluid"

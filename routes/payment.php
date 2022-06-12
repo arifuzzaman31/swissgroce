@@ -64,6 +64,9 @@ Route::group(['middleware'=>'auth'],function(){
 // for Initiate the order
 Route::get('Razorpay/{order_id}','Payment\RazorpayController@Initiate')->name('Razorpay');
 
+Route::get('NetEasy/{order_id}','Payment\NetEasypayController@Initiate')->name('NetEasy');
+Route::get('neteasy/checkout','Payment\NetEasypayController@checkfile')->name('neteasy/checkout');
+
 // for Payment complete
 Route::post('payment-complete','Payment\RazorpayController@Complete');
 

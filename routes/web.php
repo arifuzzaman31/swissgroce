@@ -15,7 +15,7 @@ Route::get('related-product/{sub_cat_id}/{id}', 'Front\WebController@relatedDeal
 
 Route::post('user/subscribe', 'Front\WebController@subscribe');
 
-Route::get('product/category/{id}/{slug}', 'Front\WebController@categoryProduct')->name('category.product')->where('slug', '.*');
+// Route::get('product/category/{id}/{slug}', 'Front\WebController@categoryProduct')->name('category.product')->where('slug', '.*');
 
 // product details
 

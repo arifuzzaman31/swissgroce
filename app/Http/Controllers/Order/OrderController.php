@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Order;
 
 use App\AllStatic;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use App\Model\Order\Order;
 use App\Model\Order\OrderDetails;
 use App\Model\Order\TrialProduct;
@@ -11,7 +12,6 @@ use App\Model\Product;
 use App\Model\Setting\ShippingArea;
 use App\Model\Setting\ShopSetting;
 use DB;
-use Illuminate\Http\Request;
 use PDF;
 use \Mail;
 
@@ -398,7 +398,9 @@ class OrderController extends Controller
 
     public function orderDetails($id)
     {
-        return OrderDetails::with('product:id,product_name,product_image')->where('order_id', '=', $id)->get();
+        return OrderDetails::with('product:id,product_name,product_image')
+                ->where('order_id', '=', $id)
+                ->get();
     }
 
     public function sendMail(Request $request)

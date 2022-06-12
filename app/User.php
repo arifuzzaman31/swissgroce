@@ -2,13 +2,13 @@
 
 namespace App;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use Notifiable;
+    use HasApiTokens, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -16,7 +16,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name','email','phone','location_id','avatar','password'
+        'name', 'email', 'phone', 'location_id', 'avatar', 'password',
     ];
 
     /**
@@ -37,25 +37,24 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    // relation with order 
+    // relation with order
 
     public function order()
     {
         return $this->hasMany('App\Model\Order\Order');
-    } 
+    }
 
     public function location()
     {
         return $this->belongsTo('App\Model\Setting\ShippingArea')->withDefault([
-            'id' => 0,
-            'city' => 'Not Found'
+            'id'   => 0,
+            'city' => 'Not Found',
         ]);
-    } 
+    }
 
     public function user_coupon()
     {
         return $this->hasOne('App\Model\Coupon\UserCoupon');
     }
 
-    
 }

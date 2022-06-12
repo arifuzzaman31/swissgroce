@@ -2101,6 +2101,43 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2109,15 +2146,16 @@ __webpack_require__.r(__webpack_exports__);
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_1___default.a
   },
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_2__["default"]],
-  props: ['categories'],
+  props: ["categories"],
   data: function data() {
     return {
       subcategory: {
-        'category': '',
-        'name': '',
-        'native_name': '',
-        'image': '',
-        'status': 1
+        category: "",
+        name: "",
+        native_name: "",
+        image: "",
+        status: 1,
+        seller_commision: 0
       },
       button_name: "Save",
       validation_error: null
@@ -2143,15 +2181,15 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.button_name = "Saving...";
-      axios.post(base_url + 'admin/sub-category', this.subcategory).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#modal-form').modal('hide');
+      axios.post(base_url + "admin/sub-category", this.subcategory).then(function (response) {
+        if (response.data.status === "success") {
+          $("#modal-form").modal("hide");
 
           _this.resetForm();
 
           _this.successMessage(response.data);
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('sub-category-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("sub-category-created");
           _this.button_name = "Save";
         } else {
           _this.successMessage(response.data);
@@ -2175,11 +2213,11 @@ __webpack_require__.r(__webpack_exports__);
     },
     resetForm: function resetForm() {
       this.subcategory = {
-        'category': '',
-        'name': '',
-        'native_name': '',
-        'image': '',
-        'status': 1
+        category: "",
+        name: "",
+        native_name: "",
+        image: "",
+        status: 1
       };
       this.validation_error = null;
     }
@@ -2297,6 +2335,49 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2305,18 +2386,19 @@ __webpack_require__.r(__webpack_exports__);
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_1___default.a
   },
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_2__["default"]],
-  props: ['categories'],
+  props: ["categories"],
   data: function data() {
     return {
       subcategory: {
-        'id': '',
-        'category': '',
-        'name': '',
-        'native_name': '',
-        'image': '',
-        'view_image': '',
-        'status': 1,
-        'image_status': 'unchanged'
+        id: "",
+        category: "",
+        name: "",
+        native_name: "",
+        image: "",
+        view_image: "",
+        status: 1,
+        seller_commsion: 0,
+        image_status: "unchanged"
       },
       button_name: "Update",
       validation_error: null
@@ -2325,12 +2407,12 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this = this;
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('update-sub-category', function (id) {
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("update-sub-category", function (id) {
       _this.subcategory.id = id;
 
       _this.getSubCategory(id);
 
-      $('#update-sub-category').modal('show');
+      $("#update-sub-category").modal("show");
     });
   },
   methods: {
@@ -2353,12 +2435,13 @@ __webpack_require__.r(__webpack_exports__);
     getSubCategory: function getSubCategory(id) {
       var _this2 = this;
 
-      axios.get(base_url + 'admin/sub-category/' + id + '/edit').then(function (response) {
+      axios.get(base_url + "admin/sub-category/" + id + "/edit").then(function (response) {
         // console.log(response.data.sub_category);
         _this2.subcategory.name = response.data.data.sub_category_name;
         _this2.subcategory.native_name = response.data.data.sub_category_native_name;
         _this2.subcategory.view_image = response.data.data.image;
         _this2.subcategory.status = response.data.data.status;
+        _this2.subcategory.seller_commision = response.data.data.seller_commision;
         _this2.subcategory.category = response.data.data.category_id;
       });
     },
@@ -2366,15 +2449,15 @@ __webpack_require__.r(__webpack_exports__);
       var _this3 = this;
 
       this.button_name = "Updating....";
-      axios.post(base_url + 'admin/sub-category/update/' + this.subcategory.id, this.subcategory).then(function (response) {
-        if (response.data.status === 'success') {
-          $('#update-sub-category').modal('hide');
+      axios.post(base_url + "admin/sub-category/update/" + this.subcategory.id, this.subcategory).then(function (response) {
+        if (response.data.status === "success") {
+          $("#update-sub-category").modal("hide");
 
           _this3.resetForm();
 
           _this3.successMessage(response.data);
 
-          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('sub-category-created');
+          _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("sub-category-created");
           _this3.button_name = "Update";
         } else {
           _this3.successMessage(response.data);
@@ -2398,14 +2481,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     resetForm: function resetForm() {
       this.subcategory = {
-        'id': '',
-        'category': '',
-        'name': '',
-        'native_name': '',
-        'image': '',
-        'view_image': '',
-        'status': 1,
-        'image_status': 'unchanged'
+        id: "",
+        category: "",
+        name: "",
+        native_name: "",
+        image: "",
+        view_image: "",
+        status: 1,
+        image_status: "unchanged"
       };
       this.validation_error = null;
     }
@@ -2546,6 +2629,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -2553,35 +2649,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['categories', 'brands'],
+  props: ["categories", "brands"],
   components: {
-    'pagination': _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
-    'update-sub-category': _EditSubCategory__WEBPACK_IMPORTED_MODULE_3__["default"],
+    pagination: _pagination_Pagination__WEBPACK_IMPORTED_MODULE_2__["default"],
+    "update-sub-category": _EditSubCategory__WEBPACK_IMPORTED_MODULE_3__["default"],
     Multiselect: vue_multiselect__WEBPACK_IMPORTED_MODULE_4___default.a
   },
   data: function data() {
     return {
       sub_categories: [],
       isLoading: false,
-      keyword: '',
+      keyword: "",
       category: {
-        id: '',
-        category_name: 'Filter By Category',
-        category_native_name: 'Filter By Category'
+        id: "",
+        category_name: "Filter By Category",
+        category_native_name: "Filter By Category"
       },
       url: base_url
     };
   },
   mounted: function mounted() {
-    // this  will not work in eventBus that why 
+    // this  will not work in eventBus that why
     // we are initializing with _this
     // $(".select2_demo_2").select2();
     var _this = this;
 
     _this.sub_category();
 
-    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on('sub-category-created', function () {
-      // getting updated data when insert update delete happend 
+    _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$on("sub-category-created", function () {
+      // getting updated data when insert update delete happend
       _this.sub_category();
     });
   },
@@ -2591,7 +2687,7 @@ __webpack_require__.r(__webpack_exports__);
 
       var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
       this.isLoading = true;
-      axios.get(base_url + 'admin/sub-category-list?page=' + page + '&keyword=' + this.keyword + '&category=' + this.category.id).then(function (response) {
+      axios.get(base_url + "admin/sub-category-list?page=" + page + "&keyword=" + this.keyword + "&category=" + this.category.id).then(function (response) {
         _this2.sub_categories = response.data;
         _this2.isLoading = false;
       });
@@ -2600,25 +2696,25 @@ __webpack_require__.r(__webpack_exports__);
       var vm = this;
       vm.sub_category(pageNo);
     },
-    // edit category 
+    // edit category
     edit: function edit(id) {
-      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit('update-sub-category', id);
+      _vue_assets__WEBPACK_IMPORTED_MODULE_0__["EventBus"].$emit("update-sub-category", id);
     },
-    // delete category 
+    // delete category
     deleteCategory: function deleteCategory(id) {
       var _this3 = this;
 
       Swal.fire({
-        title: 'Are you sure ?',
+        title: "Are you sure ?",
         text: "You won't be able to revert this!",
-        type: 'warning',
+        type: "warning",
         showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, delete it!'
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
       }, function () {}).then(function (result) {
         if (result.value) {
-          axios.get(base_url + 'admin/sub-category/delete/' + id).then(function (res) {
+          axios.get(base_url + "admin/sub-category/delete/" + id).then(function (res) {
             _this3.successMessage(res.data);
 
             _this3.sub_category();
@@ -2627,11 +2723,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     clearFilter: function clearFilter() {
-      this.keyword = '';
+      this.keyword = "";
       this.category = {
-        id: '',
-        category_name: 'Filter By Category',
-        category_native_name: 'Filter By Category'
+        id: "",
+        category_name: "Filter By Category",
+        category_native_name: "Filter By Category"
       };
       this.sub_category();
     }
@@ -8987,7 +9083,13 @@ var render = function() {
                             return _c(
                               "option",
                               { key: value.id, domProps: { value: value.id } },
-                              [_vm._v(_vm._s(value.category_name))]
+                              [
+                                _vm._v(
+                                  "\n                    " +
+                                    _vm._s(value.category_name) +
+                                    "\n                  "
+                                )
+                              ]
                             )
                           })
                         ],
@@ -9095,6 +9197,39 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Seller Comission %")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.subcategory.seller_commision,
+                            expression: "subcategory.seller_commision"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          placeholder: "Seller Comission Percentage"
+                        },
+                        domProps: { value: _vm.subcategory.seller_commision },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.subcategory,
+                              "seller_commision",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Status *")]),
                       _vm._v(" "),
                       _c(
@@ -9146,7 +9281,7 @@ var render = function() {
                       _c(
                         "button",
                         {
-                          staticClass: "btn btn-lg  btn-primary float-right ",
+                          staticClass: "btn btn-lg btn-primary float-right",
                           attrs: { type: "submit" }
                         },
                         [_c("strong", [_vm._v(_vm._s(_vm.button_name))])]
@@ -9183,7 +9318,11 @@ var render = function() {
                             "ul",
                             _vm._l(_vm.validation_error, function(error) {
                               return _c("li", { staticClass: "text-danger" }, [
-                                _vm._v(_vm._s(error[0]))
+                                _vm._v(
+                                  "\n                    " +
+                                    _vm._s(error[0]) +
+                                    "\n                  "
+                                )
                               ])
                             }),
                             0
@@ -9318,7 +9457,13 @@ var render = function() {
                             return _c(
                               "option",
                               { key: value.id, domProps: { value: value.id } },
-                              [_vm._v(_vm._s(value.category_name))]
+                              [
+                                _vm._v(
+                                  "\n                    " +
+                                    _vm._s(value.category_name) +
+                                    "\n                  "
+                                )
+                              ]
                             )
                           })
                         ],
@@ -9426,6 +9571,39 @@ var render = function() {
                     ]),
                     _vm._v(" "),
                     _c("div", { staticClass: "form-group" }, [
+                      _c("label", [_vm._v("Seller Comission %")]),
+                      _vm._v(" "),
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.subcategory.seller_commision,
+                            expression: "subcategory.seller_commision"
+                          }
+                        ],
+                        staticClass: "form-control",
+                        attrs: {
+                          type: "text",
+                          placeholder: "Seller Comission Percentage"
+                        },
+                        domProps: { value: _vm.subcategory.seller_commision },
+                        on: {
+                          input: function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.$set(
+                              _vm.subcategory,
+                              "seller_commision",
+                              $event.target.value
+                            )
+                          }
+                        }
+                      })
+                    ]),
+                    _vm._v(" "),
+                    _c("div", { staticClass: "form-group" }, [
                       _c("label", [_vm._v("Status *")]),
                       _vm._v(" "),
                       _c(
@@ -9477,7 +9655,7 @@ var render = function() {
                       _c(
                         "button",
                         {
-                          staticClass: "btn btn-lg  btn-primary float-right ",
+                          staticClass: "btn btn-lg btn-primary float-right",
                           attrs: { type: "submit" }
                         },
                         [_c("strong", [_vm._v(_vm._s(_vm.button_name))])]
@@ -9533,7 +9711,11 @@ var render = function() {
                             "ul",
                             _vm._l(_vm.validation_error, function(error) {
                               return _c("li", { staticClass: "text-danger" }, [
-                                _vm._v(_vm._s(error[0]))
+                                _vm._v(
+                                  "\n                    " +
+                                    _vm._s(error[0]) +
+                                    "\n                  "
+                                )
                               ])
                             }),
                             0
@@ -9675,7 +9857,7 @@ var render = function() {
                     }
                   }
                 },
-                [_vm._v("Clear Filter")]
+                [_vm._v("\n              Clear Filter\n            ")]
               )
             ])
           ]),
@@ -9717,6 +9899,8 @@ var render = function() {
                             _c("td", [
                               _vm._v(_vm._s(value.sub_category_native_name))
                             ]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(value.seller_commision))]),
                             _vm._v(" "),
                             _c("td", [
                               _vm._v(_vm._s(value.category.category_name))
@@ -9856,6 +10040,8 @@ var staticRenderFns = [
         _c("th", [_vm._v("Sub Category Name")]),
         _vm._v(" "),
         _c("th", [_vm._v("Native Name")]),
+        _vm._v(" "),
+        _c("th", [_vm._v("Seller Commision")]),
         _vm._v(" "),
         _c("th", [_vm._v("Category")]),
         _vm._v(" "),

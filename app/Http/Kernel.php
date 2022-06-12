@@ -54,6 +54,7 @@ class Kernel extends HttpKernel
     protected $routeMiddleware = [
         'auth'             => \App\Http\Middleware\Authenticate::class,
         'code'             => \App\Http\Middleware\CodecanyonMiddleware::class,
+        'seller'           => \App\Http\Middleware\SellerCheck::class,
         'permission'       => \App\Http\Middleware\CheckPermission::class,
         'demo'             => \App\Http\Middleware\DemoMiddleware::class,
         'auth.basic'       => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,

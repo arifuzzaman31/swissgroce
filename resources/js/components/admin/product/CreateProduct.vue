@@ -165,6 +165,29 @@
                     />
                   </div>
                 </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Cost Price/Quantity*</label>
+                    <input
+                      type="text"
+                      v-model="product.buying_price"
+                      class="form-control"
+                      placeholder="Cost Price or Buying Price"
+                    />
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Sale Price/Quantity*</label>
+                    <input
+                      type="text"
+                      v-model="product.selling_price"
+                      class="form-control"
+                      placeholder="Sale Price or Saling Price"
+                    />
+                  </div>
+                </div>
 
                 <div class="col-md-4">
                   <div class="form-group">
@@ -194,102 +217,8 @@
                     ></multiselect>
                   </div>
                 </div>
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label>Chose Size</label>
-                    <multiselect
-                      v-model="product.size"
-                      id="ajax"
-                      label="name"
-                      track-by="id"
-                      placeholder="Type to search"
-                      open-direction="bottom"
-                      :options="sizes"
-                      :multiple="true"
-                      :searchable="true"
-                      :internal-search="true"
-                      :clear-on-select="false"
-                      :close-on-select="false"
-                      :options-limit="300"
-                      :limit="6"
-                      :max-height="600"
-                      :show-no-results="false"
-                      :hide-selected="true"
-                    >
-                      <template slot="tag" slot-scope="{ option, remove }"
-                        ><span class="custom__tag"
-                          ><span>{{ option.name }}</span
-                          ><span class="custom__remove" @click="remove(option)">
-                            X</span
-                          ></span
-                        ></template
-                      >
-                      <template slot="clear" slot-scope="props">
-                        <div
-                          class="multiselect__clear"
-                          v-if="product.size.length"
-                          @mousedown.prevent.stop="clearAll(props.search)"
-                        ></div> </template
-                      ><span slot="noResult"
-                        >Oops! No elements found. Consider changing the search
-                        query.</span
-                      >
-                    </multiselect>
-                  </div>
-                </div>
+
                 <!-- color  -->
-                <div class="col-md-4">
-                  <div class="form-group">
-                    <label>Chose Color</label>
-                    <label>Chose Color</label>
-                    <span class="float-right" @click="colorModal()"
-                      >Add Color</span
-                    >
-                    <multiselect
-                      v-model="product.color"
-                      id="ajax"
-                      label="name"
-                      track-by="id"
-                      placeholder="Type to search"
-                      open-direction="bottom"
-                      :options="colors"
-                      :multiple="true"
-                      :searchable="true"
-                      :internal-search="true"
-                      :clear-on-select="false"
-                      :close-on-select="false"
-                      :options-limit="300"
-                      :limit="6"
-                      :max-height="600"
-                      :show-no-results="false"
-                      :hide-selected="true"
-                    >
-                      <template slot="tag" slot-scope="{ option, remove }"
-                        ><span
-                          class="custom__tag"
-                          :style="{
-                            color: '#fff',
-                            'background-color': option.color_code,
-                          }"
-                          ><span>{{ option.name }}</span
-                          ><span class="custom__remove" @click="remove(option)">
-                            ❌</span
-                          ></span
-                        ></template
-                      >
-                      <template slot="clear" slot-scope="props">
-                        <div
-                          class="multiselect__clear"
-                          v-if="product.color.length"
-                          @mousedown.prevent.stop="clearAll(props.search)"
-                        ></div> </template
-                      ><span slot="noResult"
-                        >Oops! No elements found. Consider changing the search
-                        query.</span
-                      >
-                    </multiselect>
-                  </div>
-                </div>
 
                 <div class="col-md-3" v-if="trial_setting.status == 1">
                   <div class="form-group">
@@ -320,7 +249,7 @@
                         ><span class="fileinput-new"
                           ><i class="fa fa-camera"></i> Chose Image</span
                         >
-                        <span class="fileinput-exists">Change Iimage</span
+                        <span class="fileinput-exists">Change Image</span
                         ><input type="file" name="..." @change="onImageChange"
                       /></span>
                       <img
@@ -350,7 +279,7 @@
                         ><span class="fileinput-new"
                           ><i class="fa fa-camera"></i> Chose Image</span
                         >
-                        <span class="fileinput-exists">Change Iimage</span
+                        <span class="fileinput-exists">Change Image</span
                         ><input
                           id="attachments"
                           type="file"
@@ -376,10 +305,167 @@
                         class=""
                         style="background: red; cursor: pointer"
                         @click.prevent="removeAttachment(attachment)"
-                        ><button class="btn btn-xs btn-danger">
-                          Remove
-                        </button></span
+                        ><button class="btn btn-xs btn-danger">X</button></span
                       >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Chose Color Optional</label>
+                    <span class="float-right" @click="colorModal()"
+                      >Add Color</span
+                    >
+                    <multiselect
+                      v-model="selected_color"
+                      id="ajax"
+                      label="name"
+                      track-by="id"
+                      placeholder="Choose Color"
+                      open-direction="bottom"
+                      :options="colors"
+                      :searchable="true"
+                      :internal-search="true"
+                      :clear-on-select="true"
+                      :close-on-select="true"
+                      :max-height="600"
+                      :show-no-results="false"
+                      :hide-selected="true"
+                      @input="onColorChange"
+                    >
+                    </multiselect>
+                  </div>
+                  <div class="row" v-if="product.color.length > 0">
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <h4>Color Variation</h4>
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Color</th>
+                              <th>Qty</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            <tr
+                              v-for="(product_color, index) in product.color"
+                              :key="product_color.id"
+                            >
+                              <td>
+                                <p
+                                  class="badge"
+                                  :style="{
+                                    'background-color':
+                                      product_color.color_code,
+                                  }"
+                                >
+                                  {{ product_color.name }}
+                                </p>
+                              </td>
+                              <td>
+                                <input
+                                  type="number"
+                                  name=""
+                                  v-model="product.color[index].quantity"
+                                  id=""
+                                  class="form-control"
+                                />
+                              </td>
+                              <td>
+                                <a
+                                  href=""
+                                  @click.prevent="removeProductColor(index)"
+                                  class="btn btn-danger"
+                                  >X</a
+                                >
+                              </td>
+                            </tr>
+                            <tr>
+                              <td></td>
+                              <td>
+                                <strong>TOTAL: {{ totalColorQty }}</strong>
+                              </td>
+                              <td></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Chose Size optional</label>
+                    <multiselect
+                      v-model="selected_size"
+                      id="ajax"
+                      label="name"
+                      track-by="id"
+                      placeholder="Choose Size"
+                      open-direction="bottom"
+                      :options="sizes"
+                      :searchable="true"
+                      :internal-search="true"
+                      :clear-on-select="true"
+                      :close-on-select="true"
+                      :max-height="600"
+                      :show-no-results="false"
+                      :hide-selected="true"
+                      @input="onSizeChange"
+                    >
+                    </multiselect>
+                  </div>
+                  <div class="row" v-if="product.size.length > 0">
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <h4>Size Variation</h4>
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Size</th>
+                              <th>Qty</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            <tr
+                              v-for="(product_size, index) in product.size"
+                              :key="product_size.id"
+                            >
+                              <td>{{ product_size.name }}</td>
+                              <td>
+                                <input
+                                  type="number"
+                                  name=""
+                                  value="1"
+                                  id=""
+                                  class="form-control"
+                                  v-model="product.size[index].quantity"
+                                />
+                              </td>
+                              <td>
+                                <a
+                                  href=""
+                                  @click.prevent="removeProductSize(index)"
+                                  class="btn btn-danger"
+                                  >X</a
+                                >
+                              </td>
+                            </tr>
+                            <tr>
+                              <td></td>
+                              <td>
+                                <strong>TOTAL: {{ totalSizeQty }}</strong>
+                              </td>
+                              <td></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -507,6 +593,9 @@ export default {
         status: 1,
       },
 
+      selected_color: null,
+      selected_size: null,
+
       color_form: {
         from: "createproduct",
         name: "",
@@ -535,6 +624,7 @@ export default {
 
   mounted() {
     this.getColors();
+    this.getSize();
   },
 
   methods: {
@@ -605,16 +695,13 @@ export default {
         );
       }
       if (this.product.size.length > 0) {
-        this.product.size.forEach((siz, i) =>
-          this.data.append(`product_size[${i}]`, siz.id)
-        );
+        this.data.append("product_size", JSON.stringify(this.product.size));
+        this.data.append("total_size_qty", this.totalSizeQty);
       }
       if (this.product.color.length > 0) {
-        this.product.color.forEach((col, i) =>
-          this.data.append(`product_color[${i}]`, col.id)
-        );
+        this.data.append("product_color", JSON.stringify(this.product.color));
+        this.data.append("total_color_qty", this.totalColorQty);
       }
-      // this.data.append('product_tag[]',this.product.product_tag);
       this.data.append("status", this.product.status);
     },
     removeAttachment(attachment) {
@@ -691,11 +778,9 @@ export default {
       this.product.sub_category = "";
       this.product.sub_sub_category = "";
       this.product.brand = "";
-      this.product.size = "";
       this.sub_categories = [];
       this.sub_sub_categories = [];
       this.brands = [];
-      this.sizes = [];
       if (this.product.category === "") {
         this.sub_categories = [];
       } else {
@@ -704,25 +789,16 @@ export default {
           .get(base_url + "admin/get-subcategory/" + this.product.category.id)
           .then((response) => {
             this.sub_categories = response.data;
-            this.getSizeByCategory();
             this.isCategoryLoading = false;
           });
       }
     },
-    getSizeByCategory() {
-      this.product.size = "";
-      this.sizes = [];
-      if (this.product.category === "") {
-        this.sizes = [];
-      } else {
-        this.isCategoryLoading = true;
-        axios
-          .get(base_url + "admin/get-sizes/" + this.product.category.id)
-          .then((response) => {
-            this.sizes = response.data;
-            this.isCategoryLoading = false;
-          });
-      }
+    getSize() {
+      axios
+        .get(base_url + "admin/size-list?no_paginate=yes")
+        .then((response) => {
+          this.sizes = response.data;
+        });
     },
 
     getSubSubCategories() {
@@ -835,6 +911,8 @@ export default {
         selling_price: "",
         product_tag: [],
         image: "",
+        color: [],
+        size: [],
         attachments: [],
         description: "",
         status: 1,
@@ -845,6 +923,77 @@ export default {
       this.sub_sub_categories = [];
       this.brands = [];
       this.tags = [];
+    },
+
+    //  color pushed
+    onColorChange() {
+      let addColor = {
+        ...this.selected_color,
+        quantity: 1,
+      };
+
+      let colorInList = this.colorWithId(this.selected_color.id);
+      if (colorInList) {
+        this.successMessage({
+          status: "info",
+          message: "Color already selected",
+        });
+      } else {
+        this.product.color.push(addColor);
+      }
+    },
+    colorWithId(id) {
+      let ob = Object.values(this.product.color);
+      return ob.find((color) => color.id == id);
+    },
+    removeProductColor(index) {
+      this.product.color.splice(index, 1);
+    },
+    //  color pushed
+    onSizeChange() {
+      let addSize = {
+        ...this.selected_size,
+        quantity: 1,
+      };
+
+      let sizeInList = this.sizeWithId(this.selected_size.id);
+      if (sizeInList) {
+        this.successMessage({
+          status: "info",
+          message: "size already selected",
+        });
+      } else {
+        this.product.size.push(addSize);
+      }
+    },
+    sizeWithId(id) {
+      let ob = Object.values(this.product.size);
+      return ob.find((size) => size.id == id);
+    },
+    removeProductSize(index) {
+      this.product.size.splice(index, 1);
+    },
+  },
+  computed: {
+    totalColorQty() {
+      if (this.product.color.length <= 0) {
+        return 0;
+      }
+      let sum = 0;
+      this.product.color.forEach((item) => {
+        sum += Number(item.quantity);
+      });
+      return sum;
+    },
+    totalSizeQty() {
+      if (this.product.size.length <= 0) {
+        return 0;
+      }
+      let sum = 0;
+      this.product.size.forEach((item) => {
+        sum += Number(item.quantity);
+      });
+      return sum;
     },
   },
 };
